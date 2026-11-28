@@ -129,3 +129,16 @@ def test_a_different_kv_cache_size_stops_the_session(fake_server, tmp_path):  # 
         c.main(['--task', 'matched', '--out', str(tmp_path / 'run'), '--session-dir', str(tmp_path / 's'), '--url', fake_server,
                 '--server-log', str(log), '--expect-kv-tokens', '55664'], popen=InProcess, gpu=dict)
     assert not (tmp_path / 'run').exists()
+    log.write_text(LOG)
+    with pytest.raises(SystemExit, match="GPU is 'NVIDIA L40S', expected 'RTX A6000'"):
+        c.main(['--task', 'matched', '--out', str(tmp_path / 'run'), '--session-dir', str(tmp_path / 's2'), '--url', fake_server,
+                '--server-log', str(log), '--expect-kv-tokens', '55664', '--expect-gpu', 'RTX A6000'],
+               popen=InProcess, gpu=lambda: dict(gpu_model='NVIDIA L40S'))
+    assert not (tmp_path / 'run').exists()
+
+
+def test_gpu_record_reads_name_memory_driver_and_uuid():
+    line = 'NVIDIA RTX A6000, 49140 MiB, 575.57.08, GPU-1234\n'
+    assert c.gpu_record(run=lambda *a, **k: line) == dict(gpu_model='NVIDIA RTX A6000', gpu_memory='49140 MiB', driver='575.57.08',
+                                                          gpu_uuid='GPU-1234', gpu_count=1)
+    assert c.gpu_record(run=lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError())) == {}

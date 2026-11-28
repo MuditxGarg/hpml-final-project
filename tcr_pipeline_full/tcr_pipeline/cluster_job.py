@@ -4,7 +4,8 @@ The batch script (cluster/latte_job.sbatch) installs the pinned environment and 
 module does everything after that, so it can be tested against the fake server:
 
   1. wait until the server answers /health; fail at once if its process exits
-  2. read the KV cache size from the server log and refuse to continue if it differs from --expect-kv-tokens
+  2. read the KV cache size from the server log and refuse to continue if it differs from --expect-kv-tokens,
+     or if the GPU is not the one named by --expect-gpu
   3. write a hardware record for this session (GPU, driver, node, versions, server command, KV tokens)
   4. pick the task:
        calibrate  13_sustained_calibration.py into a new --out (a calibration is never resumed or overwritten)
@@ -78,9 +79,9 @@ def deadline(args, env=os.environ, end_of_job=slurm_end_epoch):
 def gpu_record(run=subprocess.check_output):
     """GPU name, memory and driver from nvidia-smi; an empty dict when it is not available."""
     try:
-        line = run(['nvidia-smi', '--query-gpu=name,memory.total,driver_version', '--format=csv,noheader'], text=True, timeout=30)
+        line = run(['nvidia-smi', '--query-gpu=name,memory.total,driver_version,uuid', '--format=csv,noheader'], text=True, timeout=30)
         rows = [[x.strip() for x in row.split(',')] for row in line.strip().splitlines()]
-        return dict(gpu_model=rows[0][0], gpu_memory=rows[0][1], driver=rows[0][2], gpu_count=len(rows))
+        return dict(gpu_model=rows[0][0], gpu_memory=rows[0][1], driver=rows[0][2], gpu_uuid=rows[0][3], gpu_count=len(rows))
     except Exception:
         return {}
 
@@ -158,6 +159,7 @@ def parse_args(argv):
     p.add_argument('--server-log', default=None, help='vLLM log, read for the KV cache size')
     p.add_argument('--server-command', default=None, help='the exact server command, recorded')
     p.add_argument('--expect-kv-tokens', type=int, default=None, help='refuse to run when the server reports a different KV cache size')
+    p.add_argument('--expect-gpu', default=None, help='refuse to run unless the GPU name contains this text, for example "RTX A6000"')
     p.add_argument('--ready-timeout', type=float, default=900)
     p.add_argument('--end-epoch', type=float, default=None, help='end of the job; default: the Slurm job end time')
     p.add_argument('--margin-s', type=float, default=600, help='stop starting new cells this long before the end of the job')
@@ -181,6 +183,8 @@ def main(argv=None, popen=subprocess.Popen, gpu=gpu_record, end_of_job=slurm_end
     if args.expect_kv_tokens is not None and kv != args.expect_kv_tokens:
         raise SystemExit(f'server reports {kv} KV cache tokens, expected {args.expect_kv_tokens}; not running')
     record = hardware(args, kv, gpu)
+    if args.expect_gpu is not None and args.expect_gpu not in (record.get('gpu_model') or ''):
+        raise SystemExit(f'GPU is {record.get("gpu_model")!r}, expected {args.expect_gpu!r}; not running')
     hardware_path = session / 'hardware.json'
     hardware_path.write_text(json.dumps(record, indent=2))
     stop_at = deadline(args, end_of_job=end_of_job)

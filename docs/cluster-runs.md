@@ -24,8 +24,8 @@ Everything lives in one scratch directory, `LATTE_ROOT` (for example `/insomnia0
 4. Starts `vllm serve` on a free port with the same flags as the laptop server: BF16, `--max-model-len 5120`, `--gpu-memory-utilization 0.85`, prefix caching, `--max-num-seqs 128` and seed 20261104. `LATTE_KV_BYTES` pins the KV cache by bytes, and `LATTE_EXPECT_KV` makes the job refuse a server that reports another size.
 5. Runs `cluster_job.py`, which:
    - waits for `/health`, and fails at once if the server process exits;
-   - reads the KV cache size from the server log;
-   - writes `hardware.json` for the session: node, GPU, driver, versions, server command, KV size and Slurm job id;
+   - reads the KV cache size from the server log, and refuses to run when the GPU is not an RTX A6000 (`LATTE_EXPECT_GPU` changes the name);
+   - writes `hardware.json` for the session: node, GPU and its UUID, driver, versions, server command, KV size and Slurm job id;
    - starts the task, or resumes it, with a deadline set to the job's end time minus 10 minutes, so no cell starts unless it can finish;
    - forwards SIGTERM to the harness, so a time limit or `scancel` is recorded as `interrupted` and the cell in progress is discarded on resume.
 6. Stops the server and removes the node-local files.
