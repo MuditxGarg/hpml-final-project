@@ -41,7 +41,7 @@ sbatch --export=ALL,LATTE_ROOT=$ROOT,LATTE_TASK=matched,LATTE_OUT=runs/NAME,LATT
   $ROOT/repo/cluster/latte_job.sbatch
 ```
 
-Submit the next session of a run only after the previous one has ended (`--dependency=afterany:JOBID`), so two sessions never write the same run. Results are scored on the laptop after copying `runs/NAME` back.
+Matched runs on the cluster add `--deadline-scope block` to their arguments, so a job never starts a block it cannot finish. A block split across two jobs runs on two servers, often on two nodes, and the cells before the split would have no control on their own server. Submit the next session of a run only after the previous one has ended (`--dependency=afterany:JOBID`), so two sessions never write the same run. Results are scored on the laptop after copying `runs/NAME` back.
 
 ## Cluster rules this follows
 
