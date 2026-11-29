@@ -80,6 +80,7 @@ Read these in order; each report includes raw evidence, configuration and limita
 5. [Load ladder](docs/results/2026-11-15-load-ladder-4080/INTERPRETATION.md): the same cohort at four background rates, locating where depth stops being affordable.
 6. [Representative 150-question cohort, assembled three seeds](docs/results/2026-11-16-representative-cohort-assembled-4080/INTERPRETATION.md): extra compute is worth 6 to 8 accuracy points; by correct on-time answers the best fixed action changes with load (intervals exclude zero); per GPU-second `(1,0)` still wins. The [original run](docs/results/2026-11-16-representative-cohort-4080/INTERPRETATION.md) is kept as the record of the GPU power problem.
 7. [Load-adaptive controller, three seeds](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md): a frozen controller reading KV-cache usage stays within noise of the best fixed action at both rates and beats a load-blind mixture at the contended rate. It does not beat the best fixed action, and `(1,0)` still wins per GPU-second.
+8. [RTX A6000 replication, five seeds](docs/results/2026-11-29-a6000-replication/INTERPRETATION.md): on a second GPU, with the KV cache pinned to the laptop size, depth collapses under contention and width does not. The controller frozen on the 4080 tracks the best fixed action at both rates without retuning.
 
 Each W&B run holds metrics and settings only; questions, model outputs and per-job records stay in the committed `summary.json` and `scored.jsonl` files of each folder.
 

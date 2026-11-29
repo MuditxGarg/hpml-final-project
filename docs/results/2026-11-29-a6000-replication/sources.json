@@ -1,0 +1,12 @@
+{
+  "files": {
+    "/root/hpml-final-project/evaluation-results/sustained-calibration-a6000-20261128-seed1042/calibration.json": "3fac00e2732c83f8acb1adc8b83fe2cec151092d8209390b5e47f7ddc7fbeca7",
+    "/root/hpml-final-project/evaluation-results/sustained-calibration-a6000-20261128-seed1042/manifest.json": "2a7dd054b5697bc292ac8d1675a7102b469cb89f1741f72823faa15604da1a0d",
+    "/root/hpml-final-project/evaluation-results/matched-a6000-150q-assembled-20261129/summary.json": "2434f36dddbb7b008d308b702ccce2b6aea61920dd3d9986ab40f61165ccd3dd",
+    "/root/hpml-final-project/evaluation-results/matched-a6000-150q-assembled-20261129/manifest.json": "0da839eef177baccc2cc3cfc0820dfcded3f18dd4bb8274c4b0da0fe31ee02c3"
+  },
+  "figures": [
+    "calibration-ladder.png",
+    "matched-actions.png"
+  ]
+}
