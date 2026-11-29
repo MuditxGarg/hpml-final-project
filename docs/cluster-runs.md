@@ -49,6 +49,30 @@ Matched runs on the cluster add `--deadline-scope block` to their arguments, so 
 - Account `edu`, partition `short`, QOS `free_short`: at most 12 hours per job and 2 GPUs per user. Requeue is disabled.
 - Scratch storage is not backed up: copy every finished run back.
 
+## Google Cloud VMs (A100, L4)
+
+`cluster/gcp_vm_session.sh` is the startup script of a single-GPU spot VM. It follows the same flow as one Insomnia job and runs on every boot.
+
+1. Read the run settings from the instance metadata (see the header of the script).
+2. Check out the pinned commit and copy the inputs from the bucket.
+3. Install the same lock once on the boot disk.
+4. Download the model at the pinned revision and check its hashes.
+5. Start vLLM with the KV cache pinned to 55,664 tokens.
+6. Run `cluster_job.py`:
+   - first the calibration;
+   - then the matched run on the rates that this calibration selected (`latte-task calibrate+matched`).
+
+The VM copies `runs/` and `sessions/` to `gs://<bucket>/runs/<name>/` every 30 minutes and at the end. Then it powers itself off.
+
+**Restarts (for example after a spot preemption stops the VM):**
+- a complete calibration is kept;
+- an unfinished one is renamed `*.unfinished-<time>` and repeated;
+- the matched run resumes at its next unfinished cell.
+
+No cell starts after `latte-end-epoch`. That time is set below the VM's maximum run duration, so the VM never bills past it.
+
+`tests/test_gcp_vm_session.py` checks this control flow with local stand-ins for the metadata server, the GPU tools, gcloud and `cluster_job.py`.
+
 ## Limitations
 
 - GPU nodes are shared with other jobs. Other jobs can use the CPUs, memory bandwidth and network of the same node, which the laptop runs did not have. The hardware record names the node of every session, and the power-state check compares every cell with the control of its own session.
