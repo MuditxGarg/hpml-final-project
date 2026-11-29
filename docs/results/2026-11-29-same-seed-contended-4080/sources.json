@@ -1,0 +1,12 @@
+{
+  "files": {
+    "/root/hpml-final-project/evaluation-results/sustained-calibration-4080-20261129-seed1042-power175/calibration.json": "94b6b73cf493e37f62aaeaaf59a9432aa4fea244be47396301ead0d65bcf3194",
+    "/root/hpml-final-project/evaluation-results/sustained-calibration-4080-20261129-seed1042-power175/manifest.json": "5f4ca933de6b77fab3daeafcc803e3115be2db12184b739fae71ab5a494547d3",
+    "/root/hpml-final-project/evaluation-results/same-seed-contended-4080-20261129/summary.json": "822af4f06675b8426052f9c925483702e9c00f1ab227092577d0a86f75b439f8",
+    "/root/hpml-final-project/evaluation-results/same-seed-contended-4080-20261129/manifest.json": "5817d3990a8fa124d05fd8da4072ea8c9874a036b421f376818b52215837c954"
+  },
+  "figures": [
+    "calibration-ladder.png",
+    "matched-actions.png"
+  ]
+}

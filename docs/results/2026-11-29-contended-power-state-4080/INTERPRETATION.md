@@ -1,5 +1,7 @@
 # Constant contended rate at the current GPU power state (RTX 4080 laptop). Interpretation
 
+**Update 2026-11-29:** the same-seed rerun and the recalibration ([note](../2026-11-29-same-seed-contended-4080/INTERPRETATION.md)) confirm that the difference from 2026-11-22 is the machine state, not the seeds. They also show that background-only capacity barely changed. The mechanism sentence below (sequences finish sooner and hold less cache) is a hypothesis, not a measurement.
+
 Hand-written note on the generated `README.md`. All values come from `summary.json` here, from the logged run `contended-power-state-4080-20261129`:
 - commit `5ffba14`, the same server and KV cache (55,664 tokens) as #11;
 - seeds 20261221 to 20261223;
