@@ -16,12 +16,13 @@ def diff(rate, action, minus, value, low, high, metric='correct_within_loose'):
     return dict(rate=rate, metric=metric, action=action, minus=minus, value=value, ci95=[low, high])
 
 
-def write_run(tmp_path, actions, diffs):
+def write_run(tmp_path, actions, diffs, status='complete', skipped=()):
     cal, run = tmp_path / 'cal', tmp_path / 'run'
     cal.mkdir(); run.mkdir()
     (cal / 'calibration.json').write_text(json.dumps(dict(status='complete', light_rate_rps=1.0, contended_rate_rps=2.0,
                                                           idle_p95_s=5.0, latency_targets_s=[10.0, 20.0])))
-    (run / 'summary.json').write_text(json.dumps(dict(status='complete', actions=actions, paired_differences=diffs)))
+    (run / 'summary.json').write_text(json.dumps(dict(status=status, actions=actions, paired_differences=diffs,
+                                                    blocks_scored=['b1'], blocks_skipped=list(skipped))))
     return cal, run
 
 
@@ -47,3 +48,19 @@ def test_verdicts():
     assert cross_gpu.verdict(dict(value=-.1, ci95=[-.2, -.01])) == 'trails'
     assert cross_gpu.verdict(dict(value=0, ci95=[-.1, .1])) == 'tracks'
     assert cross_gpu.verdict(None) == 'missing'
+
+
+def test_a_deadline_stopped_run_is_accepted_and_its_skipped_blocks_are_listed(tmp_path):
+    actions = [entry('light', 1, 0, .70), entry('light', None, None, .71, policy='kv-ladder')]
+    cal, run = write_run(tmp_path, actions, [diff('light', 'kv-ladder', [1, 0], .01, -.02, .04)],
+                         status='partial_deadline', skipped=['seed-2-light'])
+    out = tmp_path / 'out'
+    cross_gpu.main(['--gpu', 'G', str(cal), str(run), '--output', str(out)])
+    assert 'not run: seed-2-light' in (out / 'README.md').read_text()
+
+
+def test_an_unfinished_run_is_refused(tmp_path):
+    import pytest
+    cal, run = write_run(tmp_path, [entry('light', 1, 0, .70)], [], status='running')
+    with pytest.raises(SystemExit):
+        cross_gpu.main(['--gpu', 'G', str(cal), str(run), '--output', str(tmp_path / 'out')])

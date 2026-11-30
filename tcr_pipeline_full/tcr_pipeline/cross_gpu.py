@@ -9,6 +9,7 @@ Each GPU contributes its own calibration (rates, latency targets) and its own sc
   - correct within loose per GPU-second of (1,0) and of the controller,
   - the verdict of the controller against the best fixed action: beats, tracks or trails.
 Intervals are the paired 95% bootstrap intervals computed by `score`; they are copied, never recomputed here.
+A run stopped by its deadline (`partial_deadline`) is accepted; its scored and skipped blocks are listed under Sources.
 
     python cross_gpu.py --gpu "RTX 4080 Laptop" CAL_DIR MATCHED_DIR --gpu "RTX A6000" CAL_DIR MATCHED_DIR --output DIR
 writes DIR/cross-gpu.json and DIR/README.md.
@@ -93,7 +94,11 @@ def markdown(rows, sources):
                      f"| {r['per_gpu_s'].get('(1,0)', float('nan')):.3f} | {r['per_gpu_s'].get('kv-ladder', float('nan')):.3f} |")
     lines += ['', 'Verdict: "beats" if the interval of kv-ladder minus every best fixed action is above zero, "trails" if below, '
               'otherwise "tracks".', '', '## Sources', '']
-    lines += [f"- {s['gpu']}: calibration `{s['calibration']}`, matched run `{s['matched']}`" for s in sources]
+    for s in sources:
+        line = f"- {s['gpu']}: calibration `{s['calibration']}`, matched run `{s['matched']}`, {len(s['blocks_scored'])} blocks scored"
+        if s['blocks_skipped']:
+            line += f" ({s['status']}; not run: {', '.join(s['blocks_skipped'])})"
+        lines.append(line)
     return '\n'.join(lines) + '\n'
 
 
@@ -107,10 +112,11 @@ def main(argv=None):
     for name, cal_dir, matched_dir in args.gpu:
         calibration = json.loads((Path(cal_dir) / 'calibration.json').read_text())
         summary = json.loads((Path(matched_dir) / 'summary.json').read_text())
-        if calibration.get('status') != 'complete' or summary.get('status') != 'complete':
+        if calibration.get('status') != 'complete' or summary.get('status') not in ('complete', 'partial_deadline'):
             raise SystemExit(f'{name}: calibration or matched run is not complete')
         rows += gpu_rows(name, calibration, summary, args.controller)
-        sources.append(dict(gpu=name, calibration=Path(cal_dir).name, matched=Path(matched_dir).name))
+        sources.append(dict(gpu=name, calibration=Path(cal_dir).name, matched=Path(matched_dir).name, status=summary['status'],
+                            blocks_scored=summary.get('blocks_scored', []), blocks_skipped=summary.get('blocks_skipped', [])))
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=False)
     (out / 'cross-gpu.json').write_text(json.dumps(dict(rows=rows, sources=sources), indent=2) + '\n')
