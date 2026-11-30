@@ -190,3 +190,95 @@ def test_assemble_gathers_blocks_of_several_runs_for_one_score(fake_server, tmp_
     with pytest.raises(SystemExit, match='rates_rps for mid'):
         m.main(['assemble', '--out', str(tmp_path / 'z'), '--blocks', f'{tmp_path}/first/seed-5-mid', f'{tmp_path}/second/seed-6-mid'])
     assert not (tmp_path / 'z').exists()
+
+
+def test_pattern_switches_the_background_rate_and_keeps_the_target_schedule():
+    rates = dict(light=2., contended=20.)
+    phases = m.phase_schedule(m.parse_pattern('light:50,contended:50', rates), rates, 10., 200.)
+    assert [(p['label'], p['start_s'], p['end_s'], p['warmup']) for p in phases] == [
+        ('light', 0, 10, True), ('light', 10, 60, False), ('contended', 60, 110, False), ('light', 110, 160, False), ('contended', 160, 210, False)]
+    background = [dict(id='b', thinking='bg', nothinking='bg')]
+    trace = m.make_trace(questions(20), background, [20], 8, 3, None, 10., 200., phases)
+    assert trace == m.make_trace(questions(20), background, [20], 8, 3, None, 10., 200., phases)
+    events = [e for e in trace['events'] if e['stream'] == 'background']
+    assert [e['id'] for e in events] == [f'background-{i}' for i in range(len(events))]
+    per_second = {p['start_s']: sum(p['start_s'] <= e['at_s'] < p['end_s'] for e in events) / (p['end_s'] - p['start_s']) for p in phases}
+    assert all(per_second[s] < 4 for s in (0, 10, 110)) and all(per_second[s] > 14 for s in (60, 160))
+    # Targets arrive exactly as at a constant rate; each also records the phase it arrives in.
+    targets = [e for e in trace['events'] if e['stream'] == 'target']
+    assert all(e['phase'] == m.phase_at(phases, e['at_s'])['label'] for e in targets)
+    assert {e['phase'] for e in targets} == {'light', 'contended'}
+    constant = [e for e in m.make_trace(questions(20), background, [20], 8, 3, 2., 10., 200.)['events'] if e['stream'] == 'target']
+    assert [{k: v for k, v in e.items() if k != 'phase'} for e in targets] == constant
+    # Only changes of rate are boundaries (not the end of the warmup); the window is [boundary - width, boundary + width).
+    assert [m.in_transition(phases, at, 5) for at in (12, 54.9, 55, 64.9, 65, 108, 157)] == [False, False, True, True, False, True, True]
+    for bad in ('light:50', 'light:50,fast:50', 'light:0,contended:50', 'light,contended:50'):
+        with pytest.raises(ValueError):
+            m.parse_pattern(bad, rates)
+
+
+def test_pattern_run_and_score_against_fake_server(fake_server, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    cohort = questions(10)
+    policies = [dict(kind='threshold', name='ladder', fallback='1:0', rules=[dict(action='2:400', kv_below=2)]),
+                dict(kind='mixture', name='mix', shares={'1:0': .5, '2:400': .5})]
+    files = dict(plan=dict(questions=cohort), prompts=cohort + [dict(id='b0', thinking='bg', nothinking='bg')],
+                 lengths={'200': [200]}, hardware={'device': 'fake CPU HTTP server'}, policies=policies,
+                 calibration=dict(status='complete', reference_budget=200, latency_targets_s=[.4, 8.],
+                                  light_rate_rps=3., contended_rate_rps=10.),
+                 gold={q['id']: '2' if q['id'] == 'q0' else '1' for q in cohort})
+    for name, value in files.items():
+        (tmp_path / f'{name}.json').write_text(json.dumps(value))
+    out = tmp_path / 'run'
+    argv = ['run', '--url', fake_server, '--model', 'fake', '--out', str(out), '--no-gpu', '--seeds', '5',
+            '--actions', '1:0', '2:400', '--patterns', 'switch=light:.5,contended:.5', '--target-fraction', '.5', '--warmup', '.3',
+            '--timeout', '30', '--idle-timeout', '30', '--idle-stable', '.1', '--metrics-interval', '.05',
+            '--hardware-json', str(tmp_path / 'hardware.json')]
+    for name in ('plan', 'calibration', 'lengths', 'prompts', 'policies'):
+        argv += ['--' + name, str(tmp_path / f'{name}.json')]
+    for bad, message in (('light=fast:1,contended:1', 'must be new'), ('x=fast:1,contended:1', 'not one of the rates')):
+        with pytest.raises(SystemExit, match=message):
+            m.main(argv[:argv.index('--patterns') + 1] + [bad] + argv[argv.index('--patterns') + 2:])
+    assert not out.exists()
+    m.main(argv)
+
+    manifest = json.loads((out / 'manifest.json').read_text())
+    # Patterns replace the constant-rate blocks; the window still follows the contended rate (10 questions at 5 jobs/s).
+    assert manifest['completed'] == ['seed-5-switch'] and manifest['window_s'] == 2.
+    assert manifest['patterns'] == {'switch': [['light', .5], ['contended', .5]]}
+    trace = json.loads((out / 'seed-5-switch' / 'trace.json').read_text())
+    assert [p['label'] for p in trace['phases']] == ['light'] * 2 + ['contended', 'light', 'contended']
+    cells = json.loads((out / 'seed-5-switch' / 'cells.json').read_text())
+    assert len(cells) == 5 and all(c['pattern'] == 'switch' and c['background_rate_rps'] is None for c in cells)
+
+    m.score(types.SimpleNamespace(out=str(out), gold=str(tmp_path / 'gold.json'), draws=100, transition_s=.15),
+            verifier=lambda gold, pred: gold == pred)
+    summary = json.loads((out / 'summary.json').read_text())
+    scored = [json.loads(line) for line in (out / 'scored.jsonl').read_text().splitlines()]
+    assert len(scored) == 4 * 10 and {r['phase'] for r in scored} == {'light', 'contended'}
+    # Targets at 0.4, 0.6, ..., 2.2 s; changes of rate at 0.8, 1.3 and 1.8 s, so with a 0.15 s half-width arrivals at 0.8, 1.2, 1.4 and 1.8 s are transition jobs.
+    assert sorted({r['question'] for r in scored if r['transition']}) == sorted(
+        e['question_id'] for e in trace['events'] if e['stream'] == 'target' and round(e['at_s'], 6) in (.8, 1.2, 1.4, 1.8))
+    assert summary['transition_s'] == .15 and [a['rate'] for a in summary['actions']] == ['switch'] * 4
+    segments = {}
+    for e in summary['phases']:
+        segments.setdefault(e['segment'], {})[str(e['entry'])] = e['jobs']
+    assert sorted(segments) == ['switch/contended', 'switch/light', 'switch/transition']
+    for entry in ('[1, 0]', '[2, 400]', 'ladder', 'mix'):
+        assert sum(segments[s][entry] for s in segments) == 10
+    assert {d['rate'] for d in summary['phase_differences']} == set(segments)
+    # Every entry answers the same 9 of 10 questions, so no policy can beat the best fixed action.
+    verdicts = {v['policy']: v for v in summary['pattern_verdicts']}
+    assert sorted(verdicts) == ['ladder', 'mix'] and all(v['best_fixed'] == [1, 0] for v in verdicts.values())
+    assert all(v['policy_minus_best_fixed'] == 0 and v['questions'] == 10 and not v['passed'] for v in verdicts.values())
+    hindsight = {h['metric']: h for h in summary['hindsight_per_phase']}
+    assert sorted(hindsight) == ['accuracy', 'correct_within_loose', 'correct_within_tight']
+    loose = hindsight['correct_within_loose']
+    assert loose['value'] == .9 and set(loose['chosen']) == {'light', 'contended'}
+    assert [d['entry'] for d in loose['minus_hindsight']] == [[1, 0], [2, 400], 'ladder', 'mix']
+    assert all(d['value'] == 0 and d['questions'] == 10 for d in loose['minus_hindsight'])
+
+    # A repeated pattern block can be assembled like any other.
+    m.main(['assemble', '--out', str(tmp_path / 'assembled'), '--blocks', f'{out}/seed-5-switch'])
+    assembled = json.loads((tmp_path / 'assembled' / 'manifest.json').read_text())
+    assert assembled['patterns'] == manifest['patterns'] and assembled['rates_rps'] == {'light': 3., 'contended': 10.}

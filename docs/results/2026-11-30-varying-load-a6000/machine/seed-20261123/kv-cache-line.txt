@@ -1,0 +1,1 @@
+KV cache size: 55,664 tokens, Maximum concurrency for 5,120 tokens per request: 10.87x

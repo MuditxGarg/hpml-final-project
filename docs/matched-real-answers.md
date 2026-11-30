@@ -14,6 +14,8 @@ The logic is in `matched_real_answers.py`. It reuses the trace generator, cell o
 - **Other background rates.** `run --rates LABEL=RPS ...` replaces the frozen pair with the named rates, for example two rates between them, to locate where an action stops being affordable. The target schedule still follows the calibrated contended rate, so it is identical to the schedule of a run at the frozen pair. Rates given this way are chosen by hand and must be reported as such.
 - All traces and cell orders are written before the first cell runs. The server must be idle before and after every cell. `--deadline-epoch` stops the run before a block that could not finish; only complete blocks are scored.
 
+- **Switching load.** `run --patterns NAME=LABEL:SECONDS,LABEL:SECONDS ...` runs one block per pattern instead of one per rate. The background switches between the named rates (the frozen pair, or those given by `--rates`), repeating the phases from the start of the window; the warmup runs at the first phase's rate. A Poisson stream at the highest phase rate is thinned to each phase's rate, so the background is still identical in every cell of a block. The target schedule is unchanged, and every target job records the phase it is scheduled to arrive in. `score` adds per-phase results (`phases`), with jobs arriving within `--transition-s` (default: the loose target) of a change of rate in a separate `transition` segment. It also adds each policy against the best fixed action of the pattern (`pattern_verdicts`) and a per-phase hindsight reference (`hindsight_per_phase`). The pre-registered protocol is [plans/varying-load.md](plans/varying-load.md).
+
 ## Per-job policies
 
 `run --policies FILE` adds one cell per policy to every block; with an empty `--actions` the block holds the control and the policies only, which is how a baseline mixture is run on the seeds of an earlier controller run. A policy sets the action of each target job on arrival, from server load or from fixed shares. See [load-adaptive controller](load-adaptive-controller.md).
@@ -64,4 +66,4 @@ A block that ran while the machine was in a different state (for example at redu
 
 ## Tests
 
-`tests/test_matched_real_answers.py` covers cohort selection, the matched target schedule and the bootstrap with fixed inputs, and runs `run` and `score` against `test_fake_vllm_server.py`, which answers every real request with a fixed boxed answer.
+`tests/test_matched_real_answers.py` covers cohort selection, the matched target schedule, the switching-load schedule and the bootstrap with fixed inputs, and runs `run` and `score` (constant rates and patterns) against `test_fake_vllm_server.py`, which answers every real request with a fixed boxed answer.

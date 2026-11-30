@@ -1,0 +1,218 @@
+{
+  "experiment": "matched real-answer comparison of fixed actions and per-job policies; synthetic background, real target answers; assembled from the complete blocks of several runs",
+  "configuration": {
+    "command": "run",
+    "plan": "input/plan.json",
+    "calibration": "input/calibration.json",
+    "lengths": "input/lengths_v2.json",
+    "prompts": "input/prompts.json",
+    "hardware_json": "hardware.json",
+    "out": "run",
+    "url": "http://127.0.0.1:8001",
+    "model": "m",
+    "actions": [
+      "1:0",
+      "4:0",
+      "1:2048"
+    ],
+    "seeds": [
+      20261123
+    ],
+    "target_fraction": 0.0341,
+    "policies": "input/policies.json",
+    "rates": null,
+    "patterns": [
+      "lc=light:300,contended:300",
+      "cl=contended:300,light:300"
+    ],
+    "warmup": 60,
+    "timeout": 300,
+    "idle_timeout": 900,
+    "idle_stable": 1,
+    "max_inflight": 512,
+    "metrics_interval": 1,
+    "deadline_epoch": 1795442453.0,
+    "no_gpu": false
+  },
+  "hardware_user_supplied": {
+    "name": "NVIDIA RTX A6000",
+    "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+    "driver_version": "575.57.08",
+    "memory.total": "49140 MiB",
+    "power.limit": "300.00 W",
+    "power.default_limit": "300.00 W",
+    "node": "ins093",
+    "job": "14061868",
+    "cluster": "Insomnia",
+    "kv_cache_tokens_required": 55664
+  },
+  "plan_sha256": "00f4223347a0ff846291329437a003eab4fb1956a84d5a5ec73c68e10fa0eac7",
+  "calibration_sha256": "64ecf4d25d6b9318aa9405d88796a2233e32c462aa3d8045b2af54d8abd79982",
+  "calibration_source": "/tmp/latte-varying-ya2609-14061868-20261123T010353/input/calibration.json",
+  "rates_rps": {
+    "light": 1.9681096492805679,
+    "contended": 3.6550607772353407
+  },
+  "target_rate_rps": 0.12463757250372512,
+  "window_s": 1203.4894212619301,
+  "reference_budget": 1024,
+  "latency_targets_s": [
+    13.66359646199271,
+    27.32719292398542
+  ],
+  "questions": 150,
+  "background_prompts": 350,
+  "lengths_sha256": "481985f997557d7f79fb14411cb5b435ca6be5fb3f2b9ad84d91956519cc3c23",
+  "control_definition": "(0,0): background only; target jobs retained but not offered",
+  "status": "complete",
+  "completed": [
+    "seed-20261123-lc",
+    "seed-20261123-cl",
+    "seed-20261124-lc",
+    "seed-20261124-cl",
+    "seed-20261125-lc",
+    "seed-20261125-cl"
+  ],
+  "skipped": [],
+  "patterns": {
+    "lc": [
+      [
+        "light",
+        300.0
+      ],
+      [
+        "contended",
+        300.0
+      ]
+    ],
+    "cl": [
+      [
+        "contended",
+        300.0
+      ],
+      [
+        "light",
+        300.0
+      ]
+    ]
+  },
+  "pattern_definition": "phases [rate label, seconds] repeat from the start of the window; the warmup runs at the first phase rate; each block trace.json lists the absolute phases",
+  "environment": {
+    "assembled_at_unix_s": 1796059608.115952,
+    "git_commit": "ddc082cdea2fb9e200c0f0fa48ea19362491bf15",
+    "git_dirty": true,
+    "client_platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "nvidia_smi": null
+  },
+  "assembled_from": [
+    {
+      "run": "/Users/yussefali/varying-load-results/run-seed20261123",
+      "block": "seed-20261123-lc",
+      "git_commit": null,
+      "started_unix_s": 1795413964.234605,
+      "hardware": {
+        "name": "NVIDIA RTX A6000",
+        "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+        "driver_version": "575.57.08",
+        "memory.total": "49140 MiB",
+        "power.limit": "300.00 W",
+        "power.default_limit": "300.00 W",
+        "node": "ins093",
+        "job": "14061868",
+        "cluster": "Insomnia",
+        "kv_cache_tokens_required": 55664
+      }
+    },
+    {
+      "run": "/Users/yussefali/varying-load-results/run-seed20261123",
+      "block": "seed-20261123-cl",
+      "git_commit": null,
+      "started_unix_s": 1795413964.234605,
+      "hardware": {
+        "name": "NVIDIA RTX A6000",
+        "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+        "driver_version": "575.57.08",
+        "memory.total": "49140 MiB",
+        "power.limit": "300.00 W",
+        "power.default_limit": "300.00 W",
+        "node": "ins093",
+        "job": "14061868",
+        "cluster": "Insomnia",
+        "kv_cache_tokens_required": 55664
+      }
+    },
+    {
+      "run": "/Users/yussefali/varying-load-results/run-seed20261124",
+      "block": "seed-20261124-lc",
+      "git_commit": null,
+      "started_unix_s": 1795467896.516358,
+      "hardware": {
+        "name": "NVIDIA RTX A6000",
+        "uuid": "GPU-4dbbd5a5-7ce9-ac75-cf57-8d065d09ab7d",
+        "driver_version": "575.57.08",
+        "memory.total": "49140 MiB",
+        "power.limit": "300.00 W",
+        "power.default_limit": "300.00 W",
+        "node": "ins089",
+        "job": "14071176",
+        "cluster": "Insomnia",
+        "kv_cache_tokens_required": 55664
+      }
+    },
+    {
+      "run": "/Users/yussefali/varying-load-results/run-seed20261124",
+      "block": "seed-20261124-cl",
+      "git_commit": null,
+      "started_unix_s": 1795467896.516358,
+      "hardware": {
+        "name": "NVIDIA RTX A6000",
+        "uuid": "GPU-4dbbd5a5-7ce9-ac75-cf57-8d065d09ab7d",
+        "driver_version": "575.57.08",
+        "memory.total": "49140 MiB",
+        "power.limit": "300.00 W",
+        "power.default_limit": "300.00 W",
+        "node": "ins089",
+        "job": "14071176",
+        "cluster": "Insomnia",
+        "kv_cache_tokens_required": 55664
+      }
+    },
+    {
+      "run": "/Users/yussefali/varying-load-results/run-seed20261125",
+      "block": "seed-20261125-lc",
+      "git_commit": null,
+      "started_unix_s": 1795819541.3919113,
+      "hardware": {
+        "name": "NVIDIA RTX A6000",
+        "uuid": "GPU-8d59c20e-811b-9336-c483-cb4a882b7920",
+        "driver_version": "575.57.08",
+        "memory.total": "49140 MiB",
+        "power.limit": "300.00 W",
+        "power.default_limit": "300.00 W",
+        "node": "ins084",
+        "job": "14140588",
+        "cluster": "Insomnia",
+        "kv_cache_tokens_required": 55664
+      }
+    },
+    {
+      "run": "/Users/yussefali/varying-load-results/run-seed20261125",
+      "block": "seed-20261125-cl",
+      "git_commit": null,
+      "started_unix_s": 1795819541.3919113,
+      "hardware": {
+        "name": "NVIDIA RTX A6000",
+        "uuid": "GPU-8d59c20e-811b-9336-c483-cb4a882b7920",
+        "driver_version": "575.57.08",
+        "memory.total": "49140 MiB",
+        "power.limit": "300.00 W",
+        "power.default_limit": "300.00 W",
+        "node": "ins084",
+        "job": "14140588",
+        "cluster": "Insomnia",
+        "kv_cache_tokens_required": 55664
+      }
+    }
+  ]
+}

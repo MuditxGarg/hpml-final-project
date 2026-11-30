@@ -2,7 +2,8 @@
 
   prepare  choose a fixed question cohort (stratified by level) before any run
   run      for each seed and frozen rate, replay one matched trace for a background-only control and
-           every action (N, B) in a seeded random order; target questions get real, EOS-aware answers
+           every action (N, B) in a seeded random order; target questions get real, EOS-aware answers.
+           With --patterns, each block's background switches between the frozen rates instead
   score    grade the answers offline and report correct answers within the latency target per
            GPU-second, with question-level bootstrap intervals
 
@@ -77,17 +78,68 @@ def prepare(args):
     print(out / 'plan.json')
 
 
-def make_trace(questions, background_prompts, pool, budget, seed, rate, warmup, duration):
+def parse_pattern(text, rates):
+    """'light:300,contended:300' -> [[label, seconds], ...]: phases in order, repeated over the window."""
+    pattern = []
+    for item in text.split(','):
+        label, _, seconds = item.partition(':')
+        try:
+            seconds = float(seconds)
+        except ValueError:
+            raise ValueError(f'phase {item!r} must be LABEL:SECONDS') from None
+        if label not in rates:
+            raise ValueError(f'phase label {label!r} is not one of the rates {sorted(rates)}')
+        if not seconds > 0:
+            raise ValueError(f'phase {item!r} needs a positive length')
+        pattern.append([label, seconds])
+    if len({label for label, _ in pattern}) < 2:
+        raise ValueError('a pattern needs at least two different rates')
+    return pattern
+
+
+def phase_schedule(pattern, rates, warmup, duration):
+    """Absolute phases covering the whole trace. The warmup runs at the first phase's rate; the pattern starts with the window."""
+    phases = [dict(label=pattern[0][0], rate_rps=rates[pattern[0][0]], start_s=0., end_s=warmup, warmup=True)] if warmup else []
+    at, index = warmup, 0
+    while at < warmup + duration:
+        label, length = pattern[index % len(pattern)]
+        end = min(at + length, warmup + duration)
+        phases.append(dict(label=label, rate_rps=rates[label], start_s=at, end_s=end, warmup=False))
+        at, index = end, index + 1
+    return phases
+
+
+def phase_at(phases, at):
+    return next((p for p in phases if p['start_s'] <= at < p['end_s']), phases[-1])
+
+
+def in_transition(phases, at, width):
+    """True if `at` lies in [boundary - width, boundary + width) for a boundary where the rate changes."""
+    return any(b['start_s'] - width <= at < b['start_s'] + width for a, b in zip(phases, phases[1:]) if a['label'] != b['label'])
+
+
+def make_trace(questions, background_prompts, pool, budget, seed, rate, warmup, duration, phases=None):
     """Poisson synthetic background plus one evenly spaced target job per question, in seeded order.
 
-    The target schedule depends only on the seed, so it is identical at every background rate.
+    The target schedule depends only on the seed, so it is identical at every background rate and pattern.
+    With `phases` (from phase_schedule) `rate` is ignored: a Poisson stream at the highest phase rate is thinned
+    to each phase's rate, and every target event records the phase its arrival falls in.
     """
-    trace = generate_trace({str(budget): pool}, background_prompts, seed, rate, 0, warmup, duration, 1)
+    top = max(p['rate_rps'] for p in phases) if phases else rate
+    trace = generate_trace({str(budget): pool}, background_prompts, seed, top, 0, warmup, duration, 1)
+    if phases:
+        keep = random.Random(f'{seed}:background:thinning')
+        events = [e for e in trace['events'] if keep.random() < phase_at(phases, e['at_s'])['rate_rps'] / top]
+        for index, event in enumerate(events):
+            event['id'] = f'background-{index}'
+        trace.update(events=events, background_rate=None, phases=phases,
+                     background_arrival_definition='piecewise Poisson: a stream at the highest phase rate thinned to the rate of the phase each arrival falls in')
     order = list(questions)
     random.Random(f'{seed}:targets').shuffle(order)
     for index, question in enumerate(order):
-        trace['events'].append(dict(id=f'target-{index}', stream='target', question_id=question['id'],
-                                    at_s=warmup + (index + .5) * duration / len(order), measured=True))
+        at = warmup + (index + .5) * duration / len(order)
+        trace['events'].append(dict(id=f'target-{index}', stream='target', question_id=question['id'], at_s=at, measured=True,
+                                    **(dict(phase=phase_at(phases, at)['label']) if phases else {})))
     trace['events'].sort(key=lambda e: (e['at_s'], e['id']))
     trace.update(experiment='matched real answers: synthetic background, real scored target answers',
                  target_count=len(order), target_arrival_definition='one job per question, evenly spaced over the window, seeded order')
@@ -154,6 +206,15 @@ def run(args):
         rates = {label: float(value) for label, value in (item.split('=') for item in args.rates)}
         if len(rates) != len(args.rates) or min(rates.values()) <= 0:
             raise SystemExit('--rates needs distinct labels and positive rates')
+    patterns = {}
+    for item in args.patterns or []:
+        name, _, text = item.partition('=')
+        if not name or name in patterns or name in rates or '/' in name:
+            raise SystemExit(f'pattern name {name!r} must be new, distinct from the rate labels and free of "/"')
+        try:
+            patterns[name] = parse_pattern(text, rates)
+        except ValueError as exc:
+            raise SystemExit(f'--patterns {item}: {exc}') from None
     duration = len(questions) / target_rate
     lengths = json.loads(Path(args.lengths).read_text())
     chosen = {q['id'] for q in questions}
@@ -172,10 +233,11 @@ def run(args):
     # Persist every trace and cell order before any outcome exists.
     blocks = []
     for seed in args.seeds:
-        labels = list(rates)
+        labels = list(patterns or rates)  # with patterns, the constant rates only define the phases
         random.Random(f'{seed}:rates').shuffle(labels)
         for label in labels:
-            trace = make_trace(questions, background, lengths[str(budget)], budget, seed, rates[label], args.warmup, duration)
+            phases = phase_schedule(patterns[label], rates, args.warmup, duration) if patterns else None
+            trace = make_trace(questions, background, lengths[str(budget)], budget, seed, rates.get(label), args.warmup, duration, phases)
             order = cell_order(actions + list(by_name), f'{seed}:{label}:order')  # a policy cell is listed by its name
             name = f'seed-{seed}-{label}'
             (out / name).mkdir()
@@ -191,6 +253,8 @@ def run(args):
         calibration_sha256=digest(calibration), calibration_source=str(Path(args.calibration).resolve()),
         rates_rps=rates, target_rate_rps=target_rate, window_s=duration, reference_budget=budget, latency_targets_s=targets,
         questions=len(questions), background_prompts=len(background), lengths_sha256=digest(lengths),
+        **(dict(patterns=patterns, pattern_definition='phases [rate label, seconds] repeat from the start of the window; '
+                'the warmup runs at the first phase rate; each block trace.json lists the absolute phases') if patterns else {}),
         blocks=[name for name, *_ in blocks], completed=[], skipped=[], started_unix_s=time.time(),
         policies=policy_specs,
         control_definition='(0,0): background only; target jobs retained but not offered')
@@ -220,7 +284,8 @@ def run(args):
                 write_rows(out / name / f'{cell}-server.jsonl', sampler.server)
                 write_rows(out / name / f'{cell}-gpu.jsonl', sampler.device)
                 seen = [s for s in sampler.server if TOKENS in s.get('metrics', {})]
-                cells.append(dict(cell=cell, block=name, seed=seed, rate_label=label, background_rate_rps=rates[label],
+                cells.append(dict(cell=cell, block=name, seed=seed, rate_label=label, background_rate_rps=rates.get(label),
+                                  pattern=label if label in patterns else None,
                                   n=None if policy else n, budget=None if policy else b, control=n == 0,
                                   policy=policy.name if policy else None,
                                   cell_wall_s=seen[-1]['at_s'] - seen[0]['at_s'] if len(seen) > 1 else None,
@@ -268,23 +333,58 @@ PAIRED_METRICS = (('accuracy', 'correct', 'job'),
                   ('correct_within_tight_per_gpu_s', 'correct_tight', 'gpu_s'))
 
 
+def paired_gap(first, second, top, bottom, draws, seed):
+    """(questions, first minus second, interval) on the questions both {question: [records]} have; the bootstrap resamples the same questions for both."""
+    shared = sorted(set(first) & set(second))
+    paired = {q: [(first[q], second[q])] for q in shared}
+
+    def gap(sample):
+        a = ratio([x for pair in sample for x, _ in pair], top, bottom)
+        b = ratio([y for pair in sample for _, y in pair], top, bottom)
+        return None if a is None or b is None else a - b
+    return len(shared), gap(list(paired.values())), bootstrap(paired, gap, draws, seed)
+
+
 def paired_differences(rate, groups, draws, name, label):
-    """Every pair of entries at one rate, first minus second, on the questions both have; the bootstrap resamples the same questions for both.
+    """Every pair of entries at one rate, first minus second, on the questions both have.
 
     `groups` maps an entry key to {question: [records]}; `name` turns a key into what the output calls the entry and `label` into the seed of its interval."""
     out = []
     keys = sorted(groups)
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:
-            shared = sorted(set(groups[a]) & set(groups[b]))
-            paired = {q: [(groups[a][q], groups[b][q])] for q in shared}
             for key, top, bottom in PAIRED_METRICS:
-                def gap(sample, top=top, bottom=bottom):
-                    first = ratio([x for pair in sample for x, _ in pair], top, bottom)
-                    second = ratio([y for pair in sample for _, y in pair], top, bottom)
-                    return None if first is None or second is None else first - second
-                out.append(dict(rate=rate, metric=key, action=name(a), minus=name(b), questions=len(shared),
-                                value=gap(list(paired.values())), ci95=bootstrap(paired, gap, draws, f'{rate}:{label(a)}:{label(b)}:{key}')))
+                questions, value, ci = paired_gap(groups[a], groups[b], top, bottom, draws, f'{rate}:{label(a)}:{label(b)}:{key}')
+                out.append(dict(rate=rate, metric=key, action=name(a), minus=name(b), questions=questions, value=value, ci95=ci))
+    return out
+
+
+def hindsight_reference(pattern, groups, draws, name):
+    """Per-phase best fixed action of one pattern, chosen after the fact on this run's outcomes, and every entry minus it.
+
+    For each per-job metric, every phase (by arrival, transition jobs included) takes the fixed action that scored best in that
+    phase; the reference scores each job by that action's record. It is an upper-bound reference for switching between fixed
+    actions once per phase, not a deployable policy: it sees the outcomes, and each of its phases ran after the same action's earlier
+    phases. GPU-second metrics are left out because attributed GPU time cannot be recombined across cells."""
+    fixed = {k: g for k, g in groups.items() if not k[0]}
+    if not fixed:
+        return []
+    phases = sorted({r['phase'] for g in fixed.values() for rs in g.values() for r in rs})
+    out = []
+    for metric, top, bottom in PAIRED_METRICS[:3]:
+        chosen, best = {}, {}
+        for phase in phases:
+            score_in = lambda k: ratio([[r for r in rs if r['phase'] == phase] for rs in fixed[k].values()], top, bottom) or 0
+            chosen[phase] = max(sorted(fixed), key=score_in)  # ties go to the cheaper action
+            for q, rs in fixed[chosen[phase]].items():
+                best.setdefault(q, []).extend(r for r in rs if r['phase'] == phase)
+        entry = dict(pattern=pattern, metric=metric, chosen={p: name(k) for p, k in chosen.items()},
+                     value=ratio(list(best.values()), top, bottom),
+                     ci95=bootstrap(best, lambda g: ratio(g, top, bottom), draws, f'{pattern}:hindsight:{metric}'), minus_hindsight=[])
+        for k in sorted(groups):
+            questions, value, ci = paired_gap(groups[k], best, top, bottom, draws, f'{pattern}:{k}:hindsight:{metric}')
+            entry['minus_hindsight'].append(dict(entry=name(k), questions=questions, value=value, ci95=ci))
+        out.append(entry)
     return out
 
 
@@ -354,20 +454,30 @@ def assemble(args):
         for key in MUST_MATCH:
             if key != 'rates_rps' and manifest.get(key) != first.get(key):
                 sys.exit(f'{run} differs from {next(iter(sources))} in {key}; blocks of different protocols cannot be assembled')
-    rates = {}
+    rates, patterns = {}, {}
     for run, block in blocks:
-        label = block.split('-', 2)[2]  # blocks are named seed-<seed>-<rate label>
-        value = sources[run]['rates_rps'].get(label)
-        if value is None:
-            sys.exit(f'{run} has no rate {label} for block {block}')
-        if rates.setdefault(label, value) != value:
-            sys.exit(f'{run} differs from the other runs in rates_rps for {label}; blocks of different protocols cannot be assembled')
+        label = block.split('-', 2)[2]  # blocks are named seed-<seed>-<rate label or pattern name>
+        pattern = sources[run].get('patterns', {}).get(label)
+        if pattern is not None:
+            if patterns.setdefault(label, pattern) != pattern:
+                sys.exit(f'{run} differs from the other runs in pattern {label}; blocks of different protocols cannot be assembled')
+            # The rates of every phase must agree too.
+            needed = {phase: sources[run]['rates_rps'][phase] for phase, _ in pattern}
+        else:
+            value = sources[run]['rates_rps'].get(label)
+            if value is None:
+                sys.exit(f'{run} has no rate {label} for block {block}')
+            needed = {label: value}
+        for key, value in needed.items():
+            if rates.setdefault(key, value) != value:
+                sys.exit(f'{run} differs from the other runs in rates_rps for {key}; blocks of different protocols cannot be assembled')
     out.mkdir(parents=True, exist_ok=False)
     for run, block in blocks:
         shutil.copytree(Path(run) / block, out / block)
     shutil.copy(Path(next(iter(sources))) / 'plan.json', out / 'plan.json')
     write_json(out / 'manifest.json', dict(
         {k: first.get(k) for k in SHARED}, rates_rps=rates, status='complete', completed=[b for _, b in blocks], skipped=[],
+        **(dict(patterns=patterns, pattern_definition=first.get('pattern_definition')) if patterns else {}),
         experiment=first['experiment'] + '; assembled from the complete blocks of several runs',
         environment=dict(assembled_at_unix_s=time.time(), **{k: v for k, v in environment('').items() if not k.startswith('server')}),
         assembled_from=[dict(run=run, block=block, git_commit=sources[run]['environment'].get('git_commit'),
@@ -384,8 +494,10 @@ def score(args, verifier=None):
     gold = json.loads(Path(args.gold).read_text())
     manifest = json.loads((out / 'manifest.json').read_text())
     tight, loose = min(manifest['latency_targets_s']), max(manifest['latency_targets_s'])
+    width = loose if getattr(args, 'transition_s', None) is None else args.transition_s
     records, cells = [], []
     for name in manifest['completed']:  # only blocks whose every cell and idle check finished
+        phases = json.loads((out / name / 'trace.json').read_text()).get('phases') if manifest.get('patterns') else None
         for cell in json.loads((out / name / 'cells.json').read_text()):
             rows = [json.loads(line) for line in (out / name / f'{cell["cell"]}.jsonl').read_text().splitlines()]
             jobs = [r for r in rows if r['stream'] == 'target' and r['measured'] and r['status'] != 'not_offered_control']
@@ -398,6 +510,8 @@ def score(args, verifier=None):
                     rate=cell['rate_label'], n=cell['n'], budget=cell['budget'], policy=cell.get('policy'),
                     chosen=f'{r["n"]}:{r["budget"]}' if 'n' in r else None, policy_reason=r.get('policy_reason'),
                     seed=cell['seed'], question=r['question_id'],
+                    # Phase by scheduled arrival; transition jobs arrive within `width` of a change of rate.
+                    phase=r.get('phase'), transition=in_transition(phases, r['at_s'], width) if phases else None,
                     status=r['status'], job=1, correct=int(correct), latency_s=r.get('latency_s'),
                     correct_tight=int(correct and r['latency_s'] <= tight), correct_loose=int(correct and r['latency_s'] <= loose),
                     tokens=tokens,
@@ -425,7 +539,8 @@ def score(args, verifier=None):
                 # Mean GPU power in the cell: a drop against other cells means the machine itself ran slower.
                 gpu_power_mean_w=((cell.get('gpu') or {}).get('power.draw') or {}).get('mean')))
     actions, differences = [], []
-    for rate in sorted({r['rate'] for r in records}, key=lambda label: (manifest['rates_rps'][label], label)):
+    patterns = {}  # pattern name -> its entry groups, for the phase breakdown below
+    for rate in sorted({r['rate'] for r in records}, key=lambda label: (manifest['rates_rps'].get(label, float('inf')), label)):
         groups = {}
         for r in records:
             if r['rate'] == rate:
@@ -451,11 +566,50 @@ def score(args, verifier=None):
         name = lambda k: k[0] or list(k[1:])
         label = lambda k: str(k[1:] if not k[0] else k)
         differences += paired_differences(rate, groups, args.draws, name, label)
+        if rate in manifest.get('patterns', {}):
+            patterns[rate] = groups
+    phase_entries, phase_differences, hindsight, verdicts = [], [], [], []
+    for pattern, groups in patterns.items():
+        name = lambda k: k[0] or list(k[1:])
+        label = lambda k: str(k[1:] if not k[0] else k)
+        # Steady phases leave out transition jobs, which form their own segment.
+        segments = {f'{pattern}/{p}': lambda r, p=p: r['phase'] == p and not r['transition']
+                    for p in sorted({p for p, _ in manifest['patterns'][pattern]})}
+        segments[f'{pattern}/transition'] = lambda r: r['transition']
+        for segment, keep in segments.items():
+            sub = {k: {q: [r for r in rs if keep(r)] for q, rs in g.items()} for k, g in groups.items()}
+            sub = {k: {q: rs for q, rs in g.items() if rs} for k, g in sub.items()}
+            for k, by_question in sorted(sub.items()):
+                everything = list(by_question.values())
+                phase_entries.append(dict(segment=segment, entry=name(k), jobs=sum(map(len, everything)), questions=len(by_question),
+                                          **{m: dict(value=ratio(everything, top, bottom),
+                                                     ci95=bootstrap(by_question, lambda g, t=top, b_=bottom: ratio(g, t, b_), args.draws, f'{segment}:{label(k)}:{m}'))
+                                             for m, top, bottom in PAIRED_METRICS}))
+            phase_differences += paired_differences(segment, sub, args.draws, name, label)
+        hindsight += hindsight_reference(pattern, groups, args.draws, name)
+        fixed = sorted(k for k in groups if not k[0])
+        if fixed:
+            # The best fixed action over the whole pattern, chosen on this run; ties go to the cheaper action.
+            best = max(fixed, key=lambda k: ratio(list(groups[k].values()), 'correct_loose', 'job') or 0)
+            for k in sorted(k for k in groups if k[0]):
+                questions, value, ci = paired_gap(groups[k], groups[best], 'correct_loose', 'job', args.draws, f'{pattern}:{k[0]}:best-fixed')
+                verdicts.append(dict(pattern=pattern, policy=k[0], best_fixed=name(best), metric='correct_within_loose', questions=questions,
+                                     policy_minus_best_fixed=value, ci95=ci, passed=bool(ci and ci[0] > 0)))
     write_rows(out / 'scored.jsonl', records)
     write_json(out / 'summary.json', dict(
         status=manifest['status'], blocks_scored=manifest['completed'], blocks_skipped=manifest.get('skipped', []),
         latency_targets_s=dict(tight=tight, loose=loose), cells=cells, actions=actions, paired_differences=differences,
+        **(dict(transition_s=width, pattern_verdicts=verdicts, hindsight_per_phase=hindsight, phases=phase_entries,
+                phase_differences=phase_differences) if patterns else {}),
         definitions=dict(
+            **(dict(phase='the phase a target job is scheduled to arrive in; a pattern entry (actions, paired_differences) covers all its jobs',
+                    transition=f'jobs arriving within {width:g} s before or after a change of rate; reported as the segment <pattern>/transition '
+                               'and left out of the steady segments <pattern>/<rate label>',
+                    pattern_verdict='policy minus the fixed action with the most correct answers within the loose target over the whole pattern '
+                                    '(chosen on this run); passed when the 95% interval is above zero',
+                    hindsight_per_phase='each job scored by the fixed action that did best in its phase on this run, chosen per metric; '
+                                        'an upper-bound reference for switching fixed actions once per phase, not a deployable policy')
+               if patterns else {}),
             correct_within_target='target job completed, majority answer verified correct, and job latency (scheduled arrival to last sample) within the target; every scheduled job is in the denominator',
             per_gpu_s='correct-within-target jobs divided by the GPU seconds attributed to target jobs: cell wall time (one GPU) times the job share of all tokens generated in the cell; prompt processing is not attributed separately',
             goodput_per_gpu_s='per cell: (target jobs correct within target + background requests completed within target) / cell wall seconds',
@@ -487,6 +641,9 @@ def main(argv=None):
     p.add_argument('--policies', default=None, help='JSON list of per-job policies (load_policy.py); each gets its own cell')
     p.add_argument('--rates', nargs='+', default=None, metavar='LABEL=RPS',
                    help='background rates to run instead of the frozen pair, for example between them')
+    p.add_argument('--patterns', nargs='+', default=None, metavar='NAME=LABEL:SECONDS,...',
+                   help='run one block per pattern instead of per rate: the background switches between the named rates, '
+                        'for example switch=light:300,contended:300 (repeated over the window)')
     p.add_argument('--warmup', type=float, default=60)
     p.add_argument('--timeout', type=float, default=300, help='per-job observation limit, also the drain limit')
     p.add_argument('--idle-timeout', type=float, default=900)
@@ -504,6 +661,8 @@ def main(argv=None):
     p.add_argument('--out', required=True)
     p.add_argument('--gold', required=True)
     p.add_argument('--draws', type=int, default=2000)
+    p.add_argument('--transition-s', type=float, default=None,
+                   help='half-width of the transition window around each change of rate (default: the loose latency target)')
     p.set_defaults(fn=score)
     p = sub.add_parser('compare', help='paired differences between entries of several scored runs on the same seeds')
     p.add_argument('--runs', nargs='+', required=True, metavar='DIR')

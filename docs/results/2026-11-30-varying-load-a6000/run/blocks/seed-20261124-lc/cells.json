@@ -1,0 +1,1314 @@
+[
+  {
+    "cell": "cell-0-P-mix-kv-ladder",
+    "block": "seed-20261124-lc",
+    "seed": 20261124,
+    "rate_label": "lc",
+    "background_rate_rps": null,
+    "pattern": "lc",
+    "n": null,
+    "budget": null,
+    "control": false,
+    "policy": "mix-kv-ladder",
+    "cell_wall_s": 1275.7899726809992,
+    "generation_tokens": 3915389.0,
+    "streams": {
+      "background": {
+        "scheduled": 3461,
+        "statuses": {
+          "completed": 3461,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 3461,
+          "mean": 13.808109005062546,
+          "p50": 14.57818988082181,
+          "p95": 18.949479522064905,
+          "max": 23.47665999010019
+        },
+        "unconditional_p95_upper_s": 18.949479522064905,
+        "attainment": {
+          "13.6636": 0.444380236925744,
+          "27.3272": 1.0
+        }
+      },
+      "target": {
+        "scheduled": 150,
+        "statuses": {
+          "completed": 147,
+          "no_answer": 3,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 0.98,
+        "latency_s": {
+          "n": 147,
+          "mean": 17.47296321433955,
+          "p50": 18.69603201230001,
+          "p95": 33.81756554463027,
+          "max": 39.09620964831015
+        },
+        "unconditional_p95_upper_s": 36.348581600201214,
+        "attainment": {
+          "13.6636": 0.38666666666666666,
+          "27.3272": 0.7733333333333333
+        },
+        "streamed_requests": {
+          "sent": 0,
+          "completed": 0,
+          "time_to_first_token_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_ms_per_token": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "longest_stall_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "note": "client-side timing of completed streamed target requests only"
+        }
+      }
+    },
+    "server": {
+      "samples": 1196,
+      "scrape_errors": 0,
+      "running": {
+        "mean": 42.76170568561873,
+        "max": 91.0
+      },
+      "waiting": {
+        "mean": 0.15133779264214048,
+        "max": 27.0
+      },
+      "waiting_positive_fraction": 0.010033444816053512,
+      "waiting_by_reason": {
+        "capacity": {
+          "mean": 0.15133779264214048,
+          "max": 27.0
+        },
+        "deferred": {
+          "mean": 0.0,
+          "max": 0.0
+        }
+      },
+      "kv_cache": {
+        "mean": 0.4731725071688069,
+        "max": 0.9994249568717654
+      },
+      "counters": {
+        "preemptions": 199.0,
+        "generation_tokens": 3792311.0,
+        "prompt_tokens": 604453.0,
+        "prefix_cache_queries": 604453.0,
+        "prefix_cache_hits": 338208.0,
+        "requests_finished": 3822.0
+      },
+      "tokens_per_s": 3154.068854474965,
+      "histogram_means": {
+        "queue_time_s": {
+          "observations": 3822.0,
+          "mean": 0.019546508226533126
+        },
+        "time_to_first_token_s": {
+          "observations": 3858.0,
+          "mean": 0.06242419605492433
+        },
+        "prefill_time_s": {
+          "observations": 3822.0,
+          "mean": 0.03292611258175855
+        },
+        "decode_time_s": {
+          "observations": 3822.0,
+          "mean": 13.38609047108243
+        },
+        "inter_token_latency_s": {
+          "observations": 3788453.0,
+          "mean": 0.013590585902855168
+        },
+        "e2e_latency_s": {
+          "observations": null,
+          "mean": null
+        },
+        "preemptions_per_request": {
+          "observations": 3822.0,
+          "mean": 0.05206698063840921
+        }
+      },
+      "decode_by_concurrency": [
+        {
+          "running_from": 0,
+          "running_to": 16,
+          "intervals": 55,
+          "inter_token_latency_ms": 8.396009623132224,
+          "tokens_per_s_per_sequence": 119.10419888572483
+        },
+        {
+          "running_from": 16,
+          "running_to": 32,
+          "intervals": 510,
+          "inter_token_latency_ms": 9.77193493616824,
+          "tokens_per_s_per_sequence": 102.33387824746599
+        },
+        {
+          "running_from": 32,
+          "running_to": 48,
+          "intervals": 94,
+          "inter_token_latency_ms": 11.85106371494312,
+          "tokens_per_s_per_sequence": 84.38061123062653
+        },
+        {
+          "running_from": 48,
+          "running_to": 64,
+          "intervals": 226,
+          "inter_token_latency_ms": 14.353238612995312,
+          "tokens_per_s_per_sequence": 69.67068735933977
+        },
+        {
+          "running_from": 64,
+          "running_to": 80,
+          "intervals": 259,
+          "inter_token_latency_ms": 16.592578325178767,
+          "tokens_per_s_per_sequence": 60.26790896521057
+        },
+        {
+          "running_from": 80,
+          "running_to": 96,
+          "intervals": 51,
+          "inter_token_latency_ms": 18.825091980259266,
+          "tokens_per_s_per_sequence": 53.12059038269983
+        }
+      ],
+      "note": "measurement window only; histogram means cover requests or tokens observed in the window, all streams together"
+    },
+    "gpu": {
+      "samples": 1165,
+      "errors": 0,
+      "utilization.gpu": {
+        "mean": 99.9098712446352,
+        "max": 100.0
+      },
+      "memory.used": {
+        "mean": 10813.352789699571,
+        "max": 10814.0
+      },
+      "power.draw": {
+        "mean": 298.64691845493564,
+        "max": 300.4
+      },
+      "temperature.gpu": {
+        "mean": 80.87725321888412,
+        "max": 84.0
+      }
+    }
+  },
+  {
+    "cell": "cell-1-P-kv-ladder",
+    "block": "seed-20261124-lc",
+    "seed": 20261124,
+    "rate_label": "lc",
+    "background_rate_rps": null,
+    "pattern": "lc",
+    "n": null,
+    "budget": null,
+    "control": false,
+    "policy": "kv-ladder",
+    "cell_wall_s": 1276.7032323409949,
+    "generation_tokens": 3904129.0,
+    "streams": {
+      "background": {
+        "scheduled": 3461,
+        "statuses": {
+          "completed": 3461,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 3461,
+          "mean": 13.497502820523275,
+          "p50": 13.839478809551053,
+          "p95": 18.33894136209608,
+          "max": 20.844329717098617
+        },
+        "unconditional_p95_upper_s": 18.33894136209608,
+        "attainment": {
+          "13.6636": 0.48800924588269284,
+          "27.3272": 1.0
+        }
+      },
+      "target": {
+        "scheduled": 150,
+        "statuses": {
+          "completed": 148,
+          "no_answer": 2,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 0.9866666666666667,
+        "latency_s": {
+          "n": 148,
+          "mean": 15.958505397007094,
+          "p50": 17.340880804540745,
+          "p95": 30.093342496104697,
+          "max": 33.90007626337365
+        },
+        "unconditional_p95_upper_s": 32.02162361284195,
+        "attainment": {
+          "13.6636": 0.4,
+          "27.3272": 0.9
+        },
+        "streamed_requests": {
+          "sent": 0,
+          "completed": 0,
+          "time_to_first_token_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_ms_per_token": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "longest_stall_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "note": "client-side timing of completed streamed target requests only"
+        }
+      }
+    },
+    "server": {
+      "samples": 1196,
+      "scrape_errors": 0,
+      "running": {
+        "mean": 41.82608695652174,
+        "max": 86.0
+      },
+      "waiting": {
+        "mean": 0.020066889632107024,
+        "max": 12.0
+      },
+      "waiting_positive_fraction": 0.002508361204013378,
+      "waiting_by_reason": {
+        "capacity": {
+          "mean": 0.020066889632107024,
+          "max": 12.0
+        },
+        "deferred": {
+          "mean": 0.0,
+          "max": 0.0
+        }
+      },
+      "kv_cache": {
+        "mean": 0.46016095437927074,
+        "max": 1.0
+      },
+      "counters": {
+        "preemptions": 95.0,
+        "generation_tokens": 3775327.0,
+        "prompt_tokens": 606411.0,
+        "prefix_cache_queries": 606411.0,
+        "prefix_cache_hits": 342208.0,
+        "requests_finished": 3805.0
+      },
+      "tokens_per_s": 3140.221243318655,
+      "histogram_means": {
+        "queue_time_s": {
+          "observations": 3805.0,
+          "mean": 0.0019769597803519392
+        },
+        "time_to_first_token_s": {
+          "observations": 3848.0,
+          "mean": 0.04234307192715191
+        },
+        "prefill_time_s": {
+          "observations": 3805.0,
+          "mean": 0.03157343865135815
+        },
+        "decode_time_s": {
+          "observations": 3805.0,
+          "mean": 13.094797314091428
+        },
+        "inter_token_latency_s": {
+          "observations": 3771479.0,
+          "mean": 0.013326631947517568
+        },
+        "e2e_latency_s": {
+          "observations": null,
+          "mean": null
+        },
+        "preemptions_per_request": {
+          "observations": 3805.0,
+          "mean": 0.024967148488830485
+        }
+      },
+      "decode_by_concurrency": [
+        {
+          "running_from": 0,
+          "running_to": 16,
+          "intervals": 65,
+          "inter_token_latency_ms": 8.395696646272782,
+          "tokens_per_s_per_sequence": 119.10863888155653
+        },
+        {
+          "running_from": 16,
+          "running_to": 32,
+          "intervals": 505,
+          "inter_token_latency_ms": 9.831507789629294,
+          "tokens_per_s_per_sequence": 101.7137982695639
+        },
+        {
+          "running_from": 32,
+          "running_to": 48,
+          "intervals": 122,
+          "inter_token_latency_ms": 11.998846611634011,
+          "tokens_per_s_per_sequence": 83.34134374469008
+        },
+        {
+          "running_from": 48,
+          "running_to": 64,
+          "intervals": 209,
+          "inter_token_latency_ms": 14.043031048297836,
+          "tokens_per_s_per_sequence": 71.20969800328189
+        },
+        {
+          "running_from": 64,
+          "running_to": 80,
+          "intervals": 255,
+          "inter_token_latency_ms": 16.365517092645952,
+          "tokens_per_s_per_sequence": 61.104088208087376
+        },
+        {
+          "running_from": 80,
+          "running_to": 96,
+          "intervals": 39,
+          "inter_token_latency_ms": 18.860967249671504,
+          "tokens_per_s_per_sequence": 53.019550204532415
+        }
+      ],
+      "note": "measurement window only; histogram means cover requests or tokens observed in the window, all streams together"
+    },
+    "gpu": {
+      "samples": 1164,
+      "errors": 0,
+      "utilization.gpu": {
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "memory.used": {
+        "mean": 10814.0,
+        "max": 10814.0
+      },
+      "power.draw": {
+        "mean": 298.8769931271478,
+        "max": 300.24
+      },
+      "temperature.gpu": {
+        "mean": 80.40034364261169,
+        "max": 81.0
+      }
+    }
+  },
+  {
+    "cell": "cell-2-N4-B0",
+    "block": "seed-20261124-lc",
+    "seed": 20261124,
+    "rate_label": "lc",
+    "background_rate_rps": null,
+    "pattern": "lc",
+    "n": 4,
+    "budget": 0,
+    "control": false,
+    "policy": null,
+    "cell_wall_s": 1274.8078119659913,
+    "generation_tokens": 4036777.0,
+    "streams": {
+      "background": {
+        "scheduled": 3461,
+        "statuses": {
+          "completed": 3461,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 3461,
+          "mean": 13.654435188192446,
+          "p50": 13.744902241780835,
+          "p95": 19.132276085631474,
+          "max": 21.92135718609893
+        },
+        "unconditional_p95_upper_s": 19.132276085631474,
+        "attainment": {
+          "13.6636": 0.4903207165559087,
+          "27.3272": 1.0
+        }
+      },
+      "target": {
+        "scheduled": 150,
+        "statuses": {
+          "completed": 147,
+          "no_answer": 3,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 0.98,
+        "latency_s": {
+          "n": 147,
+          "mean": 11.362616369113404,
+          "p50": 8.121103496979458,
+          "p95": 31.536789038616917,
+          "max": 38.37417819713164
+        },
+        "unconditional_p95_upper_s": 33.105339274249445,
+        "attainment": {
+          "13.6636": 0.6733333333333333,
+          "27.3272": 0.88
+        },
+        "streamed_requests": {
+          "sent": 0,
+          "completed": 0,
+          "time_to_first_token_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_ms_per_token": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "longest_stall_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "note": "client-side timing of completed streamed target requests only"
+        }
+      }
+    },
+    "server": {
+      "samples": 1196,
+      "scrape_errors": 0,
+      "running": {
+        "mean": 43.641304347826086,
+        "max": 94.0
+      },
+      "waiting": {
+        "mean": 0.08110367892976589,
+        "max": 23.0
+      },
+      "waiting_positive_fraction": 0.005852842809364548,
+      "waiting_by_reason": {
+        "capacity": {
+          "mean": 0.08110367892976589,
+          "max": 23.0
+        },
+        "deferred": {
+          "mean": 0.0,
+          "max": 0.0
+        }
+      },
+      "kv_cache": {
+        "mean": 0.47099518040776134,
+        "max": 0.9997124784358827
+      },
+      "counters": {
+        "preemptions": 256.0,
+        "generation_tokens": 3910509.0,
+        "prompt_tokens": 484621.0,
+        "prefix_cache_queries": 484621.0,
+        "prefix_cache_hits": 219056.0,
+        "requests_finished": 4018.0
+      },
+      "tokens_per_s": 3252.344568850385,
+      "histogram_means": {
+        "queue_time_s": {
+          "observations": 4018.0,
+          "mean": 0.0071186413148675584
+        },
+        "time_to_first_token_s": {
+          "observations": 4060.0,
+          "mean": 0.04799386533023101
+        },
+        "prefill_time_s": {
+          "observations": 4018.0,
+          "mean": 0.03196236798536281
+        },
+        "decode_time_s": {
+          "observations": 4018.0,
+          "mean": 12.952331888809336
+        },
+        "inter_token_latency_s": {
+          "observations": 3906449.0,
+          "mean": 0.013428456406008479
+        },
+        "e2e_latency_s": {
+          "observations": null,
+          "mean": null
+        },
+        "preemptions_per_request": {
+          "observations": 4018.0,
+          "mean": 0.06371329019412643
+        }
+      },
+      "decode_by_concurrency": [
+        {
+          "running_from": 0,
+          "running_to": 16,
+          "intervals": 41,
+          "inter_token_latency_ms": 8.402149792990866,
+          "tokens_per_s_per_sequence": 119.01715925538572
+        },
+        {
+          "running_from": 16,
+          "running_to": 32,
+          "intervals": 520,
+          "inter_token_latency_ms": 9.648481623195245,
+          "tokens_per_s_per_sequence": 103.64325072620436
+        },
+        {
+          "running_from": 32,
+          "running_to": 48,
+          "intervals": 120,
+          "inter_token_latency_ms": 11.733355780374055,
+          "tokens_per_s_per_sequence": 85.22710967928396
+        },
+        {
+          "running_from": 48,
+          "running_to": 64,
+          "intervals": 186,
+          "inter_token_latency_ms": 13.941109732286112,
+          "tokens_per_s_per_sequence": 71.73030118858526
+        },
+        {
+          "running_from": 64,
+          "running_to": 80,
+          "intervals": 258,
+          "inter_token_latency_ms": 16.48966347720027,
+          "tokens_per_s_per_sequence": 60.64405143153273
+        },
+        {
+          "running_from": 80,
+          "running_to": 96,
+          "intervals": 70,
+          "inter_token_latency_ms": 18.712755770168453,
+          "tokens_per_s_per_sequence": 53.43948332795442
+        }
+      ],
+      "note": "measurement window only; histogram means cover requests or tokens observed in the window, all streams together"
+    },
+    "gpu": {
+      "samples": 1165,
+      "errors": 0,
+      "utilization.gpu": {
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "memory.used": {
+        "mean": 10814.0,
+        "max": 10814.0
+      },
+      "power.draw": {
+        "mean": 298.86365665236053,
+        "max": 300.34
+      },
+      "temperature.gpu": {
+        "mean": 79.98969957081545,
+        "max": 81.0
+      }
+    }
+  },
+  {
+    "cell": "cell-3-N1-B2048",
+    "block": "seed-20261124-lc",
+    "seed": 20261124,
+    "rate_label": "lc",
+    "background_rate_rps": null,
+    "pattern": "lc",
+    "n": 1,
+    "budget": 2048,
+    "control": false,
+    "policy": null,
+    "cell_wall_s": 1274.793033517999,
+    "generation_tokens": 3852009.0,
+    "streams": {
+      "background": {
+        "scheduled": 3461,
+        "statuses": {
+          "completed": 3461,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 3461,
+          "mean": 13.6818420634748,
+          "p50": 14.156773136511333,
+          "p95": 18.261279480548296,
+          "max": 19.486041933941067
+        },
+        "unconditional_p95_upper_s": 18.261279480548296,
+        "attainment": {
+          "13.6636": 0.4573822594625831,
+          "27.3272": 1.0
+        }
+      },
+      "target": {
+        "scheduled": 150,
+        "statuses": {
+          "completed": 150,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 150,
+          "mean": 22.03563352629499,
+          "p50": 21.02736124155639,
+          "p95": 34.7790653041975,
+          "max": 37.28743579480641
+        },
+        "unconditional_p95_upper_s": 34.7790653041975,
+        "attainment": {
+          "13.6636": 0.17333333333333334,
+          "27.3272": 0.7066666666666667
+        },
+        "streamed_requests": {
+          "sent": 0,
+          "completed": 0,
+          "time_to_first_token_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_ms_per_token": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "longest_stall_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "note": "client-side timing of completed streamed target requests only"
+        }
+      }
+    },
+    "server": {
+      "samples": 1196,
+      "scrape_errors": 0,
+      "running": {
+        "mean": 41.84280936454849,
+        "max": 85.0
+      },
+      "waiting": {
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "waiting_positive_fraction": 0.0,
+      "waiting_by_reason": {
+        "capacity": {
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "deferred": {
+          "mean": 0.0,
+          "max": 0.0
+        }
+      },
+      "kv_cache": {
+        "mean": 0.46967344666234584,
+        "max": 0.9663599769982749
+      },
+      "counters": {
+        "preemptions": 0.0,
+        "generation_tokens": 3730920.0,
+        "prompt_tokens": 704284.0,
+        "prefix_cache_queries": 704284.0,
+        "prefix_cache_hits": 440208.0,
+        "requests_finished": 3725.0
+      },
+      "tokens_per_s": 3103.0097272146586,
+      "histogram_means": {
+        "queue_time_s": {
+          "observations": 3725.0,
+          "mean": 7.218306648995002e-06
+        },
+        "time_to_first_token_s": {
+          "observations": 3757.0,
+          "mean": 0.04062348507426031
+        },
+        "prefill_time_s": {
+          "observations": 3725.0,
+          "mean": 0.03178122361047247
+        },
+        "decode_time_s": {
+          "observations": 3725.0,
+          "mean": 13.4126073730211
+        },
+        "inter_token_latency_s": {
+          "observations": 3727163.0,
+          "mean": 0.01348641731547102
+        },
+        "e2e_latency_s": {
+          "observations": null,
+          "mean": null
+        },
+        "preemptions_per_request": {
+          "observations": 3725.0,
+          "mean": 0.0
+        }
+      },
+      "decode_by_concurrency": [
+        {
+          "running_from": 0,
+          "running_to": 16,
+          "intervals": 65,
+          "inter_token_latency_ms": 8.412266788746868,
+          "tokens_per_s_per_sequence": 118.87402350787366
+        },
+        {
+          "running_from": 16,
+          "running_to": 32,
+          "intervals": 495,
+          "inter_token_latency_ms": 9.812786608601,
+          "tokens_per_s_per_sequence": 101.90785144797611
+        },
+        {
+          "running_from": 32,
+          "running_to": 48,
+          "intervals": 123,
+          "inter_token_latency_ms": 12.144781337450945,
+          "tokens_per_s_per_sequence": 82.33989334301911
+        },
+        {
+          "running_from": 48,
+          "running_to": 64,
+          "intervals": 240,
+          "inter_token_latency_ms": 14.473952756445598,
+          "tokens_per_s_per_sequence": 69.08962719632174
+        },
+        {
+          "running_from": 64,
+          "running_to": 80,
+          "intervals": 256,
+          "inter_token_latency_ms": 16.904510608278322,
+          "tokens_per_s_per_sequence": 59.1558089537528
+        },
+        {
+          "running_from": 80,
+          "running_to": 96,
+          "intervals": 16,
+          "inter_token_latency_ms": 18.19144657774683,
+          "tokens_per_s_per_sequence": 54.97088951811433
+        }
+      ],
+      "note": "measurement window only; histogram means cover requests or tokens observed in the window, all streams together"
+    },
+    "gpu": {
+      "samples": 1163,
+      "errors": 0,
+      "utilization.gpu": {
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "memory.used": {
+        "mean": 10814.0,
+        "max": 10814.0
+      },
+      "power.draw": {
+        "mean": 298.85480653482375,
+        "max": 300.49
+      },
+      "temperature.gpu": {
+        "mean": 80.08856405846947,
+        "max": 81.0
+      }
+    }
+  },
+  {
+    "cell": "cell-4-N0-B0",
+    "block": "seed-20261124-lc",
+    "seed": 20261124,
+    "rate_label": "lc",
+    "background_rate_rps": null,
+    "pattern": "lc",
+    "n": 0,
+    "budget": 0,
+    "control": true,
+    "policy": null,
+    "cell_wall_s": 1272.7090349950013,
+    "generation_tokens": 3589822.0,
+    "streams": {
+      "background": {
+        "scheduled": 3461,
+        "statuses": {
+          "completed": 3461,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 3461,
+          "mean": 11.8048732253105,
+          "p50": 12.512768445247502,
+          "p95": 14.911645219334844,
+          "max": 17.42155622392869
+        },
+        "unconditional_p95_upper_s": 14.911645219334844,
+        "attainment": {
+          "13.6636": 0.7310026004045074,
+          "27.3272": 1.0
+        }
+      },
+      "target": {
+        "scheduled": 0,
+        "statuses": {
+          "completed": 0,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": null,
+        "latency_s": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "unconditional_p95_upper_s": null,
+        "attainment": {
+          "13.6636": null,
+          "27.3272": null
+        },
+        "streamed_requests": {
+          "sent": 0,
+          "completed": 0,
+          "time_to_first_token_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_ms_per_token": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "longest_stall_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "note": "client-side timing of completed streamed target requests only"
+        }
+      }
+    },
+    "server": {
+      "samples": 1196,
+      "scrape_errors": 0,
+      "running": {
+        "mean": 33.81605351170568,
+        "max": 76.0
+      },
+      "waiting": {
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "waiting_positive_fraction": 0.0,
+      "waiting_by_reason": {
+        "capacity": {
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "deferred": {
+          "mean": 0.0,
+          "max": 0.0
+        }
+      },
+      "kv_cache": {
+        "mean": 0.3632243572114062,
+        "max": 0.8177113283496262
+      },
+      "counters": {
+        "preemptions": 0.0,
+        "generation_tokens": 3474705.0,
+        "prompt_tokens": 410045.0,
+        "prefix_cache_queries": 410045.0,
+        "prefix_cache_hits": 164896.0,
+        "requests_finished": 3437.0
+      },
+      "tokens_per_s": 2890.1071853516855,
+      "histogram_means": {
+        "queue_time_s": {
+          "observations": 3437.0,
+          "mean": 7.102669880805109e-06
+        },
+        "time_to_first_token_s": {
+          "observations": 3460.0,
+          "mean": 0.035076453988951754
+        },
+        "prefill_time_s": {
+          "observations": 3437.0,
+          "mean": 0.02720631960753466
+        },
+        "decode_time_s": {
+          "observations": 3437.0,
+          "mean": 11.758288453191787
+        },
+        "inter_token_latency_s": {
+          "observations": 3471245.0,
+          "mean": 0.01169447182482039
+        },
+        "e2e_latency_s": {
+          "observations": null,
+          "mean": null
+        },
+        "preemptions_per_request": {
+          "observations": 3437.0,
+          "mean": 0.0
+        }
+      },
+      "decode_by_concurrency": [
+        {
+          "running_from": 0,
+          "running_to": 16,
+          "intervals": 188,
+          "inter_token_latency_ms": 8.251294328556384,
+          "tokens_per_s_per_sequence": 121.19310743032923
+        },
+        {
+          "running_from": 16,
+          "running_to": 32,
+          "intervals": 441,
+          "inter_token_latency_ms": 9.164301216378433,
+          "tokens_per_s_per_sequence": 109.11906717042436
+        },
+        {
+          "running_from": 32,
+          "running_to": 48,
+          "intervals": 207,
+          "inter_token_latency_ms": 12.11251538726084,
+          "tokens_per_s_per_sequence": 82.55923464516175
+        },
+        {
+          "running_from": 48,
+          "running_to": 64,
+          "intervals": 323,
+          "inter_token_latency_ms": 13.512727075961784,
+          "tokens_per_s_per_sequence": 74.00430678267243
+        },
+        {
+          "running_from": 64,
+          "running_to": 80,
+          "intervals": 36,
+          "inter_token_latency_ms": 15.822698000554341,
+          "tokens_per_s_per_sequence": 63.20034674016817
+        }
+      ],
+      "note": "measurement window only; histogram means cover requests or tokens observed in the window, all streams together"
+    },
+    "gpu": {
+      "samples": 1164,
+      "errors": 0,
+      "utilization.gpu": {
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "memory.used": {
+        "mean": 10814.0,
+        "max": 10814.0
+      },
+      "power.draw": {
+        "mean": 298.8368127147766,
+        "max": 300.24
+      },
+      "temperature.gpu": {
+        "mean": 80.46735395189003,
+        "max": 82.0
+      }
+    }
+  },
+  {
+    "cell": "cell-5-N1-B0",
+    "block": "seed-20261124-lc",
+    "seed": 20261124,
+    "rate_label": "lc",
+    "background_rate_rps": null,
+    "pattern": "lc",
+    "n": 1,
+    "budget": 0,
+    "control": false,
+    "policy": null,
+    "cell_wall_s": 1273.5118703949993,
+    "generation_tokens": 3700119.0,
+    "streams": {
+      "background": {
+        "scheduled": 3461,
+        "statuses": {
+          "completed": 3461,
+          "no_answer": 0,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 1.0,
+        "latency_s": {
+          "n": 3461,
+          "mean": 12.235037092044857,
+          "p50": 12.904616132195088,
+          "p95": 16.289173448646352,
+          "max": 18.431539517931867
+        },
+        "unconditional_p95_upper_s": 16.289173448646352,
+        "attainment": {
+          "13.6636": 0.6128286622363479,
+          "27.3272": 1.0
+        }
+      },
+      "target": {
+        "scheduled": 150,
+        "statuses": {
+          "completed": 136,
+          "no_answer": 14,
+          "drop": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0
+        },
+        "completion_rate": 0.9066666666666666,
+        "latency_s": {
+          "n": 136,
+          "mean": 6.967121200036231,
+          "p50": 5.294794981757832,
+          "p95": 20.132916748491652,
+          "max": 30.151895977133336
+        },
+        "unconditional_p95_upper_s": null,
+        "attainment": {
+          "13.6636": 0.8133333333333334,
+          "27.3272": 0.9
+        },
+        "streamed_requests": {
+          "sent": 0,
+          "completed": 0,
+          "time_to_first_token_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_ms_per_token": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "longest_stall_s": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "note": "client-side timing of completed streamed target requests only"
+        }
+      }
+    },
+    "server": {
+      "samples": 1197,
+      "scrape_errors": 0,
+      "running": {
+        "mean": 36.042606516290725,
+        "max": 79.0
+      },
+      "waiting": {
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "waiting_positive_fraction": 0.0,
+      "waiting_by_reason": {
+        "capacity": {
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "deferred": {
+          "mean": 0.0,
+          "max": 0.0
+        }
+      },
+      "kv_cache": {
+        "mean": 0.38877623424095986,
+        "max": 0.8867165037377803
+      },
+      "counters": {
+        "preemptions": 0.0,
+        "generation_tokens": 3584250.0,
+        "prompt_tokens": 428757.0,
+        "prefix_cache_queries": 428757.0,
+        "prefix_cache_hits": 168864.0,
+        "requests_finished": 3584.0
+      },
+      "tokens_per_s": 2979.1650733507204,
+      "histogram_means": {
+        "queue_time_s": {
+          "observations": 3584.0,
+          "mean": 6.78837553534452e-06
+        },
+        "time_to_first_token_s": {
+          "observations": 3611.0,
+          "mean": 0.036148619103781636
+        },
+        "prefill_time_s": {
+          "observations": 3584.0,
+          "mean": 0.028232804754078904
+        },
+        "decode_time_s": {
+          "observations": 3584.0,
+          "mean": 12.015586276208767
+        },
+        "inter_token_latency_s": {
+          "observations": 3580639.0,
+          "mean": 0.012096611770787215
+        },
+        "e2e_latency_s": {
+          "observations": null,
+          "mean": null
+        },
+        "preemptions_per_request": {
+          "observations": 3584.0,
+          "mean": 0.0
+        }
+      },
+      "decode_by_concurrency": [
+        {
+          "running_from": 0,
+          "running_to": 16,
+          "intervals": 126,
+          "inter_token_latency_ms": 8.30257749959277,
+          "tokens_per_s_per_sequence": 120.44452461287457
+        },
+        {
+          "running_from": 16,
+          "running_to": 32,
+          "intervals": 494,
+          "inter_token_latency_ms": 9.250722788451867,
+          "tokens_per_s_per_sequence": 108.09966127710034
+        },
+        {
+          "running_from": 32,
+          "running_to": 48,
+          "intervals": 147,
+          "inter_token_latency_ms": 12.076969857539135,
+          "tokens_per_s_per_sequence": 82.80222703178669
+        },
+        {
+          "running_from": 48,
+          "running_to": 64,
+          "intervals": 348,
+          "inter_token_latency_ms": 13.719743766894066,
+          "tokens_per_s_per_sequence": 72.88765861743089
+        },
+        {
+          "running_from": 64,
+          "running_to": 80,
+          "intervals": 81,
+          "inter_token_latency_ms": 16.222465839917895,
+          "tokens_per_s_per_sequence": 61.642909892239985
+        }
+      ],
+      "note": "measurement window only; histogram means cover requests or tokens observed in the window, all streams together"
+    },
+    "gpu": {
+      "samples": 1163,
+      "errors": 0,
+      "utilization.gpu": {
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "memory.used": {
+        "mean": 10814.0,
+        "max": 10814.0
+      },
+      "power.draw": {
+        "mean": 298.8315047291488,
+        "max": 300.24
+      },
+      "temperature.gpu": {
+        "mean": 79.5683576956148,
+        "max": 82.0
+      }
+    }
+  }
+]
