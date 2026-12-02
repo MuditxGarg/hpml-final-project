@@ -6,7 +6,8 @@ A policy picks the action (N, B) of one target job at the moment the job arrives
              otherwise the fallback. Conditions read the newest server sample of the cell. A rule may
              also require `score_at_least`: the question's frozen score (the policy's `scores` map, for
              example an out-of-fold probe estimate of the gain from thinking) is at least the limit.
-             A question without a score never meets that condition.
+             A question without a score never meets that condition. `kv_mean_below` reads the mean KV
+             usage of the samples of the last KV_MEAN_WINDOW_S seconds, which is steadier than one sample.
   mixture    load-blind baseline: a fixed share of jobs per action, assigned by a hash of the
              block seed and the question, so the assignment is the same at every background rate.
 
@@ -23,7 +24,11 @@ from sustained_calibration import KV, RUNNING, WAITING
 # Bins of the waiting-requests signal for freezing a queue-length policy: [0,1), [1,2), [2,4), ... doubling up to 4096.
 WAITING_EDGES = (0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096)
 
+# Trailing window of the smoothed KV signal, seconds, ending at the newest successful sample.
+KV_MEAN_WINDOW_S = 60.
+
 CONDITIONS = dict(kv_below=('kv', lambda value, limit: value < limit),
+                  kv_mean_below=('kv_mean', lambda value, limit: value < limit),
                   waiting_at_most=('waiting', lambda value, limit: value <= limit),
                   running_below=('running', lambda value, limit: value < limit))
 
@@ -35,14 +40,30 @@ def parse_action(text):
     return n, budget
 
 
+def kv_of(metrics):
+    """KV usage of one sample, or None: the gauge was renamed across vLLM versions."""
+    kv = [metrics[key] for key in KV if key in metrics] if metrics else []
+    return kv[0] if kv else None
+
+
 def read_signal(samples, now_s):
-    """Newest successful server sample as the load signal, with its age. None when there is none yet."""
-    for sample in reversed(samples):
+    """Newest successful server sample as the load signal, with its age, and the mean KV usage of the
+    successful samples of the KV_MEAN_WINDOW_S seconds up to it. None when there is no sample yet."""
+    for index in range(len(samples) - 1, -1, -1):
+        sample = samples[index]
         metrics = sample.get('metrics')
-        kv = [metrics[key] for key in KV if key in metrics] if metrics else []  # the gauge was renamed across vLLM versions
-        if kv:
-            return dict(kv=kv[0], waiting=metrics.get(WAITING, 0.), running=metrics.get(RUNNING, 0.),
-                        age_s=now_s - sample['at_s'])
+        kv = kv_of(metrics)
+        if kv is None:
+            continue
+        window = []
+        for earlier in reversed(samples[:index + 1]):
+            if earlier['at_s'] < sample['at_s'] - KV_MEAN_WINDOW_S:
+                break
+            value = kv_of(earlier.get('metrics'))
+            if value is not None:
+                window.append(value)
+        return dict(kv=kv, waiting=metrics.get(WAITING, 0.), running=metrics.get(RUNNING, 0.),
+                    age_s=now_s - sample['at_s'], kv_mean=sum(window) / len(window))
     return None
 
 
