@@ -1,0 +1,15 @@
+{
+  "files": {
+    "/root/hpml-final-project/evaluation-results/kvsat-4080-kv55664-20261202/summary.json": "8724c4e962d4fdd2c1a189015ebdb9a7e2b97a67e3714a1f1d415b15948ae4e9",
+    "/root/hpml-final-project/evaluation-results/kvsat-4080-kv55664-20261202/manifest.json": "593452310096efe3afea1d131bd39a2c029e587482e3de95b10427faee8ebb35",
+    "/root/hpml-final-project/evaluation-results/kvsat-4080-kv40000-20261202/summary.json": "8d1f0ef5e098caa09ec8cbcfcdc6647aa327046fe6271fe52a8379fbce374300",
+    "/root/hpml-final-project/evaluation-results/kvsat-4080-kv40000-20261202/manifest.json": "b1d21b3d9665c1e6409b12b63ed3d52f71d5f0fade5c4ab88b4e6e9bcb336bb2",
+    "/root/hpml-final-project/evaluation-results/kvsat-4080-kv28000-20261202/summary.json": "1afa97e022fdfd852c9c7c6d7f3f9fbf5df4925c97382cbb5d54a25742de123e",
+    "/root/hpml-final-project/evaluation-results/kvsat-4080-kv28000-20261202/manifest.json": "23307b38c623b9f00486aaa98f3503c18892aa5e5dae89aa10125d9fae6e0b87"
+  },
+  "figures": [
+    "matched-actions.png",
+    "matched-actions-2.png",
+    "matched-actions-3.png"
+  ]
+}
