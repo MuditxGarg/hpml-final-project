@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LATTE replay: test-time compute under server load</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --ok: #1f8a5b; --late: #c8423b; --wrong: #a3a3a8; --kv: #3c6fd8; --kv-fill: rgba(60,111,216,.10); --deadline: #c8423b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141416; --panel: #1c1c1f; --ink: #ececee; --muted: #9a9aa0; --line: #2c2c31;
+            --ok: #3fbf86; --late: #ec6a62; --wrong: #6c6c72; --kv: #7aa2ff; --kv-fill: rgba(122,162,255,.12); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 18px 24px 8px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin-top: 4px; max-width: 980px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 10px 24px 14px; border-bottom: 1px solid var(--line); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 6px 12px; font: inherit; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--ink); color: var(--bg); }
+  .play { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 14px; font: inherit; cursor: pointer; min-width: 84px; }
+  input[type=range] { width: 260px; }
+  .clock { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 150px; }
+  main { padding: 14px 24px 24px; display: grid; gap: 12px; }
+  .lane { display: grid; grid-template-columns: 230px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .lane h2 { margin: 0; font-size: 15px; font-weight: 650; }
+  .lane .what { color: var(--muted); font-size: 12.5px; margin: 2px 0 8px; }
+  .big { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .big small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .stats { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .final { font-size: 12.5px; margin-top: 6px; }
+  canvas { width: 100%; height: 150px; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 12.5px; padding: 0 24px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  td.best { font-weight: 700; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 15px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .collapse { color: var(--late); font-weight: 650; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LATTE replay: how depth, width and a load-aware controller behave on a shared GPU server</h1>
+  <div class="sub">Each panel replays one logged run: the same background traffic and the same 150 MATH questions, answered with one
+    strategy. A dot appears when an answer finishes, at the height of its latency (vertical axis); answers slower than the top of the axis sit on it. Green: correct and within the deadline. Red: missed the deadline.
+    Grey: on time but wrong. The blue area is the server's KV-cache usage.</div>
+</header>
+<div class="controls">
+  <div class="seg" id="gpus"></div>
+  <div class="seg" id="rates"></div>
+  <button class="play" id="play">Play</button>
+  <div class="seg" id="speeds"></div>
+  <input type="range" id="scrub" min="0" max="1000" value="0">
+  <span class="clock" id="clock"></span>
+</div>
+<div class="legend" style="padding-top:10px">
+  <span><span class="dot" style="background:var(--ok)"></span>correct within deadline</span>
+  <span><span class="dot" style="background:var(--late)"></span>missed the deadline</span>
+  <span><span class="dot" style="background:var(--wrong)"></span>on time, wrong answer</span>
+  <span><span class="dot" style="background:var(--kv)"></span>KV-cache usage (right axis)</span>
+  <span>controller marks: ● quick (1,0) &nbsp;■ vote of 4 (4,0) &nbsp;▲ think long (1,2048)</span>
+</div>
+<main id="lanes"></main>
+<main>
+  <div class="panel">
+    <h3>All four GPUs, every logged seed</h3>
+    <div id="xgpu"></div>
+    <div class="note">Correct within each GPU's own loose deadline; GPUs are never pooled. The best fixed strategy per row is in bold.
+      Verdict compares the controller with the best fixed strategy (95% interval): it never wins, and it is never significantly behind.</div>
+  </div>
+  <div class="note" id="source"></div>
+</main>
+<script src="data/replay-data.js"></script>
+<script>
+const D = window.LATTE_REPLAY;
+const LABEL = {'1:0': ['(1,0) quick answer', 'one answer, no thinking'],
+               '4:0': ['(4,0) vote of 4', 'four quick answers, majority vote (width)'],
+               '1:2048': ['(1,2048) think long', 'one answer after up to 2,048 thinking tokens (depth)'],
+               'kv-ladder': ['kv-ladder controller', 'depth if KV < 50%, width if KV < 80%, else quick']};
+const RATE = {light: 'Light load', contended: 'Busy (contended) load'};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let gpu = 0, rate = 'contended', speed = 30, t = 0, playing = false, last = null;
+
+function seg(id, items, current, onPick) {
+  const el = document.getElementById(id); el.innerHTML = '';
+  items.forEach(([key, text]) => {
+    const b = document.createElement('button'); b.textContent = text; b.className = key === current ? 'on' : '';
+    b.onclick = () => onPick(key); el.appendChild(b);
+  });
+}
+function view() { return D.runs[gpu].rates[rate]; }
+function duration() { return Math.max(...Object.values(view().entries).map(e => e.wall_s)); }
+
+function buildLanes() {
+  const lanes = document.getElementById('lanes'); lanes.innerHTML = '';
+  D.entries.forEach(key => {
+    if (!view().entries[key]) return;
+    const e = view().entries[key];
+    const div = document.createElement('section'); div.className = 'lane';
+    div.innerHTML = `<div><h2>${LABEL[key][0]}</h2><div class="what">${LABEL[key][1]}</div>
+      <div class="big" id="big-${key}">0 <small>correct on time</small></div>
+      <div class="stats" id="st-${key}"></div>
+      <div class="final">Whole run (all seeds): <b>${(e.correct_within_loose * 100).toFixed(1)}%</b> correct on time,
+        ${e.per_gpu_s.toFixed(2)} per GPU-s</div></div><canvas id="cv-${key}"></canvas>`;
+    lanes.appendChild(div);
+  });
+  const r = D.runs[gpu];
+  document.getElementById('source').textContent = `Replaying ${r.name}, ${RATE[rate].toLowerCase()} `
+    + `(${(r.rates_rps || {})[rate] ? r.rates_rps[rate].toFixed(2) + ' background requests/s, ' : ''}block ${view().block}). `
+    + `Deadline (loose target) ${r.loose_target_s.toFixed(1)} s. All values come from the logged run; nothing is simulated.`;
+}
+
+function shape(ctx, action, x, y, s) {
+  ctx.beginPath();
+  if (action === '4:0') ctx.rect(x - s, y - s, 2 * s, 2 * s);
+  else if (action === '1:2048') { ctx.moveTo(x, y - s * 1.3); ctx.lineTo(x + s * 1.2, y + s); ctx.lineTo(x - s * 1.2, y + s); ctx.closePath(); }
+  else ctx.arc(x, y, s, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function draw() {
+  const r = D.runs[gpu], v = view(), T = duration(), deadline = r.loose_target_s;
+  const yMax = Math.max(deadline * 2.2, 10);
+  D.entries.forEach(key => {
+    const e = v.entries[key]; if (!e) return;
+    const cv = document.getElementById('cv-' + key), dpr = window.devicePixelRatio || 1;
+    const W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const L = 44, R = 58, top = 8, bot = 18, w = W - L - R, h = H - top - bot;
+    const X = s => L + (s / T) * w, Y = lat => top + h - (Math.min(lat, yMax) / yMax) * h, YK = k => top + h - k * h;
+    // axes and grid
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, top); ctx.lineTo(L, top + h); ctx.lineTo(L + w, top + h); ctx.stroke();
+    ctx.fillStyle = css('--muted'); ctx.font = '11px system-ui';
+    ctx.textAlign = 'right'; ctx.fillText('0 s', L - 4, Y(0) + 4); ctx.fillText('≥' + Math.round(yMax) + ' s', L - 4, Y(yMax) + 8);
+    ctx.textAlign = 'left'; ctx.fillText('KV 100%', L + w + 6, YK(1) + 8); ctx.fillText('KV 0%', L + w + 6, YK(0));
+    ctx.textAlign = 'center'; ctx.fillText('time in run (s)', L + w / 2, H - 3);
+    // KV usage up to the playhead
+    const pts = e.series.filter(p => p[0] <= t);
+    if (pts.length) {
+      ctx.beginPath(); ctx.moveTo(X(pts[0][0]), YK(0)); pts.forEach(p => ctx.lineTo(X(p[0]), YK(p[1])));
+      ctx.lineTo(X(pts[pts.length - 1][0]), YK(0)); ctx.closePath(); ctx.fillStyle = css('--kv-fill'); ctx.fill();
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), YK(p[1])) : ctx.moveTo(X(p[0]), YK(p[1])));
+      ctx.strokeStyle = css('--kv'); ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    // deadline
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = css('--deadline'); ctx.beginPath(); ctx.moveTo(L, Y(deadline)); ctx.lineTo(L + w, Y(deadline)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = css('--deadline'); ctx.textAlign = 'right'; ctx.fillText('deadline ' + deadline.toFixed(0) + ' s', L + w - 4, Y(deadline) - 4);
+    // finished jobs
+    let good = 0, late = 0, wrong = 0, arrived = 0;
+    e.jobs.forEach(j => {
+      if (j.t <= t) arrived++;
+      const lat = j.latency == null ? yMax : j.latency;
+      if (j.t + lat > t) return;
+      const color = !j.on_time ? '--late' : j.correct_on_time ? '--ok' : '--wrong';
+      if (!j.on_time) late++; else if (j.correct_on_time) good++; else wrong++;
+      ctx.fillStyle = css(color); shape(ctx, key === 'kv-ladder' ? j.action : '1:0', X(j.t), Y(lat), 3.2);
+    });
+    // playhead
+    ctx.strokeStyle = css('--muted'); ctx.beginPath(); ctx.moveTo(X(t), top); ctx.lineTo(X(t), top + h); ctx.stroke();
+    const now = pts.length ? pts[pts.length - 1] : null;
+    document.getElementById('big-' + key).innerHTML = `${good} <small>correct on time</small>`;
+    document.getElementById('st-' + key).innerHTML =
+      `${arrived} asked · <span class="${late > 10 ? 'collapse' : ''}">${late} late</span> · ${wrong} wrong<br>`
+      + (now ? `KV ${(now[1] * 100).toFixed(0)}% · ${now[3]} waiting · ${now[4].toLocaleString()} preemptions` : '');
+  });
+  document.getElementById('clock').textContent = `t = ${t.toFixed(0)} / ${duration().toFixed(0)} s · ${speed}× speed`;
+  document.getElementById('scrub').value = Math.round(1000 * t / duration());
+}
+
+function crossTable() {
+  if (!D.cross_gpu) return;
+  const f = x => x == null ? '–' : (x * 100).toFixed(1) + '%';
+  let html = '<table><tr><th>GPU</th><th>Load</th><th>req/s</th><th>deadline</th><th>(1,0)</th><th>(4,0)</th><th>(1,2048)</th><th>kv-ladder</th><th>verdict</th></tr>';
+  D.cross_gpu.forEach(r => {
+    const c = r.correct_within_loose, best = r.best_fixed;
+    const cell = k => `<td class="${best.includes(k) ? 'best' : ''}">${f(c[k] && c[k].value)}</td>`;
+    html += `<tr><td>${r.gpu}</td><td>${r.rate}</td><td>${r.rate_rps.toFixed(2)}</td><td>${r.loose_target_s.toFixed(1)} s</td>`
+      + cell('(1,0)') + cell('(4,0)') + cell('(1,2048)') + `<td>${f(c['kv-ladder'] && c['kv-ladder'].value)}</td><td>${r.controller_verdict}</td></tr>`;
+  });
+  document.getElementById('xgpu').innerHTML = html + '</table>';
+}
+
+function refresh() {
+  seg('gpus', D.runs.map((r, i) => [i, r.name]), gpu, i => { gpu = i; reset(); });
+  seg('rates', Object.keys(D.runs[gpu].rates).map(k => [k, RATE[k]]), rate, k => { rate = k; reset(); });
+  seg('speeds', [10, 30, 60].map(s => [s, s + '×']), speed, s => { speed = s; refresh(); });
+}
+function reset() {
+  if (!D.runs[gpu].rates[rate]) rate = Object.keys(D.runs[gpu].rates)[0];
+  t = 0; buildLanes(); refresh(); draw();
+}
+function tick(now) {
+  if (playing) {
+    if (last != null) t = Math.min(duration(), t + (now - last) / 1000 * speed);
+    if (t >= duration()) { playing = false; document.getElementById('play').textContent = 'Replay'; }
+    draw();
+  }
+  last = now; requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick = () => {
+  if (t >= duration()) t = 0;
+  playing = !playing; document.getElementById('play').textContent = playing ? 'Pause' : 'Play';
+};
+document.getElementById('scrub').oninput = ev => { t = duration() * ev.target.value / 1000; draw(); };
+window.addEventListener('resize', draw);
+// Optional link settings, for example replay.html#gpu=A100&rate=contended&t=400
+const hash = new URLSearchParams(location.hash.slice(1));
+gpu = Math.max(0, D.runs.findIndex(r => r.name.startsWith(hash.get('gpu') || 'A100')));
+if (hash.get('rate')) rate = hash.get('rate');
+crossTable(); reset();
+if (hash.get('t')) { t = Math.min(duration(), +hash.get('t')); draw(); }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
