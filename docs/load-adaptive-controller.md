@@ -39,6 +39,22 @@ For every target job of a fixed action it looks up KV-cache usage when the job a
 
 The policy must then be evaluated on seeds that are not listed in `freeze.json`.
 
+`--signal waiting` freezes the same kind of ladder on the number of waiting requests instead of KV usage. Arrivals are grouped into doubling bins (0, 1, 2 to 3, 4 to 7, and so on), the same on-time rule applies, and the rules are written as `waiting_at_most`.
+
+## Baselines beside the controller
+
+| Entry | What it is |
+|---|---|
+| `mix-kv-ladder` | load-blind mixture with the controller's realised shares |
+| `queue-ladder` | the same ladder frozen on waiting requests (`--signal waiting`) from the same runs and seeds as `kv-ladder` |
+| `kv-depth-only` | `kv-ladder` without its width rung: depth below the KV limit, else `(1,0)` |
+| `kv-width-only` | `kv-ladder` without its depth rung: width below the KV limit, else `(1,0)` |
+| `hindsight-per-phase` | schedules only, computed by `score`: in each load level, the jobs of the fixed action that did best there, chosen after the outcomes |
+
+`hindsight-per-phase` is an offline reference, not a policy that ran. It sees the outcomes, and it ignores that switching actions at a phase boundary changes the load of the next phase. A controller that comes close to it is tracking load well. A controller that beats it is not evidence of anything beyond noise.
+
+On the 4080 runs the policies were frozen from (seeds 20261116 to 20261118), nearly every target job arrived with no waiting requests: 582 of 600 jobs for `(1,2048)`, whose on-time rate in that bin was only 0.78. The queue was empty when depth was already late. The frozen `queue-ladder` therefore allows width only on an empty queue and never allows depth.
+
 ## Rules for a valid comparison
 
 - Thresholds and mixture shares are frozen before the run and copied into the manifest. They must come from earlier runs with other seeds (calibration, profiling, earlier matched runs), never from the run being reported.

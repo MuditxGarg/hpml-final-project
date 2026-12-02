@@ -356,6 +356,19 @@ def test_a_cell_that_ran_across_a_server_restart_is_never_recorded(fake_server, 
     assert [s['server_process_start'] for s in manifest['segments']] == [1., 3.]
 
 
+def test_hindsight_per_phase_takes_the_best_fixed_action_of_each_load_level():
+    def record(n, budget, question, level, ok, policy=None, rate='step'):
+        return dict(rate=rate, n=n, budget=budget, policy=policy, question=question, seed=1, phase_rate=level, correct_loose=ok)
+    records = [record(1, 0, 'a', 'light', 0), record(1, 0, 'b', 'contended', 1),
+               record(1, 2048, 'a', 'light', 1), record(1, 2048, 'b', 'contended', 0),
+               record(4, 0, 'a', 'light', 1), record(4, 0, 'b', 'contended', 1),  # ties with (1,2048) at light and (1,0) at contended
+               record(None, None, 'a', 'light', 1, policy='kv-ladder'), record(1, 0, 'c', None, 1, rate='light')]
+    composite = m.hindsight_per_phase(records)
+    assert sorted((r['phase_rate'], r['question'], r['chosen']) for r in composite) == [('contended', 'b', '1:0'), ('light', 'a', '1:2048')]
+    assert all(r['policy'] == m.HINDSIGHT and r['n'] is None and r['composite'] for r in composite)
+    assert m.hindsight_per_phase([r for r in records if r['phase_rate'] is None]) == []
+
+
 def test_schedules_split_the_window_into_light_and_contended_phases():
     rates = dict(light=1., contended=4.)
     step = m.schedule_phases('step', rates, 60., 900., 300.)
@@ -418,7 +431,12 @@ def test_scheduled_run_keeps_traces_identical_labels_phases_and_scores_them(fake
         assert traces[0] == traces[1] == traces[2] and {t[4] for t in traces[0]} == {'light', 'contended'}  # the same background in every cell
     m.score(types.SimpleNamespace(out=str(out), gold=str(tmp_path / 'gold.json'), draws=50), verifier=lambda gold, pred: gold == pred)
     summary = json.loads((out / 'summary.json').read_text())
-    assert sorted((a['rate'], a['n'], a['jobs']) for a in summary['actions']) == [('square', 1, 5), ('square', 2, 5), ('step', 1, 5), ('step', 2, 5)]
+    assert sorted((a['rate'], a['policy'] or '', a['n'] or 0, a['jobs']) for a in summary['actions']) == [
+        ('square', '', 1, 5), ('square', '', 2, 5), ('square', m.HINDSIGHT, 0, 5), ('step', '', 1, 5), ('step', '', 2, 5), ('step', m.HINDSIGHT, 0, 5)]
+    hindsight = [a for a in summary['actions'] if a['policy'] == m.HINDSIGHT]
+    assert all(a['chosen'] == {'1:0': 5} for a in hindsight)  # every action is right everywhere, so the tie goes to the smallest action
+    assert sum(m.HINDSIGHT in (d['action'], d['minus']) for d in summary['paired_differences']) == 2 * 2 * 5  # vs two actions, two schedules, five metrics
+    assert 'hindsight_per_phase' in summary['definitions']
     phases = summary['phases']
     assert sorted((a['rate'], a['phase_rate'], a['n'], a['jobs']) for a in phases['actions']) == sorted(
         (kind, level, n, count) for kind, levels in expected.items() for level, count in levels.items() for n in (1, 2))

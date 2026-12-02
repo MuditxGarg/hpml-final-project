@@ -10,11 +10,15 @@ A policy picks the action (N, B) of one target job at the moment the job arrives
 Policies are plain JSON, frozen before a run and copied into its manifest. Nothing here is
 fitted; thresholds must come from earlier runs on other seeds. See docs/load-adaptive-controller.md.
 """
+import bisect
 import hashlib
 import json
 from pathlib import Path
 
 from sustained_calibration import KV, RUNNING, WAITING
+
+# Bins of the waiting-requests signal for freezing a queue-length policy: [0,1), [1,2), [2,4), ... doubling up to 4096.
+WAITING_EDGES = (0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096)
 
 CONDITIONS = dict(kv_below=('kv', lambda value, limit: value < limit),
                   waiting_at_most=('waiting', lambda value, limit: value <= limit),
@@ -90,9 +94,19 @@ def load_policies(path):
     return specs, policies
 
 
-def arrival_table(runs, width=.1):
-    """On-time rate of target jobs of each fixed action, by KV-cache usage at the job's arrival.
+def signal_bin(signal, value, width):
+    """(from, to) of the bin holding a signal value: KV usage in bins of `width`, waiting requests in WAITING_EDGES."""
+    if signal == 'kv':
+        index = min(int(value / width), int(round(1 / width)) - 1)
+        return round(index * width, 6), round((index + 1) * width, 6)
+    index = min(max(bisect.bisect_right(WAITING_EDGES, value) - 1, 0), len(WAITING_EDGES) - 2)
+    return WAITING_EDGES[index], WAITING_EDGES[index + 1]
 
+
+def arrival_table(runs, width=.1, signal_name='kv'):
+    """On-time rate of target jobs of each fixed action, by the load signal at the job's arrival.
+
+    `signal_name` is 'kv' (KV-cache usage, bins of `width`) or 'waiting' (waiting requests, bins of WAITING_EDGES).
     `runs` are matched real-answer run directories. On time means completed within the loose
     latency target of that run, whether or not the answer was right; failures count as late.
     """
@@ -109,55 +123,65 @@ def arrival_table(runs, width=.1):
                     row = json.loads(line)
                     if row['stream'] != 'target' or not row.get('measured'):
                         continue
-                    signal = read_signal([s for s in samples if s['at_s'] <= row['at_s']], row['at_s'])
-                    if signal is None:
+                    reading = read_signal([s for s in samples if s['at_s'] <= row['at_s']], row['at_s'])
+                    if reading is None:
                         continue
-                    key = (f'{cell["n"]}:{cell["budget"]}', min(int(signal['kv'] / width), int(round(1 / width)) - 1))
+                    key = (f'{cell["n"]}:{cell["budget"]}', signal_bin(signal_name, reading[signal_name], width))
                     entry = bins.setdefault(key, dict(jobs=0, on_time=0))
                     entry['jobs'] += 1
                     entry['on_time'] += int(row['status'] in ('completed', 'no_answer') and row['latency_s'] <= loose)
-    return [dict(action=action, kv_from=round(index * width, 6), kv_to=round((index + 1) * width, 6), **entry,
-                 on_time_rate=entry['on_time'] / entry['jobs']) for (action, index), entry in sorted(bins.items())]
+    return [{'action': action, f'{signal_name}_from': low, f'{signal_name}_to': high, **entry, 'on_time_rate': entry['on_time'] / entry['jobs']}
+            for (action, (low, high)), entry in sorted(bins.items())]
 
 
-def freeze_threshold(table, action, min_on_time, min_jobs):
-    """Upper KV limit for an action: the start of the first bin that is too late or too thin to judge.
+def freeze_threshold(table, action, min_on_time, min_jobs, signal='kv'):
+    """Upper signal limit (exclusive) for an action: the start of the first bin that is too late or too thin to judge.
 
     Bins below the lowest well-populated one are taken as affordable: a lighter server is assumed not to be slower.
+    0 means the action is never allowed.
     """
-    rows = sorted((r for r in table if r['action'] == action), key=lambda r: r['kv_from'])
+    low, high = f'{signal}_from', f'{signal}_to'
+    rows = sorted((r for r in table if r['action'] == action), key=lambda r: r[low])
     while rows and rows[0]['jobs'] < min_jobs:
         rows.pop(0)
-    limit = rows[0]['kv_from'] if rows else 0.
+    limit = rows[0][low] if rows else 0.
     for row in rows:
-        if row['kv_from'] > limit + 1e-9 or row['jobs'] < min_jobs or row['on_time_rate'] < min_on_time:
+        if row[low] > limit + 1e-9 or row['jobs'] < min_jobs or row['on_time_rate'] < min_on_time:
             break
-        limit = row['kv_to']
-    return limit if rows and limit > rows[0]['kv_from'] else 0.
+        limit = row[high]
+    return limit if rows and limit > rows[0][low] else 0.
 
 
 def freeze(argv=None):
     import argparse
     import hashlib as h
-    p = argparse.ArgumentParser(description='Freeze a KV-threshold policy from earlier matched runs (other seeds than the run it will be used in).')
+    p = argparse.ArgumentParser(description='Freeze a threshold policy from earlier matched runs (other seeds than the run it will be used in).')
     p.add_argument('--runs', nargs='+', required=True, help='matched real-answer run directories')
     p.add_argument('--prefer', nargs='+', required=True, help='actions in order of preference, for example 1:2048 4:0')
     p.add_argument('--fallback', default='1:0')
     p.add_argument('--name', default='kv-ladder')
     p.add_argument('--min-on-time', type=float, default=.9)
     p.add_argument('--min-jobs', type=int, default=20)
-    p.add_argument('--bin-width', type=float, default=.1)
+    p.add_argument('--bin-width', type=float, default=.1, help='KV-usage bin width; the waiting signal uses fixed doubling bins')
+    p.add_argument('--signal', choices=('kv', 'waiting'), default='kv',
+                   help='kv: allow an action below a KV-usage limit; waiting: allow it while at most k requests wait')
     p.add_argument('--output', required=True)
     args = p.parse_args(argv)
-    table = arrival_table(args.runs, args.bin_width)
-    rules = [dict(action=a, kv_below=freeze_threshold(table, a, args.min_on_time, args.min_jobs)) for a in args.prefer]
-    policy = dict(kind='threshold', name=args.name, fallback=args.fallback, rules=[r for r in rules if r['kv_below'] > 0])
+    table = arrival_table(args.runs, args.bin_width, args.signal)
+    limits = [(a, freeze_threshold(table, a, args.min_on_time, args.min_jobs, args.signal)) for a in args.prefer]
+    if args.signal == 'kv':
+        rules = [dict(action=a, kv_below=limit) for a, limit in limits]
+        kept = [r for r in rules if r['kv_below'] > 0]
+    else:  # waiting counts are whole numbers: below an exclusive limit of k means at most k - 1 waiting
+        rules = [dict(action=a, waiting_at_most=limit - 1) for a, limit in limits]
+        kept = [r for r in rules if r['waiting_at_most'] >= 0]
+    policy = dict(kind='threshold', name=args.name, fallback=args.fallback, rules=kept)
     Threshold(policy)  # reject a malformed result before writing anything
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=False)
     (out / 'policies.json').write_text(json.dumps([policy], indent=2) + '\n')
     (out / 'freeze.json').write_text(json.dumps(dict(
-        rule='an action is allowed below the start of the first KV-usage bin whose on-time rate is under min_on_time or that holds fewer than min_jobs jobs; bins below the lowest well-populated bin count as affordable',
+        rule=f'an action is allowed below the start of the first {args.signal} bin whose on-time rate is under min_on_time or that holds fewer than min_jobs jobs; bins below the lowest well-populated bin count as affordable',
         arguments=vars(args), thresholds=rules, table=table,
         sources={str(Path(r).resolve()): h.sha256((Path(r) / 'manifest.json').read_bytes()).hexdigest() for r in args.runs},
         seeds_used=sorted({json.loads((Path(r) / b / 'cells.json').read_text())[0]['seed'] for r in args.runs
