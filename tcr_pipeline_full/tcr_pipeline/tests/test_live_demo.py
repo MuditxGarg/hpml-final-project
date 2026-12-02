@@ -45,6 +45,11 @@ def test_race_answers_one_question_with_every_strategy_under_load(fake_server): 
         with demo.lock:   # the KV gauge is read under either of its vLLM names
             demo.samples.append(dict(at_s=demo.now(), metrics={'vllm:kv_cache_usage_perc': .42, 'vllm:num_requests_running': 3}))
         assert demo.state()['series'][-1][1:3] == [.42, 3]
+        assert demo.state()['kv_mean'] is not None and 0 <= demo.state()['kv_mean'] <= 1
+        switch = lp.Threshold(dict(kind='threshold', name='kv-switch', fallback='1:0', rules=[dict(action='1:2048', kv_mean_below=2.)]))
+        demo.policies['kv-switch'] = switch
+        job = demo.race(['kv-switch'], 'q2')[0].result(timeout=30)
+        assert job['action'] == '1:2048' and job['reason'] == 'rule 0' and job['kv_mean'] is not None
     finally:
         demo.close()
 

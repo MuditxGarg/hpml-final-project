@@ -84,7 +84,7 @@
   </section>
 </main>
 <script>
-const NAMES = {'1:0':'(1,0) quick answer','4:0':'(4,0) vote of 4','1:2048':'(1,2048) think long','kv-ladder':'kv-ladder controller'};
+const NAMES = {'1:0':'(1,0) quick answer','4:0':'(4,0) vote of 4','1:2048':'(1,2048) think long','kv-ladder':'kv-ladder controller','kv-switch':'kv-switch controller'};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let S = null, raceTag = null;
 async function post(path, body) { await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); }
@@ -104,7 +104,9 @@ function badge(j) {
 function why(j) {
   if (j.reason === 'fixed') return 'fixed strategy';
   const act = NAMES[j.action] || j.action;
-  return j.kv == null ? `no fresh reading → ${act}` : `KV ${(j.kv * 100).toFixed(0)}% → ${act}`;
+  if (j.kv == null) return `no fresh reading → ${act}`;
+  if (j.strategy === 'kv-switch' && j.kv_mean != null) return `KV 60 s mean ${(j.kv_mean * 100).toFixed(0)}% → ${act}`;
+  return `KV ${(j.kv * 100).toFixed(0)}% → ${act}`;
 }
 function chart() {
   const cv = document.getElementById('chart'), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
@@ -121,7 +123,8 @@ function render() {
   levels();
   const last = S.series[S.series.length - 1];
   const kv = last ? last[1] : 0;
-  document.getElementById('kv').innerHTML = `${(kv * 100).toFixed(0)}%<small> KV-cache used</small>`;
+  const mean = S.kv_mean == null ? '' : `, 60 s mean ${(S.kv_mean * 100).toFixed(0)}%`;
+  document.getElementById('kv').innerHTML = `${(kv * 100).toFixed(0)}%<small> KV-cache used${mean}</small>`;
   document.getElementById('kvbar').style.width = (kv * 100) + '%';
   document.getElementById('kvbox').className = kv >= .8 ? 'kv-hi' : kv >= .5 ? 'kv-mid' : '';
   document.getElementById('running').textContent = last ? last[2] : '–';
