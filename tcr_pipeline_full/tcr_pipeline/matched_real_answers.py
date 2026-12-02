@@ -35,9 +35,10 @@ LEVELS = (1, 2, 3, 4, 5)
 FAILED = ('timeout', 'error', 'censored', 'drop')
 
 
-def load_tokenizer():
+def load_tokenizer(model=MODEL, revision=REVISION):
+    """The tokenizer of the served model at its pinned revision (the run's --tokenizer and --tokenizer-revision)."""
     from transformers import AutoTokenizer
-    return AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+    return AutoTokenizer.from_pretrained(model, revision=revision)
 
 
 def select_questions(rows, count, seed, proportional=False):
@@ -351,7 +352,7 @@ def discard_partial(out, name, cells, manifest, segment):
 
 def execute(args, ctx, out, manifest, blocks, kind):
     url, questions, budget, targets, rates, by_name = (ctx[k] for k in ('url', 'questions', 'budget', 'targets', 'rates', 'by_name'))
-    tokenizer = load_tokenizer()
+    tokenizer = load_tokenizer(args.tokenizer, args.tokenizer_revision)
     idle_wait = lambda: wait_idle(url, args.idle_timeout, args.idle_stable)
     segment = len(manifest['segments'])
     manifest['segments'].append(dict(index=segment, kind=kind, started_unix_s=time.time(), pid=os.getpid(), server_process_start=None,
@@ -819,6 +820,8 @@ def build_parser():
         p.add_argument('--' + name, required=True)
     p.add_argument('--url', default='http://127.0.0.1:8001')
     p.add_argument('--model', default='m')
+    p.add_argument('--tokenizer', default=MODEL, help='Hugging Face id of the served model, whose tokenizer and chat template build the prompts')
+    p.add_argument('--tokenizer-revision', default=REVISION, help='pinned revision of --tokenizer')
     p.add_argument('--actions', nargs='*', default=['1:0', '4:0', '1:2048', '4:2048'],
                    help='fixed actions N:B; may be empty when --policies is given, so a baseline policy can run on its own')
     p.add_argument('--seeds', type=int, nargs='+', default=[20261116, 20261117, 20261118])

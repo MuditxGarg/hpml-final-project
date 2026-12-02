@@ -125,7 +125,8 @@ def task_argv(args, hardware_path, stop_at):
         return script + ['resume', '--out', str(out), '--url', args.url] + when
     if out.exists():
         raise SystemExit(f'{out} exists without a manifest; refusing to write into it')
-    return script + ['run'] + extra + ['--url', args.url, '--model', args.model, '--hardware-json', str(hardware_path), '--out', str(out)] + when
+    return (script + ['run'] + extra + ['--url', args.url, '--model', args.model, '--tokenizer', args.model_name,
+            '--tokenizer-revision', args.model_revision, '--hardware-json', str(hardware_path), '--out', str(out)] + when)
 
 
 def run_forwarding(argv, popen=subprocess.Popen):

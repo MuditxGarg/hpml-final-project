@@ -49,8 +49,13 @@ def test_deadline_comes_from_the_explicit_end_or_the_slurm_job():
 def test_task_argv_starts_resumes_or_refuses(tmp_path):
     args = c.parse_args(['--task', 'matched', '--out', str(tmp_path / 'run'), '--session-dir', 'x', '--', '--seeds', '5'])
     first = c.task_argv(args, 'hw.json', 1234.4)
-    assert first[2:] == ['run', '--seeds', '5', '--url', 'http://127.0.0.1:8001', '--model', 'm', '--hardware-json', 'hw.json',
-                         '--out', str(tmp_path / 'run'), '--deadline-epoch', '1234']
+    assert first[2:] == ['run', '--seeds', '5', '--url', 'http://127.0.0.1:8001', '--model', 'm',
+                         '--tokenizer', 'Qwen/Qwen3-1.7B', '--tokenizer-revision', '70d244cc86ccca08cf5af4e1e306ecf908b1ad5e',
+                         '--hardware-json', 'hw.json', '--out', str(tmp_path / 'run'), '--deadline-epoch', '1234']
+    other = c.parse_args(['--task', 'matched', '--out', str(tmp_path / 'other'), '--session-dir', 'x', '--model-name', 'Qwen/Qwen3-8B',
+                          '--model-revision', 'b968826d', '--', '--seeds', '5'])
+    argv = c.task_argv(other, 'hw.json', None)
+    assert argv[argv.index('--tokenizer') + 1] == 'Qwen/Qwen3-8B' and argv[argv.index('--tokenizer-revision') + 1] == 'b968826d'
     (tmp_path / 'run').mkdir()
     with pytest.raises(SystemExit, match='without a manifest'):
         c.task_argv(args, 'hw.json', None)
@@ -92,7 +97,7 @@ class InProcess:
 
 
 def test_sessions_start_then_resume_then_find_the_run_complete(fake_server, tmp_path, monkeypatch):  # noqa: F811
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     common = run_inputs(tmp_path, fake_server)
     for flag in ('--url', '--hardware-json'):  # the session supplies these
         i = common.index(flag)

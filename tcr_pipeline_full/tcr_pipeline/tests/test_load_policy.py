@@ -70,7 +70,7 @@ def test_policy_names_must_be_distinct(tmp_path):
 
 
 def test_policy_cells_run_and_score_against_fake_server(fake_server, tmp_path, monkeypatch):  # noqa: F811
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     cohort = questions()
     policies = [dict(kind='threshold', name='always-deep', fallback='1:0', rules=[dict(action='2:400', kv_below=2)]),
                 dict(kind='threshold', name='never', fallback='1:0', rules=[dict(action='2:400', kv_below=-1)]),
