@@ -19,17 +19,23 @@
 #   latte-kv-bytes     optional: pin the KV cache by bytes
 #   latte-expect-kv    optional: refuse a server with another KV cache size
 #   latte-expect-gpu   optional: refuse another GPU model (for example "L4")
+#   latte-model        optional: Hugging Face model id (default Qwen/Qwen3-1.7B)
+#   latte-revision     optional: model revision (default the pinned Qwen3-1.7B revision)
+#   latte-model-files  optional: hash list under cluster/ for the model files (default model-files.sha256)
 # For a local check of the control flow, LATTE_ROOT and LATTE_MD_DIR (a directory with one file per metadata key)
 # replace /opt/latte and the metadata server.
 set -uo pipefail
 ROOT=${LATTE_ROOT:-/opt/latte}
-REVISION=70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
 mkdir -p "${ROOT}/sessions" "${ROOT}/runs" "${ROOT}/inputs"
 exec >> "${ROOT}/startup.log" 2>&1
 md() {
     if [ -n "${LATTE_MD_DIR:-}" ]; then cat "${LATTE_MD_DIR}/$1" 2>/dev/null; return; fi
     curl -fs -H 'Metadata-Flavor: Google' "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1"
 }
+MODEL=$(md latte-model); MODEL=${MODEL:-Qwen/Qwen3-1.7B}
+REVISION=$(md latte-revision); REVISION=${REVISION:-70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}
+MODEL_FILES=$(md latte-model-files); MODEL_FILES=${MODEL_FILES:-model-files.sha256}
+MODEL_CACHE="models--${MODEL//\//--}"
 sync_results() {
     if [ -n "${BUCKET:-}" ] && [ -n "${NAME:-}" ]; then
         gcloud storage rsync --recursive "${ROOT}/runs" "gs://${BUCKET}/runs/${NAME}/runs" || true
@@ -91,15 +97,15 @@ export PATH="${ROOT}/venv/bin:${PATH}"
 
 # Model files at the pinned revision, checked against the hashes in the repository.
 export HF_HOME="${ROOT}/hf" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4
-snapshot="${HF_HOME}/hub/models--Qwen--Qwen3-1.7B/snapshots/${REVISION}"
-mkdir -p "${snapshot}" "${HF_HOME}/hub/models--Qwen--Qwen3-1.7B/refs"
-printf '%s' "${REVISION}" > "${HF_HOME}/hub/models--Qwen--Qwen3-1.7B/refs/main"
+snapshot="${HF_HOME}/hub/${MODEL_CACHE}/snapshots/${REVISION}"
+mkdir -p "${snapshot}" "${HF_HOME}/hub/${MODEL_CACHE}/refs"
+printf '%s' "${REVISION}" > "${HF_HOME}/hub/${MODEL_CACHE}/refs/main"
 while read -r sum file; do
     if [ -f "${snapshot}/${file}" ] && [ "$(sha256sum < "${snapshot}/${file}" | cut -d' ' -f1)" = "${sum}" ]; then continue; fi
-    curl -fsSL --retry 5 -o "${snapshot}/${file}.partial" "https://huggingface.co/Qwen/Qwen3-1.7B/resolve/${REVISION}/${file}" || fail "download ${file}"
+    curl -fsSL --retry 5 -o "${snapshot}/${file}.partial" "https://huggingface.co/${MODEL}/resolve/${REVISION}/${file}" || fail "download ${file}"
     mv "${snapshot}/${file}.partial" "${snapshot}/${file}"
-done < "${ROOT}/repo/cluster/model-files.sha256"
-(cd "${snapshot}" && sha256sum -c --quiet "${ROOT}/repo/cluster/model-files.sha256") || fail 'model hashes'
+done < "${ROOT}/repo/cluster/${MODEL_FILES}"
+(cd "${snapshot}" && sha256sum -c --quiet "${ROOT}/repo/cluster/${MODEL_FILES}") || fail 'model hashes'
 
 ( while true; do sleep 1800; sync_results; done ) &
 syncer=$!
@@ -108,7 +114,7 @@ session="${ROOT}/sessions/boot-$(date +%Y%m%dT%H%M%S)"
 server_log="${session}-server.log"
 kv_flag=()
 if [ -n "${KV_BYTES}" ]; then kv_flag=(--kv-cache-memory-bytes "${KV_BYTES}"); fi
-server=(vllm serve Qwen/Qwen3-1.7B --revision "${REVISION}" --tokenizer-revision "${REVISION}" --dtype bfloat16
+server=(vllm serve "${MODEL}" --revision "${REVISION}" --tokenizer-revision "${REVISION}" --dtype bfloat16
         --max-model-len 5120 --gpu-memory-utilization 0.85 "${kv_flag[@]}" --enable-prefix-caching --max-num-seqs 128
         --host 127.0.0.1 --port 8001 --served-model-name m --seed 20261104)
 VLLM_USE_FLASHINFER_SAMPLER=0 "${server[@]}" > "${server_log}" 2>&1 &
