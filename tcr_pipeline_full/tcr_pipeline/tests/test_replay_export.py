@@ -45,5 +45,5 @@ def test_export_joins_scores_by_rate_keeps_numbers_only_and_bins_background(tmp_
     entry = data['runs'][0]['rates']['contended']['entries']['1:0']
     assert [(j['on_time'], j['correct'], j['correct_on_time']) for j in entry['jobs']] == [(True, 1, 1), (False, 1, 0)]
     assert entry['series'] == [[0.0, .1, 1, 0, 0], [3.0, .9, 3, 4, 5]]      # every 2 s; preemptions counted from the start
-    assert entry['background'] == [[0, 2, 1]]                              # one of two background requests late
+    assert entry['background'] == [[0, 2, 1, 1]]                           # one of two late for the loose (20 s) and the tight (10 s) target
     assert entry['correct_within_loose'] == .5 and 'light' not in data['runs'][0]['rates']

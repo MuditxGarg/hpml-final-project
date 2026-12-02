@@ -122,6 +122,7 @@ class LiveDemo:
             self.counter += 1
             job = dict(id=self.counter, race=race, strategy=strategy, question=question_id, level=self.level,
                        action=f'{n}:{budget}', reason=reason, kv=None if signal is None else round(signal['kv'], 3),
+                       kv_mean=None if signal is None else round(signal['kv_mean'], 3),
                        asked_s=round(self.now(), 2), status='running')
             self.jobs.append(job)
         started = time.monotonic()
@@ -160,8 +161,9 @@ class LiveDemo:
         kv_of = lambda m: next((m[key] for key in KV if key in m), 0.)   # the KV gauge was renamed across vLLM versions
         series = [[round(s['at_s'], 1), round(kv_of(s['metrics']), 4), int(s['metrics'].get(RUNNING, 0)),
                    int(s['metrics'].get(WAITING, 0)), int((s['metrics'].get(PREEMPT) or 0) - first)] for s in samples[-300:]]
+        signal = read_signal(samples, self.now())
         return dict(level=self.level, rate_rps=self.rate, rates=self.rates, loose_target_s=self.loose, now_s=round(self.now(), 1),
-                    series=series, jobs=jobs, background_sent=sent, background_late=late,
+                    kv_mean=None if signal is None else round(signal['kv_mean'], 4), series=series, jobs=jobs, background_sent=sent, background_late=late,
                     strategies=list(FIXED) + list(self.policies))
 
 
@@ -215,7 +217,7 @@ def main(argv=None):
     p.add_argument('--model', default='m')
     p.add_argument('--port', type=int, default=8765)
     p.add_argument('--host', default='127.0.0.1')
-    p.add_argument('--policy-names', nargs='*', default=['kv-ladder'], help='policies from --policies offered on the page')
+    p.add_argument('--policy-names', nargs='*', default=['kv-ladder', 'kv-switch'], help='policies from --policies offered on the page')
     args = p.parse_args(argv)
     calibration = json.loads(Path(args.calibration).read_text())
     budget = int(calibration['reference_budget'])

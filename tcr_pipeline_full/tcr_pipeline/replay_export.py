@@ -5,7 +5,7 @@ For each GPU run, one seed and both rates, and for each entry (fixed actions and
   jobs        target jobs: arrival, latency, on time (within the loose target), answer correct, correct within the loose
               target (as scored), the action
               taken and, for a policy, its reason and the KV reading it decided on
-  background  per 10 s bin of arrival: background requests sent and those that missed the loose target
+  background  per 10 s bin of arrival: background requests sent, those that missed the loose target and those that missed the tight one
   summary     correct within loose and per GPU-second of the entry over all seeds of the run, from summary.json
 
     python replay_export.py --run "A100" RUN_DIR [--run NAME DIR ...] [--cross-gpu cross-gpu.json] --output demo/data/replay-data.js
@@ -38,7 +38,7 @@ def series(samples, step):
     return out
 
 
-def cell_export(run, block, cell, correct, loose, step):
+def cell_export(run, block, cell, correct, loose, step, tight=None):
     rows = [json.loads(line) for line in (run / block / f"{cell['cell']}.jsonl").read_text().splitlines()]
     samples = [json.loads(line) for line in (run / block / f"{cell['cell']}-server.jsonl").read_text().splitlines()]
     jobs = []
@@ -52,18 +52,22 @@ def cell_export(run, block, cell, correct, loose, step):
                    correct_on_time=int(correct.get((cell['rate_label'], cell['seed'], entry_of(cell), r['question_id']), (0, 0))[1]),
                    action=f"{r['n']}:{r['budget']}" if 'n' in r else entry_of(cell), status=r['status'])
         if r.get('policy'):
-            job.update(reason=r.get('policy_reason'), kv=round((r.get('policy_signal') or {}).get('kv', -1), 3))
+            signal = r.get('policy_signal') or {}
+            job.update(reason=r.get('policy_reason'), kv=round(signal.get('kv', -1), 3))
+            if 'kv_mean' in signal:
+                job['kv_mean'] = round(signal['kv_mean'], 3)
         jobs.append(job)
     bins = {}
     for r in rows:
         if r['stream'] != 'background':
             continue
-        b = bins.setdefault(int(r['at_s'] // 10) * 10, [0, 0])
+        b = bins.setdefault(int(r['at_s'] // 10) * 10, [0, 0, 0])
         b[0] += 1
-        late = r['status'] != 'completed' or (r.get('latency_s') or 1e9) > loose
-        b[1] += int(late)
+        latency = r.get('latency_s') if r['status'] == 'completed' and r.get('latency_s') is not None else 1e9
+        b[1] += int(latency > loose)
+        b[2] += int(latency > (loose if tight is None else tight))
     return dict(series=series(samples, step), jobs=sorted(jobs, key=lambda j: j['t']),
-                background=[[t, n, late] for t, (n, late) in sorted(bins.items())], wall_s=round(cell['cell_wall_s'], 1))
+                background=[[t, n, late, late_tight] for t, (n, late, late_tight) in sorted(bins.items())], wall_s=round(cell['cell_wall_s'], 1))
 
 
 def run_export(name, run, entries, seed, step):
@@ -87,7 +91,7 @@ def run_export(name, run, entries, seed, step):
         cells = {entry_of(c): c for c in json.loads((run / block / 'cells.json').read_text()) if not c['control']}
         totals = {(a['policy'] or f"{a['n']}:{a['budget']}"): a for a in summary['actions'] if a['rate'] == rate}
         out['rates'][rate] = dict(block=block, entries={
-            e: dict(cell_export(run, block, cells[e], correct, loose, step),
+            e: dict(cell_export(run, block, cells[e], correct, loose, step, tight),
                     correct_within_loose=round(totals[e]['correct_within_loose']['value'], 3),
                     per_gpu_s=round(totals[e]['correct_within_loose_per_gpu_s']['value'], 3), jobs_total=totals[e]['jobs'])
             for e in entries if e in cells and e in totals})

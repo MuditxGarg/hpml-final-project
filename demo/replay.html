@@ -86,7 +86,8 @@ const D = window.LATTE_REPLAY;
 const LABEL = {'1:0': ['(1,0) quick answer', 'one answer, no thinking'],
                '4:0': ['(4,0) vote of 4', 'four quick answers, majority vote (width)'],
                '1:2048': ['(1,2048) think long', 'one answer after up to 2,048 thinking tokens (depth)'],
-               'kv-ladder': ['kv-ladder controller', 'depth if KV < 50%, width if KV < 80%, else quick']};
+               'kv-ladder': ['kv-ladder controller', 'depth if KV < 50%, width if KV < 80%, else quick'],
+               'kv-switch': ['kv-switch controller', 'depth if the 60 s mean KV is below a limit from calibration, else quick; never width']};
 const RATE = {light: 'Light load', contended: 'Busy (contended) load'};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let gpu = 0, rate = 'contended', speed = 30, t = 0, playing = false, last = null;
@@ -163,15 +164,18 @@ function draw() {
       if (j.t + lat > t) return;
       const color = !j.on_time ? '--late' : j.correct_on_time ? '--ok' : '--wrong';
       if (!j.on_time) late++; else if (j.correct_on_time) good++; else wrong++;
-      ctx.fillStyle = css(color); shape(ctx, key === 'kv-ladder' ? j.action : '1:0', X(j.t), Y(lat), 3.2);
+      ctx.fillStyle = css(color); shape(ctx, key.startsWith('kv-') ? j.action : key, X(j.t), Y(lat), 3.2);
     });
     // playhead
     ctx.strokeStyle = css('--muted'); ctx.beginPath(); ctx.moveTo(X(t), top); ctx.lineTo(X(t), top + h); ctx.stroke();
     const now = pts.length ? pts[pts.length - 1] : null;
+    const bg = e.background.filter(b => b[0] + 10 <= t), bgSent = bg.reduce((a, b) => a + b[1], 0), bgLate = bg.reduce((a, b) => a + b[2], 0),
+      bgTight = bg.reduce((a, b) => a + (b[3] == null ? 0 : b[3]), 0);
     document.getElementById('big-' + key).innerHTML = `${good} <small>correct on time</small>`;
     document.getElementById('st-' + key).innerHTML =
       `${arrived} asked · <span class="${late > 10 ? 'collapse' : ''}">${late} late</span> · ${wrong} wrong<br>`
-      + (now ? `KV ${(now[1] * 100).toFixed(0)}% · ${now[3]} waiting · ${now[4].toLocaleString()} preemptions` : '');
+      + (now ? `KV ${(now[1] * 100).toFixed(0)}% · ${now[3]} waiting · ${now[4].toLocaleString()} preemptions` : '')
+      + (bgSent ? `<br>other users: ${(100 * bgTight / bgSent).toFixed(0)}% miss ${r.tight_target_s.toFixed(0)} s, ${(100 * bgLate / bgSent).toFixed(0)}% miss the deadline` : '');
   });
   document.getElementById('clock').textContent = `t = ${t.toFixed(0)} / ${duration().toFixed(0)} s · ${speed}× speed`;
   document.getElementById('scrub').value = Math.round(1000 * t / duration());
