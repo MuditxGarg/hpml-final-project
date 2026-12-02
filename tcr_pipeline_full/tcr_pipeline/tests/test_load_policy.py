@@ -35,8 +35,21 @@ def test_threshold_takes_the_first_rule_that_holds_and_falls_back_without_a_sign
 def test_signal_is_the_newest_successful_sample():
     samples = [dict(at_s=1., metrics={KV[0]: .2, WAITING: 0., RUNNING: 3.}), dict(at_s=2., metrics={KV[1]: .6, WAITING: 4., RUNNING: 9.}),
                dict(at_s=3., error='timeout')]
-    assert lp.read_signal(samples, 3.5) == dict(kv=.6, waiting=4., running=9., age_s=1.5)
+    assert lp.read_signal(samples, 3.5) == dict(kv=.6, waiting=4., running=9., age_s=1.5, kv_mean=pytest.approx(.4))
     assert lp.read_signal(samples[2:], 3.5) is None
+
+
+def test_kv_mean_covers_only_the_trailing_window_of_successful_samples():
+    samples = [dict(at_s=0., metrics={KV[0]: 1.})] + [dict(at_s=float(t), metrics={KV[0]: .2}) for t in range(10, 71, 10)]
+    samples.append(dict(at_s=75., error='timeout'))
+    reading = lp.read_signal(samples, 76.)
+    assert reading['kv'] == .2 and reading['kv_mean'] == pytest.approx(.2)  # the sample at 0 s is 70 s before the newest one
+    samples[1]['at_s'] = 10.5  # 59.5 s before the newest sample: inside the window
+    samples.insert(1, dict(at_s=10.2, metrics={KV[0]: .8}))
+    assert lp.read_signal(samples, 76.)['kv_mean'] == pytest.approx((.8 + .2 * 7) / 8)
+    switch = lp.Threshold(dict(kind='threshold', name='kv-switch', fallback='1:0', rules=[dict(action='1:2048', kv_mean_below=.4)]))
+    assert switch.choose(dict(signal(.9), kv_mean=.3), 1, 'q') == ((1, 2048), 'rule 0')  # one high sample does not switch
+    assert switch.choose(dict(signal(.1), kv_mean=.4), 1, 'q') == ((1, 0), 'fallback')
 
 
 def test_mixture_is_load_blind_reproducible_and_close_to_its_shares():
