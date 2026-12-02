@@ -88,6 +88,7 @@ python 15_matched_real_answers.py resume --out /absolute/path/run-directory [--d
 - **Segments.** A segment is one harness process against one server process, and `segments` in the manifest records the start, commit, process id and server start time of each. When a block continues in a new segment after its control already ran, it first runs an extra control, `cell-sK-control-N0-B0`, so that every segment has its own machine-state check. The power-state check compares each cell with the control of its own segment. If the block's own control has not run yet, it simply runs in the new segment.
 - **Server restarts.** The server start time comes from `process_start_time_seconds` in `/metrics`. If it changes during a cell, the cell is not recorded and the run stops with status `failed`, so it can be resumed in a new segment. A server that has stopped responding fails the run the same way.
 - **Stops.** SIGTERM (a Slurm time limit, or a spot shutdown) and Ctrl-C mark the run `interrupted`. `--deadline-epoch` stops before a *cell* that could not finish in time and marks the run `partial_deadline`. In both cases the run is resumed later. Only blocks listed under `completed` are scored.
+- **Whole blocks.** With `--deadline-scope block`, a block starts only if all its remaining cells can finish before the deadline. Blocks are then never split across processes, so every cell has a control on its own server. The per-cell check stays as a safety net. A stop by SIGTERM can still split a block.
 
 ## Repeating blocks
 

@@ -316,6 +316,26 @@ def test_a_run_stopped_mid_cell_resumes_with_the_same_cells(fake_server, tmp_pat
         m.main(['resume', '--out', str(cut)])
 
 
+def test_block_deadline_scope_never_splits_a_block(fake_server, tmp_path, monkeypatch):  # noqa: F811
+    import time
+    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    common = run_inputs(tmp_path, fake_server)
+    bound = .3 + 1. + 30 + 60  # warm-up + window (5 targets at 5/s) + timeout + 60 s: the longest a cell may take
+    # Room for two cells but not for a three-cell block: cell scope runs everything (the fake cells are fast), block scope nothing.
+    deadline = str(time.time() + 2 * bound + 5)
+    m.main(['run', '--out', str(tmp_path / 'cell'), '--deadline-epoch', deadline] + common)
+    assert json.loads((tmp_path / 'cell' / 'manifest.json').read_text())['status'] == 'complete'
+    out = tmp_path / 'block'
+    m.main(['run', '--out', str(out), '--deadline-epoch', deadline, '--deadline-scope', 'block'] + common)
+    manifest = json.loads((out / 'manifest.json').read_text())
+    assert manifest['window_s'] == pytest.approx(1.) and manifest['status'] == 'partial_deadline' and block_cells(out) == {}
+    assert manifest['configuration']['deadline_scope'] == 'block'
+    m.main(['resume', '--out', str(out)])  # no deadline: every block runs whole in the new segment
+    manifest = json.loads((out / 'manifest.json').read_text())
+    assert manifest['status'] == 'complete' and all(c['segment'] == 1 for cells in block_cells(out).values() for c in cells)
+    assert all(len(cells) == 3 for cells in block_cells(out).values())
+
+
 def test_resume_after_a_deadline_refuses_changed_inputs_and_new_code(fake_server, tmp_path, monkeypatch):  # noqa: F811
     import time
     monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())

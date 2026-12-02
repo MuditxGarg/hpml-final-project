@@ -372,6 +372,13 @@ def execute(args, ctx, out, manifest, blocks, kind):
                 # The block continues in a new process and its control already ran in an earlier one: repeat the control first,
                 # so this segment has its own machine-state check. A control still pending runs in this segment anyway.
                 pending.insert(0, (f'cell-s{segment}-control-N0-B0', (0, 0)))
+            # With --deadline-scope block, a block starts only if all its remaining cells fit, so no block is split across
+            # processes and every cell has a control on its own server; the per-cell check below stays as a safety net.
+            whole_block = getattr(args, 'deadline_scope', 'cell') == 'block' and len(pending) * cell_bound
+            if args.deadline_epoch and pending and whole_block and args.deadline_epoch - time.time() < whole_block:
+                manifest['skipped'] = [n for n, *_ in blocks[index:] if n not in manifest['completed']]
+                manifest['status'] = 'partial_deadline'
+                return
             for cell, item in pending:
                 if args.deadline_epoch and args.deadline_epoch - time.time() < cell_bound:
                     manifest['skipped'] = [n for n, *_ in blocks[index:] if n not in manifest['completed']]
@@ -829,6 +836,8 @@ def build_parser():
     p.add_argument('--max-inflight', type=int, default=512)
     p.add_argument('--metrics-interval', type=float, default=1)
     p.add_argument('--deadline-epoch', type=float, default=None, help='do not start a cell that cannot finish before this time; resume later')
+    p.add_argument('--deadline-scope', choices=('cell', 'block'), default='cell',
+                   help='block: do not start a block whose remaining cells cannot all finish before the deadline, so blocks are never split')
     p.add_argument('--no-gpu', action='store_true')
     p.add_argument('--power-tolerance', type=float, default=DEFAULT_POWER_TOLERANCE,
                    help='flag a cell whose mean GPU power differs from its block control by more than this fraction')
