@@ -3,7 +3,10 @@
 A policy picks the action (N, B) of one target job at the moment the job arrives.
 
   threshold  load-adaptive: the first rule whose load conditions all hold gives the action;
-             otherwise the fallback. Conditions read the newest server sample of the cell.
+             otherwise the fallback. Conditions read the newest server sample of the cell. A rule may
+             also require `score_at_least`: the question's frozen score (the policy's `scores` map, for
+             example an out-of-fold probe estimate of the gain from thinking) is at least the limit.
+             A question without a score never meets that condition.
   mixture    load-blind baseline: a fixed share of jobs per action, assigned by a hash of the
              block seed and the question, so the assignment is the same at every background rate.
 
@@ -49,19 +52,24 @@ class Threshold:
     def __init__(self, spec):
         self.name, self.fallback = spec['name'], parse_action(spec['fallback'])
         self.max_age_s = float(spec.get('max_signal_age_s', 5))
+        self.scores = {str(q): float(v) for q, v in spec.get('scores', {}).items()}
         self.rules = []
         for rule in spec['rules']:
-            unknown = set(rule) - set(CONDITIONS) - {'action'}
+            unknown = set(rule) - set(CONDITIONS) - {'action', 'score_at_least'}
             if unknown or len(rule) < 2:
                 raise ValueError(f'rule needs an action and known conditions, got {sorted(rule)}')
+            if 'score_at_least' in rule and not self.scores:
+                raise ValueError('a rule with score_at_least needs the policy scores map')
             self.rules.append((parse_action(rule['action']), {k: float(v) for k, v in rule.items() if k != 'action'}))
 
     def choose(self, signal, seed, question_id):
         # Without a fresh signal the policy cannot show that an expensive action is affordable.
         if signal is None or signal['age_s'] > self.max_age_s:
             return self.fallback, 'no fresh signal'
+        score = self.scores.get(str(question_id))
         for index, (action, limits) in enumerate(self.rules):
-            if all(CONDITIONS[key][1](signal[CONDITIONS[key][0]], limit) for key, limit in limits.items()):
+            if all(score is not None and score >= limit if key == 'score_at_least'
+                   else CONDITIONS[key][1](signal[CONDITIONS[key][0]], limit) for key, limit in limits.items()):
                 return action, f'rule {index}'
         return self.fallback, 'fallback'
 

@@ -211,3 +211,17 @@ def test_compare_pairs_entries_of_separate_runs_on_shared_seeds(tmp_path):
     assert gap['value'] == -.5 and gap['questions'] == 4 and gap['ci95'][0] <= -.5 <= gap['ci95'][1]
     with pytest.raises(SystemExit, match='more than one run'):
         m.main(['compare', '--runs', str(first), str(first), '--output', str(tmp_path / 'x.json')])
+
+
+def test_score_condition_routes_by_question_and_needs_a_score():
+    spec = dict(kind='threshold', name='qkv-ladder', fallback='1:0', scores={'hard': .2, 'easy': .0},
+                rules=[dict(action='1:2048', kv_below=.5, score_at_least=.1), dict(action='4:0', kv_below=.8, score_at_least=.1)])
+    policy = lp.Threshold(spec)
+    assert policy.choose(signal(.3), 1, 'hard') == ((1, 2048), 'rule 0')
+    assert policy.choose(signal(.6), 1, 'hard') == ((4, 0), 'rule 1')
+    assert policy.choose(signal(.9), 1, 'hard') == ((1, 0), 'fallback')
+    assert policy.choose(signal(.3), 1, 'easy') == ((1, 0), 'fallback')
+    assert policy.choose(signal(.3), 1, 'unknown') == ((1, 0), 'fallback')   # no score: never meets the condition
+    assert policy.choose(None, 1, 'hard') == ((1, 0), 'no fresh signal')
+    with pytest.raises(ValueError):
+        lp.Threshold(dict(spec, scores={}))
