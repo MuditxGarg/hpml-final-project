@@ -64,3 +64,19 @@ def test_an_unfinished_run_is_refused(tmp_path):
     cal, run = write_run(tmp_path, [entry('light', 1, 0, .70)], [], status='running')
     with pytest.raises(SystemExit):
         cross_gpu.main(['--gpu', 'G', str(cal), str(run), '--output', str(tmp_path / 'out')])
+
+
+def test_background_harm_is_tabled_per_entry(tmp_path):
+    actions = [entry('contended', 1, 0, .70), entry('contended', 4, 0, .60), entry('contended', 1, 2048, .40),
+               entry('contended', None, None, .69, policy='kv-ladder')]
+    diffs = [diff('contended', 'kv-ladder', [1, 0], -.01, -.04, .02), diff('contended', [1, 0], [4, 0], .1, .05, .15),
+             diff('contended', [1, 0], [1, 2048], .3, .25, .35)]
+    cal, run = write_run(tmp_path, actions, diffs)
+    summary = json.loads((run / 'summary.json').read_text())
+    cell = lambda n, b, tight, policy=None: dict(rate='contended', n=n, budget=b, policy=policy, background_jobs=100, background_within_tight=tight)
+    summary['cells'] = [cell(0, 0, 80), cell(0, 0, 70), cell(1, 0, 60), cell(4, 0, 20), cell(None, None, 25, 'kv-ladder')]
+    (run / 'summary.json').write_text(json.dumps(summary))
+    cross_gpu.main(['--gpu', 'G', str(cal), str(run), '--output', str(tmp_path / 'out')])
+    row = json.loads((tmp_path / 'out' / 'cross-gpu.json').read_text())['rows'][0]
+    assert row['background_within_tight'] == {'control': .75, '(1,0)': .6, '(4,0)': .2, 'kv-ladder': .25}
+    assert '| G | contended | 0.750 | 0.600 | 0.200 | - | 0.250 |' in (tmp_path / 'out' / 'README.md').read_text()
