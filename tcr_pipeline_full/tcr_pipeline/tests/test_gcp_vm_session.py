@@ -148,3 +148,35 @@ def test_an_unknown_task_powers_off_without_running_anything(tmp_path):
     calls, stub_log = boot(tmp_path, env)
     assert calls == [] and 'unknown latte-task' in (root / 'startup.log').read_text()
     assert 'shutdown -h now' in stub_log
+
+
+def test_another_model_uses_its_own_cache_hash_list_and_server_command(tmp_path):
+    root, env = setup_vm(tmp_path)
+    md = tmp_path / 'md'
+    (md / 'latte-model').write_text('Qwen/Qwen3-8B')
+    (md / 'latte-revision').write_text('b968826d9c46dd6066d109eabc6255188de91218')
+    (md / 'latte-model-files').write_text('model-files-qwen3-8b.sha256')
+    snapshot = root / 'hf' / 'hub' / 'models--Qwen--Qwen3-8B' / 'snapshots' / 'b968826d9c46dd6066d109eabc6255188de91218'
+    snapshot.mkdir(parents=True)
+    (snapshot / 'config.json').write_text('{"8b": 1}')
+    digest = hashlib.sha256(b'{"8b": 1}').hexdigest()
+    (root / 'repo' / 'cluster' / 'model-files-qwen3-8b.sha256').write_text(f'{digest}  config.json\n')
+    calls, stub_log = boot(tmp_path, env)
+    assert [option(c, '--task') for c in calls] == ['calibrate', 'matched']
+    for argv in calls:
+        command = option(argv, '--server-command')
+        assert 'vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218' in command
+    assert (root / 'hf' / 'hub' / 'models--Qwen--Qwen3-8B' / 'refs' / 'main').read_text() == 'b968826d9c46dd6066d109eabc6255188de91218'
+    assert 'curl' not in stub_log
+
+
+def test_without_model_metadata_the_pinned_small_model_is_served(tmp_path):
+    root, env = setup_vm(tmp_path)
+    calls, _ = boot(tmp_path, env)
+    assert all(f'vllm serve Qwen/Qwen3-1.7B --revision {REVISION}' in option(c, '--server-command') for c in calls)
+
+
+def test_the_8b_hash_list_pins_every_model_file():
+    names = [line.split()[1] for line in (SCRIPT.parent / 'model-files-qwen3-8b.sha256').read_text().splitlines()]
+    assert {f'model-0000{i}-of-00005.safetensors' for i in range(1, 6)} <= set(names)
+    assert {'config.json', 'tokenizer.json', 'tokenizer_config.json', 'model.safetensors.index.json'} <= set(names)

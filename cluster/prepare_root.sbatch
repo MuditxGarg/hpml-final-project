@@ -3,6 +3,8 @@
 # that the wheelhouse alone installs the locked environment. Safe to submit again: finished downloads are kept.
 #
 #   sbatch --export=ALL,LATTE_ROOT=/insomnia001/depts/edu/users/$USER/latte LATTE_ROOT/repo/cluster/prepare_root.sbatch
+# Another model: also export LATTE_MODEL, LATTE_REVISION, LATTE_MODEL_FILES (a hash list under cluster/) and
+# LATTE_MODEL_DIR, for example Qwen/Qwen3-8B with model-files-qwen3-8b.sha256 into LATTE_ROOT/model-qwen3-8b.
 #SBATCH --job-name=latte-prepare
 #SBATCH --account=edu
 #SBATCH --partition=short
@@ -14,10 +16,13 @@
 #SBATCH --output=latte-prepare-%j.out
 set -euo pipefail
 : "${LATTE_ROOT:?}"
-REVISION=70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+MODEL=${LATTE_MODEL:-Qwen/Qwen3-1.7B}
+REVISION=${LATTE_REVISION:-70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}
+MODEL_FILES=${LATTE_MODEL_FILES:-model-files.sha256}
+MODEL_DIR=${LATTE_MODEL_DIR:-${LATTE_ROOT}/model}
 repo="${LATTE_ROOT}/repo"
 work="/tmp/latte-prepare-${USER}-${SLURM_JOB_ID}"
-mkdir -p "${LATTE_ROOT}/wheelhouse" "${LATTE_ROOT}/model" "${work}"
+mkdir -p "${LATTE_ROOT}/wheelhouse" "${MODEL_DIR}" "${work}"
 trap 'rm -rf "${work}"' EXIT
 echo "PREPARE_START $(date -Is) node=$(hostname)"
 module load anaconda/2023.09
@@ -33,13 +38,13 @@ python -m pip download --quiet --no-deps --only-binary=:all: -d "${LATTE_ROOT}/w
 echo "WHEELS $(ls "${LATTE_ROOT}/wheelhouse" | wc -l) files, $(du -sh "${LATTE_ROOT}/wheelhouse" | cut -f1)"
 
 # Model files at the pinned revision, checked against the hashes of the laptop copy.
-cd "${LATTE_ROOT}/model"
+cd "${MODEL_DIR}"
 while read -r sum name; do
     if [ -f "${name}" ] && [ "$(sha256sum < "${name}" | cut -d' ' -f1)" = "${sum}" ]; then continue; fi
-    curl -fsSL --retry 5 -o "${name}.partial" "https://huggingface.co/Qwen/Qwen3-1.7B/resolve/${REVISION}/${name}"
+    curl -fsSL --retry 5 -o "${name}.partial" "https://huggingface.co/${MODEL}/resolve/${REVISION}/${name}"
     mv "${name}.partial" "${name}"
-done < "${repo}/cluster/model-files.sha256"
-sha256sum -c "${repo}/cluster/model-files.sha256"
+done < "${repo}/cluster/${MODEL_FILES}"
+sha256sum -c "${repo}/cluster/${MODEL_FILES}"
 
 # The wheelhouse alone must install the locked environment.
 python -m venv "${work}/venv"
