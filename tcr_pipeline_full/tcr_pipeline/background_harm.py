@@ -55,7 +55,7 @@ def block_rows(runs):
                 merged = {k: mean(v[k] for v in values) for k in FIELDS}
                 delta = ({f'{k}_minus_control': (merged[k] - control[k] if None not in (merged[k], control[k]) else None)
                           for k in ('bg_tight', 'bg_loose', 'bg_p95_s')} if control else {})
-                rows.append(dict(run=str(run), block=block, rate=members[0]['rate'], seed=members[0]['seed'], entry=entry,
+                rows.append(dict(run=str(run), block=block, rate=members[0].get('rate'), seed=members[0].get('seed'), entry=entry,
                                  **merged, **delta))
     return rows
 
@@ -67,7 +67,7 @@ def summarize(rows):
         groups[(row['rate'], row['entry'])].append(row)
     keys = [k for k in rows[0] if k not in ('run', 'block', 'rate', 'seed', 'entry')] if rows else []
     return [dict(rate=rate, entry=entry, blocks=len(members), **{k: mean(m.get(k) for m in members) for k in keys})
-            for (rate, entry), members in sorted(groups.items())]
+            for (rate, entry), members in sorted(groups.items(), key=lambda item: (str(item[0][0]), item[0][1]))]
 
 
 def pair(rows, first, second, key='bg_tight'):
