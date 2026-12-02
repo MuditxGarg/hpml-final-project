@@ -372,6 +372,13 @@ def execute(args, ctx, out, manifest, blocks, kind):
                 # The block continues in a new process and its control already ran in an earlier one: repeat the control first,
                 # so this segment has its own machine-state check. A control still pending runs in this segment anyway.
                 pending.insert(0, (f'cell-s{segment}-control-N0-B0', (0, 0)))
+            # With --deadline-scope block, a block starts only if all its remaining cells fit, so no block is split across
+            # processes and every cell has a control on its own server; the per-cell check below stays as a safety net.
+            whole_block = getattr(args, 'deadline_scope', 'cell') == 'block' and len(pending) * cell_bound
+            if args.deadline_epoch and pending and whole_block and args.deadline_epoch - time.time() < whole_block:
+                manifest['skipped'] = [n for n, *_ in blocks[index:] if n not in manifest['completed']]
+                manifest['status'] = 'partial_deadline'
+                return
             for cell, item in pending:
                 if args.deadline_epoch and args.deadline_epoch - time.time() < cell_bound:
                     manifest['skipped'] = [n for n, *_ in blocks[index:] if n not in manifest['completed']]
@@ -637,6 +644,33 @@ def assemble(args):
     print(out / 'manifest.json')
 
 
+HINDSIGHT = 'hindsight-per-phase'
+
+
+def hindsight_per_phase(records):
+    """Offline composite for schedules: in each load level, the jobs of the fixed action that did best there, chosen after the fact.
+
+    For every schedule and load level (light, contended), the fixed action with the highest share of jobs correct within the
+    loose target is taken (ties go to the smallest (N, B)), and its jobs at that level are relabelled as one entry. Every
+    question still appears once per seed. This is a reference, not a policy that ran: it sees the outcomes, and it ignores
+    that switching actions at a phase boundary would change the load of the next phase.
+    """
+    composite = []
+    for rate in sorted({r['rate'] for r in records if r['phase_rate']}):
+        fixed = [r for r in records if r['rate'] == rate and not r['policy'] and r['phase_rate']]
+        for level in sorted({r['phase_rate'] for r in fixed}):
+            totals = {}
+            for r in fixed:
+                if r['phase_rate'] == level:
+                    total = totals.setdefault((r['n'], r['budget']), [0, 0])
+                    total[0] += r['correct_loose']
+                    total[1] += 1
+            best = max(sorted(totals), key=lambda k: totals[k][0] / totals[k][1])
+            composite += [dict(r, policy=HINDSIGHT, n=None, budget=None, chosen=f'{best[0]}:{best[1]}', policy_reason=f'best fixed action at {level}',
+                               composite=True) for r in fixed if r['phase_rate'] == level and (r['n'], r['budget']) == best]
+    return composite
+
+
 def score(args, verifier=None):
     if verifier is None:
         import math_verify  # noqa: F401  require the project's symbolic grader; no silent string fallback
@@ -733,10 +767,11 @@ def score(args, verifier=None):
         return found, gaps
 
     actions, differences, phase_actions, phase_differences = [], [], [], []
+    composite = hindsight_per_phase(records)  # schedules only: a reference beside the entries that ran, never scored as a policy
     # Constant rates sort by rate; schedules, which have no single rate, follow by name.
     for rate in sorted({r['rate'] for r in records}, key=lambda label: (manifest['rates_rps'].get(label, float('inf')), label)):
         subset = [r for r in records if r['rate'] == rate]
-        found, gaps = entries(subset, rate, rate)
+        found, gaps = entries(subset + [r for r in composite if r['rate'] == rate], rate, rate)
         actions += found
         differences += gaps
         for level in sorted({r['phase_rate'] for r in subset if r['phase_rate']}, key=lambda label: (manifest['rates_rps'].get(label, float('inf')), label)):
@@ -758,6 +793,9 @@ def score(args, verifier=None):
             correct_within_target='target job completed, majority answer verified correct, and job latency (scheduled arrival to last sample) within the target; every scheduled job is in the denominator',
             per_gpu_s='correct-within-target jobs divided by the GPU seconds attributed to target jobs: cell wall time (one GPU) times the job share of all tokens generated in the cell; prompt processing is not attributed separately',
             goodput_per_gpu_s='per cell: (target jobs correct within target + background requests completed within target) / cell wall seconds',
+            hindsight_per_phase=f'{HINDSIGHT}: schedules only; an offline composite, not a run. In each load level the jobs of the fixed action with the highest '
+                                'correct-within-loose share at that level, chosen after seeing the outcomes; ties go to the smallest (N, B). It ignores that switching '
+                                'actions would change the load of later phases, so it is a reference, not an achievable policy.',
             ci95=f'percentile bootstrap, {args.draws} resamples of questions with replacement; seeds of a question are kept together; paired differences resample the same questions for both actions'),
         caveat='one machine; ' + ('fixed actions and frozen per-job policies' if manifest.get('policies') else 'fixed actions only, no router')
         + '; intervals reflect question sampling and seed-level noise only as far as the seeds run'))
@@ -798,6 +836,8 @@ def build_parser():
     p.add_argument('--max-inflight', type=int, default=512)
     p.add_argument('--metrics-interval', type=float, default=1)
     p.add_argument('--deadline-epoch', type=float, default=None, help='do not start a cell that cannot finish before this time; resume later')
+    p.add_argument('--deadline-scope', choices=('cell', 'block'), default='cell',
+                   help='block: do not start a block whose remaining cells cannot all finish before the deadline, so blocks are never split')
     p.add_argument('--no-gpu', action='store_true')
     p.add_argument('--power-tolerance', type=float, default=DEFAULT_POWER_TOLERANCE,
                    help='flag a cell whose mean GPU power differs from its block control by more than this fraction')

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "/root/hpml-final-project/evaluation-results/contended-power-state-4080-20261129/summary.json": "2b6ab49716c4a28d73123fbe1bb13f14218b625190be96e775cf4f93484d4621",
+    "/root/hpml-final-project/evaluation-results/contended-power-state-4080-20261129/manifest.json": "0629edc20ebb3de4f92500ec178d7d288c1bd878ace0cf032640551ddf555ec5"
+  },
+  "figures": [
+    "matched-actions.png"
+  ]
+}

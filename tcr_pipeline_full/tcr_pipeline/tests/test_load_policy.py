@@ -147,6 +147,41 @@ def test_freeze_reads_runs_and_writes_a_valid_policy(tmp_path):
         lp.freeze(['--runs', str(run), '--prefer', '1:2048', '--output', str(out)])
 
 
+def test_waiting_bins_double_and_clamp():
+    assert [lp.signal_bin('waiting', v, .1) for v in (0, .5, 1, 3, 4, 5000)] == [(0, 1), (0, 1), (1, 2), (2, 4), (4, 8), (2048, 4096)]
+    assert lp.signal_bin('kv', .25, .1) == (.2, .3) and lp.signal_bin('kv', 1., .1) == (.9, 1.)
+
+
+def test_freeze_on_waiting_requests_writes_a_queue_policy(tmp_path):
+    run = tmp_path / 'run'
+    (run / 'seed-3-light').mkdir(parents=True)
+    (run / 'manifest.json').write_text(json.dumps(dict(completed=['seed-3-light'], latency_targets_s=[5, 10])))
+    cells = [dict(cell='cell-0-N1-B2048', n=1, budget=2048, control=False, seed=3), dict(cell='cell-1-N4-B0', n=4, budget=0, control=False, seed=3)]
+    (run / 'seed-3-light' / 'cells.json').write_text(json.dumps(cells))
+    # KV usage is flat; only the queue tells the two halves apart.
+    samples = [dict(at_s=float(t), metrics={KV[0]: .3, WAITING: 0. if t < 10 else 40.}) for t in range(20)]
+    rows = [dict(stream='target', measured=True, at_s=t + .5, status='completed', latency_s=4.) for t in range(4)]
+    rows += [dict(stream='target', measured=True, at_s=t + .5, status='completed', latency_s=30.) for t in range(10, 14)]
+    for cell in cells:
+        (run / 'seed-3-light' / f'{cell["cell"]}.jsonl').write_text('\n'.join(map(json.dumps, rows)))
+        (run / 'seed-3-light' / f'{cell["cell"]}-server.jsonl').write_text('\n'.join(map(json.dumps, samples)))
+    table = lp.arrival_table([run], signal_name='waiting')
+    assert [(r['action'], r['waiting_from'], r['waiting_to'], r['jobs'], r['on_time']) for r in table] == [
+        ('1:2048', 0, 1, 4, 4), ('1:2048', 32, 64, 4, 0), ('4:0', 0, 1, 4, 4), ('4:0', 32, 64, 4, 0)]
+    out = tmp_path / 'frozen'
+    lp.freeze(['--runs', str(run), '--prefer', '1:2048', '4:0', '--min-jobs', '4', '--signal', 'waiting', '--name', 'queue-ladder', '--output', str(out)])
+    specs, policies = lp.load_policies(out / 'policies.json')
+    assert specs == [dict(kind='threshold', name='queue-ladder', fallback='1:0',
+                          rules=[dict(action='1:2048', waiting_at_most=0), dict(action='4:0', waiting_at_most=0)])]
+    signal = dict(kv=.3, waiting=0., running=3., age_s=0.)
+    assert policies[0].choose(signal, 1, 'q') == ((1, 2048), 'rule 0')
+    assert policies[0].choose(dict(signal, waiting=2.), 1, 'q') == ((1, 0), 'fallback')
+    assert 'waiting bin' in json.loads((out / 'freeze.json').read_text())['rule']
+    # Nothing on time at any queue length: no rule, only the fallback.
+    lp.freeze(['--runs', str(run), '--prefer', '1:2048', '--min-on-time', '1.1', '--min-jobs', '4', '--signal', 'waiting', '--output', str(tmp_path / 'none')])
+    assert json.loads((tmp_path / 'none' / 'policies.json').read_text())[0]['rules'] == []
+
+
 def test_compare_pairs_entries_of_separate_runs_on_shared_seeds(tmp_path):
     def run(name, entries, seeds):
         d = tmp_path / name
