@@ -50,6 +50,17 @@ def verdict(g):
     return 'beats' if low > 0 else 'trails' if high < 0 else 'tracks'
 
 
+def background_tight(summary, rate):
+    """Mean over cells of the share of background requests within the tight target, per entry label ('control' for no target jobs)."""
+    shares = {}
+    for c in summary.get('cells', []):
+        if c.get('rate') != rate or not c.get('background_jobs'):
+            continue
+        name = c.get('policy') or ('control' if c['n'] == 0 else label((c['n'], c['budget'])))
+        shares.setdefault(name, []).append(c['background_within_tight'] / c['background_jobs'])
+    return {k: sum(v) / len(v) for k, v in shares.items()}
+
+
 def gpu_rows(name, calibration, summary, controller='kv-ladder'):
     rows = []
     for rate in ('light', 'contended'):
@@ -69,7 +80,8 @@ def gpu_rows(name, calibration, summary, controller='kv-ladder'):
             one_minus_width=gap(summary, rate, (1, 0), (4, 0)), one_minus_depth=gap(summary, rate, (1, 0), (1, 2048)),
             best_fixed=[label(b) for b in best], controller_minus_best=against, controller_verdict=overall,
             per_gpu_s={label(k): entries[k]['correct_within_loose_per_gpu_s']['value'] for k in ((1, 0), controller) if k in entries},
-            gpu_power_mean_w={label(k): entries[k].get('gpu_power_mean_w') for k in list(FIXED) + [controller] if k in entries}))
+            gpu_power_mean_w={label(k): entries[k].get('gpu_power_mean_w') for k in list(FIXED) + [controller] if k in entries},
+            background_within_tight=background_tight(summary, rate)))
     return rows
 
 
@@ -93,7 +105,16 @@ def markdown(rows, sources):
                      f"| {' and '.join(r['best_fixed'])} | {best} | {r['controller_verdict']} "
                      f"| {r['per_gpu_s'].get('(1,0)', float('nan')):.3f} | {r['per_gpu_s'].get('kv-ladder', float('nan')):.3f} |")
     lines += ['', 'Verdict: "beats" if the interval of kv-ladder minus every best fixed action is above zero, "trails" if below, '
-              'otherwise "tracks".', '', '## Sources', '']
+              'otherwise "tracks".', '', '## Harm to the background', '',
+              'Share of background requests within the tight target, mean over cells; control has no target jobs.', '',
+              '| GPU | Rate | control | (1,0) | (4,0) | (1,2048) | controller |', '|' + '---|' * 7]
+    for r in rows:
+        b = r.get('background_within_tight', {})
+        cell = lambda k: f'{b[k]:.3f}' if k in b else '-'
+        controller = next((k for k in r['correct_within_loose'] if not k.startswith('(')), None)
+        lines.append(f"| {r['gpu']} | {r['rate']} | {cell('control')} | {cell('(1,0)')} | {cell('(4,0)')} | {cell('(1,2048)')} "
+                     f"| {cell(controller) if controller else '-'} |")
+    lines += ['', '## Sources', '']
     for s in sources:
         line = f"- {s['gpu']}: calibration `{s['calibration']}`, matched run `{s['matched']}`, {len(s['blocks_scored'])} blocks scored"
         if s['blocks_skipped']:
