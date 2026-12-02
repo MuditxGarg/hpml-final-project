@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import sys
 
+import background_harm
+
 # Chart colours: fixed slot per action so an action keeps its colour in every figure.
 INK, MUTED, GRID, SURFACE = '#0b0b0b', '#52514e', '#e4e3df', '#fcfcfb'
 SERIES = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100']
@@ -188,6 +190,10 @@ def matched_section(directory, sources):
     gaps = [[d['rate'], d['metric'], action_name(d['action']), action_name(d['minus']), d['questions'],
              '-' if d['value'] is None else f'{d["value"]:+.4f}', '-' if not d['ci95'] else f'[{d["ci95"][0]:+.4f}, {d["ci95"][1]:+.4f}]',
              '-' if not d['ci95'] else 'no' if d['ci95'][0] <= 0 <= d['ci95'][1] else 'yes'] for d in summary['paired_differences']]
+    harm = [[r['rate'], r['entry'], r['blocks'], fmt(r['target_correct_loose']), fmt(r['bg_tight'], 3),
+             '-' if r.get('bg_tight_minus_control') is None else f'{r["bg_tight_minus_control"]:+.3f}', fmt(r['bg_loose'], 3),
+             '-' if r.get('bg_loose_minus_control') is None else f'{r["bg_loose_minus_control"]:+.3f}', fmt(r['bg_p95_s']), fmt(r['preemptions'], 0)]
+            for r in background_harm.summarize(background_harm.block_rows([directory]))]
     targets = summary['latency_targets_s']
     text = ['### Matched real-answer comparison', '',
             f'Source `{directory}`, commit `{(manifest["environment"]["git_commit"] or "unknown")[:7]}`, status `{summary["status"]}`; '
@@ -196,6 +202,10 @@ def matched_section(directory, sources):
             'Values are followed by 95% bootstrap intervals over questions.', '',
             table(['Rate', 'Action', 'Chosen actions', 'Jobs', 'Seeds', 'Completed', 'No answer', 'Failed', 'Accuracy', 'Correct within tight', 'Correct within loose',
                    'Target GPU-s', 'Correct within tight per GPU-s', 'Correct within loose per GPU-s'], actions), '',
+            'Harm to the background stream: share of background requests within each target, and its difference from the control '
+            'cell (no target jobs) of the same block; means over blocks:', '',
+            table(['Rate', 'Entry', 'Blocks', 'Target correct within loose (per block)', 'Background within tight', 'Minus control',
+                   'Background within loose', 'Minus control', 'Background p95 (s)', 'Preemptions'], harm), '',
             'Per cell:', '',
             table(['Block', 'Action', 'Target jobs', 'Correct', 'Correct within tight', 'Correct within loose', 'Target p95 (s)', 'Background requests',
                    'Background within tight', 'Background within loose', 'Background p95 (s)', 'Waiting max', 'KV cache max', 'Preemptions', 'GPU power mean (W)',
