@@ -128,7 +128,7 @@ driver() {  # driver <task> <out> <session suffix> <args file> [extra task argum
     local task=$1 out=$2 suffix=$3 file=$4; shift 4
     local task_args; mapfile -t task_args < "${file}"
     python cluster_job.py --task "${task}" --out "${out}" --session-dir "${session}-${suffix}" --url http://127.0.0.1:8001 --model m \
-        --server-pid "${server_pid}" --server-log "${server_log}" --server-command "VLLM_USE_FLASHINFER_SAMPLER=0 ${server[*]}" \
+        --model-name "${MODEL}" --model-revision "${REVISION}" --server-pid "${server_pid}" --server-log "${server_log}" --server-command "VLLM_USE_FLASHINFER_SAMPLER=0 ${server[*]}" \
         --host "${HOST}" --end-epoch "${END_EPOCH}" --margin-s 0 "${expect[@]}" -- "${task_args[@]}" "$@"
 }
 

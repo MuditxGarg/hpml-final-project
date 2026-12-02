@@ -166,6 +166,8 @@ def test_another_model_uses_its_own_cache_hash_list_and_server_command(tmp_path)
     for argv in calls:
         command = option(argv, '--server-command')
         assert 'vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218' in command
+        assert option(argv, '--model-name') == 'Qwen/Qwen3-8B'
+        assert option(argv, '--model-revision') == 'b968826d9c46dd6066d109eabc6255188de91218'
     assert (root / 'hf' / 'hub' / 'models--Qwen--Qwen3-8B' / 'refs' / 'main').read_text() == 'b968826d9c46dd6066d109eabc6255188de91218'
     assert 'curl' not in stub_log
 

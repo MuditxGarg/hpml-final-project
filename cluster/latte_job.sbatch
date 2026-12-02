@@ -91,7 +91,7 @@ task_args=()
 if [ -n "${LATTE_ARGS_FILE:-}" ]; then mapfile -t task_args < "${LATTE_ARGS_FILE}"; fi
 cd "${LATTE_ROOT}/repo/tcr_pipeline_full/tcr_pipeline"
 python cluster_job.py --task "${LATTE_TASK}" --out "${out}" --session-dir "${session}" --url "http://127.0.0.1:${port}" --model m \
-    --server-pid "${server_pid}" --server-log "${server_log}" --server-command "VLLM_USE_FLASHINFER_SAMPLER=0 ${server[*]}" \
+    --model-name "${MODEL}" --model-revision "${REVISION}" --server-pid "${server_pid}" --server-log "${server_log}" --server-command "VLLM_USE_FLASHINFER_SAMPLER=0 ${server[*]}" \
     --host "Columbia Insomnia, $(hostname), 1x $(nvidia-smi --query-gpu=name --format=csv,noheader | head -1), Slurm job ${SLURM_JOB_ID}" \
     --expect-gpu "${LATTE_EXPECT_GPU:-RTX A6000}" "${expect[@]}" -- "${task_args[@]}" &
 driver_pid=$!
