@@ -62,6 +62,15 @@ Matched runs on the cluster add `--deadline-scope block` to their arguments, so 
    - first the calibration;
    - then the matched run on the rates that this calibration selected (`latte-task calibrate+matched`).
 
+**Code for the VM.** The repository is private, so a VM cannot clone it from GitHub without credentials. Pass the code as a git bundle in the run's bucket and set the metadata key `latte-repo-bundle` to its path. No token or key is stored on the VM. From a clean checkout that contains the commit of the run:
+
+```sh
+git bundle create repo.bundle HEAD main
+gcloud storage cp repo.bundle gs://<bucket>/code/repo.bundle
+```
+
+Without the key the VM clones from GitHub. A VM whose disk already holds the pinned commit still restarts without either.
+
 The VM copies `runs/` and `sessions/` to `gs://<bucket>/runs/<name>/` every 30 minutes and at the end. Then it powers itself off.
 
 **Restarts (for example after a spot preemption stops the VM):**
