@@ -6,7 +6,9 @@
 # at the end, and then the VM powers itself off, so it stops billing for the GPU. See docs/cluster-runs.md.
 #
 # Instance metadata (all required unless marked optional):
-#   latte-commit       repository commit to run (pushed to GitHub)
+#   latte-commit       repository commit to run (on GitHub, or contained in latte-repo-bundle)
+#   latte-repo-bundle  optional: gs:// path of a git bundle of this repository. The code then comes from it and the VM needs
+#                      no GitHub access, which a private repository requires. Without it the VM clones from GitHub
 #   latte-task         calibrate | matched | calibrate+matched
 #   latte-out          run name; results go to /opt/latte/runs/<name>-calibration and <name>-matched,
 #                      and to gs://<bucket>/runs/<name>/
@@ -74,10 +76,20 @@ for _ in $(seq 60); do nvidia-smi > /dev/null 2>&1 && break; sleep 10; done
 nvidia-smi --query-gpu=name,memory.total,driver_version,power.limit --format=csv,noheader || fail 'no GPU driver'
 
 # Code at the pinned commit, inputs from the bucket.
-if [ ! -d "${ROOT}/repo/.git" ]; then
-    git clone -q https://github.com/MuditxGarg/hpml-final-project "${ROOT}/repo" || fail 'clone'
+REPO_BUNDLE=$(md latte-repo-bundle || true)
+source=https://github.com/MuditxGarg/hpml-final-project
+if [ -n "${REPO_BUNDLE}" ]; then
+    source="${ROOT}/repo.bundle"
+    gcloud storage cp "${REPO_BUNDLE}" "${source}" || fail 'repository bundle'
 fi
-git -C "${ROOT}/repo" fetch -q origin || true
+if [ ! -d "${ROOT}/repo/.git" ]; then
+    git clone -q "${source}" "${ROOT}/repo" || fail 'clone'
+fi
+if [ -n "${REPO_BUNDLE}" ]; then
+    git -C "${ROOT}/repo" fetch -q "${source}" '+refs/heads/*:refs/remotes/bundle/*' || fail 'fetch from bundle'
+else
+    GIT_TERMINAL_PROMPT=0 git -C "${ROOT}/repo" fetch -q origin || true  # a commit already on the disk still runs
+fi
 git -C "${ROOT}/repo" checkout -q "${COMMIT}" || fail "checkout ${COMMIT}"
 gcloud storage rsync --recursive "gs://${BUCKET}/inputs" "${ROOT}/inputs" || fail 'inputs'
 

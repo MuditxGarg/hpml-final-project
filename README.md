@@ -53,6 +53,8 @@ Takeaways:
 
 ## Reproduce
 
+The repository is private: clone it with an account that has access (for example after `gh auth login`). Cluster and cloud jobs take the code as a git bundle (see `docs/cluster-runs.md`).
+
 ```bash
 cd tcr_pipeline_full/tcr_pipeline
 python run_pipeline.py smoke        # 10-25 min, must print SMOKE OK

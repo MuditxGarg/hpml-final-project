@@ -182,3 +182,14 @@ def test_the_8b_hash_list_pins_every_model_file():
     names = [line.split()[1] for line in (SCRIPT.parent / 'model-files-qwen3-8b.sha256').read_text().splitlines()]
     assert {f'model-0000{i}-of-00005.safetensors' for i in range(1, 6)} <= set(names)
     assert {'config.json', 'tokenizer.json', 'tokenizer_config.json', 'model.safetensors.index.json'} <= set(names)
+
+
+def test_a_repository_bundle_replaces_github(tmp_path):
+    root, env = setup_vm(tmp_path, task='matched')
+    (tmp_path / 'bin' / 'git').write_text('#!/bin/bash\necho "git $*" >> "$STUB_LOG"\n')
+    (tmp_path / 'md' / 'latte-repo-bundle').write_text('gs://bucket/code/repo.bundle')
+    calls, stub_log = boot(tmp_path, env)
+    assert f'gcloud storage cp gs://bucket/code/repo.bundle {root}/repo.bundle' in stub_log
+    assert f'fetch -q {root}/repo.bundle' in stub_log
+    assert 'github.com' not in stub_log and 'fetch -q origin' not in stub_log
+    assert [option(c, '--task') for c in calls] == ['matched']
