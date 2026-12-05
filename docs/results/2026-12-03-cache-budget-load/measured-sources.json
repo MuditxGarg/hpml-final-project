@@ -1,0 +1,392 @@
+{
+  "inputs_sha256": "cbb80802143f57e6fddffd23874d3c2d6cc10cc8631d415d484c94b71a861903",
+  "measurement_sources": {
+    "20261501-low/x1-2048": {
+      "blocks/20261501-low/job-14239352/x1-2048/jobs.jsonl": "529038f47f5aa242e6a99f56491e4da7c6cecd5264ff3dcb064cdd496a734de9",
+      "blocks/20261501-low/job-14239352/x1-2048/server.jsonl": "521a858693d3488998922003cc2e1bf4b9cdcf1c5e42be63bf3072c5bf4e4c18",
+      "blocks/20261501-low/job-14239352/x1-2048/gpu.jsonl": "04050fa79406a381d7e90152604d6ced17690464c0a3447e07b1f9fd765b2afd",
+      "blocks/20261501-low/job-14239352/x1-2048-server/command.json": "3f4918997a584bbb5cfdb356d108301b6f5d896d5187df54963f536b5bd2370f",
+      "blocks/20261501-low/job-14239352/x1-2048-server/server.log": "7279a52a90178ab1cb15fae8d3171299b55a5873fa7c25af3e9cebed981897de",
+      "blocks/20261501-low/done.json": "bc6776f16f2c5ed6d22d75a17dcf8f8ee29c764995082db1b38dbef8966adca1"
+    },
+    "20261501-low/x2-2048": {
+      "blocks/20261501-low/job-14239352/x2-2048/jobs.jsonl": "e9dc743fe92e5cab173595a1ae8f4e8faa6b540afbd3daa1aed4971085c71038",
+      "blocks/20261501-low/job-14239352/x2-2048/server.jsonl": "c5acc976b0a24d319709c57f48d523f1278ce9eed86fa13668d590fec57cea99",
+      "blocks/20261501-low/job-14239352/x2-2048/gpu.jsonl": "8597b7ba149dfd304bbb7df6e753f28322d09e50111933bae09d54e2b63d006a",
+      "blocks/20261501-low/job-14239352/x2-2048-server/command.json": "e5ccf8b9edd65b9c06fc680fae843d398e62b75204730b2c210a31f135b28ae2",
+      "blocks/20261501-low/job-14239352/x2-2048-server/server.log": "763c08e0f7395048df36ed752d3772df0077fadaa780d0a1b4952bd688876344",
+      "blocks/20261501-low/done.json": "bc6776f16f2c5ed6d22d75a17dcf8f8ee29c764995082db1b38dbef8966adca1"
+    },
+    "20261501-low/x2-1536": {
+      "blocks/20261501-low/job-14239352/x2-1536/jobs.jsonl": "6342b4533d2c59e61178739849b9a39a9b9e7104c6d557517e93c54d88704f61",
+      "blocks/20261501-low/job-14239352/x2-1536/server.jsonl": "38ba71d7d7611831afca44fd7fac8418bd413494dbb7ae2c7605c797062a004e",
+      "blocks/20261501-low/job-14239352/x2-1536/gpu.jsonl": "9e346ec0d3d034ba5c2836f4f969e19dfaabe7c3f179523bd0816e2bbbe31af9",
+      "blocks/20261501-low/job-14239352/x2-1536-server/command.json": "ef964302c168fec92e4c360942a809c0f5812669f6950f552b60c9ee3db8c26f",
+      "blocks/20261501-low/job-14239352/x2-1536-server/server.log": "d28a4fbe2ea5a099d4ae694b85b8cafb0acaf09b651ffd1f61faabe166f1f1d8",
+      "blocks/20261501-low/done.json": "bc6776f16f2c5ed6d22d75a17dcf8f8ee29c764995082db1b38dbef8966adca1"
+    },
+    "20261501-low/x1-1536": {
+      "blocks/20261501-low/job-14239352/x1-1536/jobs.jsonl": "8dcbd2efdb7b93080157ced5fce36fc93104f4523a4556e1a30dfad01ffd7fbe",
+      "blocks/20261501-low/job-14239352/x1-1536/server.jsonl": "44f670f5ae5665e8253c34e0f197c88fa5746e18149cd3c113d78eadccb4b316",
+      "blocks/20261501-low/job-14239352/x1-1536/gpu.jsonl": "ebcdfa7d8050477dc9b6a6bce312834d09d3a023af79c9e8cb8a4f2dec3ab4c2",
+      "blocks/20261501-low/job-14239352/x1-1536-server/command.json": "23693f6857513df127e5a94e46453c0254ffcf8e006df8d86bc359debec0fe5e",
+      "blocks/20261501-low/job-14239352/x1-1536-server/server.log": "da92d8a8f11c25d051b959239896e5341d8f1070095f687f3d11e6687bfe5203",
+      "blocks/20261501-low/done.json": "bc6776f16f2c5ed6d22d75a17dcf8f8ee29c764995082db1b38dbef8966adca1"
+    },
+    "20261502-medium/x1-1536": {
+      "blocks/20261502-medium/job-14239352/x1-1536/jobs.jsonl": "ec3aa906be6b414696588b3c648c00bc4e4062294fd7d81613b35daa2d015bf3",
+      "blocks/20261502-medium/job-14239352/x1-1536/server.jsonl": "d89abcbb4ebb878ccf730c2a739e2af933927c0d51516a89a63498ae78afd8a0",
+      "blocks/20261502-medium/job-14239352/x1-1536/gpu.jsonl": "fe526fee9e34943eb5a84c906dab5474ca6ccbd60c24013a8474e17c0dd9f110",
+      "blocks/20261502-medium/job-14239352/x1-1536-server/command.json": "ea6b47bdc72d349dad05a9930dc42b2a120afe211fe965e04022e4bfb7dd14b5",
+      "blocks/20261502-medium/job-14239352/x1-1536-server/server.log": "a132716ef85d1663a92fee51356edee4ea1643345079c1315535ae42bdd2a0fc",
+      "blocks/20261502-medium/done.json": "4c84b39bc5f56059d8c11b75f6352f1faf75f0b06f831239dd6fda95d586f06a"
+    },
+    "20261502-medium/x2-1536": {
+      "blocks/20261502-medium/job-14239352/x2-1536/jobs.jsonl": "a8d2c461f054f063c50d8aa617b1562bd8ddadee4a8aee3905c9dc633235f975",
+      "blocks/20261502-medium/job-14239352/x2-1536/server.jsonl": "fe6c62f70ad0b62c0356ca6ad0ae29511b43891251ba63b2667e9a1133f39028",
+      "blocks/20261502-medium/job-14239352/x2-1536/gpu.jsonl": "db160a6b1ddfc35f4af65559bd5f68d099c625715819c57d9ac1ec577ed704f3",
+      "blocks/20261502-medium/job-14239352/x2-1536-server/command.json": "cb9f3f10ec85ac99176c8fc7d068e53092efc12a7704c35dd7fe45d9598f8d9c",
+      "blocks/20261502-medium/job-14239352/x2-1536-server/server.log": "a04750bd3888eecb01d57dce6f0200a6ec2152d31cc81346cb3cbe9ee6294c40",
+      "blocks/20261502-medium/done.json": "4c84b39bc5f56059d8c11b75f6352f1faf75f0b06f831239dd6fda95d586f06a"
+    },
+    "20261502-medium/x2-2048": {
+      "blocks/20261502-medium/job-14239352/x2-2048/jobs.jsonl": "79f649cabd6e02721361c5e3c5cf4db2eb6346ef7e6f7c40219605c41d792acf",
+      "blocks/20261502-medium/job-14239352/x2-2048/server.jsonl": "cef293005c4a33e3b957cd66b6889acf8e01e6c8199026ab27b9d3de97ef5648",
+      "blocks/20261502-medium/job-14239352/x2-2048/gpu.jsonl": "2c9c65b8e8df915baac37d33e45302bb9d08a825d224a99998a1645ce5fc1c13",
+      "blocks/20261502-medium/job-14239352/x2-2048-server/command.json": "9ef6428d78fbdc0873a94baa1b44fb1b74ee5524757eb55d80ec6c0f31ff1f69",
+      "blocks/20261502-medium/job-14239352/x2-2048-server/server.log": "1791593018ba99a8b7af03b7e33ce9a9efa8df7d78e25f5d9aa9b129239ae357",
+      "blocks/20261502-medium/done.json": "4c84b39bc5f56059d8c11b75f6352f1faf75f0b06f831239dd6fda95d586f06a"
+    },
+    "20261502-medium/x1-2048": {
+      "blocks/20261502-medium/job-14239352/x1-2048/jobs.jsonl": "cd843d492abb4bea17c8b0c7cfcbd1a2b8e3f22a1f57912317fcec2428cd7e6f",
+      "blocks/20261502-medium/job-14239352/x1-2048/server.jsonl": "db8a9883661ee0e7aa31a93fa1e1c3e39ca4b85dff08037500f09e23f796a3e0",
+      "blocks/20261502-medium/job-14239352/x1-2048/gpu.jsonl": "126b5bcdeec3078318cda9da3789b42b9e8bcc50138ff5f7f321fa14562b26bf",
+      "blocks/20261502-medium/job-14239352/x1-2048-server/command.json": "af64cbfed96ee9f67dd3948d0b33c10c7b386534ef2d279a38caea9c18bed2e5",
+      "blocks/20261502-medium/job-14239352/x1-2048-server/server.log": "c3ccdb2e5e638831c48b0e57f106d67ce7398302c46fd86c42ce2035e830aed8",
+      "blocks/20261502-medium/done.json": "4c84b39bc5f56059d8c11b75f6352f1faf75f0b06f831239dd6fda95d586f06a"
+    },
+    "20261503-high/x1-2048": {
+      "blocks/20261503-high/job-14239352/x1-2048/jobs.jsonl": "35d0967a6978f24a54f7602cb32475964d25a4985dcab1b8be3777ab3315119b",
+      "blocks/20261503-high/job-14239352/x1-2048/server.jsonl": "6887eeea8d58e03526edca1b81887d1ae4ee26c5c1eb7ee05ff7b214b332afff",
+      "blocks/20261503-high/job-14239352/x1-2048/gpu.jsonl": "92abb4f3d00f7151d22d5acd6263c5cf684a8d42bbc061aeceb91a385362b484",
+      "blocks/20261503-high/job-14239352/x1-2048-server/command.json": "861398448263a087cc5deba53cf6d2f854287766ed60c57911722a26d085689c",
+      "blocks/20261503-high/job-14239352/x1-2048-server/server.log": "61865fae6dd329a9d4132fa2c4138b1f376677d03a2fb545fe534c73a9ac665a",
+      "blocks/20261503-high/done.json": "d9cd482bede7e1cca73cc012606e3ffb9e771a75dbefb446d97a45c783463c24"
+    },
+    "20261503-high/x2-2048": {
+      "blocks/20261503-high/job-14239352/x2-2048/jobs.jsonl": "5e5ee7fbde7916e9e15606979646035a61660d4917d9779d611fcc948243611f",
+      "blocks/20261503-high/job-14239352/x2-2048/server.jsonl": "2f2458c0fa1bc57cb5045172e09a4f7a6f969787c819e017b8e17a9da9d2e677",
+      "blocks/20261503-high/job-14239352/x2-2048/gpu.jsonl": "933ae9ce379552cd264bead085658528cfbd4b1732f25d50fde30a6f7a9f26e6",
+      "blocks/20261503-high/job-14239352/x2-2048-server/command.json": "06665b0c7a6a2af39947df40923293f191d99166f625f3e4741a0e3e17762731",
+      "blocks/20261503-high/job-14239352/x2-2048-server/server.log": "882ec2a9dc9632d2177dddb0c6a8d2190ac0a665c92a1d62044905817504ca40",
+      "blocks/20261503-high/done.json": "d9cd482bede7e1cca73cc012606e3ffb9e771a75dbefb446d97a45c783463c24"
+    },
+    "20261503-high/x2-1536": {
+      "blocks/20261503-high/job-14239352/x2-1536/jobs.jsonl": "973db200d712a432edb0da94d157194a379ab89fc4c68bf5e80c61cb81a8ec95",
+      "blocks/20261503-high/job-14239352/x2-1536/server.jsonl": "ffc07a6a93f92a6200ade815e1e4d97aa6550522ba9abc1a66b471b8b6aacea6",
+      "blocks/20261503-high/job-14239352/x2-1536/gpu.jsonl": "9305f041177706d6183c11ee26a73438aeb296e2a1a64595ac8131f7f62846bd",
+      "blocks/20261503-high/job-14239352/x2-1536-server/command.json": "298f014e280f2595eac5a3895421953dfed19e2484e9a3af018cfc335ee10813",
+      "blocks/20261503-high/job-14239352/x2-1536-server/server.log": "b1bde3f3346d0ad79af3699b6c9d3c7a36b912d0ef0ba6afa2f5d12b94039cfd",
+      "blocks/20261503-high/done.json": "d9cd482bede7e1cca73cc012606e3ffb9e771a75dbefb446d97a45c783463c24"
+    },
+    "20261503-high/x1-1536": {
+      "blocks/20261503-high/job-14239352/x1-1536/jobs.jsonl": "678b036db0c068d3eeacc21e9d88eb8a3b9c6cdba8833bc0cc0f3be3ce116368",
+      "blocks/20261503-high/job-14239352/x1-1536/server.jsonl": "c7b8ced2cb22df99a907c442b425ebc8ec7a686c184e6357aa58f24cf2c8d063",
+      "blocks/20261503-high/job-14239352/x1-1536/gpu.jsonl": "8d9ca988e97ab4fbb996810e682ea165b0666ffeba0cb801476550e9e4cc33ca",
+      "blocks/20261503-high/job-14239352/x1-1536-server/command.json": "d2f2f5bda17d14b0ab9c009d46bb34830c75ea3d9938e2c5e848112a6913c251",
+      "blocks/20261503-high/job-14239352/x1-1536-server/server.log": "74cd94de4eb034bb6ad134a934f10a276a79038d344e235e98d4aac0702b46b2",
+      "blocks/20261503-high/done.json": "d9cd482bede7e1cca73cc012606e3ffb9e771a75dbefb446d97a45c783463c24"
+    },
+    "20261504-low/x2-1536": {
+      "blocks/20261504-low/job-14239352/x2-1536/jobs.jsonl": "42ce20d6e703e8e6bdd2ae02dd0441f734790f9ab6edb6b776c8dcd21a8524c4",
+      "blocks/20261504-low/job-14239352/x2-1536/server.jsonl": "6d75ac336a1d01cde31e244a31bd6dae25c2a197c1c7f22cffa39ebaaa214542",
+      "blocks/20261504-low/job-14239352/x2-1536/gpu.jsonl": "3b2cedff215fc4d21f30153a95acecf123ad753841268b913455f61f53e08c18",
+      "blocks/20261504-low/job-14239352/x2-1536-server/command.json": "9f178d646205998d382490dd7048baff0cc2a6da9f34272a3ea781c3b12adfd3",
+      "blocks/20261504-low/job-14239352/x2-1536-server/server.log": "3777711d9bb6a2fb5b3ffb8933ef8d529aa3223c34cb6c3e3217c6ffcd3d6ab8",
+      "blocks/20261504-low/done.json": "dd39733a036f93536ba368a9098c9d29a8b9497df0d7d32a88f483e57a4aadc8"
+    },
+    "20261504-low/x1-2048": {
+      "blocks/20261504-low/job-14239352/x1-2048/jobs.jsonl": "3d0b9cb9f8a27743db419c10167e0ef0064730840c3397aa729d3937e0b0d4c8",
+      "blocks/20261504-low/job-14239352/x1-2048/server.jsonl": "7534051512a9563714a8fb426f08c23b55185e93d86fe49cb06d6b8fba0f472c",
+      "blocks/20261504-low/job-14239352/x1-2048/gpu.jsonl": "e833b6d1dcd7e575e42668b2d3b3fb70f167e06a99f8b81962fd9ccf0b4aa4b6",
+      "blocks/20261504-low/job-14239352/x1-2048-server/command.json": "4fec03de697b5a54ecb280856fae802a09c11fbb5a5d00c63488b24757aaca54",
+      "blocks/20261504-low/job-14239352/x1-2048-server/server.log": "c04d4cc3bbcf143e70f44d040927c1a31a6a2fa0bd4b9fc4a03cb9e7fcf36585",
+      "blocks/20261504-low/done.json": "dd39733a036f93536ba368a9098c9d29a8b9497df0d7d32a88f483e57a4aadc8"
+    },
+    "20261504-low/x1-1536": {
+      "blocks/20261504-low/job-14239352/x1-1536/jobs.jsonl": "25730449fc3598393538ab147cbcaa3f1c6941fdb7774ff50aa8d76268c813e3",
+      "blocks/20261504-low/job-14239352/x1-1536/server.jsonl": "7421ade2cffba5d7a7707ccb5d22bacb8e8a9712e0b94f3da8f0d24921a6c8c6",
+      "blocks/20261504-low/job-14239352/x1-1536/gpu.jsonl": "6003970c3939e762a25455c73a68862299457bd80663bf24b9ae21bc5a20b897",
+      "blocks/20261504-low/job-14239352/x1-1536-server/command.json": "ea3b060b229d3059bf46a123b6d9bffcfde4636d4a30c362bf805d3ef1926aba",
+      "blocks/20261504-low/job-14239352/x1-1536-server/server.log": "1e75b3224396e48d82eb6eb1f64052f924aa24bc5f2ffb9f70214930067ab27c",
+      "blocks/20261504-low/done.json": "dd39733a036f93536ba368a9098c9d29a8b9497df0d7d32a88f483e57a4aadc8"
+    },
+    "20261504-low/x2-2048": {
+      "blocks/20261504-low/job-14239352/x2-2048/jobs.jsonl": "e9fa189009607c06c35ab98504c550bbb0d91b0a448acb4a940bba231379fcdd",
+      "blocks/20261504-low/job-14239352/x2-2048/server.jsonl": "99273211c882fb51e1b886b344e39b679e1978df37514db04d9dd3bb9f84db6f",
+      "blocks/20261504-low/job-14239352/x2-2048/gpu.jsonl": "fe37d403a7bfb11dd3b9fd9de1fc2de389f97f4709b858eb2a7b3cbf0a69d1a7",
+      "blocks/20261504-low/job-14239352/x2-2048-server/command.json": "6614f25e18007179c6dd2f1fcb2d68303d7ab05cb85163ee687c954c9d7090cf",
+      "blocks/20261504-low/job-14239352/x2-2048-server/server.log": "f8b7309799735abd337a81f7d590f1edd657cc351df484205cf8632a2788a6f4",
+      "blocks/20261504-low/done.json": "dd39733a036f93536ba368a9098c9d29a8b9497df0d7d32a88f483e57a4aadc8"
+    },
+    "20261501-medium/x2-2048": {
+      "blocks/20261501-medium/job-14239352/x2-2048/jobs.jsonl": "b90d68387db91fa2dfc9525ffa7a7ca924777e09e0520b1cd83b48fee2b2e7e6",
+      "blocks/20261501-medium/job-14239352/x2-2048/server.jsonl": "254394924a10278d48f87121dc4ec1a6f4f6f47f23ae20828f57d377f9ea7839",
+      "blocks/20261501-medium/job-14239352/x2-2048/gpu.jsonl": "799f5f89b3e43c575cca32bd459816557cefbe40b655bfb6889b65a7b110f8f3",
+      "blocks/20261501-medium/job-14239352/x2-2048-server/command.json": "ebbb2167aed6e8ae374a0a21245a0c62f227a9d114c04f39f1045e049c10d810",
+      "blocks/20261501-medium/job-14239352/x2-2048-server/server.log": "f961de3676ce8e7540c1e420b3feeaeb758fee65d18d08becdf47922a3c02dc7",
+      "blocks/20261501-medium/done.json": "31af734008b83ebc8f6b884099bdc8939c84178bd58b2aa034ac97b975efe6eb"
+    },
+    "20261501-medium/x1-1536": {
+      "blocks/20261501-medium/job-14239352/x1-1536/jobs.jsonl": "fc5f5b8dccde4a1bc520ba09279c06b7328c5d180e2b475b9cbfd0e5e8c27e59",
+      "blocks/20261501-medium/job-14239352/x1-1536/server.jsonl": "9c050ef6e8b3628054d36dd9b072d36e7ade5541a5a8618bffdddc5750483c18",
+      "blocks/20261501-medium/job-14239352/x1-1536/gpu.jsonl": "ac1575e1a20df8b9744a56cba14575e0aff7f338a6bc10bc595890f8187a7eb5",
+      "blocks/20261501-medium/job-14239352/x1-1536-server/command.json": "1e22bf425c6c7f65bd4101dea7808644a796e3d67ac313ca84459ac6cc668708",
+      "blocks/20261501-medium/job-14239352/x1-1536-server/server.log": "a1a422aa48ce1263d981c1ba99cf0c9012b5fc2b349e1ce1372aab231e3f2e19",
+      "blocks/20261501-medium/done.json": "31af734008b83ebc8f6b884099bdc8939c84178bd58b2aa034ac97b975efe6eb"
+    },
+    "20261501-medium/x1-2048": {
+      "blocks/20261501-medium/job-14239352/x1-2048/jobs.jsonl": "987c04b1fc26aeccd36e35305d5d378ca573f21198a2a67aaf67ed1616763763",
+      "blocks/20261501-medium/job-14239352/x1-2048/server.jsonl": "f237810baebebb1f7cfcd478ad499024a1d4786515761dc897a5c73a9226f49b",
+      "blocks/20261501-medium/job-14239352/x1-2048/gpu.jsonl": "6f2d1b85ef8cf7d8b2f26b083a422dc58db6c52b37036fbad26cb5bd7fb07bb4",
+      "blocks/20261501-medium/job-14239352/x1-2048-server/command.json": "7a1bcfcfc715b691b1ccaa41eeec36932e8cc4b5db903798d111db576fb79ac2",
+      "blocks/20261501-medium/job-14239352/x1-2048-server/server.log": "c084ff0f5779c5db14e761538dab8284f63cbf8ba6a5eaec8b920408d743f624",
+      "blocks/20261501-medium/done.json": "31af734008b83ebc8f6b884099bdc8939c84178bd58b2aa034ac97b975efe6eb"
+    },
+    "20261501-medium/x2-1536": {
+      "blocks/20261501-medium/job-14239352/x2-1536/jobs.jsonl": "182f588e7229ba43a5d5359d12af13ed8b587b51c4cdcbebbf1a271352590dfb",
+      "blocks/20261501-medium/job-14239352/x2-1536/server.jsonl": "03ffa007a9eb2fc405253aa39c9615fe8f911c255140905608dddf6be505ca01",
+      "blocks/20261501-medium/job-14239352/x2-1536/gpu.jsonl": "9cc4dc9cd6e0a50c7dd85c6da744e63dac14d4063ed30ed8a9a0872d1cdd2de5",
+      "blocks/20261501-medium/job-14239352/x2-1536-server/command.json": "ceaf30cfa06a10498855e56f5dd71de4a9b4b934d4019c3f842171f5e9170ebb",
+      "blocks/20261501-medium/job-14239352/x2-1536-server/server.log": "fa758b53b52746d7fe8d5fb8fb0980c4855a6223e353fbb7ad9fb2d508e0db16",
+      "blocks/20261501-medium/done.json": "31af734008b83ebc8f6b884099bdc8939c84178bd58b2aa034ac97b975efe6eb"
+    },
+    "20261502-high/x2-1536": {
+      "blocks/20261502-high/job-14239352/x2-1536/jobs.jsonl": "9d3b8d2eaa966f814eb501a97ec221a941e73508bbb21caa949c4637cd6c6720",
+      "blocks/20261502-high/job-14239352/x2-1536/server.jsonl": "a713d575e9590d7a145a65f0e5986a4a8837de65ff002f489660798b582dedca",
+      "blocks/20261502-high/job-14239352/x2-1536/gpu.jsonl": "ee89647e75249421e6a06adb8f084ae1768932d1347d34a1c4d6e7edb2fd81da",
+      "blocks/20261502-high/job-14239352/x2-1536-server/command.json": "4e67c9f95814d6709a623fe3dac0b53c017deab1133774a7ad173af67f9dede5",
+      "blocks/20261502-high/job-14239352/x2-1536-server/server.log": "3bdfc4a78e83f3eb21e7e2744a4f32b7f3ecb6a990cc70101cfa5291e1e67e08",
+      "blocks/20261502-high/done.json": "5b481e8d024ef4299e64141277185d7067c4adbfad51dae01e1ef64e4a9245cd"
+    },
+    "20261502-high/x1-2048": {
+      "blocks/20261502-high/job-14239352/x1-2048/jobs.jsonl": "dec91a0072d930d142304ee1cdab0ceab4b01ecd944215a05e91f7442d580ffd",
+      "blocks/20261502-high/job-14239352/x1-2048/server.jsonl": "f0e4ccb3cd54ba6639bb02b688d266292b73d9793e02104418dec66822d2e67a",
+      "blocks/20261502-high/job-14239352/x1-2048/gpu.jsonl": "183158fcf22114d1ab6f8a3cc26acfbf433bcf09db5e52a959a8f596afd109f8",
+      "blocks/20261502-high/job-14239352/x1-2048-server/command.json": "14cca616c06bde8762b5a4e69218e969e2102fe5fd070d50a11ad4cbb61b318e",
+      "blocks/20261502-high/job-14239352/x1-2048-server/server.log": "10be1092e8404ddcede8076862c36d00880470aa060b3339f46e6581efedbbfe",
+      "blocks/20261502-high/done.json": "5b481e8d024ef4299e64141277185d7067c4adbfad51dae01e1ef64e4a9245cd"
+    },
+    "20261502-high/x1-1536": {
+      "blocks/20261502-high/job-14239352/x1-1536/jobs.jsonl": "6d2d21cfbc088cfd41ee2cffb1d6d59b8dfe97de0e8c376b2583875a3ae2213f",
+      "blocks/20261502-high/job-14239352/x1-1536/server.jsonl": "e58302a4477cc48924383e15889aa4adc6ac75a5a32545329c02034b71d29bf7",
+      "blocks/20261502-high/job-14239352/x1-1536/gpu.jsonl": "12f6fe57e5dd8b740493eabfe189f4d1fc36138f5dd0d06f0c4fcc7b793323c0",
+      "blocks/20261502-high/job-14239352/x1-1536-server/command.json": "ae2a2013e24f17d3a04bb7f0e3d356fa4094ca69680a23bc2942ea6d30f13c64",
+      "blocks/20261502-high/job-14239352/x1-1536-server/server.log": "37168dacd0a100bd5fe5e6c2fbc77fdc11112704656687ceb519edd1bd21e798",
+      "blocks/20261502-high/done.json": "5b481e8d024ef4299e64141277185d7067c4adbfad51dae01e1ef64e4a9245cd"
+    },
+    "20261502-high/x2-2048": {
+      "blocks/20261502-high/job-14239352/x2-2048/jobs.jsonl": "0b01c3e6d555de632fcf01ba8fa21c98851404081a32ae6a65990f8f309bb305",
+      "blocks/20261502-high/job-14239352/x2-2048/server.jsonl": "ca46891a1cc8dd806de1f9929a1afdf3cfded3ce7776ce93174e6b73f2d261f7",
+      "blocks/20261502-high/job-14239352/x2-2048/gpu.jsonl": "4545f99e9721bf3bcbcf72d712dc34cc80871f65947e1879974bd85e9880ba58",
+      "blocks/20261502-high/job-14239352/x2-2048-server/command.json": "06b14f30544689be7b70c4598283ccebdef917c8794b254b58fadb37504faef4",
+      "blocks/20261502-high/job-14239352/x2-2048-server/server.log": "128af5031ce72fd3f59e534f3e17b81dc0e50a0f064a42e48df96894157b31ec",
+      "blocks/20261502-high/done.json": "5b481e8d024ef4299e64141277185d7067c4adbfad51dae01e1ef64e4a9245cd"
+    },
+    "20261503-low/x1-1536": {
+      "blocks/20261503-low/job-14239352/x1-1536/jobs.jsonl": "dc1f6d80b9a45e65448ed255205da72199f6d5d04ef092795931711a6b3f73ca",
+      "blocks/20261503-low/job-14239352/x1-1536/server.jsonl": "1cad4c793564a4c34e35edb6d265729bb1f7c82d69ca2a1ef1c9c9f7845cd737",
+      "blocks/20261503-low/job-14239352/x1-1536/gpu.jsonl": "e0acffc901edb90035a802b4979e822d7509866abd627cb47362ed948fec5f4d",
+      "blocks/20261503-low/job-14239352/x1-1536-server/command.json": "e0713d1ce7fc0cc43357280ef621277f3cc3370ea3d474c48eadc01b92730d2a",
+      "blocks/20261503-low/job-14239352/x1-1536-server/server.log": "46a6763baf7573d8463e12b5a3ec257943aad2ef4894655bbf6c9d37c88e5a06",
+      "blocks/20261503-low/done.json": "2c7aab0ed7f8c465ce98645192906106b5fa0d9946af9ccb9423fb98871838ed"
+    },
+    "20261503-low/x2-1536": {
+      "blocks/20261503-low/job-14239352/x2-1536/jobs.jsonl": "fa7eb53d5e5dd0fe1d1cdf55cb75b6a3444d3bcfe7dbfc0a84cbbaffeebff202",
+      "blocks/20261503-low/job-14239352/x2-1536/server.jsonl": "12db9f91dd83646a00adcb4c4acf14c55a35f35d57b3da70ed748ab2f3b33daf",
+      "blocks/20261503-low/job-14239352/x2-1536/gpu.jsonl": "9af181429b76e1e6aadaa85481090d3426b521a47d7b5caf91bc4c23f4bed128",
+      "blocks/20261503-low/job-14239352/x2-1536-server/command.json": "393f06f31b9719bde9b2189fcdef1281642904d52ffaaba1295de634990195e1",
+      "blocks/20261503-low/job-14239352/x2-1536-server/server.log": "bf03835f784cc13c6016253765e52e89b7460ca55d3888762cad71f37ddce22f",
+      "blocks/20261503-low/done.json": "2c7aab0ed7f8c465ce98645192906106b5fa0d9946af9ccb9423fb98871838ed"
+    },
+    "20261503-low/x2-2048": {
+      "blocks/20261503-low/job-14239352/x2-2048/jobs.jsonl": "44c6e08a35b9415313ce153e42e37cc5896328041c48769ebc44f73319eedb8a",
+      "blocks/20261503-low/job-14239352/x2-2048/server.jsonl": "898608d0841d42edf78d0791a52caa859c3dbe105c61ee952435abce50e7c910",
+      "blocks/20261503-low/job-14239352/x2-2048/gpu.jsonl": "d3ac7fc63849ce258fc1264a1b7cb5ae2303cff7b09b24d4f30744ed727c49fc",
+      "blocks/20261503-low/job-14239352/x2-2048-server/command.json": "4f28cea3e6887636dfbd00aa1a8e5705e10e977f21352ca2768ca64706a87b58",
+      "blocks/20261503-low/job-14239352/x2-2048-server/server.log": "c1a4ef99d805d065dfed322e9ee1bca67f7102ac54d19768fb6955d86c51e770",
+      "blocks/20261503-low/done.json": "2c7aab0ed7f8c465ce98645192906106b5fa0d9946af9ccb9423fb98871838ed"
+    },
+    "20261503-low/x1-2048": {
+      "blocks/20261503-low/job-14239352/x1-2048/jobs.jsonl": "d31bab880ce6f2b917c8fe213b506d4555050c29e27abc27120c5b02f0075279",
+      "blocks/20261503-low/job-14239352/x1-2048/server.jsonl": "a7e5e1647fdbf37fdac034bb603c55876638e654cc2e2295ef39650257dd6817",
+      "blocks/20261503-low/job-14239352/x1-2048/gpu.jsonl": "ae1769673d9b22d41cf4323d9d8fd28942bac65dbb0bcd5bc3e4a818d96d68d3",
+      "blocks/20261503-low/job-14239352/x1-2048-server/command.json": "b65d8d092d1c1d065f9f70799eb3424c6f05bc1cb6e1e1a09ec66bb0082b79fb",
+      "blocks/20261503-low/job-14239352/x1-2048-server/server.log": "08166ad0e594a2497e7e7cd2292022d67da5401b39324344a97d553768f7fd9f",
+      "blocks/20261503-low/done.json": "2c7aab0ed7f8c465ce98645192906106b5fa0d9946af9ccb9423fb98871838ed"
+    },
+    "20261504-medium/x1-2048": {
+      "blocks/20261504-medium/job-14239352/x1-2048/jobs.jsonl": "8c261b51be4db5d5e782b39c1dcbd24716bfd7aaabe5cf76b65badc8683554ea",
+      "blocks/20261504-medium/job-14239352/x1-2048/server.jsonl": "2181b0c48e67546216fe7e607f1cfa0e4e6f640487cf482ddd23bb7d14ed515f",
+      "blocks/20261504-medium/job-14239352/x1-2048/gpu.jsonl": "4c2e9062b9102d3ca844828f55242482b6ed476862a9a100048ef6d359dbf43b",
+      "blocks/20261504-medium/job-14239352/x1-2048-server/command.json": "1100be0f9bcd4c4140a214efb5c279e99d7e83ceb8634817b79bc1a8fea6941b",
+      "blocks/20261504-medium/job-14239352/x1-2048-server/server.log": "308fa1c71bc07fd800de450cc2c310436fe3b3d1b3c929d9215f3703c28bcdf1",
+      "blocks/20261504-medium/done.json": "0960157fd7bbc41166856871d1df0a5aab29688ca652fd588825582a5cdfc6b9"
+    },
+    "20261504-medium/x2-2048": {
+      "blocks/20261504-medium/job-14239352/x2-2048/jobs.jsonl": "524212094ec0c8ae59b22f0054a9509b9b21b69662b0c5563882cf9ba38ef01b",
+      "blocks/20261504-medium/job-14239352/x2-2048/server.jsonl": "ad51ae2c75e5fe5e5fc36cff4482ccdd58015ed29045f54530d7a99190677fee",
+      "blocks/20261504-medium/job-14239352/x2-2048/gpu.jsonl": "1a132cc41d98ead5fbdbafc25fd02f96cfd90cd2032f165ca4e34cafaecee839",
+      "blocks/20261504-medium/job-14239352/x2-2048-server/command.json": "21a54e9f3501ccfec81963062b153bba16173153ab46207c7d37ff4aa3029b90",
+      "blocks/20261504-medium/job-14239352/x2-2048-server/server.log": "8cf69e42b9024e6d312b8d3eded59d60d5ce143fff6a0806b70a400a2d165e0d",
+      "blocks/20261504-medium/done.json": "0960157fd7bbc41166856871d1df0a5aab29688ca652fd588825582a5cdfc6b9"
+    },
+    "20261504-medium/x2-1536": {
+      "blocks/20261504-medium/job-14239352/x2-1536/jobs.jsonl": "44619a1814f01926416cdaa5a1ee5d60f4462eafedda708cde21739ea46850f6",
+      "blocks/20261504-medium/job-14239352/x2-1536/server.jsonl": "d39fba983546d268715020d3ce7d430971de326b219d42c90a770ab7997fe112",
+      "blocks/20261504-medium/job-14239352/x2-1536/gpu.jsonl": "d7d4307ce2c574e85dd78bff5c9e87e3d1783b52bc948a94b8b3ed99800ead2c",
+      "blocks/20261504-medium/job-14239352/x2-1536-server/command.json": "f2b72c8b8f284b29d66a93564b0dc0b27f0971ab6adcad99bf8cf3e064b992f0",
+      "blocks/20261504-medium/job-14239352/x2-1536-server/server.log": "42aadf8e1fd1d688c9faeff61ff6404216409a9b1cb4a1d016658f7b08b31249",
+      "blocks/20261504-medium/done.json": "0960157fd7bbc41166856871d1df0a5aab29688ca652fd588825582a5cdfc6b9"
+    },
+    "20261504-medium/x1-1536": {
+      "blocks/20261504-medium/job-14239352/x1-1536/jobs.jsonl": "592c6078dd3d225c566d2c95dfb6f423f25690a4dcea5b5d7a9bd7845777bc35",
+      "blocks/20261504-medium/job-14239352/x1-1536/server.jsonl": "add734b7e618a5be279f808bdb53da92847b783d84b20b39b515258e80ef745b",
+      "blocks/20261504-medium/job-14239352/x1-1536/gpu.jsonl": "3e217e4e6b7c809523e11259fe3cded73ea42059f43448f624217fa26b2d552d",
+      "blocks/20261504-medium/job-14239352/x1-1536-server/command.json": "7e444f88ec74ab2cd6feb14319b4708e16731f4caed9db257902b234c5c177c7",
+      "blocks/20261504-medium/job-14239352/x1-1536-server/server.log": "85fa8aa2e4990b8573884822b4f476424f18ce015de77004382213af7260c47d",
+      "blocks/20261504-medium/done.json": "0960157fd7bbc41166856871d1df0a5aab29688ca652fd588825582a5cdfc6b9"
+    },
+    "20261501-high/x1-1536": {
+      "blocks/20261501-high/job-14239352/x1-1536/jobs.jsonl": "ddc6110e794d697f583b1d5a37ee7a0cc0382813d2afad6ed662c7f3610a090f",
+      "blocks/20261501-high/job-14239352/x1-1536/server.jsonl": "99bd93eb5fa264b28744612535111fbd03b5aede4ebd8412ef3078d07bc9ec7c",
+      "blocks/20261501-high/job-14239352/x1-1536/gpu.jsonl": "802bf5f39fe678c43b3e07dd3d8437542e61f3b6afd701e10d43a55280ee0142",
+      "blocks/20261501-high/job-14239352/x1-1536-server/command.json": "30ac8059d598d9d2178a5fc52460fab3efb6149b07a1e6f995de47127fd58f81",
+      "blocks/20261501-high/job-14239352/x1-1536-server/server.log": "b1f7e84b2c0490e4e22619c262e8c428c00513c9267d848a6c7ac6d4fa5c467a",
+      "blocks/20261501-high/done.json": "50ff025259282cf0b26e46793685cf2a1b8188162c276ac645a4974893d7935f"
+    },
+    "20261501-high/x2-1536": {
+      "blocks/20261501-high/job-14239352/x2-1536/jobs.jsonl": "d13c20c0612f409fad808437d7f3483c7d4ecf130d7d542ba3f72d855665a391",
+      "blocks/20261501-high/job-14239352/x2-1536/server.jsonl": "1113fdc038a8af2f53e3a48541376ea8bbd132b440b4c444bf72c5028d9865e8",
+      "blocks/20261501-high/job-14239352/x2-1536/gpu.jsonl": "704acd1e9393289733876d721dbe3a417ed42ef9b77fb60612c3f4d0803372f2",
+      "blocks/20261501-high/job-14239352/x2-1536-server/command.json": "4a58f9fc432b03769bc0e56f8ccba2f9928b7c105b49db76c40769db2e2321c1",
+      "blocks/20261501-high/job-14239352/x2-1536-server/server.log": "b7b5da5e87ae3fde67f11650f4c1ba80da087b323fe5e79f014eb4c97f639c51",
+      "blocks/20261501-high/done.json": "50ff025259282cf0b26e46793685cf2a1b8188162c276ac645a4974893d7935f"
+    },
+    "20261501-high/x2-2048": {
+      "blocks/20261501-high/job-14239352/x2-2048/jobs.jsonl": "2bd4f9c07267f301e3d1c33269328809b2cc4fe67d34c4ca4e054292744a6c8e",
+      "blocks/20261501-high/job-14239352/x2-2048/server.jsonl": "4357cbfc9629a707b913773df064ba01c80afd369312b37c1c9724ca77dc27d9",
+      "blocks/20261501-high/job-14239352/x2-2048/gpu.jsonl": "6480f4df19f23a0a561dc192fc5be89bfd485809926488e5f1b1807ca9bd624e",
+      "blocks/20261501-high/job-14239352/x2-2048-server/command.json": "5bc0c76485f90328db23797698c70c347e4baee5248d104bc0634e490d11bb0f",
+      "blocks/20261501-high/job-14239352/x2-2048-server/server.log": "102a6ff93f7f7f69e13caeeacff62912b8b11d3bcc2d39311b31b84ef4b27e6f",
+      "blocks/20261501-high/done.json": "50ff025259282cf0b26e46793685cf2a1b8188162c276ac645a4974893d7935f"
+    },
+    "20261501-high/x1-2048": {
+      "blocks/20261501-high/job-14239352/x1-2048/jobs.jsonl": "12b93e8f7260249ce52e7a7ee59ef7831f2f6c0ace139c9fd38d024f2826f76e",
+      "blocks/20261501-high/job-14239352/x1-2048/server.jsonl": "3cd06869f8f6e2b5f0d60716cda6001c1e6b1fa0c48ae0e39df9e8c819469c57",
+      "blocks/20261501-high/job-14239352/x1-2048/gpu.jsonl": "f1d036ce4e47d58ebd81337538fd398a7a235abf13acf11bc1dbe18de6056b27",
+      "blocks/20261501-high/job-14239352/x1-2048-server/command.json": "aa60ba0b39df31cdad6be83ba33221a4ee057865bdad95a0615444aa784ac6bb",
+      "blocks/20261501-high/job-14239352/x1-2048-server/server.log": "c765deb6f300f84023ba2f7d43d7b9c128564f7472d7ed9964809d3cf4af7b62",
+      "blocks/20261501-high/done.json": "50ff025259282cf0b26e46793685cf2a1b8188162c276ac645a4974893d7935f"
+    },
+    "20261502-low/x2-2048": {
+      "blocks/20261502-low/job-14239352/x2-2048/jobs.jsonl": "50358969d027d46fd4b602ba38d924d5834100f431722a32133c5f0006b82401",
+      "blocks/20261502-low/job-14239352/x2-2048/server.jsonl": "4e416cb81217c3e571c529f40668cfe7e72974955422fe6941ca5d093a6c5755",
+      "blocks/20261502-low/job-14239352/x2-2048/gpu.jsonl": "cf709199803c12a4b3bb21bd72cb3144e9d382775d898cc19d5ae71f056af659",
+      "blocks/20261502-low/job-14239352/x2-2048-server/command.json": "9269338d3951a8754e178199ba4fbd53068ef21a0689a77dc62cf4be908420f2",
+      "blocks/20261502-low/job-14239352/x2-2048-server/server.log": "b2dc152fdc64a762bf9705ce2e5c729b319a1ef7edef5b96cb967786ba331253",
+      "blocks/20261502-low/done.json": "d7ddfa20f82cb42decf7001ded71fd9ac3f1b7a4c9c132f36565716afff01270"
+    },
+    "20261502-low/x1-1536": {
+      "blocks/20261502-low/job-14239352/x1-1536/jobs.jsonl": "97b21064c2fd33508bd2526b2cc02d7e100e110da2246bcf2cac41226768ba9c",
+      "blocks/20261502-low/job-14239352/x1-1536/server.jsonl": "97c78ccdaf6d6d5b9418af07d6ad7109c4099439c6875c3d877e4d36c577d2bc",
+      "blocks/20261502-low/job-14239352/x1-1536/gpu.jsonl": "cd5d2029c7be95a6a9fc87103b61e9c95fb91c872897f9f2989e785e51a92ae4",
+      "blocks/20261502-low/job-14239352/x1-1536-server/command.json": "914945466c6cf857ddc21c630b313f6a6b953a7c195387af0e366a62e641fb67",
+      "blocks/20261502-low/job-14239352/x1-1536-server/server.log": "b4fc35f85851158c7643f7cd5fe3d0ef4a1eae8d043353794e6eaa0879569799",
+      "blocks/20261502-low/done.json": "d7ddfa20f82cb42decf7001ded71fd9ac3f1b7a4c9c132f36565716afff01270"
+    },
+    "20261502-low/x1-2048": {
+      "blocks/20261502-low/job-14239352/x1-2048/jobs.jsonl": "ce8686cc1b9a344f2eabeb9f3b546330459a338f38d858b49ac7368bfde2af71",
+      "blocks/20261502-low/job-14239352/x1-2048/server.jsonl": "81a2e22aa6e0525f90000760247528251b7314353c3e82b0c2befdb581f99efa",
+      "blocks/20261502-low/job-14239352/x1-2048/gpu.jsonl": "7c18812545c02b262a9dc3522206723ebaff633766724e7770c198acb5b7bfb7",
+      "blocks/20261502-low/job-14239352/x1-2048-server/command.json": "cc2a18c6aed603c3b83e8b056cd9bddc43700c4477ba3b2a5d1d5753a616f4f3",
+      "blocks/20261502-low/job-14239352/x1-2048-server/server.log": "69bc3c70ba644a7358e7b4437f60baabb40d17a9d1daf3654926129a50b7c69e",
+      "blocks/20261502-low/done.json": "d7ddfa20f82cb42decf7001ded71fd9ac3f1b7a4c9c132f36565716afff01270"
+    },
+    "20261502-low/x2-1536": {
+      "blocks/20261502-low/job-14239352/x2-1536/jobs.jsonl": "7395837c0fbe8f284586db6adb1799047235e42059597195344cb87f9264a75c",
+      "blocks/20261502-low/job-14239352/x2-1536/server.jsonl": "631a841172a7e1a36c171a12eb81ddcf32269f53098be9e94f3269a41b80752d",
+      "blocks/20261502-low/job-14239352/x2-1536/gpu.jsonl": "4aada64b8d716603cb3d183d49136e348bf8f898163a9df19c575f580d3435b8",
+      "blocks/20261502-low/job-14239352/x2-1536-server/command.json": "6e7e1cc98431523e7962d6a488750c2410689c5b863f6d309e344d5d74dd9194",
+      "blocks/20261502-low/job-14239352/x2-1536-server/server.log": "8ee70fd2fe6a48215fd1d31ff5ae871724230216f2e3518bfbeb84f581a503cf",
+      "blocks/20261502-low/done.json": "d7ddfa20f82cb42decf7001ded71fd9ac3f1b7a4c9c132f36565716afff01270"
+    },
+    "20261503-medium/x2-1536": {
+      "blocks/20261503-medium/job-14239352/x2-1536/jobs.jsonl": "a054fb92c66cefff45a9f95ffd44124db22f3d8ea453036745ec11d3a0f01738",
+      "blocks/20261503-medium/job-14239352/x2-1536/server.jsonl": "8c9b430f81e732d1ea5b6d1c4a5af91fab1fba15c73767c5ee99e5bb31ed47cf",
+      "blocks/20261503-medium/job-14239352/x2-1536/gpu.jsonl": "606902e213d732976cec25aae8e2a1e0c66480e882f85b81388579a953d15eb8",
+      "blocks/20261503-medium/job-14239352/x2-1536-server/command.json": "2698e6b3ba407f67ecfd8f136256c0b69f113b002474408c17f791a44165e843",
+      "blocks/20261503-medium/job-14239352/x2-1536-server/server.log": "6d1e326c02474b6d5b24106142b87fa5c91c46723fbb9ee224adfd422be79d72",
+      "blocks/20261503-medium/done.json": "1b8638d3abb8a9914d90cef8a311ccd0dd6656f2e0761fa41dcf11dce4804d1c"
+    },
+    "20261503-medium/x1-2048": {
+      "blocks/20261503-medium/job-14239352/x1-2048/jobs.jsonl": "07fb45ca502f032672318db5fc5707e560894218eab06fb6418664a53b68fa4c",
+      "blocks/20261503-medium/job-14239352/x1-2048/server.jsonl": "477d106e5298ec7f4ae38f0158ff12091b72441d65d083df1961c525f9dc4a6f",
+      "blocks/20261503-medium/job-14239352/x1-2048/gpu.jsonl": "2fba9cb9b704155bf61ff34fb02b24a6e4629e72e48a59a9237d397717137e31",
+      "blocks/20261503-medium/job-14239352/x1-2048-server/command.json": "fea71f99cf2d45939a0d9eff8af7b0414b9dc6c1a0fa6ad648c4f7e55d9b30d2",
+      "blocks/20261503-medium/job-14239352/x1-2048-server/server.log": "e146d363693cf4f1d3cfb25ddd0bdd42ab031d792b0b6bcef601fd8e450b7b96",
+      "blocks/20261503-medium/done.json": "1b8638d3abb8a9914d90cef8a311ccd0dd6656f2e0761fa41dcf11dce4804d1c"
+    },
+    "20261503-medium/x1-1536": {
+      "blocks/20261503-medium/job-14239352/x1-1536/jobs.jsonl": "460c52b30da5f1c6fd3271f8c05743411cdbe8007320b60edbe0f1f96798894d",
+      "blocks/20261503-medium/job-14239352/x1-1536/server.jsonl": "27740e7314a8067fc4f5a152f0dec8d896e9b8207c6cdb89a1c72d7efb5d813e",
+      "blocks/20261503-medium/job-14239352/x1-1536/gpu.jsonl": "4262972220a712966ee1146e1bb2988ac3fd093caa2277e206d2995c6d6cc2e3",
+      "blocks/20261503-medium/job-14239352/x1-1536-server/command.json": "212175b0899548f830135c13b7eaecf074ace25215d250128f18ca7e2b2ff0f0",
+      "blocks/20261503-medium/job-14239352/x1-1536-server/server.log": "2c33d6eb198015fd573ff59864a5c7c33f466171da9bc45ad7c93f718eddac2c",
+      "blocks/20261503-medium/done.json": "1b8638d3abb8a9914d90cef8a311ccd0dd6656f2e0761fa41dcf11dce4804d1c"
+    },
+    "20261503-medium/x2-2048": {
+      "blocks/20261503-medium/job-14239352/x2-2048/jobs.jsonl": "68d8f5100a738f7f05818a3b33e030d654e1d1684692fe682dc613d4bc066b93",
+      "blocks/20261503-medium/job-14239352/x2-2048/server.jsonl": "c2ab331a4db1d4e7484cb56d1eb3f4b87627e2e0f23f8a040ed5a171b3151e3f",
+      "blocks/20261503-medium/job-14239352/x2-2048/gpu.jsonl": "6b3f3ef791d1a8a7a3fabb93a8f3995cc4926f8983d4bec88ef732d43ecc78e9",
+      "blocks/20261503-medium/job-14239352/x2-2048-server/command.json": "2861dab04d252ba3f539e028a827fb9b20bcf7031b7a9bc324269a91b7a42c9a",
+      "blocks/20261503-medium/job-14239352/x2-2048-server/server.log": "299b7e12e5e0dc75e1993ef729fcb2278e1e25790c11d9c02b03153320dab270",
+      "blocks/20261503-medium/done.json": "1b8638d3abb8a9914d90cef8a311ccd0dd6656f2e0761fa41dcf11dce4804d1c"
+    },
+    "20261504-high/x2-2048": {
+      "blocks/20261504-high/job-14239352/x2-2048/jobs.jsonl": "222b107d9c94df9ee818e0b7b2bb5bcac62bca657f7a4fe03a1c08bb5fcb3b7c",
+      "blocks/20261504-high/job-14239352/x2-2048/server.jsonl": "f4ffa4fd76c49997f114bdbea70eef6dc66daf9631c4a95a3940f2d38e3c4677",
+      "blocks/20261504-high/job-14239352/x2-2048/gpu.jsonl": "5f2984a45971305899ef2039dee9302e77ce233d3dca424d92ce16ef17eff69b",
+      "blocks/20261504-high/job-14239352/x2-2048-server/command.json": "7ab06db57bb086fd165ac6d9e851d1b19b7c188dabd376e0dfd50b132d209301",
+      "blocks/20261504-high/job-14239352/x2-2048-server/server.log": "e3375a2d9e8929636625881da35c40b529be5512356b00453f6a67fd13006c79",
+      "blocks/20261504-high/done.json": "ee406b8e0b313b752ed5579434177c89266097aeee63d230f4e6f6460b4d6bfc"
+    },
+    "20261504-high/x1-1536": {
+      "blocks/20261504-high/job-14239352/x1-1536/jobs.jsonl": "f5c7c030c5dcc07dd0be54d165cecb0fbfd0874b709d3fd53dc69235d7a15a86",
+      "blocks/20261504-high/job-14239352/x1-1536/server.jsonl": "a956d11d4a5311c0d5ffb73aa83ef4faa7d209bbef6fcb41cba4cb2412c3ba02",
+      "blocks/20261504-high/job-14239352/x1-1536/gpu.jsonl": "3909a316b6d5cddb6d47d626a016de754b5f9e99567ff105a0569efdc5a54a49",
+      "blocks/20261504-high/job-14239352/x1-1536-server/command.json": "f4941b6b00350591c6a9e3bd3296ea7ec491784a4c5faf067cfa23f5b2475105",
+      "blocks/20261504-high/job-14239352/x1-1536-server/server.log": "3d8041152613bcf182f869ee92ac63d5214f6d5562f95bf5ef2b5ae20d75f0da",
+      "blocks/20261504-high/done.json": "ee406b8e0b313b752ed5579434177c89266097aeee63d230f4e6f6460b4d6bfc"
+    },
+    "20261504-high/x1-2048": {
+      "blocks/20261504-high/job-14239352/x1-2048/jobs.jsonl": "56aedc5ac34b71b2acf0fcba9a342be10ecf4e58345de8cb7c33749496b50df0",
+      "blocks/20261504-high/job-14239352/x1-2048/server.jsonl": "ff9d6afd68ccc3e813a5547c52a090f7ce48ba23c351437c84620ce4264470c9",
+      "blocks/20261504-high/job-14239352/x1-2048/gpu.jsonl": "1abd0e969cb33678beb1a0b668829decc80ed94a05bddf0b4462a7b54db24db5",
+      "blocks/20261504-high/job-14239352/x1-2048-server/command.json": "8c0f20b43d1ed02cde2aaf868620100ce0907fc4ba2dd764e75a05a32187c3eb",
+      "blocks/20261504-high/job-14239352/x1-2048-server/server.log": "3ed616647de079c09f229e931e478d214fd7c26e35fae6373b5eb0cacad3d47e",
+      "blocks/20261504-high/done.json": "ee406b8e0b313b752ed5579434177c89266097aeee63d230f4e6f6460b4d6bfc"
+    },
+    "20261504-high/x2-1536": {
+      "blocks/20261504-high/job-14239352/x2-1536/jobs.jsonl": "90917dd6b7f65da88f971c2c5dfefc4cb3bba1cb93b3141f50b16c89bb7c0d1b",
+      "blocks/20261504-high/job-14239352/x2-1536/server.jsonl": "4d054c6925cee6b92a1e7632683e8bd62e03b98e2657b4c1f5a1b96d34f5bef3",
+      "blocks/20261504-high/job-14239352/x2-1536/gpu.jsonl": "5f9585f8363d9d455cbe5b0a88cbf8bcea84bec598e8a23b5545710ead124c48",
+      "blocks/20261504-high/job-14239352/x2-1536-server/command.json": "60ccacd36b008072d8421dc4a6304130c1a15823f45296fb6a082b85536970c8",
+      "blocks/20261504-high/job-14239352/x2-1536-server/server.log": "74dbfbe36d77e9489af558e2c4bde769cdf2eb6959652c748114b91f76a7e2f1",
+      "blocks/20261504-high/done.json": "ee406b8e0b313b752ed5579434177c89266097aeee63d230f4e6f6460b4d6bfc"
+    }
+  },
+  "auditor_sha256": "83a1a30ee11dd3a32a39e0ddd19585da212b2360c39f945ffcfc7190c5ae5551",
+  "audited_utc": "2026-12-03T20:20:23.902506+00:00",
+  "publishing_sha256": "05e31dfab1bd0ba4475932fe6795278eb4ee075afef44616fedada0da2d03f16"
+}

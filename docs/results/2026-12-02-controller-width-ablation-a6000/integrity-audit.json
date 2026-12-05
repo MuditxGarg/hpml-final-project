@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks_run": 1686,
+  "failed_checks": [],
+  "complete_blocks": [
+    "seed-20261204-square"
+  ],
+  "scored_rows": 525,
+  "independent_questions": 75,
+  "scope": "input hashes, cohort exclusion, matched arrivals, frozen policy decisions, complete denominators and scalar metric reproduction; symbolic grades are not refitted or changed"
+}

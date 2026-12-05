@@ -1,0 +1,10 @@
+JobID|JobName|State|ExitCode|NodeList|Start|End|ElapsedRaw|AllocTRES
+14232678|latte-cap-cpu|COMPLETED|0:0|ins068|2026-12-02T14:57:45|2026-12-02T15:01:12|207|billing=2,cpu=2,mem=4G,node=1
+14232679|latte-cap-three-way|COMPLETED|0:0|ins093|2026-12-02T15:01:44|2026-12-02T17:48:43|10019|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1
+14232910|latte-cap-report|COMPLETED|0:0|ins051|2026-12-02T17:48:44|2026-12-02T17:49:00|16|billing=2,cpu=2,mem=4G,node=1
+14232932|latte-cpu-verification|COMPLETED|0:0|ins074|2026-12-02T15:11:47|2026-12-02T15:15:13|206|billing=2,cpu=2,mem=4G,node=1
+14232933|latte-cap-load|COMPLETED|0:0|ins051|2026-12-02T17:49:23|2026-12-02T17:49:27|4|billing=2,cpu=2,mem=4G,node=1
+14232982|latte-cap-midpoint|COMPLETED|0:0|ins080|2026-12-02T15:19:29|2026-12-02T17:36:38|8229|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=12G,node=1
+14232995|latte-midpoint-report|COMPLETED|0:0|ins074|2026-12-02T17:36:46|2026-12-02T17:36:56|10|billing=2,cpu=2,mem=4G,node=1
+14232996|latte-budget-decision|COMPLETED|0:0|ins051|2026-12-02T17:50:02|2026-12-02T17:50:05|3|billing=2,cpu=2,mem=4G,node=1
+14234512|latte-cap-release-cpu|COMPLETED|0:0|ins051|2026-12-02T16:53:45|2026-12-02T16:57:10|205|billing=2,cpu=2,mem=4G,node=1

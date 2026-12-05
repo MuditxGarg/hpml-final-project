@@ -1,0 +1,51 @@
+{
+  "jobs": {
+    "14239347": {
+      "JobID": "14239347",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T11:33:00",
+      "End": "2026-12-03T11:36:28",
+      "ElapsedRaw": "208",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins051"
+    },
+    "14239352": {
+      "JobID": "14239352",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T11:33:32",
+      "End": "2026-12-03T15:19:57",
+      "ElapsedRaw": "13585",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins063"
+    },
+    "14239364": {
+      "JobID": "14239364",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T15:20:10",
+      "End": "2026-12-03T15:20:27",
+      "ElapsedRaw": "17",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins016"
+    }
+  },
+  "gpu_seconds": 13585,
+  "cpu_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "133",
+    "time": "205.068",
+    "timestamp": "2026-12-03T11:33:02.643010-05:00",
+    "hostname": "ins051"
+  },
+  "devices": [
+    "GPU-92a01c9d-07e5-9ca8-0951-6551f43c8a1a"
+  ],
+  "inputs_validated": "Verified independent questions, nested traffic, counterbalanced orders, both generation budgets, rejected mismatched budget and symbolic HTTP grades.",
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/cache-budget-load-20261203T162733Z",
+  "active_study_jobs": 0
+}

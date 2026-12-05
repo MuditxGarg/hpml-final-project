@@ -1,0 +1,293 @@
+{
+  "loads": {
+    "r650": [
+      325,
+      112
+    ],
+    "r700": [
+      350,
+      121
+    ],
+    "r750": [
+      375,
+      130
+    ]
+  },
+  "all_rates": {
+    "r650": [
+      325,
+      112
+    ],
+    "r700": [
+      350,
+      121
+    ],
+    "r750": [
+      375,
+      130
+    ],
+    "r798": [
+      399,
+      138
+    ]
+  },
+  "blocks": [
+    {
+      "seed": 20261601,
+      "load": "r650",
+      "order": [
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261602,
+      "load": "r700",
+      "order": [
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261603,
+      "load": "r750",
+      "order": [
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261604,
+      "load": "r650",
+      "order": [
+        [
+          2,
+          2048
+        ],
+        [
+          1,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261601,
+      "load": "r700",
+      "order": [
+        [
+          2,
+          2048
+        ],
+        [
+          1,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261602,
+      "load": "r750",
+      "order": [
+        [
+          2,
+          2048
+        ],
+        [
+          1,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261603,
+      "load": "r650",
+      "order": [
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261604,
+      "load": "r700",
+      "order": [
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261601,
+      "load": "r750",
+      "order": [
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261602,
+      "load": "r650",
+      "order": [
+        [
+          2,
+          2048
+        ],
+        [
+          1,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261603,
+      "load": "r700",
+      "order": [
+        [
+          2,
+          2048
+        ],
+        [
+          1,
+          2048
+        ]
+      ]
+    },
+    {
+      "seed": 20261604,
+      "load": "r750",
+      "order": [
+        [
+          2,
+          2048
+        ],
+        [
+          1,
+          2048
+        ]
+      ]
+    }
+  ],
+  "deadline_s": 24.74587801564485,
+  "serving_seeds": [
+    20261601,
+    20261602,
+    20261603,
+    20261604
+  ],
+  "burst_seeds": [
+    20261611,
+    20261612,
+    20261613,
+    20261614
+  ],
+  "routing_seeds": [
+    20261621,
+    20261622,
+    20261623,
+    20261624
+  ],
+  "server_command": [
+    "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--tokenizer-revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "5120",
+    "--max-num-seqs",
+    "128",
+    "--kv-cache-memory-bytes",
+    "6383992832",
+    "--block-size",
+    "16",
+    "--served-model-name",
+    "m",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "58029",
+    "--enable-prefix-caching",
+    "--seed",
+    "20261104",
+    "--enable-per-request-metrics"
+  ],
+  "cache_tokens": [
+    55664,
+    111328
+  ],
+  "predicted_target_tokens": 709.3125,
+  "azure_reserved_inclusive": [
+    [
+      1181,
+      2045
+    ],
+    [
+      4409,
+      5273
+    ],
+    [
+      7637,
+      8501
+    ],
+    [
+      10864,
+      11728
+    ],
+    [
+      14092,
+      14956
+    ],
+    [
+      17320,
+      18184
+    ]
+  ],
+  "azure_source": {
+    "name": "Azure public LLM inference conversation trace, 2023 release",
+    "url": "https://raw.githubusercontent.com/Azure/AzurePublicDataset/790921015d50dd6aae7f7e47f39ba0e235ad6b08/data/AzureLLMInferenceTrace_conv.csv",
+    "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+    "rows": 19366,
+    "license": "CC BY 4.0",
+    "attribution": "Patel et al., Splitwise, ISCA 2024. Selected excerpts and rescaled invocation times."
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261677
+}

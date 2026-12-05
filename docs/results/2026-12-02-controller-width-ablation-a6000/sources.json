@@ -1,0 +1,9 @@
+{
+  "root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z",
+  "bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v2",
+  "collected_unix_s": 1796200936.6852722,
+  "complete_blocks": [
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/runs/seed-20261204/seed-20261204-square"
+  ],
+  "bundle_sha256": "2361a2f696da49448daaa2d7f13e5f1919f5052a36e4086dadb72c1a3d03f24b"
+}

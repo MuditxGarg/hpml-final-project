@@ -1,0 +1,210 @@
+{
+  "experiment": "matched real-answer comparison of fixed actions and per-job policies; synthetic background, real target answers",
+  "status": "complete",
+  "configuration": {
+    "command": "run",
+    "plan": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/input-bundle/cohort/plan.json",
+    "calibration": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/attempt-1/calibration/calibration.json",
+    "lengths": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/input-bundle/lengths.json",
+    "prompts": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/input-bundle/prompts.json",
+    "hardware_json": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/attempt-1/hardware.json",
+    "out": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/attempt-1/runs/seed-20261210",
+    "url": "http://127.0.0.1:45121",
+    "model": "m",
+    "actions": [
+      "1:0"
+    ],
+    "seeds": [
+      20261210
+    ],
+    "target_fraction": 0.05,
+    "policies": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/input-bundle/policies.json",
+    "rates": null,
+    "schedules": [
+      "square"
+    ],
+    "phase_s": 31.25,
+    "warmup": 60,
+    "timeout": 300,
+    "idle_timeout": 900,
+    "idle_stable": 1,
+    "max_inflight": 512,
+    "metrics_interval": 1,
+    "deadline_epoch": 1796240210.2729461,
+    "no_gpu": false,
+    "power_tolerance": 0.1
+  },
+  "hardware_user_supplied": {
+    "gpu": "NVIDIA RTX A6000",
+    "uuid": "GPU-5abfc36d-da07-aa54-f5f1-0f633def7ae6",
+    "memory_bytes": 50897289216,
+    "hostname": "ins093",
+    "driver": "575.57.08",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "kv_cache_tokens_requested": 55664,
+    "kv_cache_memory_bytes": 6383992832,
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "14231493",
+    "kv_cache_tokens_actual": 55664
+  },
+  "environment": {
+    "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+    "git_dirty": true,
+    "client_platform": "Linux-5.14.0-362.8.1.el9_3.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.16",
+    "nvidia_smi": "NVIDIA RTX A6000, 49140 MiB, 575.57.08",
+    "server_version": {
+      "version": "0.32.0"
+    },
+    "server_models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "m",
+          "object": "model",
+          "created": 1796238457,
+          "owned_by": "vllm",
+          "root": "Qwen/Qwen3-1.7B",
+          "parent": null,
+          "max_model_len": 5120,
+          "permission": [
+            {
+              "id": "modelperm-82b5f954dca0d156",
+              "object": "model_permission",
+              "created": 1796238457,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_sha256": "b544ee222e5749cb7589eecc9a3c43f4cf762e737c63e3b5002780cb6a014236",
+  "calibration_sha256": "33378f6c084e0b4abebb667c641a26e12ab64299b597fa7e62c1a2ca920f9085",
+  "calibration_source": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/attempt-1/calibration/calibration.json",
+  "rates_rps": {
+    "light": 2.0,
+    "contended": 4.0
+  },
+  "target_rate_rps": 0.2,
+  "window_s": 250.0,
+  "reference_budget": 1024,
+  "latency_targets_s": [
+    13.196642630267888,
+    26.393285260535777
+  ],
+  "questions": 50,
+  "background_prompts": 450,
+  "lengths_sha256": "481985f997557d7f79fb14411cb5b435ca6be5fb3f2b9ad84d91956519cc3c23",
+  "blocks": [
+    "seed-20261210-square"
+  ],
+  "completed": [
+    "seed-20261210-square"
+  ],
+  "skipped": [],
+  "started_unix_s": 1796238457.6923466,
+  "policies": [
+    {
+      "kind": "mixture",
+      "name": "fixed-early-final",
+      "shares": {
+        "1:0+final@1024": 1.0
+      }
+    }
+  ],
+  "schedules": {
+    "square": [
+      {
+        "phase": "warmup",
+        "rate_label": "light",
+        "rate_rps": 2.0,
+        "start_s": 0.0,
+        "end_s": 60.0
+      },
+      {
+        "phase": "1-light",
+        "rate_label": "light",
+        "rate_rps": 2.0,
+        "start_s": 60,
+        "end_s": 91.25
+      },
+      {
+        "phase": "2-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.0,
+        "start_s": 91.25,
+        "end_s": 122.5
+      },
+      {
+        "phase": "3-light",
+        "rate_label": "light",
+        "rate_rps": 2.0,
+        "start_s": 122.5,
+        "end_s": 153.75
+      },
+      {
+        "phase": "4-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.0,
+        "start_s": 153.75,
+        "end_s": 185.0
+      },
+      {
+        "phase": "5-light",
+        "rate_label": "light",
+        "rate_rps": 2.0,
+        "start_s": 185.0,
+        "end_s": 216.25
+      },
+      {
+        "phase": "6-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.0,
+        "start_s": 216.25,
+        "end_s": 247.5
+      },
+      {
+        "phase": "7-light",
+        "rate_label": "light",
+        "rate_rps": 2.0,
+        "start_s": 247.5,
+        "end_s": 278.75
+      },
+      {
+        "phase": "8-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.0,
+        "start_s": 278.75,
+        "end_s": 310.0
+      }
+    ]
+  },
+  "segments": [
+    {
+      "index": 0,
+      "kind": "start",
+      "started_unix_s": 1796238461.2636511,
+      "pid": 919092,
+      "server_process_start": 1796237813.06,
+      "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+      "finished_unix_s": 1796239433.0635848,
+      "status": "complete"
+    }
+  ],
+  "discarded": [],
+  "current_cell": null,
+  "control_definition": "(0,0): background only; target jobs retained but not offered",
+  "segment_definition": "one harness process against one server process; a block resumed in a later segment first repeats its control",
+  "finished_unix_s": 1796239433.0635848
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "mixture",
+    "name": "midpoint-cap",
+    "shares": {
+      "1:0+cap@1536": 1.0
+    }
+  },
+  {
+    "kind": "quota",
+    "mode": "queue",
+    "name": "queue-midpoint",
+    "limited_count": 16,
+    "standard": "1:0",
+    "limited": "1:0+cap@1536",
+    "max_signal_age_s": 5
+  },
+  {
+    "kind": "quota",
+    "mode": "blind",
+    "name": "blind-midpoint",
+    "limited_count": 16,
+    "standard": "1:0",
+    "limited": "1:0+cap@1536",
+    "max_signal_age_s": 5
+  }
+]

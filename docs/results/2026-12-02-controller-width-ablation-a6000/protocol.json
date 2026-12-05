@@ -1,0 +1,44 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "cohort_seed": 20261203,
+  "questions": 75,
+  "serving_seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "schedules": [
+    "square"
+  ],
+  "measurement_phases": 8,
+  "actions": [
+    "1:0",
+    "4:0",
+    "1:2048"
+  ],
+  "warmup_s": 60,
+  "target_fraction": 0.05,
+  "calibration_seed": 20261201,
+  "reference_budget": 1024,
+  "bootstrap_draws": 2000,
+  "primary": "two-action-kv minus 1:0, correct within loose target per token-attributed GPU second",
+  "background_constraint": "failure-aware nearest-rank p95 <= frozen loose target separately for each seed and each arrival phase; also report interpolated completed-request p95; failures occupy the infinite tail",
+  "intervals": "paired question bootstrap; all seed replicates stay together; secondary intervals pointwise",
+  "margin": 1.25,
+  "pilot_cell_overhead_s": 72.61024,
+  "feature_reference": {
+    "path": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/features/hidden.npz",
+    "sha256": "f0de3bfed98ca63300b4b80f54488860482f7f77b4bbf7623969bd87f1539ab2"
+  },
+  "probe_reference": {
+    "path": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/probe-evaluation/results.json",
+    "sha256": "08eb974ce83f7f5aa91985911105e3daead653a2f32b67a708996cd12ac99c5f"
+  },
+  "limitations": [
+    "MATH-500 has previously been explored; this is not an untouched benchmark",
+    "75 independent questions, repeated serving seeds",
+    "one GPU and synthetic background",
+    "GPU time attributed by generated tokens; prompt processing is not separately attributed"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-12-03T10:31:46.202069+00:00",
+  "dataset": {
+    "repo": "https://github.com/openai/prm800k",
+    "revision": "7ecc794703b2877f63226f2477a49b34f9b25163",
+    "source": "https://media.githubusercontent.com/media/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/prm800k/math_splits/train.jsonl",
+    "sha256": "90d96daeac3fe343ebb1e22ce93dd99690f75983e957f88de42f87cffe1e8076",
+    "bytes": 10896985,
+    "pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:90d96daeac3fe343ebb1e22ce93dd99690f75983e957f88de42f87cffe1e8076\nsize 10896985\n"
+  },
+  "eligible_deduplicated": 4500,
+  "prior_math500_sha256": "0adfae5a6c6475a09f146e095756ada22766992075d2941ad1eed8c5a1fcd7a2",
+  "both_templates_checked": 500,
+  "maximum_direct_prompt_tokens": 946,
+  "prior_bundle_sha256": "0967722555a0d0f2ccc7f4b1408c52dad51b657c989a84d133be9fdac5cadbee",
+  "gold_sha256": "add1de3111d70bf76de25ba07c2e114e8f42b09fe056d4a6dc79bf91b7f6e08d"
+}

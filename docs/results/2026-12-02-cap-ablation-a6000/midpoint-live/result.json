@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "seeds": [
+    20261220,
+    20261221,
+    20261222,
+    20261223,
+    20261224,
+    20261225
+  ],
+  "questions": 162,
+  "cells": 18,
+  "target_decisions": 648,
+  "background_intervals": 72,
+  "warnings": [],
+  "arms": {
+    "1:0": {
+      "jobs": 324,
+      "eventual_correct": 240,
+      "timely": 240,
+      "timely_tight": 227,
+      "tokens": 235469,
+      "gpu_s": 82.28714617548829,
+      "efficiency": 2.916615913355022,
+      "statuses": {
+        "completed": 303,
+        "no_answer": 21
+      },
+      "whole_cell_goodput": 2.5031859860803376,
+      "background_violations": 0,
+      "preemptions": 0.0
+    },
+    "midpoint-cap": {
+      "jobs": 324,
+      "eventual_correct": 242,
+      "timely": 242,
+      "timely_tight": 232,
+      "tokens": 221509,
+      "gpu_s": 77.38725923206196,
+      "efficiency": 3.127129742045937,
+      "statuses": {
+        "completed": 292,
+        "no_answer": 32
+      },
+      "whole_cell_goodput": 2.511604102430802,
+      "background_violations": 0,
+      "preemptions": 0.0
+    }
+  },
+  "comparisons": {
+    "midpoint-cap minus 1:0": {
+      "relative_efficiency_gain": {
+        "value": 0.07217742580604614,
+        "ci95": [
+          0.013620425587111096,
+          0.13443662533948791
+        ],
+        "selection_lower": 0.009663868699326861
+      },
+      "efficiency_gap": {
+        "value": 0.21051382869091562,
+        "ci95": [
+          0.04151608369440758,
+          0.3741459432444318
+        ],
+        "selection_lower": 0.02875300352203678
+      },
+      "timely_quality_gap": {
+        "value": 0.006172839506172867,
+        "ci95": [
+          -0.021604938271604923,
+          0.03395061728395066
+        ],
+        "selection_lower": -0.024691358024691357
+      }
+    }
+  },
+  "background_violations": 0,
+  "gpu_job": "14232982",
+  "gpu_seconds": 8229,
+  "scheduler_state": "COMPLETED",
+  "bundle_sha256": "0967722555a0d0f2ccc7f4b1408c52dad51b657c989a84d133be9fdac5cadbee"
+}

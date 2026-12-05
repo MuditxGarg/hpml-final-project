@@ -1,0 +1,29 @@
+{
+  "status": "finished",
+  "job": "14237947",
+  "started_epoch": 1796309367.3270078,
+  "deadline_epoch": 1796313681.0,
+  "parent_status": "partial_deadline",
+  "missing_panels": [
+    20261310
+  ],
+  "qualified_pilots": [
+    20261291,
+    20261292
+  ],
+  "completed_seeds": [
+    20261310
+  ],
+  "cache_pairs": [
+    20261401,
+    20261402
+  ],
+  "cache_cells": [
+    "cache-20261401-x1",
+    "cache-20261401-x2",
+    "cache-20261402-x2",
+    "cache-20261402-x1"
+  ],
+  "estimated_cell_seconds": 272.6514517131727,
+  "finished_epoch": 1796312409.7202966
+}

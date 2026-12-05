@@ -1,0 +1,7 @@
+JobID|JobName|State|ExitCode|Start|End|ElapsedRaw|TimelimitRaw|AllocCPUS|AllocTRES|MaxRSS|NodeList
+14229144|latte-ladder-watch|COMPLETED|0:0|2026-12-02T08:49:58|2026-12-02T12:21:44|12706|351|1|billing=1,cpu=1,mem=2G,node=1||ins051
+14229144.batch|batch|COMPLETED|0:0|2026-12-02T08:49:58|2026-12-02T12:21:44|12706||1|cpu=1,mem=2G,node=1|126968K|ins051
+14229144.extern|extern|COMPLETED|0:0|2026-12-02T08:49:58|2026-12-02T12:21:44|12706||1|billing=1,cpu=1,mem=2G,node=1||ins051
+14229145|latte-width-1796218900|COMPLETED|0:0|2026-12-02T08:50:00|2026-12-02T12:19:43|12583|285|8|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1||ins093
+14229145.batch|batch|COMPLETED|0:0|2026-12-02T08:50:00|2026-12-02T12:19:43|12583||8|cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|5801812K|ins093
+14229145.extern|extern|COMPLETED|0:0|2026-12-02T08:50:00|2026-12-02T12:19:43|12583||8|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1||ins093

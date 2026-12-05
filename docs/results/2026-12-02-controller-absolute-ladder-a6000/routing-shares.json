@@ -1,0 +1,93 @@
+{
+  "questions": 75,
+  "seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "jobs": 225,
+  "source_sha256": "78db950d2c154e62ec34807a4a8b515926ab97081cdc3e6140b01b6f90d0b521",
+  "status": "complete",
+  "depth_by_seed_and_phase": {
+    "20261204": {
+      "light": {
+        "jobs": 38,
+        "depth": 23
+      },
+      "contended": {
+        "jobs": 37,
+        "depth": 8
+      }
+    },
+    "20261205": {
+      "light": {
+        "jobs": 38,
+        "depth": 22
+      },
+      "contended": {
+        "jobs": 37,
+        "depth": 7
+      }
+    },
+    "20261206": {
+      "light": {
+        "jobs": 38,
+        "depth": 26
+      },
+      "contended": {
+        "jobs": 37,
+        "depth": 6
+      }
+    }
+  },
+  "totals": {
+    "controller_replay": {
+      "timely_correct": 137.0,
+      "attributed_gpu_s": 72.7201923632025,
+      "efficiency": 1.8839334103484033
+    },
+    "uniform": {
+      "timely_correct": 127.32,
+      "attributed_gpu_s": 73.24700198271537,
+      "efficiency": 1.7382281397680224
+    },
+    "within_phase": {
+      "timely_correct": 132.0113798008535,
+      "attributed_gpu_s": 72.956174467602,
+      "efficiency": 1.809461375465574
+    },
+    "controller_live": {
+      "timely_correct": 144.0,
+      "attributed_gpu_s": 72.25972748832844,
+      "efficiency": 1.9928112796060464
+    }
+  },
+  "replay_minus": {
+    "uniform": {
+      "efficiency": 0.14570527058038096,
+      "efficiency_ci95": [
+        0.023245594533021594,
+        0.28034132445721827
+      ],
+      "timely_count": 9.680000000000007
+    },
+    "within_phase": {
+      "efficiency": 0.07447203488282939,
+      "efficiency_ci95": [
+        -0.0313315393294895,
+        0.1907777554985647
+      ],
+      "timely_count": 4.98862019914651
+    },
+    "controller_live": {
+      "efficiency": -0.10887786925764309,
+      "efficiency_ci95": [
+        -0.32181649320404254,
+        0.09905903337706255
+      ],
+      "timely_count": -7.0
+    }
+  },
+  "method": "Replay actual two-action decisions using fixed-cell outcomes and token-attributed costs. Uniform allocation has the same depth count per seed. Within-phase allocation also matches the depth count in light and contended arrivals separately. Ratios use expected totals. Question resamples preserve serving repeats and recompute the matched shares on every draw. Controller live uses directly served measurements.",
+  "scope": "Exploratory analysis added after the first serving seed. Replaying fixed cells does not capture changed server state, interaction among requests or a deployable future mixture chosen in advance."
+}

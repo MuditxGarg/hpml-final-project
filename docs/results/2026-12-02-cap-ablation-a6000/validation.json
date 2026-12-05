@@ -1,0 +1,27 @@
+{
+  "python": "3.12.16",
+  "pip_check": "No broken requirements found.",
+  "slurm_cpu_job": "14234512",
+  "tests": 125,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_seconds": 203.519,
+  "reporting_fixture": "Passed all six synthetic blocks, 36 targets, 96 background windows, 7 correct continuations, all plots and exact paired-bootstrap invariants.",
+  "fixture_sha256": "97d5a244c81fd7d7fb3e2cafbbc37a43079d5327d48cf191c214a0ec13955d20",
+  "report_environment": "CPU-only symbolic grading with math-verify 0.9.0. Figures rendered with the repository CPU environment.",
+  "report_submitted_utc": "2026-12-02T20:08:50.166547+00:00",
+  "report_slurm_job": "14232910",
+  "initial_verification": {
+    "job": "14232678",
+    "tests": 123,
+    "seconds": 203.894
+  },
+  "both_reports_fixture": "Passed 42 synthetic cells, 60 target grades, distinct 1,536-token charges, 168 background checks, three paired decisions and both candidate report formats.",
+  "midpoint_reproduction": "Recreated the archived protocol, policy, arrivals, questions, gold, background prompts and lengths byte for byte after the primary experiment began.",
+  "verification_before_midpoint": {
+    "job": "14232932",
+    "tests": 125,
+    "seconds": 202.138
+  }
+}

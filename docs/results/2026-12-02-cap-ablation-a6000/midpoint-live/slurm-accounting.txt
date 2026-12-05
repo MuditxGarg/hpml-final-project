@@ -1,0 +1,2 @@
+JobID|State|ExitCode|Start|End|ElapsedRaw|TimelimitRaw|AllocTRES|NodeList
+14232982|COMPLETED|0:0|2026-12-02T15:19:29|2026-12-02T17:36:38|8229|160|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=12G,node=1|ins080

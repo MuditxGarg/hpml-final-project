@@ -1,0 +1,904 @@
+{
+  "status": "complete",
+  "blocks_scored": [
+    "seed-20261210-square"
+  ],
+  "blocks_skipped": [],
+  "latency_targets_s": {
+    "tight": 13.196642630267888,
+    "loose": 26.393285260535777
+  },
+  "cells": [
+    {
+      "block": "seed-20261210-square",
+      "cell": "cell-0-N1-B0",
+      "seed": 20261210,
+      "rate": "square",
+      "n": 1,
+      "budget": 0,
+      "policy": null,
+      "target_jobs": 50,
+      "target_statuses": {
+        "completed": 41,
+        "no_answer": 9,
+        "timeout": 0,
+        "error": 0,
+        "censored": 0,
+        "drop": 0
+      },
+      "target_correct": 27,
+      "target_correct_tight": 25,
+      "target_correct_loose": 27,
+      "target_latency_p95_s": 26.918241253122687,
+      "target_tokens": 43868,
+      "target_gpu_s": 15.488680886466058,
+      "background_jobs": 747,
+      "background_within_tight": 467,
+      "background_within_loose": 747,
+      "background_p95_s": 15.628803576007556,
+      "background_by_phase": {
+        "contended": {
+          "jobs": 491,
+          "within_tight": 217,
+          "within_loose": 491,
+          "p95_s": 15.792616966222482
+        },
+        "light": {
+          "jobs": 256,
+          "within_tight": 250,
+          "within_loose": 256,
+          "p95_s": 12.486408700004034
+        }
+      },
+      "cell_wall_s": 323.9068448471371,
+      "generation_tokens": 917389.0,
+      "goodput_tight_per_gpu_s": 1.518955242307991,
+      "goodput_loose_per_gpu_s": 2.3895759299723274,
+      "waiting_max": 0.0,
+      "kv_cache_max": 0.8128234617596319,
+      "preemptions": 0.0,
+      "gpu_power_mean_w": 298.389072,
+      "gpu_samples": 250,
+      "gpu_power_limit_w": 300.0,
+      "gpu_sm_clock_mean_mhz": 1796.82,
+      "gpu_throttle": {
+        "samples": 250,
+        "power_cap": 1.0,
+        "hardware_slowdown": 0.0,
+        "thermal": 0.0
+      },
+      "segment": 0
+    },
+    {
+      "block": "seed-20261210-square",
+      "cell": "cell-1-P-fixed-early-final",
+      "seed": 20261210,
+      "rate": "square",
+      "n": null,
+      "budget": null,
+      "policy": "fixed-early-final",
+      "target_jobs": 50,
+      "target_statuses": {
+        "completed": 50,
+        "no_answer": 0,
+        "timeout": 0,
+        "error": 0,
+        "censored": 0,
+        "drop": 0
+      },
+      "target_correct": 26,
+      "target_correct_tight": 26,
+      "target_correct_loose": 26,
+      "target_latency_p95_s": 14.190683042164892,
+      "target_tokens": 33281,
+      "target_gpu_s": 11.741973932901384,
+      "background_jobs": 747,
+      "background_within_tight": 531,
+      "background_within_loose": 747,
+      "background_p95_s": 15.016210269239963,
+      "background_by_phase": {
+        "contended": {
+          "jobs": 491,
+          "within_tight": 278,
+          "within_loose": 491,
+          "p95_s": 15.16627415122494
+        },
+        "light": {
+          "jobs": 256,
+          "within_tight": 253,
+          "within_loose": 256,
+          "p95_s": 12.342466175186132
+        }
+      },
+      "cell_wall_s": 319.92883358406834,
+      "generation_tokens": 906794.0,
+      "goodput_tight_per_gpu_s": 1.7410121924932283,
+      "goodput_loose_per_gpu_s": 2.416162342544462,
+      "waiting_max": 0.0,
+      "kv_cache_max": 0.7656699252443934,
+      "preemptions": 0.0,
+      "gpu_power_mean_w": 298.522288,
+      "gpu_samples": 250,
+      "gpu_power_limit_w": 300.0,
+      "gpu_sm_clock_mean_mhz": 1796.28,
+      "gpu_throttle": {
+        "samples": 250,
+        "power_cap": 1.0,
+        "hardware_slowdown": 0.0,
+        "thermal": 0.0
+      },
+      "segment": 0
+    },
+    {
+      "block": "seed-20261210-square",
+      "cell": "cell-2-N0-B0",
+      "seed": 20261210,
+      "rate": "square",
+      "n": 0,
+      "budget": 0,
+      "policy": null,
+      "target_jobs": 0,
+      "target_statuses": {
+        "completed": 0,
+        "no_answer": 0,
+        "timeout": 0,
+        "error": 0,
+        "censored": 0,
+        "drop": 0
+      },
+      "target_correct": 0,
+      "target_correct_tight": 0,
+      "target_correct_loose": 0,
+      "target_latency_p95_s": null,
+      "target_tokens": 0,
+      "target_gpu_s": 0,
+      "background_jobs": 747,
+      "background_within_tight": 582,
+      "background_within_loose": 747,
+      "background_p95_s": 14.349928558125981,
+      "background_by_phase": {
+        "contended": {
+          "jobs": 491,
+          "within_tight": 326,
+          "within_loose": 491,
+          "p95_s": 14.466454628476981
+        },
+        "light": {
+          "jobs": 256,
+          "within_tight": 256,
+          "within_loose": 256,
+          "p95_s": 11.999017584931721
+        }
+      },
+      "cell_wall_s": 319.86141069117,
+      "generation_tokens": 873579.0,
+      "goodput_tight_per_gpu_s": 1.8195380266171834,
+      "goodput_loose_per_gpu_s": 2.3353864362251477,
+      "waiting_max": 0.0,
+      "kv_cache_max": 0.7119033927544566,
+      "preemptions": 0.0,
+      "gpu_power_mean_w": 298.61136,
+      "gpu_samples": 250,
+      "gpu_power_limit_w": 300.0,
+      "gpu_sm_clock_mean_mhz": 1799.88,
+      "gpu_throttle": {
+        "samples": 250,
+        "power_cap": 1.0,
+        "hardware_slowdown": 0.0,
+        "thermal": 0.0
+      },
+      "segment": 0
+    }
+  ],
+  "actions": [
+    {
+      "rate": "square",
+      "n": 1,
+      "budget": 0,
+      "policy": null,
+      "jobs": 50,
+      "questions": 50,
+      "seeds": [
+        20261210
+      ],
+      "statuses": {
+        "completed": 41,
+        "no_answer": 9,
+        "timeout": 0,
+        "error": 0,
+        "censored": 0,
+        "drop": 0
+      },
+      "target_gpu_s": 15.488680886466058,
+      "gpu_power_mean_w": 298.389072,
+      "accuracy": {
+        "value": 0.54,
+        "ci95": [
+          0.4,
+          0.68
+        ]
+      },
+      "correct_within_tight": {
+        "value": 0.5,
+        "ci95": [
+          0.36,
+          0.64
+        ]
+      },
+      "correct_within_loose": {
+        "value": 0.54,
+        "ci95": [
+          0.4,
+          0.68
+        ]
+      },
+      "correct_within_tight_per_gpu_s": {
+        "value": 1.6140819339783088,
+        "ci95": [
+          1.021132750895765,
+          2.4710283886278797
+        ]
+      },
+      "correct_within_loose_per_gpu_s": {
+        "value": 1.7432084886965733,
+        "ci95": [
+          1.1078386860322038,
+          2.608922291396617
+        ]
+      }
+    },
+    {
+      "rate": "square",
+      "n": null,
+      "budget": null,
+      "policy": "fixed-early-final",
+      "jobs": 50,
+      "questions": 50,
+      "seeds": [
+        20261210
+      ],
+      "statuses": {
+        "completed": 50,
+        "no_answer": 0,
+        "timeout": 0,
+        "error": 0,
+        "censored": 0,
+        "drop": 0
+      },
+      "target_gpu_s": 11.741973932901384,
+      "gpu_power_mean_w": 298.522288,
+      "chosen": {
+        "1:0+final@1024": 50
+      },
+      "reasons": {
+        "mixture": 50
+      },
+      "accuracy": {
+        "value": 0.52,
+        "ci95": [
+          0.38,
+          0.64
+        ]
+      },
+      "correct_within_tight": {
+        "value": 0.52,
+        "ci95": [
+          0.38,
+          0.66
+        ]
+      },
+      "correct_within_loose": {
+        "value": 0.52,
+        "ci95": [
+          0.38,
+          0.66
+        ]
+      },
+      "correct_within_tight_per_gpu_s": {
+        "value": 2.214278463619066,
+        "ci95": [
+          1.4859428021645116,
+          3.1475949903630034
+        ]
+      },
+      "correct_within_loose_per_gpu_s": {
+        "value": 2.214278463619066,
+        "ci95": [
+          1.483059879978664,
+          3.220434912833034
+        ]
+      }
+    }
+  ],
+  "paired_differences": [
+    {
+      "rate": "square",
+      "metric": "accuracy",
+      "action": [
+        1,
+        0
+      ],
+      "minus": "fixed-early-final",
+      "questions": 50,
+      "value": 0.020000000000000018,
+      "ci95": [
+        -0.07999999999999996,
+        0.10000000000000003
+      ]
+    },
+    {
+      "rate": "square",
+      "metric": "correct_within_loose",
+      "action": [
+        1,
+        0
+      ],
+      "minus": "fixed-early-final",
+      "questions": 50,
+      "value": 0.020000000000000018,
+      "ci95": [
+        -0.06000000000000005,
+        0.10000000000000003
+      ]
+    },
+    {
+      "rate": "square",
+      "metric": "correct_within_tight",
+      "action": [
+        1,
+        0
+      ],
+      "minus": "fixed-early-final",
+      "questions": 50,
+      "value": -0.020000000000000018,
+      "ci95": [
+        -0.10000000000000003,
+        0.07999999999999996
+      ]
+    },
+    {
+      "rate": "square",
+      "metric": "correct_within_loose_per_gpu_s",
+      "action": [
+        1,
+        0
+      ],
+      "minus": "fixed-early-final",
+      "questions": 50,
+      "value": -0.4710699749224927,
+      "ci95": [
+        -0.8935917089568075,
+        -0.0203046252953063
+      ]
+    },
+    {
+      "rate": "square",
+      "metric": "correct_within_tight_per_gpu_s",
+      "action": [
+        1,
+        0
+      ],
+      "minus": "fixed-early-final",
+      "questions": 50,
+      "value": -0.6001965296407572,
+      "ci95": [
+        -1.0086504688379845,
+        -0.20032277257467856
+      ]
+    }
+  ],
+  "power_check": {
+    "tolerance": 0.1,
+    "rule": "flag a cell whose mean GPU power differs from the control of its block segment by more than the tolerance (relative); a segment without a control uses the block control of a segment on the same server process",
+    "cells": [
+      {
+        "block": "seed-20261210-square",
+        "segment": 0,
+        "cell": "cell-0-N1-B0",
+        "entry": "1:0",
+        "power_w": 298.389072,
+        "control_power_w": 298.61136,
+        "relative_gap": -0.000744405705127904,
+        "reference": "control of the same segment",
+        "status": "ok"
+      },
+      {
+        "block": "seed-20261210-square",
+        "segment": 0,
+        "cell": "cell-1-P-fixed-early-final",
+        "entry": "fixed-early-final",
+        "power_w": 298.522288,
+        "control_power_w": 298.61136,
+        "relative_gap": -0.00029828737928783156,
+        "reference": "control of the same segment",
+        "status": "ok"
+      }
+    ],
+    "flagged": 0,
+    "unknown": 0,
+    "warnings": [],
+    "tolerance_source": "run configuration"
+  },
+  "warnings": [],
+  "phases": {
+    "actions": [
+      {
+        "rate": "square",
+        "n": 1,
+        "budget": 0,
+        "policy": null,
+        "jobs": 26,
+        "questions": 26,
+        "seeds": [
+          20261210
+        ],
+        "statuses": {
+          "completed": 23,
+          "no_answer": 3,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0,
+          "drop": 0
+        },
+        "target_gpu_s": 7.232029055290514,
+        "gpu_power_mean_w": 298.389072,
+        "accuracy": {
+          "value": 0.5384615384615384,
+          "ci95": [
+            0.34615384615384615,
+            0.7307692307692307
+          ]
+        },
+        "correct_within_tight": {
+          "value": 0.5384615384615384,
+          "ci95": [
+            0.34615384615384615,
+            0.7307692307692307
+          ]
+        },
+        "correct_within_loose": {
+          "value": 0.5384615384615384,
+          "ci95": [
+            0.34615384615384615,
+            0.7307692307692307
+          ]
+        },
+        "correct_within_tight_per_gpu_s": {
+          "value": 1.9358329305602622,
+          "ci95": [
+            1.0638801935205537,
+            3.3957579145381973
+          ]
+        },
+        "correct_within_loose_per_gpu_s": {
+          "value": 1.9358329305602622,
+          "ci95": [
+            1.0449008674201175,
+            3.3853154990323313
+          ]
+        },
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "n": null,
+        "budget": null,
+        "policy": "fixed-early-final",
+        "jobs": 26,
+        "questions": 26,
+        "seeds": [
+          20261210
+        ],
+        "statuses": {
+          "completed": 26,
+          "no_answer": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0,
+          "drop": 0
+        },
+        "target_gpu_s": 5.742033765751331,
+        "gpu_power_mean_w": 298.522288,
+        "chosen": {
+          "1:0+final@1024": 26
+        },
+        "reasons": {
+          "mixture": 26
+        },
+        "accuracy": {
+          "value": 0.5,
+          "ci95": [
+            0.3076923076923077,
+            0.6923076923076923
+          ]
+        },
+        "correct_within_tight": {
+          "value": 0.5,
+          "ci95": [
+            0.3076923076923077,
+            0.6923076923076923
+          ]
+        },
+        "correct_within_loose": {
+          "value": 0.5,
+          "ci95": [
+            0.3076923076923077,
+            0.6923076923076923
+          ]
+        },
+        "correct_within_tight_per_gpu_s": {
+          "value": 2.264006191941817,
+          "ci95": [
+            1.2371722383189427,
+            3.731878338365632
+          ]
+        },
+        "correct_within_loose_per_gpu_s": {
+          "value": 2.264006191941817,
+          "ci95": [
+            1.2277640844153765,
+            3.7173389265397208
+          ]
+        },
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "n": 1,
+        "budget": 0,
+        "policy": null,
+        "jobs": 24,
+        "questions": 24,
+        "seeds": [
+          20261210
+        ],
+        "statuses": {
+          "completed": 18,
+          "no_answer": 6,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0,
+          "drop": 0
+        },
+        "target_gpu_s": 8.256651831175544,
+        "gpu_power_mean_w": 298.389072,
+        "accuracy": {
+          "value": 0.5416666666666666,
+          "ci95": [
+            0.3333333333333333,
+            0.75
+          ]
+        },
+        "correct_within_tight": {
+          "value": 0.4583333333333333,
+          "ci95": [
+            0.25,
+            0.6666666666666666
+          ]
+        },
+        "correct_within_loose": {
+          "value": 0.5416666666666666,
+          "ci95": [
+            0.3333333333333333,
+            0.75
+          ]
+        },
+        "correct_within_tight_per_gpu_s": {
+          "value": 1.3322591560014794,
+          "ci95": [
+            0.6057018501262657,
+            2.5454720052640067
+          ]
+        },
+        "correct_within_loose_per_gpu_s": {
+          "value": 1.574488093456294,
+          "ci95": [
+            0.7931007318955281,
+            2.770954483248544
+          ]
+        },
+        "phase_rate": "contended"
+      },
+      {
+        "rate": "square",
+        "n": null,
+        "budget": null,
+        "policy": "fixed-early-final",
+        "jobs": 24,
+        "questions": 24,
+        "seeds": [
+          20261210
+        ],
+        "statuses": {
+          "completed": 24,
+          "no_answer": 0,
+          "timeout": 0,
+          "error": 0,
+          "censored": 0,
+          "drop": 0
+        },
+        "target_gpu_s": 5.999940167150054,
+        "gpu_power_mean_w": 298.522288,
+        "chosen": {
+          "1:0+final@1024": 24
+        },
+        "reasons": {
+          "mixture": 24
+        },
+        "accuracy": {
+          "value": 0.5416666666666666,
+          "ci95": [
+            0.3333333333333333,
+            0.7083333333333334
+          ]
+        },
+        "correct_within_tight": {
+          "value": 0.5416666666666666,
+          "ci95": [
+            0.3333333333333333,
+            0.75
+          ]
+        },
+        "correct_within_loose": {
+          "value": 0.5416666666666666,
+          "ci95": [
+            0.3333333333333333,
+            0.75
+          ]
+        },
+        "correct_within_tight_per_gpu_s": {
+          "value": 2.1666882731890547,
+          "ci95": [
+            1.1925227610629834,
+            3.53632139487049
+          ]
+        },
+        "correct_within_loose_per_gpu_s": {
+          "value": 2.1666882731890547,
+          "ci95": [
+            1.1796323371090198,
+            3.7483292016601686
+          ]
+        },
+        "phase_rate": "contended"
+      }
+    ],
+    "paired_differences": [
+      {
+        "rate": "square",
+        "metric": "accuracy",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 26,
+        "value": 0.038461538461538436,
+        "ci95": [
+          -0.07692307692307698,
+          0.15384615384615385
+        ],
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_loose",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 26,
+        "value": 0.038461538461538436,
+        "ci95": [
+          -0.07692307692307698,
+          0.15384615384615385
+        ],
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_tight",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 26,
+        "value": 0.038461538461538436,
+        "ci95": [
+          -0.07692307692307698,
+          0.19230769230769224
+        ],
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_loose_per_gpu_s",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 26,
+        "value": -0.32817326138155467,
+        "ci95": [
+          -0.9276070398651182,
+          0.4191282954122082
+        ],
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_tight_per_gpu_s",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 26,
+        "value": -0.32817326138155467,
+        "ci95": [
+          -0.8953991992120396,
+          0.4137325261585758
+        ],
+        "phase_rate": "light"
+      },
+      {
+        "rate": "square",
+        "metric": "accuracy",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 24,
+        "value": 0.0,
+        "ci95": [
+          -0.125,
+          0.125
+        ],
+        "phase_rate": "contended"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_loose",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 24,
+        "value": 0.0,
+        "ci95": [
+          -0.125,
+          0.125
+        ],
+        "phase_rate": "contended"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_tight",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 24,
+        "value": -0.08333333333333331,
+        "ci95": [
+          -0.20833333333333337,
+          0.0
+        ],
+        "phase_rate": "contended"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_loose_per_gpu_s",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 24,
+        "value": -0.5922001797327607,
+        "ci95": [
+          -1.2341303762797315,
+          -0.039865887333484396
+        ],
+        "phase_rate": "contended"
+      },
+      {
+        "rate": "square",
+        "metric": "correct_within_tight_per_gpu_s",
+        "action": [
+          1,
+          0
+        ],
+        "minus": "fixed-early-final",
+        "questions": 24,
+        "value": -0.8344291171875753,
+        "ci95": [
+          -1.4038999106571493,
+          -0.3989813391352852
+        ],
+        "phase_rate": "contended"
+      }
+    ],
+    "schedules": {
+      "square": [
+        {
+          "phase": "warmup",
+          "rate_label": "light",
+          "rate_rps": 2.0,
+          "start_s": 0.0,
+          "end_s": 60.0
+        },
+        {
+          "phase": "1-light",
+          "rate_label": "light",
+          "rate_rps": 2.0,
+          "start_s": 60,
+          "end_s": 91.25
+        },
+        {
+          "phase": "2-contended",
+          "rate_label": "contended",
+          "rate_rps": 4.0,
+          "start_s": 91.25,
+          "end_s": 122.5
+        },
+        {
+          "phase": "3-light",
+          "rate_label": "light",
+          "rate_rps": 2.0,
+          "start_s": 122.5,
+          "end_s": 153.75
+        },
+        {
+          "phase": "4-contended",
+          "rate_label": "contended",
+          "rate_rps": 4.0,
+          "start_s": 153.75,
+          "end_s": 185.0
+        },
+        {
+          "phase": "5-light",
+          "rate_label": "light",
+          "rate_rps": 2.0,
+          "start_s": 185.0,
+          "end_s": 216.25
+        },
+        {
+          "phase": "6-contended",
+          "rate_label": "contended",
+          "rate_rps": 4.0,
+          "start_s": 216.25,
+          "end_s": 247.5
+        },
+        {
+          "phase": "7-light",
+          "rate_label": "light",
+          "rate_rps": 2.0,
+          "start_s": 247.5,
+          "end_s": 278.75
+        },
+        {
+          "phase": "8-contended",
+          "rate_label": "contended",
+          "rate_rps": 4.0,
+          "start_s": 278.75,
+          "end_s": 310.0
+        }
+      ]
+    },
+    "definition": "target jobs of each schedule grouped by the load level of the phase they arrived in; a job may finish in the next phase; GPU seconds are attributed over the whole cell, so per-GPU-second values by phase are approximate"
+  },
+  "definitions": {
+    "correct_within_target": "target job completed, majority answer verified correct, and job latency (scheduled arrival to last sample) within the target; every scheduled job is in the denominator",
+    "per_gpu_s": "correct-within-target jobs divided by the GPU seconds attributed to target jobs: cell wall time (one GPU) times the job share of all tokens generated in the cell; prompt processing is not attributed separately",
+    "goodput_per_gpu_s": "per cell: (target jobs correct within target + background requests completed within target) / cell wall seconds",
+    "ci95": "percentile bootstrap, 2000 resamples of questions with replacement; seeds of a question are kept together; paired differences resample the same questions for both actions"
+  },
+  "caveat": "one machine; fixed actions and frozen per-job policies; intervals reflect question sampling and seed-level noise only as far as the seeds run"
+}

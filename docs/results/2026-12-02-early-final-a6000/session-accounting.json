@@ -1,0 +1,157 @@
+{
+  "as_of_utc": "2026-12-02T19:24:38.399434+00:00",
+  "gpu_allocation_seconds": 19341,
+  "gpu_hours": 5.3725,
+  "gpu_jobs": [
+    "14229145",
+    "14229243",
+    "14231493"
+  ],
+  "jobs": {
+    "14229144": {
+      "JobID": "14229144",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T08:49:58",
+      "End": "2026-12-02T12:21:44",
+      "ElapsedRaw": "12706",
+      "TimelimitRaw": "351",
+      "AllocTRES": "billing=1,cpu=1,mem=2G,node=1",
+      "NodeList": "ins051",
+      "role": "controller allocation watchdog"
+    },
+    "14229145": {
+      "JobID": "14229145",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T08:50:00",
+      "End": "2026-12-02T12:19:43",
+      "ElapsedRaw": "12583",
+      "TimelimitRaw": "285",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+      "NodeList": "ins093",
+      "role": "controller replication GPU"
+    },
+    "14229148": {
+      "JobID": "14229148",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T12:21:44",
+      "End": "2026-12-02T12:21:51",
+      "ElapsedRaw": "7",
+      "TimelimitRaw": "15",
+      "AllocTRES": "billing=1,cpu=1,mem=2G,node=1",
+      "NodeList": "ins051",
+      "role": "controller interpretation"
+    },
+    "14229243": {
+      "JobID": "14229243",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T12:24:46",
+      "End": "2026-12-02T13:50:18",
+      "ElapsedRaw": "5132",
+      "TimelimitRaw": "110",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+      "NodeList": "ins091",
+      "role": "early-final pilot GPU"
+    },
+    "14229245": {
+      "JobID": "14229245",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T13:50:18",
+      "End": "2026-12-02T13:50:32",
+      "ElapsedRaw": "14",
+      "TimelimitRaw": "15",
+      "AllocTRES": "billing=2,cpu=2,mem=2G,node=1",
+      "NodeList": "ins043",
+      "role": "early-final pilot report"
+    },
+    "14229302": {
+      "JobID": "14229302",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T13:50:33",
+      "End": "2026-12-02T13:50:38",
+      "ElapsedRaw": "5",
+      "TimelimitRaw": "4",
+      "AllocTRES": "billing=2,cpu=2,mem=512M,node=1",
+      "NodeList": "ins043",
+      "role": "project overview and pilot analyses"
+    },
+    "14229540": {
+      "JobID": "14229540",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T10:47:34",
+      "End": "2026-12-02T10:51:17",
+      "ElapsedRaw": "223",
+      "TimelimitRaw": "15",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins075",
+      "role": "121-test CPU verification"
+    },
+    "14231003": {
+      "JobID": "14231003",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T13:51:08",
+      "End": "2026-12-02T13:51:10",
+      "ElapsedRaw": "2",
+      "TimelimitRaw": "5",
+      "AllocTRES": "billing=2,cpu=2,mem=2G,node=1",
+      "NodeList": "ins043",
+      "role": "pilot screening decision"
+    },
+    "14231493": {
+      "JobID": "14231493",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T13:56:50",
+      "End": "2026-12-02T14:23:56",
+      "ElapsedRaw": "1626",
+      "TimelimitRaw": "42",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+      "NodeList": "ins093",
+      "role": "independent confirmation GPU"
+    },
+    "14231494": {
+      "JobID": "14231494",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T14:23:56",
+      "End": "2026-12-02T14:23:58",
+      "ElapsedRaw": "2",
+      "TimelimitRaw": "15",
+      "AllocTRES": "billing=2,cpu=2,mem=2G,node=1",
+      "NodeList": "ins009",
+      "role": "independent confirmation report"
+    },
+    "14231560": {
+      "JobID": "14231560",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T14:01:38",
+      "End": "2026-12-02T14:05:02",
+      "ElapsedRaw": "204",
+      "TimelimitRaw": "15",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins017",
+      "role": "repository CPU suite after the report changes"
+    }
+  },
+  "controller_status": "complete",
+  "pilot_status": "complete",
+  "confirmation_decision": "submitted",
+  "confirmation_checks": {
+    "two_seed_blocks": true,
+    "efficiency_gain": true,
+    "timely_quality": true,
+    "fixed_background": true,
+    "clean_power": true
+  },
+  "all_recorded_jobs_terminal": true,
+  "cpu_tests": 121,
+  "confirmation_status": "complete"
+}

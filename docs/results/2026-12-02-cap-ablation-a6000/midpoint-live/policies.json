@@ -1,0 +1,9 @@
+[
+  {
+    "kind": "mixture",
+    "name": "midpoint-cap",
+    "shares": {
+      "1:0+cap@1536": 1.0
+    }
+  }
+]

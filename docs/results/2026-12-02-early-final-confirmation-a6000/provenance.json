@@ -1,0 +1,32 @@
+{
+  "frozen_utc": "2026-12-02T17:56:22.348311+00:00",
+  "pilot_calibration_sha256": "931217339bc9c9830c9a1806a5b9ee3ddce3033de2b2f9df5fd659ca97d2c555",
+  "cohort_freeze": {
+    "created_unix_s": 1796233434.5442038,
+    "pilot_gpu_job": "14229243",
+    "pilot_comparison_started": false,
+    "cohort_sha256": "83465256c231473dc80edc814e29fb2dda9d5e312abb8e0d6d4828e95bf56740",
+    "gold_sha256": "741ec987a5d40b38a6d2de93005b9b8fd1acfa07193c8d827944dc537a1dbd44",
+    "design_sha256": "8a6dc0b78c0d2f28767ed1052e72d0af0324263fe8cc61cc70f696191de5db11",
+    "pilot_serving_bundle_sha256": "60cf2067b7300ca67e93491861f44c4271b0c11122b60b629c36b2ff6b52f665",
+    "serving_seed": 20261210,
+    "cell_order": [
+      [
+        1,
+        0
+      ],
+      "fixed-early-final",
+      [
+        0,
+        0
+      ]
+    ],
+    "eligible_questions": 325,
+    "excluded_questions": 175,
+    "questions": 50,
+    "study": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z",
+    "rates_source": "The two rates selected by the still-running pilot calibration. Independent validation must accept both."
+  },
+  "source_from": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-a6000-20261202T141200Z",
+  "science": "Same model, generation code, standard and fixed early-final actions as the pilot. New cohort and reversed order."
+}

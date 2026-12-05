@@ -1,0 +1,7 @@
+# Conditional mixed-traffic cache check
+
+If doubling the KV cache improves the background timely-delivery fraction and lowers mean pressure-quarter p95 on each of the first two matched cache traces, use any time left for one mixed-traffic check. Require enough time to run both cache settings on a single L40S before the GPU cutoff. This exploratory check uses a separate allocation after the background cache experiment. It was specified before either cache contrast was measured.
+
+Replay the first registered primary panel, seed 20261301, with its original 48 target questions, generation seeds, background requests, timing and absolute deadlines. Use the fixed 1,536-token action throughout. Run a fresh server first with 111,328 KV tokens and then with 55,664. This order is fixed in advance. Keep the 128-sequence limit, BF16 weights and other server options from the original allocation. Archive both cache settings, device UUID, telemetry, responses and symbolic grades.
+
+Report timely and eventual correct answers, timely background deliveries, the four failure-aware background p95s, whole-server goodput, GPU energy per timely delivery and preemptions for the two cells. These repeated questions add no independent questions to the 480-question controller comparison. One paired trace and one cache order support a diagnostic observation. They cannot establish a generally preferred cache configuration. If the decision trigger or the remaining time is insufficient, close the experiment with that reason.

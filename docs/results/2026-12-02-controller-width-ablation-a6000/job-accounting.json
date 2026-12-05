@@ -1,0 +1,43 @@
+{
+  "attempts": [
+    {
+      "job_id": "14225420",
+      "output": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1",
+      "submitted_unix_s": 1796193560.1010406,
+      "requested_seconds": 17700,
+      "bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=latte-width-1796192410",
+        "--time=295",
+        "--chdir=/insomnia001/home/wt2358/projects/hpml-final-project",
+        "--output=/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/gpu-attempt-1-%j.out",
+        "--error=/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/gpu-attempt-1-%j.err",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle/cluster/run_controller_study.sbatch",
+        "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/python",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle/cluster/controller_study.py",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/study.json",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1",
+        "17700"
+      ],
+      "queue": "",
+      "accounting": {
+        "job_id": "14225420",
+        "state": "COMPLETED",
+        "elapsed_s": 5735,
+        "start": "2026-12-02T02:06:23",
+        "end": "2026-12-02T03:41:58",
+        "alloc_tres": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+        "exit_code": "0:0"
+      },
+      "last_state": "COMPLETED"
+    }
+  ],
+  "watchdog_job_id": "14225419",
+  "watchdog_pid": 763070,
+  "status": "complete",
+  "updated_unix_s": 1796201007.5863578,
+  "gpu_elapsed_seconds": 5735,
+  "collector_exit_code": 0
+}

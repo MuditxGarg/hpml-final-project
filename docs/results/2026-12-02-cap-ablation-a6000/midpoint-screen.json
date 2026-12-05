@@ -1,0 +1,118 @@
+{
+  "questions": 331,
+  "samples": 5296,
+  "samples_per_question": 16,
+  "draws": 10000,
+  "seed": 20261215,
+  "strategies": {
+    "1024": {
+      "completed_correct": 3498,
+      "tokens": 3142978,
+      "accuracy": 0.6604984894259819,
+      "mean_tokens": 593.4626132930514,
+      "accuracy_change": {
+        "value": -0.06042296072507547,
+        "ci95": [
+          -0.07760574018126887,
+          -0.04437311178247738
+        ]
+      },
+      "tokens_saved": {
+        "value": 0.18896060044688767,
+        "ci95": [
+          0.1616801554467935,
+          0.21565015931935286
+        ]
+      },
+      "relative_correct_per_token": {
+        "value": 0.1296448552012912,
+        "ci95": [
+          0.08895211784771369,
+          0.1714679686158215
+        ]
+      }
+    },
+    "1536": {
+      "completed_correct": 3745,
+      "tokens": 3598588,
+      "accuracy": 0.7071374622356495,
+      "mean_tokens": 679.4916918429003,
+      "accuracy_change": {
+        "value": -0.013783987915407803,
+        "ci95": [
+          -0.01907099697885195,
+          -0.008874622356495498
+        ]
+      },
+      "tokens_saved": {
+        "value": 0.07139132034680629,
+        "ci95": [
+          0.058177509472571755,
+          0.08458338439424905
+        ]
+      },
+      "relative_correct_per_token": {
+        "value": 0.05628997811337033,
+        "ci95": [
+          0.041181393905586575,
+          0.0715485931076425
+        ]
+      }
+    },
+    "2048": {
+      "completed_correct": 3818,
+      "tokens": 3875247,
+      "accuracy": 0.7209214501510574,
+      "mean_tokens": 731.7309290030212,
+      "accuracy_change": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "tokens_saved": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "relative_correct_per_token": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "chunk_000.json": "d5bb3f6dc95982e391c23cc13fbf4d6ee321ab8844b9e70fc6b78f9ca78b928b",
+    "chunk_001.json": "a28e519cddd8fa6f444a0464ec51d6f9de8daac8b2d24ab1722f1e0a8ea9000c",
+    "chunk_002.json": "ecaeff9b915e980b4ad9c3fc2de0744028faf5aa29c5c795f9a045f80ba5ddad",
+    "chunk_003.json": "23035f73f469a7a649d790167f3bf503d1b53469b29cecd4a42f818a4822e0de",
+    "chunk_004.json": "5ecf71862a0b3d4653d3c508ed61f9aaa8c8d2bbd3dc404bf39afca8ac8b0951",
+    "chunk_005.json": "b286bdd5ce2f4dec63dd1ad75d2c4c8448fbb6031cdd5397f8b6669a6abc37cf",
+    "chunk_006.json": "6e3cdfdd57804b39c22e524d140f543f13302ec26f05d83aec4fcb21646ce6fd",
+    "chunk_007.json": "34a3ab6fc8f615eae28e024e2290063fb392220ae41faf9d7a52715e7af41869",
+    "chunk_008.json": "4ad16f3a4109556aadad42725886ab35b627650549855f76948f0d20615789ac",
+    "chunk_009.json": "30f101bd93729d094cf315750090fcad17cd35cc453a41c9937006d61c5b2d95",
+    "chunk_010.json": "306e4960f8388ba2401e8802cab59360df8a3322584684a6526b9a72ba13f7eb",
+    "chunk_011.json": "6fcea5ede042ce76926eeb9ec426a4df2cba7b4a1f50ef53e189e466b5e747b4",
+    "chunk_012.json": "156aede329699fb40c4367b62fe9cc487a1b332ae2f4129a7a7c552346005867",
+    "chunk_013.json": "a20a3a1c4632554503d210c734e778193370227595c03e03831b9b7fc83e1035",
+    "chunk_014.json": "ede511fd3d37eace4bb85987748ead0dc419a88b9f1270abba309407e5d90fec",
+    "chunk_015.json": "157f0fcabf7efbf3d16afa8071e9e369e26bf44db58aaa32b797ee50e72dc2a7",
+    "chunk_016.json": "fc4e944385c55aaf5f2518434d82e29e14a5da10fb71531a510f44d41f603931",
+    "chunk_017.json": "c2f0242cf6eb29d22149de00350cdc43cbdb5edef80aa73dc6028d9724b0f558",
+    "chunk_018.json": "210f9a1df69737fcbdd1ecf15b5ac6215e678c3fcc17350825fa2e7f39002d76",
+    "chunk_019.json": "3b6019b9c0ccd6e0cce005538e3cf85fd0a4381e9b1aca0be2a117e0a272c7ff",
+    "chunk_020.json": "36374008562539bfefa7488cde52337331b7f7b6fc6115a4cc8efc0bd7a5a744",
+    "chunk_021.json": "200cd45c36da94018a43dd19bd18ac1d20e917acfa19f356bb51347ed8192fa0",
+    "chunk_022.json": "1d828f5b6259e848fbbdec51fa8bfa8fea9f3cc251ef4ebe6096802839651768",
+    "chunk_023.json": "ce86c56bd530f301024f0148e4f845e40bac05ac1363b317ae40a9d2ca440f6d",
+    "chunk_024.json": "6e76044f350a2a79e0e288e0d53a6bd134ee474b63b3ddd4100bce52757855d5"
+  },
+  "cohort_sha256": "f12a640c761f7b21338d64dc4969a7f0c2985dadd51c8deec9463f6560a1e8cb"
+}

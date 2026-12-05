@@ -1,0 +1,15 @@
+{
+  "source": {
+    "analyze_queue_outcomes.py": "e1622ed593d7c519ffdb614a61b26970764f1d3eb4a3ae8e0214aa6933343d75",
+    "screen_midpoint_prompts.py": "cc2d35f7b6bdf2e499e5a841255b67be36851dfb9d6e7976fefe56d605a5bd7a",
+    "screen_prompt_routing.py": "ebd88081384e20812220527f5b1371eb8d7b05a34b2a79cf05f525087be4c8f9",
+    "screen_answer_fallback.py": "2892ed7c2323341da76460ae0a7425a047818be1db195e64b7e6d1bec50e7ace",
+    "analyze_queue_background.py": "ded7d03e1b8abbebfc1a3baa6ec556a12618fdd36b4bfb3fadf2734e1e27049f"
+  },
+  "protocols": {
+    "sensitivity-design.md": "6ff46bb18779b9ee90b947f0291c96da03ea3c936212389f910397aa21692c5e",
+    "prompt-screen-design.md": "ef4b95ca99a4888f534e2d94ad4a83fbc52dd30ad02babed864dba7e06e37032",
+    "background-impact-design.md": "5c58e26f00e970fb0d6b1b4a989450dfa2e82a165420d9aa37114bbb2454fb5e"
+  },
+  "frozen_prompt_assignment": "abe9c1e4fbd32eef1d70313c9d100a70fedfc0e91c1a823c825521e876b97955"
+}

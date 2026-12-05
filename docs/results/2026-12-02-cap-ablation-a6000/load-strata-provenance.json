@@ -1,0 +1,7 @@
+{
+  "frozen_utc": "2026-12-02T20:11:19.759238+00:00",
+  "comparison_started": false,
+  "design_sha256": "d3ba6db9dbc355769dcde4a1429a6dd9884d1afba3e52b4c0316589cc698544b",
+  "analysis_sha256": "544479c4387a9a274bb59599c4fa2df80122bb0f4e4c149da3250b4e6a0ab518",
+  "analysis_path": "cluster/analyze_cap_load.py"
+}

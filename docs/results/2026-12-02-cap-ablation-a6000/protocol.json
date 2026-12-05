@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "questions": 162,
+  "questions_per_block": 54,
+  "serving_seeds": [
+    20261220,
+    20261221,
+    20261222,
+    20261223,
+    20261224,
+    20261225
+  ],
+  "actions": [
+    "1:0"
+  ],
+  "recorded_arrivals": "arrivals.json",
+  "measurement_phases": 4,
+  "warmup_s": 60,
+  "target_fraction": 0.05,
+  "bootstrap_draws": 2000,
+  "analysis_bootstrap_draws": 10000,
+  "analysis_seed": 20261213,
+  "relative_efficiency_margin": 0.05,
+  "timely_quality_margin": -0.05,
+  "calibration_ladder": {
+    "rates_rps": [
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0
+    ],
+    "diagnose_anchor": false
+  },
+  "design_sha256": "ed23caebf3fecabb63564d1740dbadb1b5f602bae4c6324b8610a2d7ae74d5c2"
+}

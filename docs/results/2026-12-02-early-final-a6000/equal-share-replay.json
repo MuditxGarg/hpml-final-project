@@ -1,0 +1,111 @@
+{
+  "questions": 50,
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "comparisons": {
+    "load-aware-early-final": {
+      "totals": {
+        "controller_replay": {
+          "timely_correct": 80.0,
+          "attributed_gpu_s": 21.54740571109364,
+          "efficiency": 3.7127439410867065
+        },
+        "uniform": {
+          "timely_correct": 80.03999999999999,
+          "attributed_gpu_s": 21.377625049284887,
+          "efficiency": 3.7441015929258916
+        },
+        "within_phase": {
+          "timely_correct": 79.70833333333333,
+          "attributed_gpu_s": 21.43672688670586,
+          "efficiency": 3.7183070789955823
+        },
+        "controller_live": {
+          "timely_correct": 79.0,
+          "attributed_gpu_s": 21.564387163875452,
+          "efficiency": 3.663447488660396
+        }
+      },
+      "replay_minus": {
+        "uniform": {
+          "efficiency": -0.03135765183918515,
+          "efficiency_ci95": [
+            -0.14171530015689304,
+            0.06724871195944955
+          ],
+          "timely_count": -0.03999999999999204
+        },
+        "within_phase": {
+          "efficiency": -0.005563137908875859,
+          "efficiency_ci95": [
+            -0.11021532651405971,
+            0.08797198874963512
+          ],
+          "timely_count": 0.2916666666666714
+        },
+        "controller_live": {
+          "efficiency": 0.049296452426310644,
+          "efficiency_ci95": [
+            -0.26363275678740233,
+            0.42502546699907906
+          ],
+          "timely_count": 1.0
+        }
+      }
+    },
+    "mix-early-final": {
+      "totals": {
+        "controller_replay": {
+          "timely_correct": 80.0,
+          "attributed_gpu_s": 21.424840043644963,
+          "efficiency": 3.733983536727949
+        },
+        "uniform": {
+          "timely_correct": 79.34,
+          "attributed_gpu_s": 21.006807672579725,
+          "efficiency": 3.776870871415786
+        },
+        "within_phase": {
+          "timely_correct": 79.125,
+          "attributed_gpu_s": 21.06999935726783,
+          "efficiency": 3.7553394595955143
+        },
+        "controller_live": {
+          "timely_correct": 79.0,
+          "attributed_gpu_s": 21.029358912751633,
+          "efficiency": 3.7566527980126176
+        }
+      },
+      "replay_minus": {
+        "uniform": {
+          "efficiency": -0.0428873346878369,
+          "efficiency_ci95": [
+            -0.23850876041588612,
+            0.11822240879508114
+          ],
+          "timely_count": 0.6599999999999966
+        },
+        "within_phase": {
+          "efficiency": -0.02135592286756527,
+          "efficiency_ci95": [
+            -0.17285215792982894,
+            0.11090298671911131
+          ],
+          "timely_count": 0.875
+        },
+        "controller_live": {
+          "efficiency": -0.022669261284668618,
+          "efficiency_ci95": [
+            -0.338930468590143,
+            0.265471907950318
+          ],
+          "timely_count": 1.0
+        }
+      }
+    }
+  },
+  "scored_sha256": "3f6f3f3436f0834f13bf9d5802443b0f22d19c3b2e3c5982dde4ff748c91fb1f",
+  "method": "Exploratory after both serving seeds. Replay observed choices in the two fixed cells. Compare to the expected totals from assigning the same number of early-final offers uniformly per seed or per seed and arrival rate. The 2,000 paired question resamples preserve serving repeats and recompute shares. The comparison with live service measures sensitivity to generation and server interference."
+}

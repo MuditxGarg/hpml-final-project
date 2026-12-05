@@ -1,0 +1,12 @@
+{
+  "frozen_utc": "2026-12-02T20:18:10.836092+00:00",
+  "parent_comparisons_started": false,
+  "midpoint_comparisons_started": false,
+  "sha256": {
+    "controller_report.py": "e3959f08c0b9a3e90bc9b66146d612e4c4ad1c7e4ce69b3ac8444f8137dcf887",
+    "controller_study.py": "67712cbeba9d23d5f223cdf8a0e2d4537d2a0f6a917c6f245e331b32c8e66a70",
+    "report_cap_ablation.py": "24c6a949db8c763283557c093c34c0bf35bba602d8f28104f0054c59a4715dbe",
+    "report_midpoint.py": "99b2baaa547ac7e4ab0aac25a376adf3ec8517546ee9f2758cca521b8b197da8",
+    "run_dynamic_load.py": "cdd12a2f4f88409c2448cbd6a582bcd0b70540b7a1fe61905a840c8cab47b24b"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "comparison": {
+    "value": -1.3321879022189531,
+    "ci95": [
+      -2.0121530432770647,
+      -0.8037822764342111
+    ],
+    "questions": 75
+  },
+  "background_phase_violations": [],
+  "power_warnings": [],
+  "supports_efficiency_claim": false
+}

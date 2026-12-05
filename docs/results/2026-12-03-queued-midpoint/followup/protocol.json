@@ -1,0 +1,74 @@
+{
+  "cache_seeds": [
+    20261401,
+    20261402,
+    20261403,
+    20261404
+  ],
+  "cache_orders": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "pilot_seeds": [
+    20261291,
+    20261292
+  ],
+  "primary_seeds": [
+    20261301,
+    20261302,
+    20261303,
+    20261304,
+    20261305,
+    20261306,
+    20261307,
+    20261308,
+    20261309,
+    20261310
+  ],
+  "warmup_s": 45.0,
+  "target_fraction": 0.04363636363636363,
+  "parent_layout_sha256": "a2b30382bb6a341a0af723ecf1afaf696397e474dea4ad172955af0b9ba0c14e",
+  "parent_manifest_sha256": "c7083d62341bf8940e063dea355f80a4caf8a6741d634ee2c665a21defce331d",
+  "server_command": [
+    "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--tokenizer-revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "5120",
+    "--max-num-seqs",
+    "128",
+    "--kv-cache-memory-bytes",
+    "6383992832",
+    "--block-size",
+    "16",
+    "--served-model-name",
+    "m",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "58029",
+    "--enable-prefix-caching",
+    "--seed",
+    "20261104"
+  ]
+}
