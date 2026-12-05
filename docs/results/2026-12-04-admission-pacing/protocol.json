@@ -1,0 +1,237 @@
+{
+  "seeds": [
+    20261701,
+    20261702,
+    20261703,
+    20261704
+  ],
+  "loads": {
+    "r750": [
+      375,
+      130
+    ],
+    "r798": [
+      399,
+      138
+    ]
+  },
+  "policies": {
+    "immediate": null,
+    "pace7250": 7250,
+    "pace6500": 6500
+  },
+  "blocks": [
+    {
+      "tag": "20261701-r798-s10",
+      "seed": 20261701,
+      "load": "r798",
+      "share": 10,
+      "order": [
+        "immediate",
+        "pace7250",
+        "pace6500"
+      ]
+    },
+    {
+      "tag": "20261702-r750-s20",
+      "seed": 20261702,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "pace6500",
+        "immediate",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261703-r798-s20",
+      "seed": 20261703,
+      "load": "r798",
+      "share": 20,
+      "order": [
+        "pace7250",
+        "pace6500",
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r750-s10",
+      "seed": 20261704,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "immediate",
+        "pace7250",
+        "pace6500"
+      ]
+    },
+    {
+      "tag": "20261701-r750-s20",
+      "seed": 20261701,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "pace7250",
+        "immediate",
+        "pace6500"
+      ]
+    },
+    {
+      "tag": "20261702-r798-s20",
+      "seed": 20261702,
+      "load": "r798",
+      "share": 20,
+      "order": [
+        "immediate",
+        "pace6500",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261703-r750-s10",
+      "seed": 20261703,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "pace6500",
+        "pace7250",
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r798-s10",
+      "seed": 20261704,
+      "load": "r798",
+      "share": 10,
+      "order": [
+        "immediate",
+        "pace6500",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261701-r798-s20",
+      "seed": 20261701,
+      "load": "r798",
+      "share": 20,
+      "order": [
+        "pace6500",
+        "immediate",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261702-r750-s10",
+      "seed": 20261702,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "pace7250",
+        "pace6500",
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r798-s10",
+      "seed": 20261703,
+      "load": "r798",
+      "share": 10,
+      "order": [
+        "pace6500",
+        "immediate",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261704-r750-s20",
+      "seed": 20261704,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "pace7250",
+        "pace6500",
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261701-r750-s10",
+      "seed": 20261701,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "immediate",
+        "pace6500",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261702-r798-s10",
+      "seed": 20261702,
+      "load": "r798",
+      "share": 10,
+      "order": [
+        "pace7250",
+        "immediate",
+        "pace6500"
+      ]
+    },
+    {
+      "tag": "20261703-r750-s20",
+      "seed": 20261703,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "immediate",
+        "pace6500",
+        "pace7250"
+      ]
+    },
+    {
+      "tag": "20261704-r798-s20",
+      "seed": 20261704,
+      "load": "r798",
+      "share": 20,
+      "order": [
+        "pace6500",
+        "pace7250",
+        "immediate"
+      ]
+    }
+  ],
+  "deadline_s": 24.74587801564485,
+  "target_cost": 709.3125,
+  "target_cap": 2048,
+  "cache_tokens": 111328,
+  "cache_bytes": 12767985664,
+  "server_command": [
+    "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--tokenizer-revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "5120",
+    "--max-num-seqs",
+    "128",
+    "--kv-cache-memory-bytes",
+    "6383992832",
+    "--block-size",
+    "16",
+    "--served-model-name",
+    "m",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "58029",
+    "--enable-prefix-caching",
+    "--seed",
+    "20261104",
+    "--enable-per-request-metrics"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261777
+}

@@ -1,0 +1,93 @@
+{
+  "inputs_sha256": "96de8fb9c84110f03f37953dcb785b72ae74fb9d0c1b54629678aa9a6549f01a",
+  "lanes": {
+    "p0": {
+      "seeds": [
+        20261701
+      ],
+      "blocks": [
+        "20261701-r700-s10",
+        "20261701-r750-s20",
+        "20261701-r725-s10",
+        "20261701-r700-s20",
+        "20261701-r750-s10",
+        "20261701-r725-s20"
+      ],
+      "manifest_sha256": "10abd7fb4f70b073d9ec436c7afe0f427e2aea33e1f742c88bb7c2edf0a1b480"
+    },
+    "p1": {
+      "seeds": [
+        20261702
+      ],
+      "blocks": [
+        "20261702-r700-s20",
+        "20261702-r725-s10",
+        "20261702-r725-s20",
+        "20261702-r750-s10",
+        "20261702-r750-s20",
+        "20261702-r700-s10"
+      ],
+      "manifest_sha256": "2d5263d1f150a89914cf642e561a448586b7441c0c4fa77657fdd8939be1c0a0"
+    },
+    "p2": {
+      "seeds": [
+        20261703
+      ],
+      "blocks": [
+        "20261703-r750-s10",
+        "20261703-r725-s20",
+        "20261703-r700-s10",
+        "20261703-r750-s20",
+        "20261703-r725-s10",
+        "20261703-r700-s20"
+      ],
+      "manifest_sha256": "e7529fe53b718d17bf86b3d84aff6ae2ee735d92c77b2dc57adf834961bffd16"
+    },
+    "p3": {
+      "seeds": [
+        20261704
+      ],
+      "blocks": [
+        "20261704-r700-s20",
+        "20261704-r750-s10",
+        "20261704-r750-s20",
+        "20261704-r725-s10",
+        "20261704-r725-s20",
+        "20261704-r700-s10"
+      ],
+      "manifest_sha256": "e3e5f5af97182c0a3a3611d16bffafc7b853e05aff8a863533ea16ec9a9850d2"
+    }
+  },
+  "reallocated_utc": "2026-12-04T19:57:25.475470+00:00",
+  "superseded_execution_sha256": "8a9f67349b88f2b793e30cae69b91cf01b65ec624005fc1ada2faabb9a8d8bd4",
+  "reason": "Run each complete panel in one backfill allocation after the longer short-queue reservations were projected overnight.",
+  "allocation_queue_updates": {
+    "p1": {
+      "utc": "2026-12-04T23:08:00.453909+00:00",
+      "partition_before": "burst",
+      "qos_before": "burst",
+      "partition": "short,burst",
+      "qos": "free",
+      "eligible_since": "2026-12-04T14:57:45",
+      "reason": "Add the standard short partition to this pending panel while keeping burst eligible. One other panel remains in burst QoS."
+    },
+    "p3": {
+      "utc": "2026-12-04T23:08:00.479273+00:00",
+      "partition_before": "burst",
+      "qos_before": "burst",
+      "partition": "short,burst",
+      "qos": "free",
+      "eligible_since": "Unknown",
+      "reason": "Add the standard short partition to this pending panel while keeping burst eligible. One other panel remains in burst QoS."
+    },
+    "p2": {
+      "utc": "2026-12-05T05:24:18.907350+00:00",
+      "partition_before": "burst",
+      "qos_before": "burst",
+      "partition": "short,burst",
+      "qos": "free",
+      "eligible_since": "2026-12-05T00:15:45",
+      "reason": "Enable both standard queues for the last pending panel after two panels obtained short allocations and the burst start forecast receded."
+    }
+  }
+}

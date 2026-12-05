@@ -1,0 +1,37 @@
+{
+  "status": "verified",
+  "cells": 24,
+  "registered_blocks": 24,
+  "matched_triplets": 0,
+  "conditions_checked": 6,
+  "original_offers_checked": 25760,
+  "warmup_offers_checked": 3240,
+  "transported_timestamps_checked": 25760,
+  "graded_target_offers": 5154,
+  "distinct_target_questions": 1185,
+  "original_interval_checks": 96,
+  "immediate_and_paced_conditions": 6,
+  "raw_files_sha256_checked": 168,
+  "results_sha256": "019d9b450059e53593d1c164f906cd519c122240c326e37bd9408881ad6318df",
+  "panel_hardware": {
+    "20261701": {
+      "job": "14258709",
+      "gpu_uuid": "GPU-4006cc34-bf7b-5205-5b8a-faeeb23c7b37"
+    },
+    "20261702": {
+      "job": "14258710",
+      "gpu_uuid": "GPU-18f2dc76-dcf4-86b9-1055-5c8aa56e7db0"
+    },
+    "20261703": {
+      "job": "14258711",
+      "gpu_uuid": "GPU-fc05b75c-bb29-c791-ef3f-eeb4770accab"
+    },
+    "20261704": {
+      "job": "14258712",
+      "gpu_uuid": "GPU-ef7f1958-590f-7adb-4fd6-f5426219822e"
+    }
+  },
+  "identical_anchor_traces": 8,
+  "historical_interval_checks": 32,
+  "anchor_repeat_sha256": "907487e2f1f98d0a08af217a6ec1a8b386509502c67398db1abde460d6981821"
+}
