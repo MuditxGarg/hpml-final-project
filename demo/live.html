@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LATTE live: test-time compute under server load</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e2e0; --ok:#1f8a5b; --late:#c8423b; --wrong:#8a8a90;
+          --kv:#3c6fd8; --kv-fill:rgba(60,111,216,.12); --warn:#c98a12; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa0; --line:#2c2c31; --ok:#3fbf86; --late:#ec6a62; --wrong:#7c7c82;
+            --kv:#7aa2ff; --kv-fill:rgba(122,162,255,.14); --warn:#e6b04a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { padding:18px 24px 10px; }
+  h1 { margin:0; font-size:20px; font-weight:650; }
+  .sub { color:var(--muted); margin-top:4px; max-width:980px; }
+  main { padding:6px 24px 24px; display:grid; grid-template-columns: 360px 1fr; gap:14px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  h2 { margin:0 0 10px; font-size:15px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; background:transparent; color:var(--ink); padding:7px 14px; font:inherit; cursor:pointer; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button.on { background:var(--ink); color:var(--bg); }
+  .gauge { font-size:44px; font-weight:750; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-top:12px; }
+  .gauge small { font-size:14px; color:var(--muted); font-weight:500; letter-spacing:0; }
+  .bar { height:10px; border-radius:5px; background:var(--line); overflow:hidden; margin:6px 0 10px; }
+  .bar div { height:100%; background:var(--kv); transition:width .4s; }
+  .kv-hi .bar div { background:var(--late); }
+  .kv-mid .bar div { background:var(--warn); }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .stats b { color:var(--ink); }
+  canvas { width:100%; height:120px; display:block; margin-top:10px; }
+  .act { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px; }
+  .btn { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; padding:7px 12px; font:inherit; cursor:pointer; }
+  .btn.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-height:150px; }
+  .card h3 { margin:0; font-size:14px; }
+  .card .why { color:var(--muted); font-size:12px; min-height:32px; }
+  .lat { font-size:28px; font-weight:750; font-variant-numeric:tabular-nums; margin:6px 0 2px; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; margin-right:4px; color:#fff; }
+  .b-ok { background:var(--ok); } .b-late { background:var(--late); } .b-wrong { background:var(--wrong); } .b-run { background:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  th, td { padding:5px 6px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .note { color:var(--muted); font-size:12px; margin-top:8px; }
+  .full { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LATTE live: what extra thinking costs on a busy GPU server</h1>
+  <div class="sub">A real vLLM server answers MATH questions while background traffic loads it. Race one question through four
+    strategies and watch which answers arrive before the deadline. The controller reads the server's KV-cache usage to pick
+    depth, width or a quick answer.</div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Server load</h2>
+    <div class="seg" id="levels"></div>
+    <div id="kvbox"><div class="gauge" id="kv">–<small> KV-cache used</small></div><div class="bar"><div id="kvbar" style="width:0"></div></div></div>
+    <div class="stats">
+      <div>running <b id="running">–</b></div><div>waiting <b id="waiting">–</b></div>
+      <div>preemptions <b id="pre">–</b></div><div>deadline <b id="deadline">–</b></div>
+      <div>background sent <b id="bgs">–</b></div><div>background late <b id="bgl">–</b></div>
+    </div>
+    <canvas id="chart"></canvas>
+    <div class="note">KV-cache usage over the last five minutes. When it reaches 100% the server preempts requests and everything slows.</div>
+  </section>
+  <section class="panel">
+    <h2>Race one question</h2>
+    <div class="act"><button class="btn primary" id="race">Race a random question</button><span class="note" id="raceq"></span></div>
+    <div class="cards" id="cards"></div>
+    <div class="note">Each card is the same question answered with one strategy, started at the same moment under the current load.
+      Green: correct within the deadline. Red: missed it. Grey: on time but wrong.</div>
+  </section>
+  <section class="panel full">
+    <h2>Recent answers</h2>
+    <table><thead><tr><th>#</th><th>strategy</th><th>load</th><th>action</th><th>why</th><th>latency</th><th>result</th><th>answer / gold</th></tr></thead>
+      <tbody id="recent"></tbody></table>
+    <div class="note">Live answers are a demonstration. Measured results come from the frozen matched runs in the repository.</div>
+  </section>
+</main>
+<script>
+const NAMES = {'1:0':'(1,0) quick answer','4:0':'(4,0) vote of 4','1:2048':'(1,2048) think long','kv-ladder':'kv-ladder controller','kv-switch':'kv-switch controller'};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let S = null, raceTag = null;
+async function post(path, body) { await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); }
+function levels() {
+  const el = document.getElementById('levels'); el.innerHTML = '';
+  [['idle','Idle'],['light','Light'],['contended','Busy']].forEach(([k, t]) => {
+    const b = document.createElement('button'); b.className = S && S.level === k ? 'on' : '';
+    b.textContent = t + (S && S.rates[k] ? ` ${S.rates[k].toFixed(1)}/s` : ''); b.onclick = () => post('/load', {level:k}).then(poll);
+    el.appendChild(b);
+  });
+}
+function badge(j) {
+  if (j.status === 'running') return '<span class="badge b-run">running…</span>';
+  if (!j.on_time) return '<span class="badge b-late">missed deadline</span>';
+  return j.correct ? '<span class="badge b-ok">correct, on time</span>' : '<span class="badge b-wrong">on time, wrong</span>';
+}
+function why(j) {
+  if (j.reason === 'fixed') return 'fixed strategy';
+  const act = NAMES[j.action] || j.action;
+  if (j.kv == null) return `no fresh reading → ${act}`;
+  if (j.strategy === 'kv-switch' && j.kv_mean != null) return `KV 60 s mean ${(j.kv_mean * 100).toFixed(0)}% → ${act}`;
+  return `KV ${(j.kv * 100).toFixed(0)}% → ${act}`;
+}
+function chart() {
+  const cv = document.getElementById('chart'), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const s = S.series; if (s.length < 2) return;
+  const t0 = s[0][0], t1 = s[s.length - 1][0], X = t => (t - t0) / Math.max(1, t1 - t0) * W, Y = k => H - 2 - k * (H - 4);
+  c.beginPath(); c.moveTo(X(s[0][0]), Y(0)); s.forEach(p => c.lineTo(X(p[0]), Y(p[1]))); c.lineTo(X(t1), Y(0)); c.closePath();
+  c.fillStyle = css('--kv-fill'); c.fill();
+  c.beginPath(); s.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); c.strokeStyle = css('--kv'); c.lineWidth = 1.4; c.stroke();
+  [.5, .8].forEach(k => { c.setLineDash([4,4]); c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(0, Y(k)); c.lineTo(W, Y(k)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = css('--muted'); c.font = '11px system-ui'; c.fillText((k * 100) + '%', 4, Y(k) - 3); });
+}
+function render() {
+  levels();
+  const last = S.series[S.series.length - 1];
+  const kv = last ? last[1] : 0;
+  const mean = S.kv_mean == null ? '' : `, 60 s mean ${(S.kv_mean * 100).toFixed(0)}%`;
+  document.getElementById('kv').innerHTML = `${(kv * 100).toFixed(0)}%<small> KV-cache used${mean}</small>`;
+  document.getElementById('kvbar').style.width = (kv * 100) + '%';
+  document.getElementById('kvbox').className = kv >= .8 ? 'kv-hi' : kv >= .5 ? 'kv-mid' : '';
+  document.getElementById('running').textContent = last ? last[2] : '–';
+  document.getElementById('waiting').textContent = last ? last[3] : '–';
+  document.getElementById('pre').textContent = last ? last[4].toLocaleString() : '–';
+  document.getElementById('deadline').textContent = S.loose_target_s.toFixed(1) + ' s';
+  document.getElementById('bgs').textContent = S.background_sent; document.getElementById('bgl').textContent = S.background_late;
+  chart();
+  const race = S.jobs.filter(j => j.race != null && j.race === Math.max(...S.jobs.filter(x => x.race != null).map(x => x.race)));
+  document.getElementById('cards').innerHTML = S.strategies.map(st => {
+    const j = race.find(x => x.strategy === st);
+    if (!j) return `<div class="card"><h3>${NAMES[st] || st}</h3><div class="why">waiting for a race</div></div>`;
+    const lat = j.status === 'running' ? `${(S.now_s - j.asked_s).toFixed(0)} s…` : `${j.latency_s.toFixed(1)} s`;
+    return `<div class="card"><h3>${NAMES[st] || st}</h3><div class="why">${why(j)}</div><div class="lat">${lat}</div>${badge(j)}`
+      + (j.status !== 'running' ? `<div class="note">answer ${j.pred ?? '–'} · gold ${j.gold}</div>` : '') + '</div>';
+  }).join('');
+  if (race.length) document.getElementById('raceq').textContent = `question ${race[0].question} · asked under ${race[0].level} load`;
+  document.getElementById('recent').innerHTML = S.jobs.slice().reverse().slice(0, 24).map(j =>
+    `<tr><td>${j.id}</td><td>${NAMES[j.strategy] || j.strategy}</td><td>${j.level}</td><td>${j.action}</td><td>${why(j)}</td>`
+    + `<td>${j.latency_s != null ? j.latency_s.toFixed(1) + ' s' : '…'}</td><td>${badge(j)}</td><td>${j.pred ?? '–'} / ${j.gold ?? '–'}</td></tr>`).join('');
+}
+async function poll() { try { S = await (await fetch('/state')).json(); render(); } catch (e) {} }
+document.getElementById('race').onclick = () => post('/race', {}).then(poll);
+window.addEventListener('resize', () => S && chart());
+poll(); setInterval(poll, 1000);
+</script>
+</body>
+</html>

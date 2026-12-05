@@ -3,7 +3,9 @@
 
 When an LLM server is busy, a request that "thinks more" (longer reasoning, or more parallel samples) slows down everyone else, not just itself. This project asks whether choosing the amount of test-time compute per question, and per server load, beats any fixed strategy on correct answers per GPU-second at a p95 latency target.
 
-**Latest serving result.** On an NVIDIA L40S with a 111,328-token KV cache, immediate admission and fixed 2,048-token generation, **7.00 reference requests/s** met the 24.75-second background p95 deadline at both target shares. The reference rate describes the background workload before some work is replaced with MATH questions. Four matched workloads covered 24 runs and 25,760 measured requests. [Capacity report and figure](docs/results/2026-12-04-immediate-capacity/README.md)
+**Status:** labels, cap-check measurements, load sweep and exploratory routing scripts are available. A corrected nested evaluation and matched-replay harness are now implemented; live end-to-end routing gains remain unproven.
+
+**L40S serving capacity.** With immediate admission, a 111,328-token KV cache and a fixed 2,048-token generation cap, **7.00 reference requests/s** was the highest tested peak that met the 24.75-second background p95 deadline at both target shares. Each reference rate describes the background workload before substituting MATH questions for part of the output work. [Capacity report and figure](docs/results/2026-12-04-immediate-capacity/README.md)
 
 | Reference peak (requests/s) | Passing intervals at 10% target work | Passing intervals at 20% target work |
 |---:|---:|---:|
@@ -11,27 +13,28 @@ When an LLM server is busy, a request that "thinks more" (longer reasoning, or m
 | 7.25 | 16/16 | 14/16 |
 | 7.50 | 16/16 | 13/16 |
 
-The previous run with identical 7.50 offers passed 15/16 and 14/16 intervals. At 7.25 and 20% target work, the two misses occurred on one workload during and after a 22-second pause in generation. [Matched repeats](docs/results/2026-12-04-immediate-capacity/anchor-repeat.csv) · [Pause analysis](docs/results/2026-12-04-immediate-capacity/serving-pause.md)
+The earlier run with identical 7.50 offers passed 15/16 intervals at 10% target work and 14/16 at 20%. At 10%, 7.25 was therefore the highest tested peak with a consistent pass. [Matched interval results](docs/results/2026-12-04-immediate-capacity/anchor-repeat.csv)
 
-In the higher-load routing comparison, queue-aware shortening delivered 2.6% and 2.8% less timely work than random shortening at the same quota. Increasing KV cache capacity produced the clearest serving gain. FIFO admission pacing subsequently reduced throughput when latency was timed from the original offer. [Controller and cache comparisons](docs/results/2026-12-03-capacity-followup/README.md) · [Pacing experiment](docs/results/2026-12-04-admission-pacing/README.md)
+In the higher-load L40S routing test, the queue-aware and random policies each shortened one third of targets. The queue-aware policy delivered 2.6% fewer timely requests per second at 10% target work and 2.8% fewer at 20%. [Routing comparison](docs/results/2026-12-03-capacity-followup/README.md)
 
-The latest measured results on the RTX 4080 are the [three-seed controller run](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md), the [assembled three-seed 150-question run](docs/results/2026-11-16-representative-cohort-assembled-4080/INTERPRETATION.md) and the [50-question baseline](docs/results/2026-11-15-baseline-4080/INTERPRETATION.md); every logged run is also in Weights & Biases at [forge.coreweave.com/wandb/hpml-final-project-team24/latte](https://forge.coreweave.com/wandb/hpml-final-project-team24/latte) (public, tag `rtx4080-laptop`). Start with [independent evaluation](docs/evaluation.md) and [matched serving](docs/matched-serving.md). Per-machine light and contended background rates come from the [sustained calibration](docs/sustained-calibration.md). Historical numerical results below are exploratory. The latest original scripts had test-set operating-point selection; the corrected 07/08 entry points invoke 09_evaluate.py, with historical code archived in legacy/.
+The latest measured results on the RTX 4080 are the [time-varying load run](docs/results/2026-11-28-time-varying-4080/INTERPRETATION.md), the [three-seed controller run](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md), the [assembled three-seed 150-question run](docs/results/2026-11-16-representative-cohort-assembled-4080/INTERPRETATION.md) and the [50-question baseline](docs/results/2026-11-15-baseline-4080/INTERPRETATION.md); every logged run is also in Weights & Biases at [forge.coreweave.com/wandb/hpml-final-project-team24/latte](https://forge.coreweave.com/wandb/hpml-final-project-team24/latte) (public, tag `rtx4080-laptop`). Start with [independent evaluation](docs/evaluation.md) and [matched serving](docs/matched-serving.md). Per-machine light and contended background rates come from the [sustained calibration](docs/sustained-calibration.md). Historical numerical results below are exploratory. The latest original scripts had test-set operating-point selection; the corrected 07/08 entry points invoke 09_evaluate.py, with historical code archived in legacy/.
 
 ## Repository layout
 
 | Folder            | What it is                                                                               |
 | ----------------- | ---------------------------------------------------------------------------------------- |
 | `tcr_pipeline_full/tcr_pipeline/` | Current pipeline: labeling, probe features, load measurements, report. Start here.       |
-| `cluster/` | Experiment launchers, workload generation, analysis and verification. |
-| `docs/results/` | Dated reports, figures, protocols and machine-readable measurements. |
 | `Pilot_Test/`   | First pilot (LATTE, 150 questions). Superseded by `tcr_pipeline_full/tcr_pipeline/`, kept for reference. |
+| `cluster/` | Serving experiment launchers, workload generation, analysis and verification. |
+| `docs/results/` | Dated experiment reports, protocols, figures and machine-readable measurements. |
 
 ## Setup in one line
 
-An action `a = (N, B)` uses N parallel samples and a thinking budget of B tokens. The current live experiments allow up to 2,048 output tokens in non-thinking mode (`B=0`). The historical sweep below capped that mode at 1,024.
+An action is `a = (N, B)`: N parallel samples (majority vote) and a thinking budget of B tokens (B=0 is non-thinking mode, capped at 1024 tokens).
 
-- Qwen3-1.7B on vLLM 0.32.0, using MATH-500 and additional held-out MATH questions for the later serving studies.
-- Serving experiments used an RTX 4080 Laptop GPU (12 GB), an RTX A6000 and an L40S. Calibration is specific to each machine and run.
+- Model: Qwen3-1.7B. Data: MATH-500. Server: vLLM 0.32.0.
+- Tested on an RTX 4080 Laptop GPU (12 GB) under WSL2.
+- The later A6000 and L40S serving experiments evaluated direct answers with output caps up to 2,048 tokens. The L40S studies also used MATH questions outside MATH-500. [Serving protocols](docs/cluster-dynamic-load.md)
 
 ## Main results so far (`tcr_pipeline_full/tcr_pipeline/tcr_results/main/report/overnight_report.md`)
 
@@ -65,9 +68,7 @@ Takeaways:
 
 ## Reproduce
 
-The CPU suite uses Python 3.12 and the dependencies in `requirements-eval.txt`. All 148 tests passed for the capacity study. The published request timings also support a CPU-only check of all six capacity results. [Environment and tests](docs/evaluation.md) · [Recalculate the background p95s](docs/cluster-dynamic-load.md#check-the-published-capacity-results) · [Test results](docs/results/2026-12-04-immediate-capacity/cpu-tests.xml)
-
-For the original GPU pipeline, run the following from the repository root.
+The repository is private: clone it with an account that has access (for example after `gh auth login`). Cluster and cloud jobs take the code as a git bundle (see `docs/cluster-runs.md`).
 
 ```bash
 cd tcr_pipeline_full/tcr_pipeline
@@ -77,15 +78,20 @@ python run_pipeline.py main --hours 48
 
 Details and the file list are in `tcr_pipeline_full/tcr_pipeline/README.md`.
 
+The published request timestamps are sufficient to recalculate all six L40S capacity results on CPU. The capacity study passed its 148 CPU tests with Python 3.12. [Recalculate the interval p95s](docs/cluster-dynamic-load.md#check-the-published-capacity-results) · [CPU environment](docs/evaluation.md) · [Test results](docs/results/2026-12-04-immediate-capacity/cpu-tests.xml)
+
 ## Next
 
-Replay the 7.25 requests/s, 20% workload that missed two intervals on one panel. During the first miss, 35 requests were running while generation paused for 22.1 seconds. Capture engine-step and host CPU timing across fresh server starts. Confirm 7.00 at both shares and 7.25 at 10% on new panels before adopting those limits. [Serving pause and follow-up](docs/results/2026-12-04-immediate-capacity/serving-pause.md)
-
-The B=0 cap check, token-cost surrogate, nested success-probe evaluation, matched real-answer harness and frozen KV controller are already implemented. Historical results above retain their original settings.
+1. Re-label B=0 with a 2048-token cap.
+2. Fit a cost model (does p95 collapse onto one curve of total token load?).
+3. Train the success probe (cross-validated).
+4. Simulator and allocator with a p95 controller.
+5. Evaluate on the 400 held-out questions against fixed actions, a fixed-cost router, difficulty bins and an oracle, with confidence intervals; spot-check on the real server.
+6. Replay the 7.25 requests/s workload at 20% target work with engine-step and host CPU timing. Both missed intervals came from one run in which generation paused for 22.1 seconds. Confirm 7.00 at both shares and 7.25 at 10% on fresh workloads. [Pause analysis](docs/results/2026-12-04-immediate-capacity/serving-pause.md)
 
 ## Latest experiment reports
 
-The reports are listed in chronological order.
+Read these in order; each report includes raw evidence, configuration and limitations:
 
 1. [Matched Serving Interference Study](docs/results/2026-11-12-serving-interference/README.md): forced-length T4 replay shows load-sensitive background interference, but deep targets timed out; it does not measure answer quality.
 2. [Real Answer Completion Validation](docs/results/2026-11-12-real-answer-validation/README.md): five-question idle A6000 diagnostic validates EOS-aware shallow sampling and two-stage deep answers.
@@ -94,21 +100,31 @@ The reports are listed in chronological order.
 5. [Load ladder](docs/results/2026-11-15-load-ladder-4080/INTERPRETATION.md): the same cohort at four background rates, locating where depth stops being affordable.
 6. [Representative 150-question cohort, assembled three seeds](docs/results/2026-11-16-representative-cohort-assembled-4080/INTERPRETATION.md): extra compute is worth 6 to 8 accuracy points; by correct on-time answers the best fixed action changes with load (intervals exclude zero); per GPU-second `(1,0)` still wins. The [original run](docs/results/2026-11-16-representative-cohort-4080/INTERPRETATION.md) is kept as the record of the GPU power problem.
 7. [Load-adaptive controller, three seeds](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md): a frozen controller reading KV-cache usage stays within noise of the best fixed action at both rates and beats a load-blind mixture at the contended rate. It does not beat the best fixed action, and `(1,0)` still wins per GPU-second.
-8. [Changing-load development pilot, A6000](docs/results/2026-12-02-dynamic-load-pilot-a6000/README.md): 50 questions and one serving seed; the controller improves timely answer quality over cheap inference but loses on attributed efficiency, with 241 preemptions.
-9. [Recovered-feature nested evaluation](docs/results/2026-12-02-probe-evaluation/README.md): complete 500-question evaluation and fold-level feasibility audit; no positive paired accuracy interval survives requiring both policies to be feasible in every fold.
-10. [Controller width ablation, A6000](docs/results/2026-12-02-controller-width-ablation-a6000/INTERPRETATION.md): one complete 75-question seed block; removing width improves efficiency over the old controller and eliminates observed preemptions, but cheap inference still wins. All 64 condition/phase background checks passed. The study used 1h 35m 35s of GPU allocation; both study jobs have ended.
-11. [Initial three-seed calibration](docs/results/2026-12-02-controller-three-seed-replication-a6000/README.md) stopped before target comparisons when the burst-scaled ladder missed contention.
-12. [Absolute-ladder controller replication](docs/results/2026-12-02-controller-absolute-ladder-a6000/INTERPRETATION.md) completed 3 serving seeds, 24 cells and 1,575 target decisions with new sustained rates.
-13. [Early-final serving pilot](docs/results/2026-12-02-early-final-a6000/README.md) compared four target strategies on a disjoint 50-question cohort under changing load. Fixed early final delivered 77/100 timely correct answers and standard cheap delivered 81/100.
-14. [Independent early-final check](docs/results/2026-12-02-early-final-confirmation-a6000/README.md) measured both fixed strategies on 50 further questions with standard cheap first. The controller replication and the two early-final experiments used a combined 5 h 22 min 21 s of GPU allocation. [Session accounting](docs/results/2026-12-02-early-final-a6000/session-accounting.json)
-15. The [three fixed budgets on recorded arrivals](docs/results/2026-12-02-cap-ablation-a6000/README.md) ran 972 target offers in 24 matched cells. Short final requests improved accuracy over the cap alone.
-16. The [live 1,536-token midpoint](docs/results/2026-12-02-cap-ablation-a6000/midpoint-live/README.md) ran 648 target offers in 18 matched cells following a [5,296-generation offline screen](docs/results/2026-12-02-cap-ablation-a6000/MIDPOINT.md). Read the [combined decision](docs/results/2026-12-02-cap-ablation-a6000/PROJECT-DECISION.md) for candidate selection and uncertainty.
-17. The sustained-queue study compared fixed budgets and equal-share routing on 480 fresh questions. Its cache tests replayed two background traces and one mixed-traffic trace. [Full decision and measurements](docs/results/2026-12-03-queued-midpoint/PROJECT-DECISION.md)
-18. The cache and budget experiment completed 48 runs on 192 further MATH questions at three loads. [Paired outcomes, throughput, latency and memory](docs/results/2026-12-03-cache-budget-load/README.md)
-19. The capacity, Azure burst and higher target-share experiments completed 64 matched runs on 1,644 distinct MATH questions. [Results, figure and independent verification](docs/results/2026-12-03-capacity-followup/README.md)
-20. The admission pacing experiment compared immediate release with two FIFO pacing rates in 48 matched runs on 1,260 fresh MATH questions. [End-to-end latency, throughput and verification](docs/results/2026-12-04-admission-pacing/README.md)
-21. The immediate-admission capacity experiment ran three reference peaks and two target shares on four matched panels. It rechecked all 25,760 offers and compared 32 intervals with the earlier 7.50 measurements. [Operating limits and matched repeats](docs/results/2026-12-04-immediate-capacity/README.md)
+8. [Time-varying load, step and square schedules](docs/results/2026-11-28-time-varying-4080/INTERPRETATION.md): the frozen controller stays level with the best fixed action, `(4,0)`, under both schedules but does not beat it, so the issue #11 test fails. It uses about 30% fewer GPU-seconds than `(4,0)` for the same correct on-time answers, and it avoids the depth collapse in contended phases.
+9. [Time-varying follow-up, one 609 s contended phase](docs/results/2026-11-29-long-phase-4080/INTERPRETATION.md): designed after the issue #11 fail. `(4,0)` still does not collapse, and the controller again ties it (fail). Whether the constant-rate collapse depends on GPU power state is open.
+10. [Constant contended rate at the current power state](docs/results/2026-11-29-contended-power-state-4080/INTERPRETATION.md): at about 145 to 150 W, `(4,0)` no longer collapses at the contended rate (0.720 against 0.700 for `(1,0)`), while depth still does. The width half of the load flip depends on the GPU power state.
+11. [Same-seed contended rerun and recalibration](docs/results/2026-11-29-same-seed-contended-4080/INTERPRETATION.md): on the 2026-11-22 seeds and traces, `(1,0)` minus `(4,0)` is now +0.011 [-0.022, +0.044]. The width collapse depended on the machine state, while background-only calibration rates moved only about 2%.
+12. [RTX A6000 replication, five seeds](docs/results/2026-11-29-a6000-replication/INTERPRETATION.md): on a second GPU, with the KV cache pinned to the laptop size, depth collapses under contention and width does not. The controller frozen on the 4080 tracks the best fixed action at both rates without retuning.
+13. [Cross-GPU comparison: RTX 4080 Laptop, RTX A6000, A100 and L4](docs/results/2026-11-30-cross-gpu/INTERPRETATION.md): depth collapses under contention on all four GPUs; width collapses on the A100 and L4, where the contended background alone fills the KV cache. The controller frozen on the 4080 tracks the best fixed action at all eight GPU and rate pairs without retuning, and `(1,0)` is cheapest per GPU-second everywhere.
+14. [KV-cache saturation test, Arm A](docs/results/2026-12-02-kv-saturation-4080/INTERPRETATION.md): one GPU, one rate, one trace; only the KV cache size changes. Width collapses once the background alone fills the cache: at 40,000 tokens `(1,0)` minus `(4,0)` is +0.560 [+0.480, +0.640], and at 55,664 tokens it is within noise. Depth collapses at every size.
+15. [Controllers v2 and v3 on the A100, three fresh seeds](docs/results/2026-12-02-controller-v3-a100/INTERPRETATION.md): `kv-switch` (depth while the 60 s mean KV usage is below a limit taken from the calibration, otherwise `(1,0)`) stays within noise of the best fixed action at both rates. Under contention it keeps 0.459 of background requests within the tight target, against 0.169 for `kv-ladder`, at twice the correct answers per GPU-second. The probe-based v2 is no better than random question flagging.
+16. An A6000 changing-load pilot replayed six conditions on 50 questions. The frozen KV controller delivered more timely correct answers than cheap inference, with lower efficiency and 241 measurement-window preemptions. [Changing-load pilot](docs/results/2026-12-02-dynamic-load-pilot-a6000/README.md)
+17. The offline success-probe evaluation covered all 500 MATH-500 questions. Across 44 paired comparisons, none showed a statistically clear accuracy gain while both policies met the modeled latency target in every fold. [Nested evaluation and feasibility audit](docs/results/2026-12-02-probe-evaluation/README.md)
+18. Removing the width action from the A6000 controller cut its observed preemptions from 48 to zero on one 75-question panel. Fixed cheap inference still delivered more timely correct answers per attributed GPU-second. [Controller width ablation](docs/results/2026-12-02-controller-width-ablation-a6000/INTERPRETATION.md)
+19. The initial three-seed replication stopped during calibration because none of the tested rates produced contention. [Calibration measurements](docs/results/2026-12-02-controller-three-seed-replication-a6000/README.md)
+20. A wider calibration range identified sustained rates of 2.5 and 4.5 requests/s. Across three seeds, fixed cheap inference delivered 3.216 timely correct answers per attributed GPU-second and the two-action controller delivered 1.993. [Absolute-rate replication](docs/results/2026-12-02-controller-absolute-ladder-a6000/INTERPRETATION.md)
+21. An early-final pilot tested four strategies under changing load. Fixed early final delivered 77/100 timely correct answers and standard cheap inference delivered 81/100. [Early-final pilot](docs/results/2026-12-02-early-final-a6000/README.md)
+22. On 50 further questions with the order reversed, early final improved efficiency. Its timely-accuracy interval still allowed a ten-percentage-point loss. [Independent early-final check](docs/results/2026-12-02-early-final-confirmation-a6000/README.md) · [Session accounting](docs/results/2026-12-02-early-final-a6000/session-accounting.json)
+23. In 24 matched runs on recorded arrivals, adding a short final response after a 1,024-token cap raised timely correct answers from 212/324 to 225/324. The standard 2,048-token budget delivered 234/324. [Fixed-budget comparison](docs/results/2026-12-02-cap-ablation-a6000/README.md)
+24. A 5,296-generation offline screen led to a live 1,536-token test. The midpoint saved 5.9% of target tokens. The lower confidence bound on its efficiency gain fell below the prespecified 5% threshold. [Offline screen](docs/results/2026-12-02-cap-ablation-a6000/MIDPOINT.md) · [Live midpoint](docs/results/2026-12-02-cap-ablation-a6000/midpoint-live/README.md) · [Budget decision](docs/results/2026-12-02-cap-ablation-a6000/PROJECT-DECISION.md)
+25. Under sustained queueing on 480 fresh questions, fixed 1,536-token generation improved whole-server timely throughput by 7.1% over 2,048 tokens. Queue-aware shortening showed no measurable gain over random shortening at the same quota. [L40S results and cache follow-ups](docs/results/2026-12-03-queued-midpoint/PROJECT-DECISION.md) · [Initial A6000 allocation record](docs/results/2026-12-03-queued-midpoint-a6000/README.md)
+26. A 48-run L40S sweep varied KV cache size, output cap and load. At the 7.98 requests/s peak with a 2,048-token cap, doubling the cache raised timely deliveries from 2.06 to 3.61 per second. The larger cache met the background deadline in 3/16 intervals. [Cache and output-budget sweep](docs/results/2026-12-03-cache-budget-load/README.md)
+27. In the capacity follow-up with 48 targets per measurement, the larger cache improved timely throughput by 49.0% at 7.50 requests/s. The study also replayed recorded Azure bursts and compared routing policies at higher target-work shares. [Capacity, burst and routing results](docs/results/2026-12-03-capacity-followup/README.md)
+28. Immediate admission and two FIFO pacing rates were compared in 48 matched runs. At the 7.98 requests/s peak, only 1/64 paced background intervals met the deadline measured from the original offer. Measuring from dispatch gave 64/64. [Admission pacing and end-to-end latency](docs/results/2026-12-04-admission-pacing/README.md)
+29. The immediate-admission capacity study verified 25,760 measured offers across four workloads and 24 L40S runs. Eight runs repeated the exact 7.50 offers from the pacing study to check whether interval decisions held on replay. [Operating range and verification](docs/results/2026-12-04-immediate-capacity/README.md)
 
-The December reports include the per-condition results, scored outcomes, timing tables where available, and hashes identifying the archived raw inputs. The low-level server logs, full response traces and model caches are retained outside Git. [Reproduction and archive layout](docs/cluster-dynamic-load.md)
+Each W&B run holds metrics and settings only; questions, model outputs and per-job records stay in the committed `summary.json` and `scored.jsonl` files of each folder.
+
+The December A6000 and L40S reports include per-condition measurements, scored outcomes and hashes identifying the raw inputs. Full response traces and server telemetry are retained in the cluster archive. [Reproduction and archive layout](docs/cluster-dynamic-load.md)
 
 Reproduction: [matched replay](docs/matched-serving.md), [idle real answers](docs/real-answer-validation.md), and [real-answer load comparison](docs/real-answer-load.md). The reports retain the failed setup attempt and final allocation accounting. GPU experiments require an explicitly provisioned server; the local tests do not allocate GPUs.

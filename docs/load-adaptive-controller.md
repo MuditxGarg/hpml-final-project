@@ -55,12 +55,64 @@ For every target job of a fixed action it looks up KV-cache usage when the job a
 
 The policy must then be evaluated on seeds that are not listed in `freeze.json`.
 
+`--signal waiting` freezes the same kind of ladder on the number of waiting requests instead of KV usage. Arrivals are grouped into doubling bins (0, 1, 2 to 3, 4 to 7, and so on), the same on-time rule applies, and the rules are written as `waiting_at_most`.
+
+## Baselines beside the controller
+
+| Entry | What it is |
+|---|---|
+| `mix-kv-ladder` | load-blind mixture with the controller's realised shares |
+| `queue-ladder` | the same ladder frozen on waiting requests (`--signal waiting`) from the same runs and seeds as `kv-ladder` |
+| `kv-depth-only` | `kv-ladder` without its width rung: depth below the KV limit, else `(1,0)` |
+| `kv-width-only` | `kv-ladder` without its depth rung: width below the KV limit, else `(1,0)` |
+| `hindsight-per-phase` | schedules only, computed by `score`: in each load level, the jobs of the fixed action that did best there, chosen after the outcomes |
+
+`hindsight-per-phase` is an offline reference, not a policy that ran. It sees the outcomes, and it ignores that switching actions at a phase boundary changes the load of the next phase. A controller that comes close to it is tracking load well. A controller that beats it is not evidence of anything beyond noise.
+
+On the 4080 runs the policies were frozen from (seeds 20261116 to 20261118), nearly every target job arrived with no waiting requests: 582 of 600 jobs for `(1,2048)`, whose on-time rate in that bin was only 0.78. The queue was empty when depth was already late. The frozen `queue-ladder` therefore allows width only on an empty queue and never allows depth.
+
 ## Rules for a valid comparison
 
 - Thresholds and mixture shares are frozen before the run and copied into the manifest. They must come from earlier runs with other seeds (calibration, profiling, earlier matched runs), never from the run being reported.
 - A probabilistic mixture can use action shares measured on separate pilot seeds. The quota comparison fixes a common short-action count for both routers before either one serves a target.
 - Every row of a policy cell records the chosen action, the rule that fired and the signal it saw (`policy_reason`, `policy_signal`). `summary.json` lists per policy how often each action and each reason occurred.
 - Report the fixed actions, the mixture and the controller together. A controller that matches the best fixed action is not a gain.
+
+## Question-aware ladder (`qkv-ladder`, v2)
+
+A `threshold` rule may also require `score_at_least`. The question's frozen score must then be at least the limit. The score comes from the policy's `scores` map, for example an out-of-fold probe estimate of what thinking adds. A question without a score never meets the condition.
+
+`freeze_question_ladder.py` sets that limit on the labelled questions outside the test cohort. It writes `qkv-ladder` together with `qkv-ladder-random`, a control that flags the same number of cohort questions at random. If `qkv-ladder` does not beat the random control, the probe adds nothing beyond answering some questions fast.
+
+## Smoothed switch (`kv-switch`, v3)
+
+`read_signal` also returns `kv_mean`, the mean KV usage of the successful samples in the 60 s (`KV_MEAN_WINDOW_S`) up to the newest one. The condition `kv_mean_below` reads it.
+
+```json
+{"kind": "threshold", "name": "kv-switch", "fallback": "1:0",
+ "rules": [{"action": "1:2048", "kv_mean_below": 0.4838}]}
+```
+
+**Why it has two actions and a smoothed signal.** These are findings of the cross-GPU study and the KV-saturation test:
+
+- **Width is never the best action.** At the light rate, depth `(1,2048)` is best or tied on every GPU tested. Under contention, `(1,0)` ties or beats width.
+- **Width collapses where the background fills the KV cache.**
+- **Under contention, every extra-compute action takes the background's on-time share far below that of `(1,0)`.**
+- **One instantaneous KV reading is noisy.** Under contention, `kv-ladder`'s readings mostly fell between its 0.5 and 0.8 limits, so it gave width to about two thirds of contended jobs. A 60 s mean separates the light and contended rates of each GPU almost completely.
+
+**Freezing.** `freeze_kv_switch.py` sets the limit from the machine's calibration alone, with no target data. The limit is the midpoint of the mean KV usage measured at the calibration's light rung and at its contended rung. That gives 0.3721 on the 4080, 0.3617 on the A6000, 0.4838 on the A100, and 0.6425 for Qwen3-8B on the A6000.
+
+```sh
+python freeze_kv_switch.py --calibration CAL/calibration.json --base-policies BASE/policies.json --output NEW_DIR
+```
+
+**Checks and tools.**
+
+- `switch_sensitivity.py` replays logged cells. It gives the share of jobs a switch would send to depth for other windows and limits.
+  - It also replays the live `kv-switch` decisions from the logged samples. Every decision of the A100 and A6000 runs matched.
+- `background_harm.py` reports the background on-time shares per entry against the block control. It supplies rule S2 of the v3 protocol.
+
+**What it cannot do.** Under one constant rate it can at best equal the best fixed action at that rate. Its value is that it needs no knowledge of the current load, which only a changing load can show. When the rate changes it reacts with up to about a minute of lag.
 
 ## Limitations
 

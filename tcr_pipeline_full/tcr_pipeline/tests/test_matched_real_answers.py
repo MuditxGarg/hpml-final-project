@@ -53,7 +53,7 @@ def test_bootstrap_resamples_questions_and_ratio_keeps_failures():
 
 def test_run_and_score_against_fake_server(fake_server, tmp_path, monkeypatch):  # noqa: F811
     # Fake vLLM answers every real request with \boxed{1}; one gold answer differs, so 4 of 5 are correct.
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     cohort = questions()
     prompts = cohort + [dict(id=f'b{i}', thinking='bg', nothinking='bg') for i in range(3)]
     files = dict(plan=dict(questions=cohort), prompts=prompts, lengths={'200': [200]}, hardware={'device': 'fake CPU HTTP server'},
@@ -117,7 +117,7 @@ def test_run_and_score_against_fake_server(fake_server, tmp_path, monkeypatch): 
 
 
 def test_rate_override_keeps_the_target_schedule(fake_server, tmp_path, monkeypatch):  # noqa: F811
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     cohort = questions()
     files = dict(plan=dict(questions=cohort), prompts=cohort + [dict(id='b0', thinking='bg', nothinking='bg')],
                  lengths={'200': [200]}, hardware={'device': 'fake CPU HTTP server'},
@@ -155,7 +155,7 @@ def test_run_refuses_an_incomplete_calibration(tmp_path):
 
 
 def test_assemble_gathers_blocks_of_several_runs_for_one_score(fake_server, tmp_path, monkeypatch):  # noqa: F811
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     cohort = questions()
     files = dict(plan=dict(questions=cohort), prompts=cohort + [dict(id='b0', thinking='bg', nothinking='bg')],
                  lengths={'200': [200]}, hardware={'device': 'fake CPU HTTP server'},
@@ -268,7 +268,7 @@ def block_cells(out):
 def test_a_run_stopped_mid_cell_resumes_with_the_same_cells(fake_server, tmp_path, monkeypatch, stop_at):  # noqa: F811
     import os
     import signal
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     common = run_inputs(tmp_path, fake_server)
     whole, cut = tmp_path / 'whole', tmp_path / 'cut'
     m.main(['run', '--out', str(whole)] + common)
@@ -316,9 +316,29 @@ def test_a_run_stopped_mid_cell_resumes_with_the_same_cells(fake_server, tmp_pat
         m.main(['resume', '--out', str(cut)])
 
 
+def test_block_deadline_scope_never_splits_a_block(fake_server, tmp_path, monkeypatch):  # noqa: F811
+    import time
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
+    common = run_inputs(tmp_path, fake_server)
+    bound = .3 + 1. + 30 + 60  # warm-up + window (5 targets at 5/s) + timeout + 60 s: the longest a cell may take
+    # Room for two cells but not for a three-cell block: cell scope runs everything (the fake cells are fast), block scope nothing.
+    deadline = str(time.time() + 2 * bound + 5)
+    m.main(['run', '--out', str(tmp_path / 'cell'), '--deadline-epoch', deadline] + common)
+    assert json.loads((tmp_path / 'cell' / 'manifest.json').read_text())['status'] == 'complete'
+    out = tmp_path / 'block'
+    m.main(['run', '--out', str(out), '--deadline-epoch', deadline, '--deadline-scope', 'block'] + common)
+    manifest = json.loads((out / 'manifest.json').read_text())
+    assert manifest['window_s'] == pytest.approx(1.) and manifest['status'] == 'partial_deadline' and block_cells(out) == {}
+    assert manifest['configuration']['deadline_scope'] == 'block'
+    m.main(['resume', '--out', str(out)])  # no deadline: every block runs whole in the new segment
+    manifest = json.loads((out / 'manifest.json').read_text())
+    assert manifest['status'] == 'complete' and all(c['segment'] == 1 for cells in block_cells(out).values() for c in cells)
+    assert all(len(cells) == 3 for cells in block_cells(out).values())
+
+
 def test_resume_after_a_deadline_refuses_changed_inputs_and_new_code(fake_server, tmp_path, monkeypatch):  # noqa: F811
     import time
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     out = tmp_path / 'run'
     m.main(['run', '--out', str(out), '--deadline-epoch', str(time.time() + 1)] + run_inputs(tmp_path, fake_server))
     manifest = json.loads((out / 'manifest.json').read_text())
@@ -340,7 +360,7 @@ def test_resume_after_a_deadline_refuses_changed_inputs_and_new_code(fake_server
 
 
 def test_a_cell_that_ran_across_a_server_restart_is_never_recorded(fake_server, tmp_path, monkeypatch):  # noqa: F811
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     starts = iter([1., 1., 2.])  # segment start, before the first cell, after it: the server restarted during the cell
     monkeypatch.setattr(m, 'server_process_start', lambda url: next(starts))
     out = tmp_path / 'run'
@@ -354,6 +374,19 @@ def test_a_cell_that_ran_across_a_server_restart_is_never_recorded(fake_server, 
     manifest = json.loads((out / 'manifest.json').read_text())
     assert manifest['status'] == 'complete' and [(d['block'], d['files']) for d in manifest['discarded']] == [(first, [])]
     assert [s['server_process_start'] for s in manifest['segments']] == [1., 3.]
+
+
+def test_hindsight_per_phase_takes_the_best_fixed_action_of_each_load_level():
+    def record(n, budget, question, level, ok, policy=None, rate='step'):
+        return dict(rate=rate, n=n, budget=budget, policy=policy, question=question, seed=1, phase_rate=level, correct_loose=ok)
+    records = [record(1, 0, 'a', 'light', 0), record(1, 0, 'b', 'contended', 1),
+               record(1, 2048, 'a', 'light', 1), record(1, 2048, 'b', 'contended', 0),
+               record(4, 0, 'a', 'light', 1), record(4, 0, 'b', 'contended', 1),  # ties with (1,2048) at light and (1,0) at contended
+               record(None, None, 'a', 'light', 1, policy='kv-ladder'), record(1, 0, 'c', None, 1, rate='light')]
+    composite = m.hindsight_per_phase(records)
+    assert sorted((r['phase_rate'], r['question'], r['chosen']) for r in composite) == [('contended', 'b', '1:0'), ('light', 'a', '1:2048')]
+    assert all(r['policy'] == m.HINDSIGHT and r['n'] is None and r['composite'] for r in composite)
+    assert m.hindsight_per_phase([r for r in records if r['phase_rate'] is None]) == []
 
 
 def test_schedules_split_the_window_into_light_and_contended_phases():
@@ -393,7 +426,7 @@ def test_piecewise_background_is_poisson_at_each_phase_rate_and_matches_a_consta
 
 def test_scheduled_run_keeps_traces_identical_labels_phases_and_scores_them(fake_server, tmp_path, monkeypatch):  # noqa: F811
     import time
-    monkeypatch.setattr(m, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: Tokenizer())
     common = run_inputs(tmp_path, fake_server) + ['--schedules', 'step', 'square', '--phase-s', '.4']
     with pytest.raises(SystemExit, match='cannot be combined'):
         m.main(['run', '--out', str(tmp_path / 'x'), '--rates', 'mid=6'] + common)
@@ -418,7 +451,12 @@ def test_scheduled_run_keeps_traces_identical_labels_phases_and_scores_them(fake
         assert traces[0] == traces[1] == traces[2] and {t[4] for t in traces[0]} == {'light', 'contended'}  # the same background in every cell
     m.score(types.SimpleNamespace(out=str(out), gold=str(tmp_path / 'gold.json'), draws=50), verifier=lambda gold, pred: gold == pred)
     summary = json.loads((out / 'summary.json').read_text())
-    assert sorted((a['rate'], a['n'], a['jobs']) for a in summary['actions']) == [('square', 1, 5), ('square', 2, 5), ('step', 1, 5), ('step', 2, 5)]
+    assert sorted((a['rate'], a['policy'] or '', a['n'] or 0, a['jobs']) for a in summary['actions']) == [
+        ('square', '', 1, 5), ('square', '', 2, 5), ('square', m.HINDSIGHT, 0, 5), ('step', '', 1, 5), ('step', '', 2, 5), ('step', m.HINDSIGHT, 0, 5)]
+    hindsight = [a for a in summary['actions'] if a['policy'] == m.HINDSIGHT]
+    assert all(a['chosen'] == {'1:0': 5} for a in hindsight)  # every action is right everywhere, so the tie goes to the smallest action
+    assert sum(m.HINDSIGHT in (d['action'], d['minus']) for d in summary['paired_differences']) == 2 * 2 * 5  # vs two actions, two schedules, five metrics
+    assert 'hindsight_per_phase' in summary['definitions']
     phases = summary['phases']
     assert sorted((a['rate'], a['phase_rate'], a['n'], a['jobs']) for a in phases['actions']) == sorted(
         (kind, level, n, count) for kind, levels in expected.items() for level, count in levels.items() for n in (1, 2))
@@ -443,3 +481,15 @@ def test_scheduled_run_keeps_traces_identical_labels_phases_and_scores_them(fake
     with pytest.raises(SystemExit, match='step schedule'):
         m.main(['assemble', '--out', str(tmp_path / 'z'), '--blocks', f'{out}/seed-5-step', f'{other}/seed-6-step'])
     assert not (tmp_path / 'z').exists()
+
+
+def test_the_tokenizer_follows_the_run_settings(monkeypatch):
+    seen = []
+    monkeypatch.setattr(m, 'load_tokenizer', lambda *a: seen.append(a))
+    args = m.build_parser()[1]['run'].parse_args(['--plan', 'p', '--calibration', 'c', '--lengths', 'l', '--prompts', 'q',
+                                                   '--hardware-json', 'h', '--out', 'o', '--tokenizer', 'Qwen/Qwen3-8B',
+                                                   '--tokenizer-revision', 'b968826d'])
+    assert (args.tokenizer, args.tokenizer_revision) == ('Qwen/Qwen3-8B', 'b968826d')
+    defaults = m.build_parser()[1]['run'].parse_args(['--plan', 'p', '--calibration', 'c', '--lengths', 'l', '--prompts', 'q',
+                                                       '--hardware-json', 'h', '--out', 'o'])
+    assert (defaults.tokenizer, defaults.tokenizer_revision) == (m.MODEL, m.REVISION)

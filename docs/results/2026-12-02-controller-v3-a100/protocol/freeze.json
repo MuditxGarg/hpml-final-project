@@ -1,0 +1,11 @@
+{
+  "rule": "kv_mean_below = midpoint of the calibration KV-usage means at the light and the contended rung",
+  "kv_mean_window_s": 60.0,
+  "limit": 0.4838,
+  "light_rung_kv_mean": 0.28563652105368575,
+  "contended_rung_kv_mean": 0.6820253794315473,
+  "calibration": "/root/hpml-final-project/evaluation-results/xgpu-a100-gcp-20261129/runs/a100-calibration/calibration.json",
+  "calibration_sha256": "0e7e4f01fff2463d006b429ea73d2eb1ed567e78f78f255befb1d1c5fb0a6a9a",
+  "base_policies": "/root/hpml-final-project/evaluation-resources/policy-controller-v2-20261202/policies.json",
+  "base_policies_sha256": "aa6ccb90d533862c616878ff116feea2aceac9c2c02828cb1ee94d200f2573fe"
+}
