@@ -1,0 +1,721 @@
+{
+  "status": "complete",
+  "gpu_job": "14238910",
+  "gpu_seconds": 579,
+  "cells": {
+    "2": {
+      "target_offers": 48,
+      "correct": 30,
+      "timely": 30,
+      "statuses": {
+        "completed": 40,
+        "no_answer": 8
+      },
+      "background_offers": 1074,
+      "timely_background": 891,
+      "quarters": [
+        {
+          "jobs": 399,
+          "completed": 399,
+          "failures": 0,
+          "completed_p95_s": 27.122743075966365,
+          "unconditional_p95_s": 27.179297397743312,
+          "incomplete_p95_tail": false,
+          "within_loose": 337,
+          "meets_loose": false
+        },
+        {
+          "jobs": 138,
+          "completed": 138,
+          "failures": 0,
+          "completed_p95_s": 24.665475094259982,
+          "unconditional_p95_s": 24.689123395035807,
+          "incomplete_p95_tail": false,
+          "within_loose": 132,
+          "meets_loose": true
+        },
+        {
+          "jobs": 399,
+          "completed": 399,
+          "failures": 0,
+          "completed_p95_s": 26.091807212639118,
+          "unconditional_p95_s": 26.09333839884934,
+          "incomplete_p95_tail": false,
+          "within_loose": 295,
+          "meets_loose": false
+        },
+        {
+          "jobs": 138,
+          "completed": 138,
+          "failures": 0,
+          "completed_p95_s": 25.66967940576344,
+          "unconditional_p95_s": 25.6850225077728,
+          "incomplete_p95_tail": false,
+          "within_loose": 127,
+          "meets_loose": false
+        }
+      ],
+      "wall_s": 253.28696591593325,
+      "whole_server_goodput": 3.636191845362003,
+      "joules": 76313.30165983638,
+      "power_coverage_error": null,
+      "joules_per_timely_delivery": 82.85917661220019,
+      "preemptions": 0.0,
+      "grades": [
+        {
+          "question": "test/geometry/383.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/2158.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/geometry/195.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1401.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/1126.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/1528.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/444.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1377.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/1119.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/242.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/980.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/407.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1073.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/15.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/prealgebra/1122.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/counting_and_probability/497.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/counting_and_probability/65.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/319.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/2127.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/1239.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2329.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/832.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/662.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2341.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2101.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/precalculus/419.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/counting_and_probability/347.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/precalculus/217.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1539.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/intermediate_algebra/246.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/precalculus/654.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1459.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/464.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/388.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/prealgebra/375.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1916.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1991.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/1252.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1548.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/989.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1318.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/counting_and_probability/274.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2578.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/geometry/1038.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/1055.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/2018.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/1179.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/189.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        }
+      ]
+    },
+    "1": {
+      "target_offers": 48,
+      "correct": 32,
+      "timely": 25,
+      "statuses": {
+        "completed": 42,
+        "no_answer": 6
+      },
+      "background_offers": 1074,
+      "timely_background": 532,
+      "quarters": [
+        {
+          "jobs": 399,
+          "completed": 399,
+          "failures": 0,
+          "completed_p95_s": 34.678710484444494,
+          "unconditional_p95_s": 34.72888101764377,
+          "incomplete_p95_tail": false,
+          "within_loose": 229,
+          "meets_loose": false
+        },
+        {
+          "jobs": 138,
+          "completed": 138,
+          "failures": 0,
+          "completed_p95_s": 34.44520341346743,
+          "unconditional_p95_s": 34.509807147299114,
+          "incomplete_p95_tail": false,
+          "within_loose": 75,
+          "meets_loose": false
+        },
+        {
+          "jobs": 399,
+          "completed": 399,
+          "failures": 0,
+          "completed_p95_s": 39.31032457747085,
+          "unconditional_p95_s": 39.39259967148129,
+          "incomplete_p95_tail": false,
+          "within_loose": 155,
+          "meets_loose": false
+        },
+        {
+          "jobs": 138,
+          "completed": 138,
+          "failures": 0,
+          "completed_p95_s": 41.270835290661324,
+          "unconditional_p95_s": 41.56228126662796,
+          "incomplete_p95_tail": false,
+          "within_loose": 73,
+          "meets_loose": false
+        }
+      ],
+      "wall_s": 259.31776444404386,
+      "whole_server_goodput": 2.1479438602833962,
+      "joules": 77935.75959093496,
+      "power_coverage_error": null,
+      "joules_per_timely_delivery": 139.92057377187606,
+      "preemptions": 2000.0,
+      "grades": [
+        {
+          "question": "test/geometry/383.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/2158.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/geometry/195.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1401.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/1126.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/1528.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/444.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1377.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/1119.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/242.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/980.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/407.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1073.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/15.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1122.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/counting_and_probability/497.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/counting_and_probability/65.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/geometry/319.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2127.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/1239.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2329.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/number_theory/832.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/662.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2341.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2101.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/precalculus/419.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/counting_and_probability/347.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/precalculus/217.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1539.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/intermediate_algebra/246.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/precalculus/654.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/1459.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/464.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/388.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/prealgebra/375.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1916.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/1991.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/1252.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/1548.json",
+          "status": "completed",
+          "correct": true,
+          "timely": false
+        },
+        {
+          "question": "test/algebra/989.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/1318.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/counting_and_probability/274.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/algebra/2578.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/geometry/1038.json",
+          "status": "completed",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/1055.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/intermediate_algebra/2018.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        },
+        {
+          "question": "test/number_theory/1179.json",
+          "status": "completed",
+          "correct": true,
+          "timely": true
+        },
+        {
+          "question": "test/geometry/189.json",
+          "status": "no_answer",
+          "correct": false,
+          "timely": false
+        }
+      ]
+    }
+  },
+  "trace_sha256": "bcf34167ff14f615ab970cf249e721b6f5618538ef1c19dcc6ef3974afe2bbff",
+  "hardware": {
+    "gpu": "NVIDIA L40S",
+    "uuid": "GPU-92a01c9d-07e5-9ca8-0951-6551f43c8a1a",
+    "memory_bytes": 47803596800,
+    "hostname": "ins063",
+    "driver": "550.54.14",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "kv_cache_tokens_requested": 55664,
+    "kv_cache_memory_bytes": 6383992832,
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "14238910"
+  },
+  "relative_goodput": 0.6928709882027595
+}

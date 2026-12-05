@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-12-03T20:54:55.622521+00:00",
+  "scripts": {
+    "publish_capacity_followup.py": "c102189bc38106ed18a89e0ca9d3da1cb70ff12f981fdfcc45ede008fbc5ac7b",
+    "report_cache_budget_sweep.py": "83a1a30ee11dd3a32a39e0ddd19585da212b2360c39f945ffcfc7190c5ae5551",
+    "report_capacity_followup.py": "f2614c19e74db3a1c007dc83f2bb0b7c76a2c8e8b304486a481d7b763f0ef5cd"
+  },
+  "fixture": "8551863fa49575b60ec3c956b9ec74dfb930aabddba59e4a54773cf66e97a6ad",
+  "measurement_sources": {
+    "base_manifest_sha256": "4e1b62a900cd55e2916ea83764b874683e753ca9d33e9d0a2b6ac64533ed9812",
+    "extension_manifest_sha256": "ead98103949e9464f7c7322a17ec612c9f213bc977e40b663f4573155937e1e5"
+  },
+  "metrics_version": "vLLM 0.32.0+cu129",
+  "metrics_sources": {
+    "vllm/entrypoints/generate/base/serving.py": "74948d88c9e5edfed6993f749644f3da41719b8a670bb675fd837753b40b89fe",
+    "vllm/entrypoints/generate/base/protocol.py": "0c07e689fdbbb59929fc8599f714b8041eec0dcd7fb16d87bb59bc80c5874803"
+  },
+  "independent_checker_sha256": "93a23eb38318c4eb4d9d64e279c4a3bd65cffd6368b6eddb33b021c5f6b0908b",
+  "validation": {
+    "validate_analysis.py": "8551863fa49575b60ec3c956b9ec74dfb930aabddba59e4a54773cf66e97a6ad",
+    "analysis-fixture.log": "4b0f960aaceebccb2322ea1fc0e5bfa2f8b001d157d3a95e6f50749d086c0469",
+    "validate_historical_audit.py": "699995fbca3ae0da0076b16b162d0fc2d9b97dc72fcb4ad1d120233e44c6e3af",
+    "historical-audit-fixture.log": "055d15c8122bbe87b20b4ae845645d40fe6f7922b2be72888446d1bc7ef2a491",
+    "validate_boundary.py": "0497c2ec3359f0a0d0236e01c2634ee71d94315e775382350592346ad3b098f1",
+    "boundary-fixture.log": "7770779ca834dc2c021ac5d6861f4c5190023fe4a219c476b019e3d9061b1668",
+    "validate_extensions.py": "f1bd719cd64a1a46ca5fc9e99f44b00993ba00f48e592026b46769bf333c78ae",
+    "extension-fixture.log": "75925a66b62d15c307d5e09f1505f7db04776891642a3480dd0baed53c0b12e8"
+  }
+}

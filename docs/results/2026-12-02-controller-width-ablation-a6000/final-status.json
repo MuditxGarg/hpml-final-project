@@ -1,0 +1,80 @@
+{
+  "status": "complete_with_fewer_seed_blocks",
+  "checked_utc": "2026-12-02T08:57:48.923313+00:00",
+  "scheduler_timezone": "America/New_York",
+  "planned_serving_seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "completed_serving_seeds": [
+    20261204
+  ],
+  "skipped_serving_seeds": [
+    20261205,
+    20261206
+  ],
+  "independent_questions": 75,
+  "cells": 8,
+  "target_decisions": 525,
+  "execution_status": "partial_deadline",
+  "reason": "The next complete seed block plus its 25% timing margin did not fit the granted backfill allocation.",
+  "allocation_seconds_granted": 8100,
+  "next_block_seconds_required": 4726.54866874218,
+  "remaining_seconds_at_next_admission": 2248.523152112961,
+  "gpu_allocation_seconds": 5735,
+  "gpu_allocation_hours": 1.5930555555555554,
+  "gpu_budget_seconds": 18000,
+  "gpu_attempts": 1,
+  "retries": 0,
+  "allocations_ended": true,
+  "gpu_job": {
+    "JobID": "14225420",
+    "JobName": "latte-width-1796192410",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Start": "2026-12-02T02:06:23",
+    "End": "2026-12-02T03:41:58",
+    "ElapsedRaw": "5735",
+    "TimelimitRaw": "135",
+    "AllocCPUS": "8",
+    "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+    "MaxRSS": "",
+    "NodeList": "ins083"
+  },
+  "cpu_watchdog_job": {
+    "JobID": "14225419",
+    "JobName": "latte-study-watchdog",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Start": "2026-12-02T01:39:16",
+    "End": "2026-12-02T03:43:27",
+    "ElapsedRaw": "7451",
+    "TimelimitRaw": "340",
+    "AllocCPUS": "1",
+    "AllocTRES": "billing=1,cpu=1,mem=2G,node=1",
+    "MaxRSS": "",
+    "NodeList": "ins051"
+  },
+  "full_cpu_tests": 117,
+  "integrity_audit": "passed; see integrity-audit.json",
+  "background_phase_checks": 64,
+  "background_phase_violations": 0,
+  "primary": {
+    "comparison": {
+      "value": -1.3321879022189531,
+      "ci95": [
+        -2.0121530432770647,
+        -0.8037822764342111
+      ],
+      "questions": 75
+    },
+    "background_phase_violations": [],
+    "power_warnings": [],
+    "supports_efficiency_claim": false
+  },
+  "bundle_manifest_sha256": "2361a2f696da49448daaa2d7f13e5f1919f5052a36e4086dadb72c1a3d03f24b",
+  "report": "/insomnia001/home/wt2358/projects/hpml-final-project/docs/results/2026-12-02-controller-width-ablation-a6000/INTERPRETATION.md",
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z",
+  "note": "The earlier development pilot is outside this approved new GPU budget. Parent-job elapsed seconds are counted once; batch/extern steps are not added."
+}

@@ -1,0 +1,73 @@
+{
+  "status": "calibration_failed_no_complete_blocks",
+  "checked_utc": "2026-12-02T12:49:51.548478+00:00",
+  "completed_serving_seeds": [],
+  "planned_serving_seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "independent_questions": 0,
+  "target_decisions": 0,
+  "cells": 0,
+  "gpu_allocation_seconds": 1903,
+  "gpu_budget_seconds": 16200,
+  "gpu_and_watchdog_allocations_ended": true,
+  "jobs": {
+    "14226497": {
+      "JobID": "14226497",
+      "JobName": "latte-width-1796204086",
+      "State": "FAILED",
+      "ExitCode": "1:0",
+      "Start": "2026-12-02T04:37:06",
+      "End": "2026-12-02T05:08:49",
+      "ElapsedRaw": "1903",
+      "TimelimitRaw": "270",
+      "AllocCPUS": "8",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+      "MaxRSS": "",
+      "NodeList": "ins094"
+    },
+    "14226496": {
+      "JobID": "14226496",
+      "JobName": "latte-three-seed-watchdog",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T04:36:25",
+      "End": "2026-12-02T05:08:53",
+      "ElapsedRaw": "1948",
+      "TimelimitRaw": "358",
+      "AllocCPUS": "1",
+      "AllocTRES": "billing=1,cpu=1,mem=2G,node=1",
+      "MaxRSS": "",
+      "NodeList": "ins051"
+    }
+  },
+  "background_phase_checks": 0,
+  "background_phase_violations": 0,
+  "primary": null,
+  "integrity_audit": null,
+  "postprocessing_job_id": "14226512",
+  "report": "/insomnia001/home/wt2358/projects/hpml-final-project/docs/results/2026-12-02-controller-three-seed-replication-a6000/README.md",
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z",
+  "note": "Parent GPU job elapsed seconds counted once. Previous calibration/study results are not pooled. Postprocessing itself is CPU only.",
+  "stop_reason": "The finite-burst proxy placed the ladder at lower rates than the previous successful calibration. None of the tested loads reached the frozen contention criterion. The underlying cause of the lower burst proxy has not been established.",
+  "calibration_status": "no contended or light rung satisfies the rule; extend or refine the ladder",
+  "comparison_started": false,
+  "all_study_allocations_ended": true,
+  "postprocessing_job": {
+    "JobID": "14226512",
+    "JobName": "latte-replication-report",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Start": "2026-12-02T05:09:00",
+    "End": "2026-12-02T05:09:02",
+    "ElapsedRaw": "2",
+    "TimelimitRaw": "15",
+    "AllocCPUS": "1",
+    "AllocTRES": "billing=1,cpu=1,mem=2G,node=1",
+    "MaxRSS": "",
+    "NodeList": "ins051"
+  },
+  "diagnosis": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/diagnosis.json"
+}

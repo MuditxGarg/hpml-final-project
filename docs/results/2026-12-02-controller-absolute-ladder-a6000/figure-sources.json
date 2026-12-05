@@ -1,0 +1,14 @@
+{
+  "script": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/make_summary_figures.py",
+  "script_sha256": "9216a25747859c77ebe89303aa751d1646b105dbdf719a6d9aab8d87f8d2ddaf",
+  "inputs": {
+    "summary.json": "fd9102bedd167762607f5158543fa67688529a1ff8e4a0aeb6eb0551dd6c9cff",
+    "background-by-phase.csv": "fa948fe218d0b9547d54f3f8c35b4e19e40488bf1919d0e663d7a9fa37f390d8"
+  },
+  "independent_questions": 75,
+  "serving_seeds": [
+    20261204,
+    20261205,
+    20261206
+  ]
+}

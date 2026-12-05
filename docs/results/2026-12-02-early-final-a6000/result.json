@@ -1,0 +1,170 @@
+{
+  "status": "complete",
+  "gpu_job": "14229243",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "questions": 50,
+  "cells": 10,
+  "target_decisions": 400,
+  "loose_target_s": 26.922816512174904,
+  "primary": {
+    "value": 0.01423286926539058,
+    "ci95": [
+      -0.3657229028892779,
+      0.3882268396754949
+    ],
+    "questions": 50
+  },
+  "timely_quality_difference": {
+    "value": -0.040000000000000036,
+    "ci95": [
+      -0.10999999999999999,
+      0.020000000000000018
+    ],
+    "questions": 50
+  },
+  "primary_passes_all_guards": false,
+  "guards": {
+    "min_efficiency_lower_bound": 0,
+    "timely_quality_margin": -0.05
+  },
+  "background_phases": 80,
+  "background_violations": 0,
+  "power_warnings": [],
+  "conditions": {
+    "1:0": {
+      "jobs": 100,
+      "timely": 81,
+      "correct": 81,
+      "statuses": {
+        "completed": 99,
+        "no_answer": 1
+      },
+      "assigned_early": 0,
+      "second_stages": 0,
+      "second_stage_correct": 0,
+      "second_stage_timely": 0,
+      "tokens": 60455,
+      "attributed_gpu_s": 21.606886124804127,
+      "attributed_efficiency": 3.748804873230399,
+      "whole_cell_goodput": 2.448517340617717,
+      "measurement_preemptions": 0.0,
+      "background_phase_violations": 0
+    },
+    "fixed-early-final": {
+      "jobs": 100,
+      "timely": 77,
+      "correct": 77,
+      "statuses": {
+        "completed": 98,
+        "no_answer": 2
+      },
+      "assigned_early": 100,
+      "second_stages": 15,
+      "second_stage_correct": 2,
+      "second_stage_timely": 2,
+      "tokens": 57064,
+      "attributed_gpu_s": 20.4621917900113,
+      "attributed_efficiency": 3.7630377424957895,
+      "whole_cell_goodput": 2.4384298793902763,
+      "measurement_preemptions": 0.0,
+      "background_phase_violations": 0
+    },
+    "load-aware-early-final": {
+      "jobs": 100,
+      "timely": 79,
+      "correct": 79,
+      "statuses": {
+        "completed": 99,
+        "no_answer": 1
+      },
+      "assigned_early": 22,
+      "second_stages": 7,
+      "second_stage_correct": 1,
+      "second_stage_timely": 1,
+      "tokens": 60249,
+      "attributed_gpu_s": 21.56438716387545,
+      "attributed_efficiency": 3.6634474886603963,
+      "whole_cell_goodput": 2.44158562650728,
+      "measurement_preemptions": 0.0,
+      "background_phase_violations": 0
+    },
+    "mix-early-final": {
+      "jobs": 100,
+      "timely": 79,
+      "correct": 79,
+      "statuses": {
+        "completed": 99,
+        "no_answer": 1
+      },
+      "assigned_early": 47,
+      "second_stages": 4,
+      "second_stage_correct": 0,
+      "second_stage_timely": 0,
+      "tokens": 58759,
+      "attributed_gpu_s": 21.029358912751633,
+      "attributed_efficiency": 3.7566527980126176,
+      "whole_cell_goodput": 2.4449110055521834,
+      "measurement_preemptions": 0.0,
+      "background_phase_violations": 0
+    }
+  },
+  "adaptive_minus": {
+    "1:0": {
+      "efficiency": {
+        "value": -0.08535738457000264,
+        "ci95": [
+          -0.4534417649085585,
+          0.25334709546448675
+        ],
+        "questions": 50
+      },
+      "timely_quality": {
+        "value": -0.020000000000000018,
+        "ci95": [
+          -0.08999999999999997,
+          0.040000000000000036
+        ],
+        "questions": 50
+      }
+    },
+    "fixed-early-final": {
+      "efficiency": {
+        "value": -0.09959025383539322,
+        "ci95": [
+          -0.40235034824740756,
+          0.19260510805437336
+        ],
+        "questions": 50
+      },
+      "timely_quality": {
+        "value": 0.020000000000000018,
+        "ci95": [
+          -0.029999999999999916,
+          0.07000000000000006
+        ],
+        "questions": 50
+      }
+    },
+    "mix-early-final": {
+      "efficiency": {
+        "value": -0.09320530935222138,
+        "ci95": [
+          -0.4738200071911809,
+          0.22086386533556457
+        ],
+        "questions": 50
+      },
+      "timely_quality": {
+        "value": 0.0,
+        "ci95": [
+          -0.050000000000000044,
+          0.040000000000000036
+        ],
+        "questions": 50
+      }
+    }
+  }
+}

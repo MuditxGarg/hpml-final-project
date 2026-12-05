@@ -1,0 +1,24 @@
+[
+  {
+    "policy": "kv-ladder",
+    "actions": {
+      "1:2048": 35,
+      "4:0": 9,
+      "1:0": 6
+    },
+    "expensive_with_waiting": 0,
+    "missing_signals": 0,
+    "stale_signals": 0
+  },
+  {
+    "policy": "mix-kv-ladder",
+    "actions": {
+      "4:0": 16,
+      "1:2048": 30,
+      "1:0": 4
+    },
+    "expensive_with_waiting": 0,
+    "missing_signals": 0,
+    "stale_signals": 0
+  }
+]

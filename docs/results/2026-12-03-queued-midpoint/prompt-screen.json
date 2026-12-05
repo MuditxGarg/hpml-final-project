@@ -1,0 +1,46 @@
+{
+  "questions": 162,
+  "paired_offers": 324,
+  "short_assignments": 108,
+  "totals": {
+    "prompt": {
+      "offers": 324.0,
+      "timely": 241.0,
+      "gpu_s": 78.86922501402896,
+      "tokens": 225714.0
+    },
+    "uniform": {
+      "offers": 324.0,
+      "timely": 240.66666666666666,
+      "gpu_s": 80.65385052767951,
+      "tokens": 230815.6666666667
+    }
+  },
+  "effects": {
+    "relative_efficiency": {
+      "value": 0.024044035522881257,
+      "ci95": [
+        -0.00584057310105343,
+        0.0550069153466477
+      ]
+    },
+    "timely_accuracy_gap": {
+      "value": 0.0010288065843621075,
+      "ci95": [
+        -0.011316872427983626,
+        0.014403292181069949
+      ]
+    },
+    "tokens_saved": {
+      "value": 0.022102774652789425,
+      "ci95": [
+        -0.0004529905469026427,
+        0.04327914177823645
+      ]
+    }
+  },
+  "warrants_live_test": false,
+  "assignments_sha256": "abe9c1e4fbd32eef1d70313c9d100a70fedfc0e91c1a823c825521e876b97955",
+  "paired_live_targets_sha256": "2929d6aa89d10d52a79b2ada1d46c47453a3a635f56f85eb3e9f6bc190d8dd2a",
+  "script_sha256": "cc2d35f7b6bdf2e499e5a841255b67be36851dfb9d6e7976fefe56d605a5bd7a"
+}

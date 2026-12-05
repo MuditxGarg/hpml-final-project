@@ -1,0 +1,13 @@
+{
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/midpoint-cap-20261202T201422Z",
+  "scored_sources": {
+    "attempt-1/runs/seed-20261220/scored.jsonl": "a4fdd842f21f60583139d76ad70ccb5252e5e30b9e650fa7cfcd29ec1c820c58",
+    "attempt-1/runs/seed-20261221/scored.jsonl": "9c1da251313a98235354d49d8ee8e036c888d76990d21210e6f8378ffee4867f",
+    "attempt-1/runs/seed-20261222/scored.jsonl": "0beabd2dd2ea921514dd9e39774b405037db44b8662d833957e8c3892bcc0a42",
+    "attempt-1/runs/seed-20261223/scored.jsonl": "ff9985bd153cc14f84241641ea1c82053f134142a47f37e3611e11a009e3ddc1",
+    "attempt-1/runs/seed-20261224/scored.jsonl": "67d09b395fec712c51efc0f51d6733caa41d6e10c87a5a320ecf798adb85be02",
+    "attempt-1/runs/seed-20261225/scored.jsonl": "46cc049a56da55d8ad7d57e47938075445456d553f483b548ca2e746aec7a60a"
+  },
+  "bundle_sha256": "0967722555a0d0f2ccc7f4b1408c52dad51b657c989a84d133be9fdac5cadbee",
+  "report_sha256": "99b2baaa547ac7e4ab0aac25a376adf3ec8517546ee9f2758cca521b8b197da8"
+}

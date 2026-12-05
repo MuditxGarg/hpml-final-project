@@ -1,0 +1,26 @@
+{
+  "prior_bundle_manifest": "48fd923bf610f8638d18a246b5ff69492fd15c81ba63922e378e68dc6f1dcb3f",
+  "bundle_manifest": "d14137f63c10ed41e88022a97b5398ed8b6f96d87d53cf73fc4460a6f74d246b",
+  "changed_from_prior": [
+    "approved-plan.md",
+    "cluster/controller_study.py",
+    "protocol.json",
+    "provenance.json",
+    "source/sustained_calibration.py"
+  ],
+  "unchanged_count": 50,
+  "identical_calibration_functions": [
+    "_replace",
+    "classify_rung",
+    "environment",
+    "make_rule",
+    "measure_anchor",
+    "measure_idle",
+    "select_rates",
+    "slope",
+    "summarize_rung",
+    "write_json",
+    "write_rows"
+  ],
+  "comparison_protocol_identical_except": "calibration_ladder"
+}

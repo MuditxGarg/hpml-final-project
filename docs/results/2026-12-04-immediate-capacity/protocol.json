@@ -1,0 +1,361 @@
+{
+  "seeds": [
+    20261701,
+    20261702,
+    20261703,
+    20261704
+  ],
+  "loads": {
+    "r700": {
+      "reference_peak_rps": 7.0,
+      "reference_recovery_rps": 2.42
+    },
+    "r725": {
+      "reference_peak_rps": 7.25,
+      "reference_recovery_rps": 2.51
+    },
+    "r750": {
+      "reference_peak_rps": 7.5,
+      "reference_recovery_rps": 2.6
+    }
+  },
+  "policies": {
+    "immediate": null
+  },
+  "blocks": [
+    {
+      "tag": "20261701-r700-s10",
+      "seed": 20261701,
+      "load": "r700",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261701-r750-s20",
+      "seed": 20261701,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261701-r725-s10",
+      "seed": 20261701,
+      "load": "r725",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261701-r700-s20",
+      "seed": 20261701,
+      "load": "r700",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261701-r750-s10",
+      "seed": 20261701,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261701-r725-s20",
+      "seed": 20261701,
+      "load": "r725",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261702-r700-s20",
+      "seed": 20261702,
+      "load": "r700",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261702-r725-s10",
+      "seed": 20261702,
+      "load": "r725",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261702-r725-s20",
+      "seed": 20261702,
+      "load": "r725",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261702-r750-s10",
+      "seed": 20261702,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261702-r750-s20",
+      "seed": 20261702,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261702-r700-s10",
+      "seed": 20261702,
+      "load": "r700",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r750-s10",
+      "seed": 20261703,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r725-s20",
+      "seed": 20261703,
+      "load": "r725",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r700-s10",
+      "seed": 20261703,
+      "load": "r700",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r750-s20",
+      "seed": 20261703,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r725-s10",
+      "seed": 20261703,
+      "load": "r725",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261703-r700-s20",
+      "seed": 20261703,
+      "load": "r700",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r700-s20",
+      "seed": 20261704,
+      "load": "r700",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r750-s10",
+      "seed": 20261704,
+      "load": "r750",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r750-s20",
+      "seed": 20261704,
+      "load": "r750",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r725-s10",
+      "seed": 20261704,
+      "load": "r725",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r725-s20",
+      "seed": 20261704,
+      "load": "r725",
+      "share": 20,
+      "order": [
+        "immediate"
+      ]
+    },
+    {
+      "tag": "20261704-r700-s10",
+      "seed": 20261704,
+      "load": "r700",
+      "share": 10,
+      "order": [
+        "immediate"
+      ]
+    }
+  ],
+  "deadline_s": 24.74587801564485,
+  "target_cost": 709.3125,
+  "target_cap": 2048,
+  "cache_tokens": 111328,
+  "cache_bytes": 12767985664,
+  "server_command": [
+    "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--tokenizer-revision",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "5120",
+    "--max-num-seqs",
+    "128",
+    "--kv-cache-memory-bytes",
+    "6383992832",
+    "--block-size",
+    "16",
+    "--served-model-name",
+    "m",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "58029",
+    "--enable-prefix-caching",
+    "--seed",
+    "20261104",
+    "--enable-per-request-metrics"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261777,
+  "quarter_background_counts": {
+    "20261701": {
+      "r700": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "r725": [
+        362,
+        125,
+        363,
+        126
+      ],
+      "r750": [
+        375,
+        130,
+        375,
+        130
+      ]
+    },
+    "20261702": {
+      "r700": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "r725": [
+        363,
+        125,
+        362,
+        126
+      ],
+      "r750": [
+        375,
+        130,
+        375,
+        130
+      ]
+    },
+    "20261703": {
+      "r700": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "r725": [
+        362,
+        126,
+        363,
+        125
+      ],
+      "r750": [
+        375,
+        130,
+        375,
+        130
+      ]
+    },
+    "20261704": {
+      "r700": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "r725": [
+        363,
+        126,
+        362,
+        125
+      ],
+      "r750": [
+        375,
+        130,
+        375,
+        130
+      ]
+    }
+  }
+}

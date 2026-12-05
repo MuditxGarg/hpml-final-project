@@ -1,0 +1,5 @@
+# Preserve measurement bytes used by the experiment SHA-256 manifests.
+docs/results/**/*.json -text
+docs/results/**/*.jsonl -text
+docs/results/**/*.xml -text
+docs/results/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

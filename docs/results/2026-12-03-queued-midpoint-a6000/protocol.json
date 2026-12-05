@@ -1,0 +1,67 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "questions": 480,
+  "questions_per_block": 48,
+  "serving_seeds": [
+    20261301,
+    20261302,
+    20261303,
+    20261304,
+    20261305,
+    20261306,
+    20261307,
+    20261308,
+    20261309,
+    20261310
+  ],
+  "actions": [
+    "1:0"
+  ],
+  "pressure_qualification": {
+    "candidates": [
+      {
+        "layout": "arrivals-130.json",
+        "high_multiplier": 1.3
+      },
+      {
+        "layout": "arrivals-145.json",
+        "high_multiplier": 1.45
+      },
+      {
+        "layout": "arrivals-160.json",
+        "high_multiplier": 1.6
+      },
+      {
+        "layout": "arrivals-175.json",
+        "high_multiplier": 1.75
+      }
+    ],
+    "seeds": [
+      20261291,
+      20261292
+    ]
+  },
+  "measurement_phases": 4,
+  "warmup_s": 45,
+  "target_fraction": 0.06,
+  "bootstrap_draws": 1000,
+  "analysis_bootstrap_draws": 10000,
+  "analysis_seed": 20261232,
+  "relative_efficiency_margin": 0.05,
+  "timely_quality_margin": -0.05,
+  "calibration_ladder": {
+    "rates_rps": [
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0
+    ],
+    "diagnose_anchor": false
+  },
+  "design_sha256": "dd66d49110ec25ac29099f39680f64652b79434619a4375c016071ed0cd73078"
+}

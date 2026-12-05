@@ -1,0 +1,21 @@
+{
+  "decided_utc": "2026-12-03T10:32:38.893977+00:00",
+  "original_job": "14237706",
+  "original_state": "CANCELLED by 563952",
+  "replacement": "14237762",
+  "before_target_offers": true,
+  "scientific_inputs_byte_identical": [
+    "cohort/plan.json",
+    "cohort/gold.json",
+    "prompts.json",
+    "background-prompts.json",
+    "lengths.json",
+    "policies.json",
+    "arrivals-130.json",
+    "arrivals-145.json",
+    "arrivals-160.json",
+    "arrivals-175.json"
+  ],
+  "manifest_before": "d232eed9157402cebe3703310436aeb4495837a9f73523e4114674817f1d2b53",
+  "manifest_after": "c7083d62341bf8940e063dea355f80a4caf8a6741d634ee2c665a21defce331d"
+}

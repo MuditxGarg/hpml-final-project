@@ -112,7 +112,7 @@ def wait_idle(url, timeout_s=120, stable_s=1):
     raise TimeoutError('server did not become idle; refusing next cell')
 
 
-def run_cell(trace, url, model, n, budget, reference_budget, timeout_s=120, drain_s=120, max_inflight=128, telemetry=None, metrics_interval_s=1, job_runner=None):
+def run_cell(trace, url, model, n, budget, reference_budget, timeout_s=120, drain_s=120, max_inflight=128, telemetry=None, metrics_interval_s=1, job_runner=None, admission_offsets=None):
     """Open-loop job admission; N parallel HTTP calls per admitted target job.
 
     Daemon workers cannot extend the cohort censor deadline. Idle verification by
@@ -123,6 +123,15 @@ def run_cell(trace, url, model, n, budget, reference_budget, timeout_s=120, drai
     if n < 0 or (n == 0 and budget != 0):
         raise ValueError('control is (N=0,B=0); action N must be positive')
     rows = [dict(e, status='pending') for e in trace['events']]
+    if admission_offsets is not None:
+        if len(admission_offsets) != len(rows):
+            raise ValueError('Every offered event requires one admission time')
+        previous = 0.
+        for row, release in zip(rows, admission_offsets):
+            if not math.isfinite(release) or release < max(previous, row['at_s']):
+                raise ValueError('FIFO admission times must be finite, ordered and at or after the offer')
+            row['planned_admission_s'] = release
+            previous = release
     start = time.monotonic()
     deadline = start + trace['warmup_s'] + trace['duration_s'] + drain_s
     slots, lock = threading.BoundedSemaphore(max_inflight), threading.Lock()
@@ -153,13 +162,19 @@ def run_cell(trace, url, model, n, budget, reference_budget, timeout_s=120, drai
                 dispatched = time.monotonic()
                 remaining = min(timeout_s-(dispatched-start-row['at_s']), deadline-dispatched)
                 try:
-                    result = job_runner(dict(row), action_n, action_b, max(0, remaining))
+                    if admission_offsets is not None and remaining <= 0:
+                        result = dict(status='timeout', error='Offer expired before dispatch')
+                    else:
+                        result = job_runner(dict(row), action_n, action_b, max(0, remaining))
                 except Exception as exc:
                     result = dict(status='error', error=f'{type(exc).__name__}: {exc}')
                 with lock:
                     if not closed.is_set():
-                        row.update(result, latency_s=time.monotonic()-start-row['at_s'],
+                        finished = time.monotonic()-start
+                        row.update(result, latency_s=finished-row['at_s'],
                                    dispatch_lag_s=dispatched-start-row['at_s'])
+                        if admission_offsets is not None:
+                            row.update(dispatched_at_s=dispatched-start, finished_at_s=finished)
                 return
             parts, part_lock = [], threading.Lock()
             def part(body):
@@ -172,8 +187,12 @@ def run_cell(trace, url, model, n, budget, reference_budget, timeout_s=120, drai
                     row['parts'].append(dict(result))
                 try:
                     body.update(model=model, seed=trace['seed'])
-                    response = json.loads(http(url.rstrip('/')+'/v1/completions', body,
-                        timeout=max(.001, min(timeout_s, deadline-dispatched))))
+                    remaining = min(timeout_s, deadline-dispatched)
+                    if admission_offsets is not None:
+                        remaining = min(remaining, start+row['at_s']+timeout_s-dispatched)
+                        if remaining <= 0:
+                            raise TimeoutError('Offer expired before dispatch')
+                    response = json.loads(http(url.rstrip('/')+'/v1/completions', body, timeout=max(.001, remaining)))
                     if not response.get('choices'):
                         raise ValueError('response has no completion choices')
                     actual = response.get('usage', {}).get('completion_tokens')
@@ -210,9 +229,15 @@ def run_cell(trace, url, model, n, budget, reference_budget, timeout_s=120, drai
         if n == 0 and row['stream'] == 'target':
             row['status'] = 'not_offered_control'
             continue
-        time.sleep(max(0, start+row['at_s']-time.monotonic()))
+        release = row.get('planned_admission_s', row['at_s']) if admission_offsets is not None else row['at_s']
+        wake = start+release
+        if admission_offsets is not None:
+            wake = min(wake, start+row['at_s']+timeout_s, deadline)
+        time.sleep(max(0, wake-time.monotonic()))
         if time.monotonic() >= deadline:
             row.update(status='censored', observed_s=max(0, deadline-start-row['at_s']))
+        elif admission_offsets is not None and time.monotonic() >= start+row['at_s']+timeout_s:
+            row.update(status='timeout', error='Offer expired in admission queue', observed_s=timeout_s)
         elif not slots.acquire(blocking=False):
             row.update(status='drop', dispatch_lag_s=time.monotonic()-start-row['at_s'])
         else:

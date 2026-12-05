@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "checked_utc": "2026-12-02T17:21:51.772146+00:00",
+  "completed_serving_seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "planned_serving_seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "independent_questions": 75,
+  "target_decisions": 1575,
+  "cells": 24,
+  "gpu_allocation_seconds": 12583,
+  "gpu_budget_seconds": 17100,
+  "gpu_and_watchdog_allocations_ended": true,
+  "jobs": {
+    "14229145": {
+      "JobID": "14229145",
+      "JobName": "latte-width-1796218900",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T08:50:00",
+      "End": "2026-12-02T12:19:43",
+      "ElapsedRaw": "12583",
+      "TimelimitRaw": "285",
+      "AllocCPUS": "8",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+      "MaxRSS": "",
+      "NodeList": "ins093"
+    },
+    "14229144": {
+      "JobID": "14229144",
+      "JobName": "latte-ladder-watch",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T08:49:58",
+      "End": "2026-12-02T12:21:44",
+      "ElapsedRaw": "12706",
+      "TimelimitRaw": "351",
+      "AllocCPUS": "1",
+      "AllocTRES": "billing=1,cpu=1,mem=2G,node=1",
+      "MaxRSS": "",
+      "NodeList": "ins051"
+    }
+  },
+  "background_phase_checks": 192,
+  "background_phase_violations": 10,
+  "primary": {
+    "comparison": {
+      "value": -1.2232024417287768,
+      "ci95": [
+        -1.8964754492196794,
+        -0.7231498769601368
+      ],
+      "questions": 75
+    },
+    "background_phase_violations": [],
+    "power_warnings": [],
+    "supports_efficiency_claim": false
+  },
+  "integrity_audit": {
+    "status": "passed",
+    "checks_run": 4904,
+    "failed_checks": [],
+    "complete_blocks": [
+      "seed-20261204-square",
+      "seed-20261205-square",
+      "seed-20261206-square"
+    ],
+    "scored_rows": 1575,
+    "independent_questions": 75,
+    "scope": "input hashes, cohort exclusion, matched arrivals, frozen policy decisions, complete denominators and scalar metric reproduction; symbolic grades are not refitted or changed"
+  },
+  "postprocessing_job_id": "14229148",
+  "report": "/insomnia001/home/wt2358/projects/hpml-final-project/docs/results/2026-12-02-controller-absolute-ladder-a6000/README.md",
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z",
+  "note": "Parent GPU job elapsed seconds counted once. Previous calibration/study results are not pooled. Postprocessing itself is CPU only."
+}

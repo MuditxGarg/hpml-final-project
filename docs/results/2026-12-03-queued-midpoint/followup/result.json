@@ -1,0 +1,89 @@
+{
+  "status": "finished",
+  "job": "14237947",
+  "gpu_seconds": 3045,
+  "additional_target_seeds": [
+    20261310
+  ],
+  "cache_pairs": [
+    {
+      "seed": 20261401,
+      "timely_fraction_gap": 0.3985102420856611,
+      "mean_pressure_p95_gap_s": -10.348174853532598
+    },
+    {
+      "seed": 20261402,
+      "timely_fraction_gap": 0.3361266294227188,
+      "mean_pressure_p95_gap_s": -9.560891481659873
+    }
+  ],
+  "cache_cells": [
+    {
+      "seed": 20261401,
+      "cache_factor": 1,
+      "offers": 1074,
+      "completed": 1074,
+      "timely": 546,
+      "missed_quarters": 4,
+      "max_waiting": 140.0,
+      "max_running": 128.0,
+      "peak_kv": 1.0,
+      "preemptions": 1976.0,
+      "mean_power_w": 312.30449494949494,
+      "mean_memory_mib": 12171.64898989899
+    },
+    {
+      "seed": 20261401,
+      "cache_factor": 2,
+      "offers": 1074,
+      "completed": 1074,
+      "timely": 974,
+      "missed_quarters": 3,
+      "max_waiting": 48.0,
+      "max_running": 128.0,
+      "peak_kv": 0.7519045565617364,
+      "preemptions": 0.0,
+      "mean_power_w": 311.6777766497462,
+      "mean_memory_mib": 18399.039340101524
+    },
+    {
+      "seed": 20261402,
+      "cache_factor": 2,
+      "offers": 1074,
+      "completed": 1074,
+      "timely": 1033,
+      "missed_quarters": 1,
+      "max_waiting": 43.0,
+      "max_running": 128.0,
+      "peak_kv": 0.7359494034785108,
+      "preemptions": 0.0,
+      "mean_power_w": 310.1077005076142,
+      "mean_memory_mib": 18397.23223350254
+    },
+    {
+      "seed": 20261402,
+      "cache_factor": 1,
+      "offers": 1074,
+      "completed": 1074,
+      "timely": 672,
+      "missed_quarters": 4,
+      "max_waiting": 122.0,
+      "max_running": 128.0,
+      "peak_kv": 1.0,
+      "preemptions": 2552.0,
+      "mean_power_w": 311.8565808080808,
+      "mean_memory_mib": 12176.224747474747
+    }
+  ],
+  "missing_panels_at_start": [
+    20261310
+  ],
+  "inputs_sha256": "4bad3cfb7fa1c09d2590f3f64f7c9c92e878d44df24eed1736c75f156382b693",
+  "included_sessions": 2,
+  "pooled_timely_gap": 0.36731843575418993,
+  "mean_pressure_p95_gap_s": -9.954533167596235,
+  "timely_gap_range": [
+    0.3361266294227188,
+    0.3985102420856611
+  ]
+}

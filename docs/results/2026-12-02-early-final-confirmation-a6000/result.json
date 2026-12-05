@@ -1,0 +1,62 @@
+{
+  "gpu_job": "14231493",
+  "gpu_seconds": 1626,
+  "scheduler": {
+    "JobID": "14231493",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Start": "2026-12-02T13:56:50",
+    "End": "2026-12-02T14:23:56",
+    "ElapsedRaw": "1626",
+    "TimelimitRaw": "42",
+    "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+    "NodeList": "ins093"
+  },
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z",
+  "status": "complete",
+  "seed": 20261210,
+  "questions": 50,
+  "cells": 3,
+  "target_decisions": 100,
+  "conditions": {
+    "1:0": {
+      "jobs": 50,
+      "timely": 27,
+      "eventual": 27,
+      "tokens": 43868,
+      "efficiency": 1.7432084886965733,
+      "whole_cell_goodput": 2.3895759299723274,
+      "background_phase_violations": 0
+    },
+    "fixed-early-final": {
+      "jobs": 50,
+      "timely": 26,
+      "eventual": 26,
+      "tokens": 33281,
+      "efficiency": 2.214278463619066,
+      "whole_cell_goodput": 2.416162342544462,
+      "background_phase_violations": 0
+    }
+  },
+  "efficiency_difference": {
+    "value": 0.4710699749224927,
+    "ci95": [
+      0.0203046252953063,
+      0.8935917089568075
+    ],
+    "questions": 50
+  },
+  "quality_difference": {
+    "value": -0.020000000000000018,
+    "ci95": [
+      -0.10000000000000003,
+      0.06000000000000005
+    ],
+    "questions": 50
+  },
+  "joint_criteria": false,
+  "background_phases": 24,
+  "background_violations": 0,
+  "power_warnings": [],
+  "loose_latency_s": 26.393285260535777
+}

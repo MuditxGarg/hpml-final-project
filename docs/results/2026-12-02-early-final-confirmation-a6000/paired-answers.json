@@ -1,0 +1,18 @@
+{
+  "questions": 50,
+  "independent_symbolic_grades": 100,
+  "raw_stage_token_checks": 100,
+  "trace_sha256": {
+    "cell-0-N1-B0.jsonl": "5d0e6bc9a32e96e0ff482141dc0170b8e389f4c4bf3d3fda904ee669309b1607",
+    "cell-1-P-fixed-early-final.jsonl": "dd2fb04a37179af23c3908598a22ff2efad698877b973356219619345b90e220"
+  },
+  "both": 24,
+  "standard_only": 3,
+  "early_only": 2,
+  "neither": 21,
+  "second_stages": 15,
+  "second_stage_timely": 0,
+  "standard_at_least_1024": 13,
+  "standard_tail_tokens": 11473,
+  "standard_tail_fraction": 0.2615346038114343
+}

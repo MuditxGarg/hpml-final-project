@@ -127,6 +127,26 @@ def test_nvidia_smi_values_parse_numbers_hex_masks_and_missing_fields():
 @pytest.fixture
 def fresh_gpu_state(monkeypatch):
     monkeypatch.setattr(pp, '_nvml', dict(handle=None, failed=False, smi_fields=None))
+    monkeypatch.delenv('LATTE_GPU_UUID', raising=False)
+
+
+def test_gpu_sample_selects_allocated_uuid_for_nvml_and_fallback(monkeypatch, fresh_gpu_state):
+    import sys
+    import types
+    selected = []
+    monkeypatch.setenv('LATTE_GPU_UUID', 'GPU-allocated')
+    nv = types.SimpleNamespace(nvmlInit=lambda: None,
+                               nvmlDeviceGetHandleByUUID=lambda uuid: selected.append(uuid) or 'allocated',
+                               nvmlDeviceGetHandleByIndex=lambda i: pytest.fail('must not sample physical GPU 0'),
+                               nvmlDeviceGetPowerUsage=lambda handle: 123000 if handle == 'allocated' else 999000)
+    monkeypatch.setitem(sys.modules, 'pynvml', nv)
+    assert pp.gpu_sample()['power.draw'] == 123
+    assert selected == ['GPU-allocated']
+    monkeypatch.setattr(pp, '_nvml', dict(handle=None, failed=True, smi_fields=None))
+    calls = []
+    monkeypatch.setattr(pp.subprocess, 'check_output', lambda cmd, **kw: calls.append(cmd) or '50, 1000, 123, 70\n')
+    assert pp.gpu_sample()['power.draw'] == 123
+    assert '--id=GPU-allocated' in calls[0]
 
 
 def test_gpu_sample_reads_nvml_in_process_and_nulls_unsupported_fields(monkeypatch, fresh_gpu_state):

@@ -18,6 +18,28 @@ def signal(kv, waiting=0, age=.5):
     return dict(kv=kv, waiting=waiting, running=10, age_s=age)
 
 
+def test_early_final_policy_records_the_selected_strategy_and_leaves_background_alone():
+    policy = lp.Threshold(dict(name='busy-final', fallback='1:0+final@1024',
+                               rules=[dict(action='1:0', kv_below=.5, waiting_at_most=0)]))
+    sampler = types.SimpleNamespace(server=[], t0=0.)
+    def runner(event, n, budget, seconds):
+        return dict(event, n=n, budget=budget)
+    choose = m.policy_runner(runner, policy, sampler, 1)
+    target = dict(stream='target', question_id='q')
+    capped = choose(target, 1, 0, 5.)
+    assert 'shallow_final_after' not in target
+    assert capped['shallow_final_after'] == 1024 and m.recorded_action(capped) == '1:0+final@1024'
+    assert capped['policy_reason'] == 'no fresh signal'
+    assert policy.choose(signal(.3), 1, 'q')[0] == (1, 0)
+    assert policy.choose(signal(.5), 1, 'q')[0] == (1, 0, 1024)
+    assert policy.choose(signal(.2, waiting=1), 1, 'q')[0] == (1, 0, 1024)
+    bg = choose(dict(stream='background'), 1, 1024, 5.)
+    assert m.recorded_action(bg) == '1:1024' and 'shallow_final_after' not in bg
+    for invalid in ('1:256+final@1024', '1:0+final@0', '1:0+final@2048', '1:0+final@abc'):
+        with pytest.raises(ValueError):
+            lp.parse_action(invalid)
+
+
 def test_threshold_takes_the_first_rule_that_holds_and_falls_back_without_a_signal():
     policy = lp.Threshold(LADDER)
     assert policy.choose(signal(.3), 1, 'q') == ((1, 2048), 'rule 0')
@@ -74,6 +96,7 @@ def test_policy_cells_run_and_score_against_fake_server(fake_server, tmp_path, m
     cohort = questions()
     policies = [dict(kind='threshold', name='always-deep', fallback='1:0', rules=[dict(action='2:400', kv_below=2)]),
                 dict(kind='threshold', name='never', fallback='1:0', rules=[dict(action='2:400', kv_below=-1)]),
+                dict(kind='mixture', name='early-final', shares={'1:0+final@1024': 1.}),
                 dict(kind='mixture', name='mix', shares={'1:0': .5, '2:400': .5})]
     files = dict(plan=dict(questions=cohort), prompts=cohort + [dict(id='b0', thinking='bg', nothinking='bg')],
                  lengths={'200': [200]}, hardware={'device': 'fake CPU HTTP server'}, policies=policies,
@@ -94,7 +117,7 @@ def test_policy_cells_run_and_score_against_fake_server(fake_server, tmp_path, m
     manifest = json.loads((out / 'manifest.json').read_text())
     assert manifest['status'] == 'complete' and manifest['policies'] == policies
     order = json.loads((out / 'seed-5-mid' / 'order.json').read_text())
-    assert sorted(map(str, order)) == sorted(map(str, [[0, 0], 'always-deep', 'never', 'mix']))  # no fixed action: control and policies only
+    assert sorted(map(str, order)) == sorted(map(str, [[0, 0], 'always-deep', 'early-final', 'never', 'mix']))
     cells = json.loads((out / 'seed-5-mid' / 'cells.json').read_text())
     deep = next(c for c in cells if c['policy'] == 'always-deep')
     assert deep['n'] is None and deep['cell'].endswith('P-always-deep')
@@ -107,13 +130,14 @@ def test_policy_cells_run_and_score_against_fake_server(fake_server, tmp_path, m
     m.score(types.SimpleNamespace(out=str(out), gold=str(tmp_path / 'gold.json'), draws=50), verifier=lambda gold, pred: gold == pred)
     summary = json.loads((out / 'summary.json').read_text())
     by_name = {a['policy'] or (a['n'], a['budget']): a for a in summary['actions']}
-    assert list(by_name) == ['always-deep', 'mix', 'never']  # policies by name
+    assert list(by_name) == ['always-deep', 'early-final', 'mix', 'never']
+    assert by_name['early-final']['chosen'] == {'1:0+final@1024': 5}
     assert by_name['always-deep']['chosen'] == {'2:400': 5} and by_name['never']['chosen'] == {'1:0': 5}
     assert by_name['never']['reasons'] == {'fallback': 5} and sum(by_name['mix']['chosen'].values()) == 5
     assert all(a['jobs'] == 5 and a['accuracy']['value'] == 1 for a in summary['actions'])
     assert by_name['always-deep']['target_gpu_s'] > by_name['never']['target_gpu_s']
     names = {(str(d['action']), str(d['minus'])) for d in summary['paired_differences']}
-    assert ('always-deep', 'mix') in names and ('always-deep', 'never') in names and len(names) == 3
+    assert ('always-deep', 'mix') in names and ('always-deep', 'never') in names and len(names) == 6
     without_policies = [a for a in argv if a != '--policies' and not a.endswith('policies.json')]
     without_policies[without_policies.index('--out') + 1] = str(tmp_path / 'none')
     with pytest.raises(SystemExit, match='nothing to run'):

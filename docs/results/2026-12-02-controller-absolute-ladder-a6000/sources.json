@@ -1,0 +1,11 @@
+{
+  "root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z",
+  "bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/input-bundle",
+  "collected_unix_s": 1796231992.6145375,
+  "complete_blocks": [
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261204/seed-20261204-square",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261205/seed-20261205-square",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261206/seed-20261206-square"
+  ],
+  "bundle_sha256": "d14137f63c10ed41e88022a97b5398ed8b6f96d87d53cf73fc4460a6f74d246b"
+}

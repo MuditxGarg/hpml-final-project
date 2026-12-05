@@ -1,0 +1,14 @@
+{
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/cap-ablation-20261202T194910Z",
+  "bundle_sha256": "58e34b732a641164f78c64fbb04ba408f986767d3285e19516e160488ae6e96a",
+  "report_sha256": "d5047a1183098fc92f9873dc6d99f3735b30f4877e86663fd73ef8339ca13514",
+  "scored_sources": {
+    "attempt-1/runs/seed-20261220/scored.jsonl": "c20160d7df9ea322feba7e9fea9793dabae5e1e300df4d6271612a6456b84417",
+    "attempt-1/runs/seed-20261221/scored.jsonl": "1137420d3aee09c5cc8ce7c016c5eba35a33eaba2c79d40dfcd115ba40d831e3",
+    "attempt-1/runs/seed-20261222/scored.jsonl": "82cce88498f019faaee07300a2424f83c051907af1e9be4f66ecffc0de85dd54",
+    "attempt-1/runs/seed-20261223/scored.jsonl": "bbf0de8d642bb63a5c2b2ca4b6167194f60affb9b6a96c87eadfa0dcf4656ee1",
+    "attempt-1/runs/seed-20261224/scored.jsonl": "fb25a7c319cec1754e498a4b42ed448e7279426166fea9e662405aa0e6a44337",
+    "attempt-1/runs/seed-20261225/scored.jsonl": "75009a1cfb2eada8202126be9ff69ffca18d72f22526b6d756909f68fdc2047f"
+  },
+  "audit": "All traced arrivals matched the frozen slots and cell orders. All target grades, denominators, billed stages and attributed costs were independently recomputed."
+}

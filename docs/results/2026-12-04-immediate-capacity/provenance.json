@@ -1,0 +1,1173 @@
+{
+  "frozen_utc": "2026-12-04T18:32:33.362219+00:00",
+  "previous_inputs_sha256": "3d778c18ffcfc55520fe89b4ca7671663e15ba6f028f171a29fa5c34da50310f",
+  "previous_result_sha256": "919c82d27d9876e74181accc8be01ff8126ae497182d2fa9f0a7ce44c4c773ce",
+  "previous_quarters_sha256": "46f3328252766db80cc8532de8b50b304e43458699ef47ead75105bc1adddb0e",
+  "previous_raw_sources_sha256": "d7e841816abc2d133b2a328169763bfbb28a94427df2581ea5968e75fd066528",
+  "previous_verification_sha256": "02bd02d3f24dba435f5ab97ce9a72c10993b7ccab36eb2f4cdb7f4a1fe391388",
+  "previous_pool_sha256": "cd7f9e605c07f7595f31ef45fbb34c5d7353ee638dbf23925cc34341e0c3a7cf",
+  "repeated_trace_sha256": {
+    "20261701-r750-s10": "97ef5e5cf8fb4d0bd8b3623e2564ee0de5a4f2de70ad4d790a4e1a5c3e07cbbf",
+    "20261701-r750-s20": "d936b86c7a71661184a4cfa75fca4cc7373463988622805064ed45e279ad609f",
+    "20261702-r750-s10": "9f06c383a87750aed07e3db4c276c66f3a00a12e958f83500327c904a1ed0155",
+    "20261702-r750-s20": "5a2d4765c209737bd4f3600eed3089fd210a6d85c2f61e677faaca727b05d70d",
+    "20261703-r750-s10": "1e9b5400974efa8e29abcaceb032fa7030f89a8cac413c55151349c9a18d578a",
+    "20261703-r750-s20": "6bd5624aa3c00e54b631d173658d0b4983c9184c629138e2f42639b24c7a5b60",
+    "20261704-r750-s10": "0124fa4b533fa75b8c569c7e05af373987502ac31cd716369b27d5e62fadc629",
+    "20261704-r750-s20": "fe44d36075848373181f6cfe9d1ce570aba49ed436d68ebef8122eb3f066d88d"
+  },
+  "trace_stats": {
+    "20261701-r700-s10": {
+      "targets": 138,
+      "background": 879,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 322,
+          "target_requests": 51,
+          "background_tokens": 324814,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 360988.9375,
+          "reference_total_tokens": 360799.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 115190,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 127957.625,
+          "reference_total_tokens": 127866.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 323,
+          "target_requests": 51,
+          "background_tokens": 324143,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 360317.9375,
+          "reference_total_tokens": 360390.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 118388,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 131155.625,
+          "reference_total_tokens": 130995.75
+        }
+      ]
+    },
+    "20261701-r700-s20": {
+      "targets": 276,
+      "background": 782,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 286,
+          "target_requests": 102,
+          "background_tokens": 288354,
+          "predicted_target_tokens": 72349.875,
+          "predicted_total_tokens": 360703.875,
+          "reference_total_tokens": 360799.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 104,
+          "target_requests": 36,
+          "background_tokens": 101969,
+          "predicted_target_tokens": 25535.25,
+          "predicted_total_tokens": 127504.25,
+          "reference_total_tokens": 127866.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 288,
+          "target_requests": 101,
+          "background_tokens": 288698,
+          "predicted_target_tokens": 71640.5625,
+          "predicted_total_tokens": 360338.5625,
+          "reference_total_tokens": 360390.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 104,
+          "target_requests": 37,
+          "background_tokens": 105058,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 131302.5625,
+          "reference_total_tokens": 130995.75
+        }
+      ]
+    },
+    "20261701-r725-s10": {
+      "targets": 144,
+      "background": 909,
+      "master_counts": [
+        362,
+        125,
+        363,
+        126
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 333,
+          "target_requests": 53,
+          "background_tokens": 335656,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 373249.5625,
+          "reference_total_tokens": 372971.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 120,
+          "target_requests": 19,
+          "background_tokens": 118620,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 132096.9375,
+          "reference_total_tokens": 132028.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 335,
+          "target_requests": 53,
+          "background_tokens": 336256,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 373849.5625,
+          "reference_total_tokens": 373458.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 121,
+          "target_requests": 19,
+          "background_tokens": 122474,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 135950.9375,
+          "reference_total_tokens": 136145.75
+        }
+      ]
+    },
+    "20261701-r725-s20": {
+      "targets": 285,
+      "background": 808,
+      "master_counts": [
+        362,
+        125,
+        363,
+        126
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 295,
+          "target_requests": 105,
+          "background_tokens": 298383,
+          "predicted_target_tokens": 74477.8125,
+          "predicted_total_tokens": 372860.8125,
+          "reference_total_tokens": 372971.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 107,
+          "target_requests": 37,
+          "background_tokens": 105500,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 131744.5625,
+          "reference_total_tokens": 132028.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 298,
+          "target_requests": 105,
+          "background_tokens": 299312,
+          "predicted_target_tokens": 74477.8125,
+          "predicted_total_tokens": 373789.8125,
+          "reference_total_tokens": 373458.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 108,
+          "target_requests": 38,
+          "background_tokens": 109230,
+          "predicted_target_tokens": 26953.875,
+          "predicted_total_tokens": 136183.875,
+          "reference_total_tokens": 136145.75
+        }
+      ]
+    },
+    "20261701-r750-s10": {
+      "targets": 147,
+      "background": 941,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 345,
+          "target_requests": 54,
+          "background_tokens": 347306,
+          "predicted_target_tokens": 38302.875,
+          "predicted_total_tokens": 385608.875,
+          "reference_total_tokens": 385582.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 125,
+          "target_requests": 19,
+          "background_tokens": 123933,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 137409.9375,
+          "reference_total_tokens": 137179.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 346,
+          "target_requests": 54,
+          "background_tokens": 347588,
+          "predicted_target_tokens": 38302.875,
+          "predicted_total_tokens": 385890.875,
+          "reference_total_tokens": 385624.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 125,
+          "target_requests": 20,
+          "background_tokens": 126589,
+          "predicted_target_tokens": 14186.25,
+          "predicted_total_tokens": 140775.25,
+          "reference_total_tokens": 140305.75
+        }
+      ]
+    },
+    "20261701-r750-s20": {
+      "targets": 297,
+      "background": 835,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 306,
+          "target_requests": 109,
+          "background_tokens": 307854,
+          "predicted_target_tokens": 77315.0625,
+          "predicted_total_tokens": 385169.0625,
+          "reference_total_tokens": 385582.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 111,
+          "target_requests": 39,
+          "background_tokens": 109658,
+          "predicted_target_tokens": 27663.1875,
+          "predicted_total_tokens": 137321.1875,
+          "reference_total_tokens": 137179.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 308,
+          "target_requests": 109,
+          "background_tokens": 308640,
+          "predicted_target_tokens": 77315.0625,
+          "predicted_total_tokens": 385955.0625,
+          "reference_total_tokens": 385624.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 110,
+          "target_requests": 40,
+          "background_tokens": 111526,
+          "predicted_target_tokens": 28372.5,
+          "predicted_total_tokens": 139898.5,
+          "reference_total_tokens": 140305.75
+        }
+      ]
+    },
+    "20261702-r700-s10": {
+      "targets": 138,
+      "background": 879,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 322,
+          "target_requests": 51,
+          "background_tokens": 324323,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 360497.9375,
+          "reference_total_tokens": 360186.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 116034,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 128801.625,
+          "reference_total_tokens": 128413.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 323,
+          "target_requests": 51,
+          "background_tokens": 325581,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 361755.9375,
+          "reference_total_tokens": 361261.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 117576,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 130343.625,
+          "reference_total_tokens": 130208.75
+        }
+      ]
+    },
+    "20261702-r700-s20": {
+      "targets": 276,
+      "background": 781,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 287,
+          "target_requests": 101,
+          "background_tokens": 288921,
+          "predicted_target_tokens": 71640.5625,
+          "predicted_total_tokens": 360561.5625,
+          "reference_total_tokens": 360186.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 103,
+          "target_requests": 36,
+          "background_tokens": 102513,
+          "predicted_target_tokens": 25535.25,
+          "predicted_total_tokens": 128048.25,
+          "reference_total_tokens": 128413.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 287,
+          "target_requests": 102,
+          "background_tokens": 289114,
+          "predicted_target_tokens": 72349.875,
+          "predicted_total_tokens": 361463.875,
+          "reference_total_tokens": 361261.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 104,
+          "target_requests": 37,
+          "background_tokens": 104259,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 130503.5625,
+          "reference_total_tokens": 130208.75
+        }
+      ]
+    },
+    "20261702-r725-s10": {
+      "targets": 144,
+      "background": 908,
+      "master_counts": [
+        363,
+        125,
+        362,
+        126
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 334,
+          "target_requests": 53,
+          "background_tokens": 335824,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 373417.5625,
+          "reference_total_tokens": 373604.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 120,
+          "target_requests": 19,
+          "background_tokens": 118921,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 132397.9375,
+          "reference_total_tokens": 132570.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 333,
+          "target_requests": 53,
+          "background_tokens": 335435,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 373028.5625,
+          "reference_total_tokens": 373178.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 121,
+          "target_requests": 19,
+          "background_tokens": 121706,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 135182.9375,
+          "reference_total_tokens": 135367.75
+        }
+      ]
+    },
+    "20261702-r725-s20": {
+      "targets": 285,
+      "background": 809,
+      "master_counts": [
+        363,
+        125,
+        362,
+        126
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 298,
+          "target_requests": 105,
+          "background_tokens": 299348,
+          "predicted_target_tokens": 74477.8125,
+          "predicted_total_tokens": 373825.8125,
+          "reference_total_tokens": 373604.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 107,
+          "target_requests": 37,
+          "background_tokens": 105956,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 132200.5625,
+          "reference_total_tokens": 132570.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 296,
+          "target_requests": 105,
+          "background_tokens": 298191,
+          "predicted_target_tokens": 74477.8125,
+          "predicted_total_tokens": 372668.8125,
+          "reference_total_tokens": 373178.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 108,
+          "target_requests": 38,
+          "background_tokens": 108585,
+          "predicted_target_tokens": 26953.875,
+          "predicted_total_tokens": 135538.875,
+          "reference_total_tokens": 135367.75
+        }
+      ]
+    },
+    "20261702-r750-s10": {
+      "targets": 147,
+      "background": 941,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 346,
+          "target_requests": 54,
+          "background_tokens": 346998,
+          "predicted_target_tokens": 38302.875,
+          "predicted_total_tokens": 385300.875,
+          "reference_total_tokens": 385212.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 125,
+          "target_requests": 19,
+          "background_tokens": 124365,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 137841.9375,
+          "reference_total_tokens": 137715.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 345,
+          "target_requests": 54,
+          "background_tokens": 347896,
+          "predicted_target_tokens": 38302.875,
+          "predicted_total_tokens": 386198.875,
+          "reference_total_tokens": 386597.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 125,
+          "target_requests": 20,
+          "background_tokens": 125840,
+          "predicted_target_tokens": 14186.25,
+          "predicted_total_tokens": 140026.25,
+          "reference_total_tokens": 139542.75
+        }
+      ]
+    },
+    "20261702-r750-s20": {
+      "targets": 297,
+      "background": 835,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 308,
+          "target_requests": 109,
+          "background_tokens": 308058,
+          "predicted_target_tokens": 77315.0625,
+          "predicted_total_tokens": 385373.0625,
+          "reference_total_tokens": 385212.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 110,
+          "target_requests": 39,
+          "background_tokens": 109723,
+          "predicted_target_tokens": 27663.1875,
+          "predicted_total_tokens": 137386.1875,
+          "reference_total_tokens": 137715.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 307,
+          "target_requests": 109,
+          "background_tokens": 309675,
+          "predicted_target_tokens": 77315.0625,
+          "predicted_total_tokens": 386990.0625,
+          "reference_total_tokens": 386597.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 110,
+          "target_requests": 40,
+          "background_tokens": 110843,
+          "predicted_target_tokens": 28372.5,
+          "predicted_total_tokens": 139215.5,
+          "reference_total_tokens": 139542.75
+        }
+      ]
+    },
+    "20261703-r700-s10": {
+      "targets": 138,
+      "background": 878,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 322,
+          "target_requests": 51,
+          "background_tokens": 325697,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 361871.9375,
+          "reference_total_tokens": 362283.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 116,
+          "target_requests": 18,
+          "background_tokens": 116613,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 129380.625,
+          "reference_total_tokens": 129720.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 323,
+          "target_requests": 51,
+          "background_tokens": 326400,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 362574.9375,
+          "reference_total_tokens": 362484.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 117303,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 130070.625,
+          "reference_total_tokens": 129974.75
+        }
+      ]
+    },
+    "20261703-r700-s20": {
+      "targets": 279,
+      "background": 781,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 287,
+          "target_requests": 102,
+          "background_tokens": 290101,
+          "predicted_target_tokens": 72349.875,
+          "predicted_total_tokens": 362450.875,
+          "reference_total_tokens": 362283.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 103,
+          "target_requests": 37,
+          "background_tokens": 103310,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 129554.5625,
+          "reference_total_tokens": 129720.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 287,
+          "target_requests": 103,
+          "background_tokens": 289885,
+          "predicted_target_tokens": 73059.1875,
+          "predicted_total_tokens": 362944.1875,
+          "reference_total_tokens": 362484.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 104,
+          "target_requests": 37,
+          "background_tokens": 103826,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 130070.5625,
+          "reference_total_tokens": 129974.75
+        }
+      ]
+    },
+    "20261703-r725-s10": {
+      "targets": 144,
+      "background": 908,
+      "master_counts": [
+        362,
+        126,
+        363,
+        125
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 333,
+          "target_requests": 53,
+          "background_tokens": 336615,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 374208.5625,
+          "reference_total_tokens": 374310.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 121,
+          "target_requests": 19,
+          "background_tokens": 121114,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 134590.9375,
+          "reference_total_tokens": 134866.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 334,
+          "target_requests": 53,
+          "background_tokens": 338037,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 375630.5625,
+          "reference_total_tokens": 375819.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 120,
+          "target_requests": 19,
+          "background_tokens": 120432,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 133908.9375,
+          "reference_total_tokens": 134093.75
+        }
+      ]
+    },
+    "20261703-r725-s20": {
+      "targets": 288,
+      "background": 809,
+      "master_counts": [
+        362,
+        126,
+        363,
+        125
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 297,
+          "target_requests": 106,
+          "background_tokens": 299412,
+          "predicted_target_tokens": 75187.125,
+          "predicted_total_tokens": 374599.125,
+          "reference_total_tokens": 374310.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 108,
+          "target_requests": 38,
+          "background_tokens": 107781,
+          "predicted_target_tokens": 26953.875,
+          "predicted_total_tokens": 134734.875,
+          "reference_total_tokens": 134866.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 297,
+          "target_requests": 106,
+          "background_tokens": 300666,
+          "predicted_target_tokens": 75187.125,
+          "predicted_total_tokens": 375853.125,
+          "reference_total_tokens": 375819.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 107,
+          "target_requests": 38,
+          "background_tokens": 107146,
+          "predicted_target_tokens": 26953.875,
+          "predicted_total_tokens": 134099.875,
+          "reference_total_tokens": 134093.75
+        }
+      ]
+    },
+    "20261703-r750-s10": {
+      "targets": 150,
+      "background": 937,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 345,
+          "target_requests": 55,
+          "background_tokens": 348289,
+          "predicted_target_tokens": 39012.1875,
+          "predicted_total_tokens": 387301.1875,
+          "reference_total_tokens": 387697.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 124,
+          "target_requests": 20,
+          "background_tokens": 123737,
+          "predicted_target_tokens": 14186.25,
+          "predicted_total_tokens": 137923.25,
+          "reference_total_tokens": 138422.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 344,
+          "target_requests": 55,
+          "background_tokens": 348934,
+          "predicted_target_tokens": 39012.1875,
+          "predicted_total_tokens": 387946.1875,
+          "reference_total_tokens": 388064.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 124,
+          "target_requests": 20,
+          "background_tokens": 124920,
+          "predicted_target_tokens": 14186.25,
+          "predicted_total_tokens": 139106.25,
+          "reference_total_tokens": 139256.75
+        }
+      ]
+    },
+    "20261703-r750-s20": {
+      "targets": 297,
+      "background": 836,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 308,
+          "target_requests": 109,
+          "background_tokens": 310213,
+          "predicted_target_tokens": 77315.0625,
+          "predicted_total_tokens": 387528.0625,
+          "reference_total_tokens": 387697.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 111,
+          "target_requests": 39,
+          "background_tokens": 110649,
+          "predicted_target_tokens": 27663.1875,
+          "predicted_total_tokens": 138312.1875,
+          "reference_total_tokens": 138422.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 306,
+          "target_requests": 110,
+          "background_tokens": 310217,
+          "predicted_target_tokens": 78024.375,
+          "predicted_total_tokens": 388241.375,
+          "reference_total_tokens": 388064.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 111,
+          "target_requests": 39,
+          "background_tokens": 111669,
+          "predicted_target_tokens": 27663.1875,
+          "predicted_total_tokens": 139332.1875,
+          "reference_total_tokens": 139256.75
+        }
+      ]
+    },
+    "20261704-r700-s10": {
+      "targets": 138,
+      "background": 878,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 322,
+          "target_requests": 51,
+          "background_tokens": 324245,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 360419.9375,
+          "reference_total_tokens": 360822.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 118034,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 130801.625,
+          "reference_total_tokens": 130666.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 322,
+          "target_requests": 51,
+          "background_tokens": 321942,
+          "predicted_target_tokens": 36174.9375,
+          "predicted_total_tokens": 358116.9375,
+          "reference_total_tokens": 358226.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 117,
+          "target_requests": 18,
+          "background_tokens": 116364,
+          "predicted_target_tokens": 12767.625,
+          "predicted_total_tokens": 129131.625,
+          "reference_total_tokens": 129031.75
+        }
+      ]
+    },
+    "20261704-r700-s20": {
+      "targets": 276,
+      "background": 780,
+      "master_counts": [
+        350,
+        121,
+        350,
+        121
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 286,
+          "target_requests": 102,
+          "background_tokens": 288036,
+          "predicted_target_tokens": 72349.875,
+          "predicted_total_tokens": 360385.875,
+          "reference_total_tokens": 360822.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 103,
+          "target_requests": 37,
+          "background_tokens": 104164,
+          "predicted_target_tokens": 26244.5625,
+          "predicted_total_tokens": 130408.5625,
+          "reference_total_tokens": 130666.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 287,
+          "target_requests": 101,
+          "background_tokens": 286517,
+          "predicted_target_tokens": 71640.5625,
+          "predicted_total_tokens": 358157.5625,
+          "reference_total_tokens": 358226.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 104,
+          "target_requests": 36,
+          "background_tokens": 103009,
+          "predicted_target_tokens": 25535.25,
+          "predicted_total_tokens": 128544.25,
+          "reference_total_tokens": 129031.75
+        }
+      ]
+    },
+    "20261704-r725-s10": {
+      "targets": 144,
+      "background": 907,
+      "master_counts": [
+        363,
+        126,
+        362,
+        125
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 334,
+          "target_requests": 53,
+          "background_tokens": 336634,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 374227.5625,
+          "reference_total_tokens": 373912.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 121,
+          "target_requests": 19,
+          "background_tokens": 122156,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 135632.9375,
+          "reference_total_tokens": 135815.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 332,
+          "target_requests": 53,
+          "background_tokens": 332316,
+          "predicted_target_tokens": 37593.5625,
+          "predicted_total_tokens": 369909.5625,
+          "reference_total_tokens": 370228.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 120,
+          "target_requests": 19,
+          "background_tokens": 119569,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 133045.9375,
+          "reference_total_tokens": 133145.75
+        }
+      ]
+    },
+    "20261704-r725-s20": {
+      "targets": 285,
+      "background": 806,
+      "master_counts": [
+        363,
+        126,
+        362,
+        125
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 296,
+          "target_requests": 105,
+          "background_tokens": 299042,
+          "predicted_target_tokens": 74477.8125,
+          "predicted_total_tokens": 373519.8125,
+          "reference_total_tokens": 373912.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 108,
+          "target_requests": 38,
+          "background_tokens": 109322,
+          "predicted_target_tokens": 26953.875,
+          "predicted_total_tokens": 136275.875,
+          "reference_total_tokens": 135815.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 296,
+          "target_requests": 104,
+          "background_tokens": 296328,
+          "predicted_target_tokens": 73768.5,
+          "predicted_total_tokens": 370096.5,
+          "reference_total_tokens": 370228.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 106,
+          "target_requests": 38,
+          "background_tokens": 105733,
+          "predicted_target_tokens": 26953.875,
+          "predicted_total_tokens": 132686.875,
+          "reference_total_tokens": 133145.75
+        }
+      ]
+    },
+    "20261704-r750-s10": {
+      "targets": 147,
+      "background": 941,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 346,
+          "target_requests": 54,
+          "background_tokens": 348175,
+          "predicted_target_tokens": 38302.875,
+          "predicted_total_tokens": 386477.875,
+          "reference_total_tokens": 386188.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 124,
+          "target_requests": 20,
+          "background_tokens": 125404,
+          "predicted_target_tokens": 14186.25,
+          "predicted_total_tokens": 139590.25,
+          "reference_total_tokens": 139937.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 346,
+          "target_requests": 54,
+          "background_tokens": 345634,
+          "predicted_target_tokens": 38302.875,
+          "predicted_total_tokens": 383936.875,
+          "reference_total_tokens": 383464.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 125,
+          "target_requests": 19,
+          "background_tokens": 124414,
+          "predicted_target_tokens": 13476.9375,
+          "predicted_total_tokens": 137890.9375,
+          "reference_total_tokens": 137994.75
+        }
+      ]
+    },
+    "20261704-r750-s20": {
+      "targets": 294,
+      "background": 838,
+      "master_counts": [
+        375,
+        130,
+        375,
+        130
+      ],
+      "planned_quarters": [
+        {
+          "phase": 1,
+          "background_requests": 308,
+          "target_requests": 108,
+          "background_tokens": 309878,
+          "predicted_target_tokens": 76605.75,
+          "predicted_total_tokens": 386483.75,
+          "reference_total_tokens": 386188.75
+        },
+        {
+          "phase": 2,
+          "background_requests": 111,
+          "target_requests": 39,
+          "background_tokens": 112422,
+          "predicted_target_tokens": 27663.1875,
+          "predicted_total_tokens": 140085.1875,
+          "reference_total_tokens": 139937.75
+        },
+        {
+          "phase": 3,
+          "background_requests": 308,
+          "target_requests": 108,
+          "background_tokens": 306590,
+          "predicted_target_tokens": 76605.75,
+          "predicted_total_tokens": 383195.75,
+          "reference_total_tokens": 383464.75
+        },
+        {
+          "phase": 4,
+          "background_requests": 111,
+          "target_requests": 39,
+          "background_tokens": 110542,
+          "predicted_target_tokens": 27663.1875,
+          "predicted_total_tokens": 138205.1875,
+          "reference_total_tokens": 137994.75
+        }
+      ]
+    }
+  }
+}

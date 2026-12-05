@@ -1,0 +1,50 @@
+{
+  "selected_rate": "r798",
+  "square_pressure_background_per_s": 7.98,
+  "square_recovery_background_per_s": 2.76,
+  "azure_mean_background_per_s": 5.37,
+  "measured_offers_by_stage": {
+    "boundary": {
+      "cells": 24,
+      "background": 22608,
+      "target": 1152,
+      "distinct_questions": 192
+    },
+    "bursts": {
+      "cells": 16,
+      "background": 17184,
+      "target": 768,
+      "distinct_questions": 192
+    },
+    "routing": {
+      "cells": 24,
+      "background": 22608,
+      "target": 5661,
+      "distinct_questions": 1260
+    }
+  },
+  "expected_total": {
+    "cells": 64,
+    "background": 62400,
+    "target": 7581,
+    "distinct_questions": 1644
+  },
+  "routing_per_policy": {
+    "10": {
+      "target": 627,
+      "background": 3993,
+      "predicted_total_tokens": 4466275.9375,
+      "predicted_target_tokens": 444738.9375,
+      "predicted_target_share": 0.09957712951988874,
+      "shortened_targets_per_router": 209
+    },
+    "20": {
+      "target": 1260,
+      "background": 3543,
+      "predicted_total_tokens": 4462792.75,
+      "predicted_target_tokens": 893733.75,
+      "predicted_target_share": 0.20026333286483,
+      "shortened_targets_per_router": 420
+    }
+  }
+}

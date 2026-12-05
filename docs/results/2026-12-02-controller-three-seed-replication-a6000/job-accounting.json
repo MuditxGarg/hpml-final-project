@@ -1,0 +1,43 @@
+{
+  "attempts": [
+    {
+      "job_id": "14226497",
+      "output": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/attempt-1",
+      "submitted_unix_s": 1796204189.1531477,
+      "requested_seconds": 16200,
+      "bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/input-bundle",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=latte-width-1796204086",
+        "--time=270",
+        "--chdir=/insomnia001/home/wt2358/projects/hpml-final-project",
+        "--output=/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/gpu-attempt-1-%j.out",
+        "--error=/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/gpu-attempt-1-%j.err",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/input-bundle/cluster/run_controller_study.sbatch",
+        "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/python",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/input-bundle/cluster/controller_study.py",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/study.json",
+        "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-three-seed-replication-20261202T093446Z/attempt-1",
+        "16200"
+      ],
+      "queue": "",
+      "accounting": {
+        "job_id": "14226497",
+        "state": "FAILED",
+        "elapsed_s": 1903,
+        "start": "2026-12-02T04:37:06",
+        "end": "2026-12-02T05:08:49",
+        "alloc_tres": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+        "exit_code": "1:0"
+      },
+      "last_state": "FAILED"
+    }
+  ],
+  "watchdog_job_id": "14226496",
+  "watchdog_pid": 850274,
+  "status": "complete",
+  "updated_unix_s": 1796206133.1579537,
+  "gpu_elapsed_seconds": 1903,
+  "collector_exit_code": 0
+}

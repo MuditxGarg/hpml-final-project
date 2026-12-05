@@ -1,0 +1,13 @@
+{
+  "cpu": "14237760",
+  "gpu": "14237762",
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/queue-midpoint-flex-20261203T103045Z",
+  "replaced_pending_gpu": "14237706",
+  "report": "14237770",
+  "supplement": "14237787",
+  "followup_gpu": "14237947",
+  "followup_report": "14237948",
+  "final_cpu": "14237949",
+  "mixed_gpu": "14238910",
+  "mixed_report": "14238911"
+}

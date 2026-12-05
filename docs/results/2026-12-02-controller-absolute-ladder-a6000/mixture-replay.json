@@ -1,0 +1,132 @@
+{
+  "comparisons": {
+    "mix-kv-ladder": {
+      "status": "complete",
+      "jobs": 225,
+      "questions": 75,
+      "seeds": [
+        20261204,
+        20261205,
+        20261206
+      ],
+      "fixed_action_replay": {
+        "timely_correct": 111,
+        "attributed_gpu_s": 122.66060237119491,
+        "efficiency": 0.9049360418440825
+      },
+      "live_mixture": {
+        "timely_correct": 114,
+        "attributed_gpu_s": 123.98984710988586,
+        "efficiency": 0.9194301199433501
+      },
+      "efficiency_overestimate": -0.014494078099267615,
+      "efficiency_overestimate_ci95": [
+        -0.10342502999589062,
+        0.07487375121690121
+      ],
+      "per_seed": {
+        "20261204": {
+          "fixed_action_replay": {
+            "timely_correct": 36,
+            "attributed_gpu_s": 40.57016913929485,
+            "efficiency": 0.8873514891297719
+          },
+          "live_mixture": {
+            "timely_correct": 40,
+            "attributed_gpu_s": 40.08510464910814,
+            "efficiency": 0.9978769009123684
+          }
+        },
+        "20261205": {
+          "fixed_action_replay": {
+            "timely_correct": 37,
+            "attributed_gpu_s": 39.522532968926534,
+            "efficiency": 0.9361748152399594
+          },
+          "live_mixture": {
+            "timely_correct": 34,
+            "attributed_gpu_s": 40.51861212281993,
+            "efficiency": 0.8391205477852813
+          }
+        },
+        "20261206": {
+          "fixed_action_replay": {
+            "timely_correct": 38,
+            "attributed_gpu_s": 42.56790026297352,
+            "efficiency": 0.8926914356885304
+          },
+          "live_mixture": {
+            "timely_correct": 40,
+            "attributed_gpu_s": 43.386130337957844,
+            "efficiency": 0.9219536217777097
+          }
+        }
+      }
+    },
+    "mix-two-action-kv": {
+      "status": "complete",
+      "jobs": 225,
+      "questions": 75,
+      "seeds": [
+        20261204,
+        20261205,
+        20261206
+      ],
+      "fixed_action_replay": {
+        "timely_correct": 103,
+        "attributed_gpu_s": 92.64896993163882,
+        "efficiency": 1.1117230993069724
+      },
+      "live_mixture": {
+        "timely_correct": 120,
+        "attributed_gpu_s": 91.84698340728553,
+        "efficiency": 1.3065208627252671
+      },
+      "efficiency_overestimate": -0.1947977634182947,
+      "efficiency_overestimate_ci95": [
+        -0.3358349002571811,
+        -0.06446843190592877
+      ],
+      "per_seed": {
+        "20261204": {
+          "fixed_action_replay": {
+            "timely_correct": 32,
+            "attributed_gpu_s": 29.51603931380317,
+            "efficiency": 1.0841563009111188
+          },
+          "live_mixture": {
+            "timely_correct": 42,
+            "attributed_gpu_s": 28.81333966639573,
+            "efficiency": 1.4576581710513599
+          }
+        },
+        "20261205": {
+          "fixed_action_replay": {
+            "timely_correct": 35,
+            "attributed_gpu_s": 30.63321293764841,
+            "efficiency": 1.1425507363932035
+          },
+          "live_mixture": {
+            "timely_correct": 38,
+            "attributed_gpu_s": 31.015578247598572,
+            "efficiency": 1.2251907637073383
+          }
+        },
+        "20261206": {
+          "fixed_action_replay": {
+            "timely_correct": 36,
+            "attributed_gpu_s": 32.49971768018727,
+            "efficiency": 1.1077019300369677
+          },
+          "live_mixture": {
+            "timely_correct": 40,
+            "attributed_gpu_s": 32.018065493291246,
+            "efficiency": 1.249294714834699
+          }
+        }
+      }
+    }
+  },
+  "scored_sha256": "78db950d2c154e62ec34807a4a8b515926ab97081cdc3e6140b01b6f90d0b521",
+  "method": "Use the actual deterministic mixture choice for every question and seed. Take timely correctness and attributed cost from the matching fixed-action cell. Compare these sums and their ratio with the live mixture. Pointwise intervals resample paired questions, keeping the seeds together."
+}

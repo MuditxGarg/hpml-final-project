@@ -29,6 +29,7 @@ from load_policy import load_policies, read_signal
 from matched_serving import cell_order, digest, generate_trace, http, percentile, requests_for, run_cell, wait_idle
 from profiling_pass import Sampler, summarize_cell
 from real_answer_validation import MODEL, REVISION, aggregate, generate_sample
+from recorded_arrivals import recorded_block, recorded_phases
 from sustained_calibration import TOKENS, environment, write_json, write_rows
 
 LEVELS = (1, 2, 3, 4, 5)
@@ -169,10 +170,14 @@ def make_runner(trace, questions, tokenizer, url, model):
         if event['stream'] == 'background':
             body = dict(requests_for(trace, event, 1, budget)[0], model=model, seed=trace['seed'])
             try:
-                tokens = json.loads(http(url + '/v1/completions', body, max(.001, remaining_s))).get('usage', {}).get('completion_tokens')
+                response = json.loads(http(url + '/v1/completions', body, max(.001, remaining_s)))
+                tokens = response.get('usage', {}).get('completion_tokens')
                 if tokens != body['max_tokens']:
                     raise ValueError(f'token replay mismatch: requested {body["max_tokens"]}, observed {tokens}')
-                return dict(status='completed', completion_tokens=tokens)
+                result = dict(status='completed', completion_tokens=tokens)
+                if response.get('metrics') is not None:
+                    result['server_timing'] = response['metrics']
+                return result
             except (TimeoutError, socket.timeout) as exc:
                 return dict(status='timeout', error=str(exc))
         started = time.monotonic()
@@ -181,7 +186,8 @@ def make_runner(trace, questions, tokenizer, url, model):
             seed = int(hashlib.sha256(f'{trace["seed"]}:{event["question_id"]}:{k}'.encode()).hexdigest()[:8], 16) % (2 ** 31)
             send = lambda body, timeout: json.loads(http(url + '/v1/completions', dict(body, model=model), timeout))
             return generate_sample(by_id[event['question_id']], budget, seed, tokenizer, send,
-                                   max(0, remaining_s - (time.monotonic() - started)))
+                                   max(0, remaining_s - (time.monotonic() - started)),
+                                   shallow_final_after=event.get('shallow_final_after'), shallow_cap=event.get('shallow_cap'))
         with ThreadPoolExecutor(max_workers=n) as pool:
             parts = list(pool.map(sample, range(n)))
         for part in parts:  # keep the answer text and timings, drop the bulky token-id copies
@@ -201,9 +207,28 @@ def policy_runner(runner, policy, sampler, seed):
         if event['stream'] == 'background':
             return runner(event, n, budget, remaining_s)
         signal = read_signal(sampler.server, time.monotonic() - sampler.t0)
-        (n, budget), reason = policy.choose(signal, seed, event['question_id'])
-        return dict(runner(event, n, budget, remaining_s), policy=policy.name, policy_reason=reason, policy_signal=signal)
+        action, reason = policy.choose(signal, seed, event['question_id'])
+        decision = {}
+        if hasattr(policy, 'decision_index'):
+            decision['policy_decision_index'] = policy.decision_index(event['question_id'])
+        n, budget = action[:2]
+        options = {'shallow_final_after': action[2]} if len(action) == 3 else {}
+        if len(action) == 4 and action[3] == 'cap':
+            options['shallow_cap'] = action[2]
+        result = runner(dict(event, **options), n, budget, remaining_s)
+        return dict(result, **options, **decision, policy=policy.name, policy_reason=reason, policy_signal=signal)
     return choose
+
+
+def recorded_action(row):
+    if 'n' not in row:
+        return None
+    action = f'{row["n"]}:{row["budget"]}'
+    if 'shallow_final_after' in row:
+        action += f'+final@{row["shallow_final_after"]}'
+    elif 'shallow_cap' in row:
+        action += f'+cap@{row["shallow_cap"]}'
+    return action
 
 
 def context(args):
@@ -216,13 +241,22 @@ def context(args):
     rates = dict(light=calibration['light_rate_rps'], contended=calibration['contended_rate_rps'])
     # The target schedule always follows the calibrated contended rate, so it is the same for any background rate.
     target_rate = args.target_fraction * rates['contended']
+    recorded_path = getattr(args, 'recorded_arrivals', None)
+    recorded = json.loads(Path(recorded_path).read_text()) if recorded_path else None
+    target_count = recorded['targets_per_block'] if recorded is not None else len(questions)
+    if type(target_count) is not int or not 0 < target_count <= len(questions):
+        raise ValueError('Invalid target count in the matched run')
+    duration = target_count / target_rate
     schedules = {}
+    if recorded is not None:
+        if args.rates or getattr(args, 'schedules', None):
+            raise ValueError('Recorded arrivals define their own schedule')
+        schedules['recorded'] = recorded_phases(rates['light'], args.warmup, duration, recorded['measurement_intervals'])
     if getattr(args, 'schedules', None):
         if args.rates:
             raise SystemExit('--schedules uses the frozen light and contended rates and cannot be combined with --rates')
         if len(set(args.schedules)) != len(args.schedules):
             raise SystemExit('--schedules must be distinct')
-        duration = len(questions) / target_rate
         try:
             schedules = {kind: schedule_phases(kind, rates, args.warmup, duration, args.phase_s) for kind in args.schedules}
         except ValueError as exc:
@@ -238,7 +272,8 @@ def context(args):
     if not actions and not policies:
         sys.exit('nothing to run: give at least one action or a policy file')
     return dict(url=args.url.rstrip('/'), calibration=calibration, plan=plan, questions=questions, budget=calibration['reference_budget'],
-                targets=calibration['latency_targets_s'], rates=rates, target_rate=target_rate, duration=len(questions) / target_rate,
+                targets=calibration['latency_targets_s'], rates=rates, target_rate=target_rate, duration=duration,
+                recorded_arrivals=recorded,
                 lengths=lengths, background=[p for p in json.loads(Path(args.prompts).read_text()) if p['id'] not in chosen],
                 actions=actions, policy_specs=policy_specs, by_name={p.name: p for p in policies}, schedules=schedules)
 
@@ -267,9 +302,12 @@ def run(args):
         labels = list(ctx['schedules'] or ctx['rates'])
         random.Random(f'{seed}:rates').shuffle(labels)
         for label in labels:
-            trace = make_trace(ctx['questions'], ctx['background'], ctx['lengths'][str(ctx['budget'])], ctx['budget'], seed, ctx['rates'].get(label),
-                               args.warmup, ctx['duration'], ctx['schedules'].get(label))
-            order = cell_order(ctx['actions'] + list(ctx['by_name']), f'{seed}:{label}:order')  # a policy cell is listed by its name
+            if ctx['recorded_arrivals'] is not None:
+                trace, order = recorded_block(ctx, seed, args.warmup)
+            else:
+                trace = make_trace(ctx['questions'], ctx['background'], ctx['lengths'][str(ctx['budget'])], ctx['budget'], seed, ctx['rates'].get(label),
+                                   args.warmup, ctx['duration'], ctx['schedules'].get(label))
+                order = cell_order(ctx['actions'] + list(ctx['by_name']), f'{seed}:{label}:order')
             name = f'seed-{seed}-{label}'
             (out / name).mkdir()
             write_json(out / name / 'trace.json', trace)
@@ -287,6 +325,9 @@ def run(args):
         policies=ctx['policy_specs'], schedules=ctx['schedules'], segments=[], discarded=[], current_cell=None,
         control_definition='(0,0): background only; target jobs retained but not offered',
         segment_definition='one harness process against one server process; a block resumed in a later segment first repeats its control')
+    if ctx['recorded_arrivals'] is not None:
+        manifest['recorded_arrivals_sha256'] = digest(ctx['recorded_arrivals'])
+        manifest['targets_per_block'] = ctx['recorded_arrivals']['targets_per_block']
     write_json(out / 'manifest.json', manifest)
     execute(args, ctx, out, manifest, blocks, 'start')
 
@@ -312,6 +353,8 @@ def resume(args):
                   lengths_sha256=(digest(ctx['lengths']), manifest['lengths_sha256']), rates_rps=(ctx['rates'], manifest['rates_rps']),
                   window_s=(ctx['duration'], manifest['window_s']), policies=(ctx['policy_specs'], manifest['policies']),
                   schedules=(ctx['schedules'], manifest.get('schedules', {})))
+    if ctx['recorded_arrivals'] is not None or 'recorded_arrivals_sha256' in manifest:
+        checks['recorded_arrivals_sha256'] = (digest(ctx['recorded_arrivals']), manifest.get('recorded_arrivals_sha256'))
     changed = [key for key, values in checks.items() if any(v != values[0] for v in values[1:])]
     if changed:
         sys.exit(f'inputs changed since the run started ({", ".join(changed)}); refusing to resume')
@@ -386,6 +429,9 @@ def execute(args, ctx, out, manifest, blocks, kind):
                     manifest['status'] = 'partial_deadline'
                     return
                 policy = by_name.get(item) if isinstance(item, str) else None
+                if policy and policy.kind == 'quota':
+                    targets_in_cell = [e['question_id'] for e in trace['events'] if e['stream'] == 'target' and e['measured']]
+                    policy = policy.for_cell(targets_in_cell, seed)
                 n, b = (1, 0) if policy else item  # a policy cell offers every target job; the policy sets its action
                 print(f'CELL_START {name} {cell}', flush=True)
                 manifest['current_cell'] = dict(block=name, cell=cell, segment=segment, started_unix_s=time.time())
@@ -591,7 +637,9 @@ def compare(args):
 
 SHARED = ('experiment', 'configuration', 'hardware_user_supplied', 'plan_sha256', 'calibration_sha256', 'calibration_source', 'rates_rps',
           'target_rate_rps', 'window_s', 'reference_budget', 'latency_targets_s', 'questions', 'background_prompts', 'lengths_sha256', 'control_definition')
-MUST_MATCH = ('plan_sha256', 'calibration_sha256', 'rates_rps', 'target_rate_rps', 'window_s', 'latency_targets_s', 'questions', 'lengths_sha256')
+SHARED += ('recorded_arrivals_sha256', 'targets_per_block')
+MUST_MATCH = ('plan_sha256', 'calibration_sha256', 'rates_rps', 'target_rate_rps', 'window_s', 'latency_targets_s', 'questions', 'lengths_sha256',
+              'recorded_arrivals_sha256', 'targets_per_block')
 
 
 def assemble(args):
@@ -692,7 +740,7 @@ def score(args, verifier=None):
                 tokens = r.get('completion_tokens') or 0
                 records.append(dict(
                     rate=cell['rate_label'], n=cell['n'], budget=cell['budget'], policy=cell.get('policy'),
-                    chosen=f'{r["n"]}:{r["budget"]}' if 'n' in r else None, policy_reason=r.get('policy_reason'),
+                    chosen=recorded_action(r), policy_reason=r.get('policy_reason'),
                     seed=cell['seed'], question=r['question_id'], phase=r.get('phase'), phase_rate=r.get('phase_rate'),
                     status=r['status'], job=1, correct=int(correct), latency_s=r.get('latency_s'),
                     correct_tight=int(correct and r['latency_s'] <= tight), correct_loose=int(correct and r['latency_s'] <= loose),
@@ -832,6 +880,7 @@ def build_parser():
     p.add_argument('--schedules', nargs='+', default=None, choices=SCHEDULES,
                    help='time-varying background: one block per schedule instead of one per constant rate (frozen light and contended rates)')
     p.add_argument('--phase-s', type=float, default=300, help='phase length of the square schedule, seconds')
+    p.add_argument('--recorded-arrivals', help='frozen recorded arrival offsets, target assignments and cell orders, indexed by serving seed')
     p.add_argument('--warmup', type=float, default=60)
     p.add_argument('--timeout', type=float, default=300, help='per-job observation limit, also the drain limit')
     p.add_argument('--idle-timeout', type=float, default=900)

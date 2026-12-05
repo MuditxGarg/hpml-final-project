@@ -1,0 +1,138 @@
+{
+  "status": "complete",
+  "checked_utc": "2026-12-02T22:50:50.678939+00:00",
+  "questions": 162,
+  "total_target_offers": 1620,
+  "cells": 42,
+  "checked_background_intervals": 168,
+  "gpu_hours": 5.068888888888889,
+  "allocation_records": {
+    "14232678": {
+      "JobID": "14232678",
+      "JobName": "latte-cap-cpu",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins068",
+      "Start": "2026-12-02T14:57:45",
+      "End": "2026-12-02T15:01:12",
+      "ElapsedRaw": "207",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    },
+    "14232679": {
+      "JobID": "14232679",
+      "JobName": "latte-cap-three-way",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins093",
+      "Start": "2026-12-02T15:01:44",
+      "End": "2026-12-02T17:48:43",
+      "ElapsedRaw": "10019",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1"
+    },
+    "14232910": {
+      "JobID": "14232910",
+      "JobName": "latte-cap-report",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins051",
+      "Start": "2026-12-02T17:48:44",
+      "End": "2026-12-02T17:49:00",
+      "ElapsedRaw": "16",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    },
+    "14232932": {
+      "JobID": "14232932",
+      "JobName": "latte-cpu-verification",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins074",
+      "Start": "2026-12-02T15:11:47",
+      "End": "2026-12-02T15:15:13",
+      "ElapsedRaw": "206",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    },
+    "14232933": {
+      "JobID": "14232933",
+      "JobName": "latte-cap-load",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins051",
+      "Start": "2026-12-02T17:49:23",
+      "End": "2026-12-02T17:49:27",
+      "ElapsedRaw": "4",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    },
+    "14232982": {
+      "JobID": "14232982",
+      "JobName": "latte-cap-midpoint",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins080",
+      "Start": "2026-12-02T15:19:29",
+      "End": "2026-12-02T17:36:38",
+      "ElapsedRaw": "8229",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=12G,node=1"
+    },
+    "14232995": {
+      "JobID": "14232995",
+      "JobName": "latte-midpoint-report",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins074",
+      "Start": "2026-12-02T17:36:46",
+      "End": "2026-12-02T17:36:56",
+      "ElapsedRaw": "10",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    },
+    "14232996": {
+      "JobID": "14232996",
+      "JobName": "latte-budget-decision",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins051",
+      "Start": "2026-12-02T17:50:02",
+      "End": "2026-12-02T17:50:05",
+      "ElapsedRaw": "3",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    },
+    "14234512": {
+      "JobID": "14234512",
+      "JobName": "latte-cap-release-cpu",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "NodeList": "ins051",
+      "Start": "2026-12-02T16:53:45",
+      "End": "2026-12-02T16:57:10",
+      "ElapsedRaw": "205",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1"
+    }
+  },
+  "qualified_budgets": [],
+  "audited_arms": {
+    "2026-12-02-cap-ablation-a6000/1:0": {
+      "offers": 324,
+      "timely": 234,
+      "tokens": 230086
+    },
+    "2026-12-02-cap-ablation-a6000/cap-only": {
+      "offers": 324,
+      "timely": 212,
+      "tokens": 192952
+    },
+    "2026-12-02-cap-ablation-a6000/cap-plus-final": {
+      "offers": 324,
+      "timely": 225,
+      "tokens": 194593
+    },
+    "midpoint-live/1:0": {
+      "offers": 324,
+      "timely": 240,
+      "tokens": 235469
+    },
+    "midpoint-live/midpoint-cap": {
+      "offers": 324,
+      "timely": 242,
+      "tokens": 221509
+    }
+  }
+}

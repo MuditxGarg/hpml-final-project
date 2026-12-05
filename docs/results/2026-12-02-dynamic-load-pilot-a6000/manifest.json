@@ -1,0 +1,193 @@
+{
+  "experiment": "matched real-answer comparison of fixed actions and per-job policies; synthetic background, real target answers",
+  "status": "complete",
+  "configuration": {
+    "command": "run",
+    "plan": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/cohort/plan.json",
+    "calibration": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/calibration/calibration.json",
+    "lengths": "/insomnia001/home/wt2358/projects/hpml-final-project/tcr_pipeline_full/tcr_pipeline/tcr_results/main/lengths_v2.json",
+    "prompts": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/features/prompts.json",
+    "hardware_json": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/hardware.json",
+    "out": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/matched",
+    "url": "http://127.0.0.1:58229",
+    "model": "m",
+    "actions": [
+      "1:0",
+      "4:0",
+      "1:2048"
+    ],
+    "seeds": [
+      20261202
+    ],
+    "target_fraction": 0.05,
+    "policies": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/policies.json",
+    "rates": null,
+    "schedules": [
+      "step"
+    ],
+    "phase_s": 72.11927406527907,
+    "warmup": 60,
+    "timeout": 300,
+    "idle_timeout": 900,
+    "idle_stable": 1,
+    "max_inflight": 512,
+    "metrics_interval": 1,
+    "deadline_epoch": 1796193610.9080222,
+    "no_gpu": false,
+    "power_tolerance": 0.1
+  },
+  "hardware_user_supplied": {
+    "gpu": "NVIDIA RTX A6000",
+    "uuid": "GPU-929fdf5b-a1ca-336c-3cdb-d94f7556996b",
+    "memory_bytes": 50897289216,
+    "hostname": "ins085",
+    "driver": "575.57.08",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "kv_cache_tokens_requested": 55664,
+    "kv_cache_memory_bytes": 6383992832,
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "14224717"
+  },
+  "environment": {
+    "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+    "git_dirty": true,
+    "client_platform": "Linux-5.14.0-570.30.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.16",
+    "nvidia_smi": "NVIDIA RTX A6000, 49140 MiB, 575.57.08",
+    "server_version": {
+      "version": "0.32.0"
+    },
+    "server_models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "m",
+          "object": "model",
+          "created": 1796188719,
+          "owned_by": "vllm",
+          "root": "Qwen/Qwen3-1.7B",
+          "parent": null,
+          "max_model_len": 5120,
+          "permission": [
+            {
+              "id": "modelperm-a65500def12b1b41",
+              "object": "model_permission",
+              "created": 1796188719,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_sha256": "54b4f863efbde3bc8ec46133343d25c49807654ca2264a1841e115fb67f22f5f",
+  "calibration_sha256": "ced69950d1dc5c61e8e64cad6e61675d31820b96fcb1b4c33b2cc4edc04dd341",
+  "calibration_source": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/dynamic-load-pilot-20261202T042153Z/calibration/calibration.json",
+  "rates_rps": {
+    "light": 1.8665659958465042,
+    "contended": 3.4664797065720796
+  },
+  "target_rate_rps": 0.173323985328604,
+  "window_s": 288.4770962611163,
+  "reference_budget": 1024,
+  "latency_targets_s": [
+    13.251325816381723,
+    26.502651632763445
+  ],
+  "questions": 50,
+  "background_prompts": 450,
+  "lengths_sha256": "481985f997557d7f79fb14411cb5b435ca6be5fb3f2b9ad84d91956519cc3c23",
+  "blocks": [
+    "seed-20261202-step"
+  ],
+  "completed": [
+    "seed-20261202-step"
+  ],
+  "skipped": [],
+  "started_unix_s": 1796188719.7903469,
+  "policies": [
+    {
+      "kind": "threshold",
+      "name": "kv-ladder",
+      "fallback": "1:0",
+      "rules": [
+        {
+          "action": "1:2048",
+          "kv_below": 0.5
+        },
+        {
+          "action": "4:0",
+          "kv_below": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "mixture",
+      "name": "mix-kv-ladder",
+      "shares": {
+        "1:0": 0.07666666666666666,
+        "1:2048": 0.595,
+        "4:0": 0.3283333333333333
+      }
+    }
+  ],
+  "schedules": {
+    "step": [
+      {
+        "phase": "warmup",
+        "rate_label": "light",
+        "rate_rps": 1.8665659958465042,
+        "start_s": 0.0,
+        "end_s": 60.0
+      },
+      {
+        "phase": "1-light",
+        "rate_label": "light",
+        "rate_rps": 1.8665659958465042,
+        "start_s": 60.0,
+        "end_s": 156.15903208703878
+      },
+      {
+        "phase": "2-contended",
+        "rate_label": "contended",
+        "rate_rps": 3.4664797065720796,
+        "start_s": 156.15903208703878,
+        "end_s": 252.31806417407753
+      },
+      {
+        "phase": "3-light",
+        "rate_label": "light",
+        "rate_rps": 1.8665659958465042,
+        "start_s": 252.31806417407753,
+        "end_s": 348.4770962611163
+      }
+    ]
+  },
+  "segments": [
+    {
+      "index": 0,
+      "kind": "start",
+      "started_unix_s": 1796188741.675853,
+      "pid": 2887261,
+      "server_process_start": 1796186837.22,
+      "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+      "finished_unix_s": 1796190926.7134585,
+      "status": "complete"
+    }
+  ],
+  "discarded": [],
+  "current_cell": null,
+  "control_definition": "(0,0): background only; target jobs retained but not offered",
+  "segment_definition": "one harness process against one server process; a block resumed in a later segment first repeats its control",
+  "finished_unix_s": 1796190926.7134585
+}

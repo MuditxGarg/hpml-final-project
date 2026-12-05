@@ -1,0 +1,30 @@
+{
+  "gpu_job": "14229243",
+  "report_job": "14229245",
+  "depends_on_primary_gpu_job": "14229145",
+  "frozen_before_primary_targets": true,
+  "checked_utc": "2026-12-02T18:50:34.210562+00:00",
+  "gpu": {
+    "JobID": "14229243",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Start": "2026-12-02T12:24:46",
+    "End": "2026-12-02T13:50:18",
+    "ElapsedRaw": "5132",
+    "TimelimitRaw": "110",
+    "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1",
+    "NodeList": "ins091"
+  },
+  "report": {
+    "JobID": "14229245",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Start": "2026-12-02T13:50:18",
+    "End": "2026-12-02T13:50:32",
+    "ElapsedRaw": "14",
+    "TimelimitRaw": "15",
+    "AllocTRES": "billing=2,cpu=2,mem=2G,node=1",
+    "NodeList": "ins043"
+  },
+  "all_allocations_ended": true
+}

@@ -1,0 +1,2 @@
+JobID|State|ExitCode|Start|End|ElapsedRaw|TimelimitRaw|AllocTRES|NodeList
+14237706|CANCELLED by 563952|0:0|None|2026-12-03T05:32:38|0|315||None assigned

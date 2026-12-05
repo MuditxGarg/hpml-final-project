@@ -1,0 +1,14 @@
+{
+  "cpu_suite": {
+    "passed": 119,
+    "seconds": 198.124,
+    "junit": "cpu-tests.xml",
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "cpu_python": "3.12.16",
+  "requirements": "pip check passed",
+  "frozen_inputs": "preflight.json",
+  "fallback_fixtures": "Deadline equality, late stages, transport failure, full costs and missing pair verified.",
+  "calibration_cases": "Opt-in diagnostic and fixed absolute ladder passed the CPU fake-server test.",
+  "routing_and_mixture_fixtures": "Two seeds on two paired questions, hand-computed text/cheap/uniform efficiencies and counts, exact replay, zero-width paired gap and explicitly missing mixture choice passed."
+}

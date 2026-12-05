@@ -1,0 +1,12 @@
+{
+  "script": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/make_summary_figures.py",
+  "script_sha256": "aaa92ed7db6f62c593baa0ba861327951c842ac83f6b353229e7ac194c47ba60",
+  "inputs": {
+    "summary.json": "ab6f7ba643128817ab862b8aea2ad33a20090c29ce3f32ecfc3b7957d29b7f81",
+    "background-by-phase.csv": "e74ebbd10a7e00cc2021ab9327059a4c5b96ac4e535d34b1fb78cd03d4790c87"
+  },
+  "independent_questions": 75,
+  "serving_seeds": [
+    20261204
+  ]
+}

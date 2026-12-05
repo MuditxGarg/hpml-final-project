@@ -1,0 +1,14 @@
+{
+  "status": "verified",
+  "cells": 48,
+  "matched_triplets": 16,
+  "original_offers_checked": 54900,
+  "warmup_offers_checked": 6480,
+  "transported_timestamps_checked": 54900,
+  "graded_target_offers": 10989,
+  "distinct_target_questions": 1260,
+  "original_interval_checks": 192,
+  "immediate_and_paced_conditions": 12,
+  "raw_files_sha256_checked": 336,
+  "results_sha256": "919c82d27d9876e74181accc8be01ff8126ae497182d2fa9f0a7ce44c4c773ce"
+}

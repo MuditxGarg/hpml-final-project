@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "mixture",
+    "name": "fixed-early-final",
+    "shares": {
+      "1:0+final@1024": 1.0
+    }
+  },
+  {
+    "kind": "threshold",
+    "name": "load-aware-early-final",
+    "fallback": "1:0+final@1024",
+    "max_signal_age_s": 5,
+    "rules": [
+      {
+        "action": "1:0",
+        "kv_below": 0.5,
+        "waiting_at_most": 0
+      }
+    ]
+  },
+  {
+    "kind": "mixture",
+    "name": "mix-early-final",
+    "shares": {
+      "1:0": 0.56,
+      "1:0+final@1024": 0.44
+    }
+  }
+]

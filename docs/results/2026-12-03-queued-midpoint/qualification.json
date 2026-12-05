@@ -1,0 +1,192 @@
+{
+  "status": "qualified",
+  "chosen": "arrivals-145.json",
+  "attempts": [
+    {
+      "layout": "arrivals-130.json",
+      "high_multiplier": 1.3,
+      "pilots": [
+        {
+          "seed": 20261291,
+          "background_offers": 992,
+          "completed": 992,
+          "phases": [
+            {
+              "phase": "interval-1",
+              "pressure": true,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.38,
+              "longest_wait_s": 8.075598852941766,
+              "max_waiting": 80.0,
+              "mean_waiting": 15.44,
+              "last_ten_zero": true,
+              "sustained": false
+            },
+            {
+              "phase": "interval-2",
+              "pressure": false,
+              "samples": 49,
+              "coverage": true,
+              "waiting_fraction": 0.3469387755102041,
+              "longest_wait_s": 7.052335866028443,
+              "max_waiting": 84.0,
+              "mean_waiting": 14.83673469387755,
+              "last_ten_zero": true,
+              "sustained": false
+            },
+            {
+              "phase": "interval-3",
+              "pressure": true,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.52,
+              "longest_wait_s": 10.07271368498914,
+              "max_waiting": 88.0,
+              "mean_waiting": 18.22,
+              "last_ten_zero": true,
+              "sustained": false
+            },
+            {
+              "phase": "interval-4",
+              "pressure": false,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.46,
+              "longest_wait_s": 11.077624829020351,
+              "max_waiting": 80.0,
+              "mean_waiting": 16.52,
+              "last_ten_zero": true,
+              "sustained": false
+            }
+          ],
+          "passed": false,
+          "trace_sha256": "10f5d7f3c4958119b33d81d32db8a1202d56ddb35bf80ae78b54db291e05964f"
+        }
+      ]
+    },
+    {
+      "layout": "arrivals-145.json",
+      "high_multiplier": 1.45,
+      "pilots": [
+        {
+          "seed": 20261291,
+          "background_offers": 1074,
+          "completed": 1074,
+          "phases": [
+            {
+              "phase": "interval-1",
+              "pressure": true,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.56,
+              "longest_wait_s": 16.114588245982304,
+              "max_waiting": 121.0,
+              "mean_waiting": 30.58,
+              "last_ten_zero": false,
+              "sustained": true
+            },
+            {
+              "phase": "interval-2",
+              "pressure": false,
+              "samples": 49,
+              "coverage": true,
+              "waiting_fraction": 0.6326530612244898,
+              "longest_wait_s": 24.181555452989414,
+              "max_waiting": 115.0,
+              "mean_waiting": 35.04081632653061,
+              "last_ten_zero": true,
+              "sustained": true
+            },
+            {
+              "phase": "interval-3",
+              "pressure": true,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.66,
+              "longest_wait_s": 24.186449570115656,
+              "max_waiting": 143.0,
+              "mean_waiting": 41.2,
+              "last_ten_zero": false,
+              "sustained": true
+            },
+            {
+              "phase": "interval-4",
+              "pressure": false,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.66,
+              "longest_wait_s": 19.15046669007279,
+              "max_waiting": 147.0,
+              "mean_waiting": 45.34,
+              "last_ten_zero": true,
+              "sustained": true
+            }
+          ],
+          "passed": true,
+          "trace_sha256": "993bfe6f3292476838cb769f9a0d0518814cc261e410cfa72973608118b23965"
+        },
+        {
+          "seed": 20261292,
+          "background_offers": 1074,
+          "completed": 1074,
+          "phases": [
+            {
+              "phase": "interval-1",
+              "pressure": true,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.74,
+              "longest_wait_s": 36.301448988961056,
+              "max_waiting": 138.0,
+              "mean_waiting": 42.18,
+              "last_ten_zero": false,
+              "sustained": true
+            },
+            {
+              "phase": "interval-2",
+              "pressure": false,
+              "samples": 49,
+              "coverage": true,
+              "waiting_fraction": 0.6530612244897959,
+              "longest_wait_s": 20.14882600796409,
+              "max_waiting": 145.0,
+              "mean_waiting": 43.69387755102041,
+              "last_ten_zero": true,
+              "sustained": true
+            },
+            {
+              "phase": "interval-3",
+              "pressure": true,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.74,
+              "longest_wait_s": 30.235652573872358,
+              "max_waiting": 147.0,
+              "mean_waiting": 48.06,
+              "last_ten_zero": false,
+              "sustained": true
+            },
+            {
+              "phase": "interval-4",
+              "pressure": false,
+              "samples": 50,
+              "coverage": true,
+              "waiting_fraction": 0.8,
+              "longest_wait_s": 32.23257152689621,
+              "max_waiting": 106.0,
+              "mean_waiting": 42.62,
+              "last_ten_zero": true,
+              "sustained": true
+            }
+          ],
+          "passed": true,
+          "trace_sha256": "eaab5a8f4175b132a071b34db7e9831f841ca130b52c679fcc00a47ca2007127"
+        }
+      ]
+    }
+  ],
+  "active_target_fraction": 0.04363636363636363,
+  "layout_sha256": "a2b30382bb6a341a0af723ecf1afaf696397e474dea4ad172955af0b9ba0c14e",
+  "high_multiplier": 1.45
+}

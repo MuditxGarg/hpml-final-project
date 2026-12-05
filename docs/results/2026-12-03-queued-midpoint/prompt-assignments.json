@@ -1,0 +1,1503 @@
+{
+  "assignments": [
+    {
+      "question": "test/intermediate_algebra/1930.json",
+      "panel": 1,
+      "predicted_benefit": 0.16487180443671556,
+      "rank": 1,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/1082.json",
+      "panel": 1,
+      "predicted_benefit": 0.13763276452343812,
+      "rank": 2,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/733.json",
+      "panel": 1,
+      "predicted_benefit": 0.11887074903687747,
+      "rank": 3,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/446.json",
+      "panel": 1,
+      "predicted_benefit": 0.10545267930056207,
+      "rank": 4,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1166.json",
+      "panel": 1,
+      "predicted_benefit": 0.1029456565654352,
+      "rank": 5,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1837.json",
+      "panel": 1,
+      "predicted_benefit": 0.10215449942934104,
+      "rank": 6,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1411.json",
+      "panel": 1,
+      "predicted_benefit": 0.09989062061647633,
+      "rank": 7,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/337.json",
+      "panel": 1,
+      "predicted_benefit": 0.09975874890767467,
+      "rank": 8,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/362.json",
+      "panel": 1,
+      "predicted_benefit": 0.09493093286184287,
+      "rank": 9,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/990.json",
+      "panel": 1,
+      "predicted_benefit": 0.09337518667878272,
+      "rank": 10,
+      "shorten": true
+    },
+    {
+      "question": "test/number_theory/838.json",
+      "panel": 1,
+      "predicted_benefit": 0.08685052470112525,
+      "rank": 11,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1405.json",
+      "panel": 1,
+      "predicted_benefit": 0.07559661618152838,
+      "rank": 12,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/305.json",
+      "panel": 1,
+      "predicted_benefit": 0.073131915229514,
+      "rank": 13,
+      "shorten": true
+    },
+    {
+      "question": "test/geometry/254.json",
+      "panel": 1,
+      "predicted_benefit": 0.07306892985439264,
+      "rank": 14,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/431.json",
+      "panel": 1,
+      "predicted_benefit": 0.07158464035551249,
+      "rank": 15,
+      "shorten": true
+    },
+    {
+      "question": "test/counting_and_probability/731.json",
+      "panel": 1,
+      "predicted_benefit": 0.0692898796918131,
+      "rank": 16,
+      "shorten": true
+    },
+    {
+      "question": "test/prealgebra/1686.json",
+      "panel": 1,
+      "predicted_benefit": 0.06094688075076059,
+      "rank": 17,
+      "shorten": true
+    },
+    {
+      "question": "test/number_theory/1002.json",
+      "panel": 1,
+      "predicted_benefit": 0.05347501056054263,
+      "rank": 18,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/623.json",
+      "panel": 1,
+      "predicted_benefit": 0.05293319604142772,
+      "rank": 19,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2214.json",
+      "panel": 1,
+      "predicted_benefit": 0.05010713432751244,
+      "rank": 20,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/1388.json",
+      "panel": 1,
+      "predicted_benefit": 0.04970175732942763,
+      "rank": 21,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/954.json",
+      "panel": 1,
+      "predicted_benefit": 0.045721519674116605,
+      "rank": 22,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/515.json",
+      "panel": 1,
+      "predicted_benefit": 0.04232296267680069,
+      "rank": 23,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/1032.json",
+      "panel": 1,
+      "predicted_benefit": 0.03858381683101156,
+      "rank": 24,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/134.json",
+      "panel": 1,
+      "predicted_benefit": 0.026472079288777012,
+      "rank": 25,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/824.json",
+      "panel": 1,
+      "predicted_benefit": 0.025230792155593436,
+      "rank": 26,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1907.json",
+      "panel": 1,
+      "predicted_benefit": 0.025229014292657552,
+      "rank": 27,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2427.json",
+      "panel": 1,
+      "predicted_benefit": 0.0231213649290723,
+      "rank": 28,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/181.json",
+      "panel": 1,
+      "predicted_benefit": 0.022643390430256878,
+      "rank": 29,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/417.json",
+      "panel": 1,
+      "predicted_benefit": 0.020321194805005695,
+      "rank": 30,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/145.json",
+      "panel": 1,
+      "predicted_benefit": 0.019879079888417417,
+      "rank": 31,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/465.json",
+      "panel": 1,
+      "predicted_benefit": 0.019855402595987223,
+      "rank": 32,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/1172.json",
+      "panel": 1,
+      "predicted_benefit": 0.019084930174571156,
+      "rank": 33,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/159.json",
+      "panel": 1,
+      "predicted_benefit": 0.016400525949857855,
+      "rank": 34,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/65.json",
+      "panel": 1,
+      "predicted_benefit": 0.01118912249355731,
+      "rank": 35,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/425.json",
+      "panel": 1,
+      "predicted_benefit": 0.00948339832633873,
+      "rank": 36,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/972.json",
+      "panel": 1,
+      "predicted_benefit": 0.007701195894583489,
+      "rank": 37,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/34.json",
+      "panel": 1,
+      "predicted_benefit": 0.006746462976226811,
+      "rank": 38,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/572.json",
+      "panel": 1,
+      "predicted_benefit": 0.005892548459466882,
+      "rank": 39,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/913.json",
+      "panel": 1,
+      "predicted_benefit": 0.0025281651277955595,
+      "rank": 40,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2257.json",
+      "panel": 1,
+      "predicted_benefit": 0.0025064695977567095,
+      "rank": 41,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/846.json",
+      "panel": 1,
+      "predicted_benefit": 0.0011140539112254218,
+      "rank": 42,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1203.json",
+      "panel": 1,
+      "predicted_benefit": 0.0009976843853639946,
+      "rank": 43,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/346.json",
+      "panel": 1,
+      "predicted_benefit": -2.4525899703579934e-05,
+      "rank": 44,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/508.json",
+      "panel": 1,
+      "predicted_benefit": -0.00038917700435193124,
+      "rank": 45,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/612.json",
+      "panel": 1,
+      "predicted_benefit": -0.00047007435152171713,
+      "rank": 46,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/246.json",
+      "panel": 1,
+      "predicted_benefit": -0.0031479079932847757,
+      "rank": 47,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1098.json",
+      "panel": 1,
+      "predicted_benefit": -0.003496956551647671,
+      "rank": 48,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/73.json",
+      "panel": 1,
+      "predicted_benefit": -0.003588794920501289,
+      "rank": 49,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/516.json",
+      "panel": 1,
+      "predicted_benefit": -0.004389644468739712,
+      "rank": 50,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/1185.json",
+      "panel": 1,
+      "predicted_benefit": -0.013124656172439918,
+      "rank": 51,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/473.json",
+      "panel": 1,
+      "predicted_benefit": -0.015243550510435758,
+      "rank": 52,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1004.json",
+      "panel": 1,
+      "predicted_benefit": -0.031130489350626164,
+      "rank": 53,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2517.json",
+      "panel": 1,
+      "predicted_benefit": -0.03773590968793798,
+      "rank": 54,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/591.json",
+      "panel": 2,
+      "predicted_benefit": 0.1573702120356524,
+      "rank": 1,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/776.json",
+      "panel": 2,
+      "predicted_benefit": 0.13757006580258868,
+      "rank": 2,
+      "shorten": true
+    },
+    {
+      "question": "test/prealgebra/930.json",
+      "panel": 2,
+      "predicted_benefit": 0.09983228225652976,
+      "rank": 3,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/873.json",
+      "panel": 2,
+      "predicted_benefit": 0.09568979228321522,
+      "rank": 4,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/690.json",
+      "panel": 2,
+      "predicted_benefit": 0.0876867593730982,
+      "rank": 5,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1422.json",
+      "panel": 2,
+      "predicted_benefit": 0.08506211185861981,
+      "rank": 6,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/1199.json",
+      "panel": 2,
+      "predicted_benefit": 0.07965856596308649,
+      "rank": 7,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/986.json",
+      "panel": 2,
+      "predicted_benefit": 0.06725826290248954,
+      "rank": 8,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/834.json",
+      "panel": 2,
+      "predicted_benefit": 0.06519333758332047,
+      "rank": 9,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/1338.json",
+      "panel": 2,
+      "predicted_benefit": 0.06510743972785937,
+      "rank": 10,
+      "shorten": true
+    },
+    {
+      "question": "test/geometry/434.json",
+      "panel": 2,
+      "predicted_benefit": 0.0635586815483922,
+      "rank": 11,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/285.json",
+      "panel": 2,
+      "predicted_benefit": 0.0628275681432261,
+      "rank": 12,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/158.json",
+      "panel": 2,
+      "predicted_benefit": 0.06275948506820744,
+      "rank": 13,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1544.json",
+      "panel": 2,
+      "predicted_benefit": 0.0621041965640888,
+      "rank": 14,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/90.json",
+      "panel": 2,
+      "predicted_benefit": 0.05916589580499492,
+      "rank": 15,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/1547.json",
+      "panel": 2,
+      "predicted_benefit": 0.05809281019952948,
+      "rank": 16,
+      "shorten": true
+    },
+    {
+      "question": "test/prealgebra/1908.json",
+      "panel": 2,
+      "predicted_benefit": 0.057033875003262985,
+      "rank": 17,
+      "shorten": true
+    },
+    {
+      "question": "test/counting_and_probability/188.json",
+      "panel": 2,
+      "predicted_benefit": 0.05263301950395862,
+      "rank": 18,
+      "shorten": true
+    },
+    {
+      "question": "test/counting_and_probability/803.json",
+      "panel": 2,
+      "predicted_benefit": 0.052237066178181114,
+      "rank": 19,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/44.json",
+      "panel": 2,
+      "predicted_benefit": 0.048678886127946255,
+      "rank": 20,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/986.json",
+      "panel": 2,
+      "predicted_benefit": 0.046758407427323026,
+      "rank": 21,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/627.json",
+      "panel": 2,
+      "predicted_benefit": 0.04623838821006067,
+      "rank": 22,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/351.json",
+      "panel": 2,
+      "predicted_benefit": 0.0393627849864703,
+      "rank": 23,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/183.json",
+      "panel": 2,
+      "predicted_benefit": 0.03902243307059727,
+      "rank": 24,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/846.json",
+      "panel": 2,
+      "predicted_benefit": 0.03837264611915881,
+      "rank": 25,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/1111.json",
+      "panel": 2,
+      "predicted_benefit": 0.03735431667511812,
+      "rank": 26,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/880.json",
+      "panel": 2,
+      "predicted_benefit": 0.035687028924428786,
+      "rank": 27,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/149.json",
+      "panel": 2,
+      "predicted_benefit": 0.02971517473793147,
+      "rank": 28,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/45.json",
+      "panel": 2,
+      "predicted_benefit": 0.029679880601627465,
+      "rank": 29,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/631.json",
+      "panel": 2,
+      "predicted_benefit": 0.026431276364013673,
+      "rank": 30,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/761.json",
+      "panel": 2,
+      "predicted_benefit": 0.026278009628266277,
+      "rank": 31,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/1217.json",
+      "panel": 2,
+      "predicted_benefit": 0.025568390604669748,
+      "rank": 32,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2277.json",
+      "panel": 2,
+      "predicted_benefit": 0.02523493886940485,
+      "rank": 33,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/931.json",
+      "panel": 2,
+      "predicted_benefit": 0.022856541930242613,
+      "rank": 34,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/23957.json",
+      "panel": 2,
+      "predicted_benefit": 0.022351764439095007,
+      "rank": 35,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/427.json",
+      "panel": 2,
+      "predicted_benefit": 0.021981414223920533,
+      "rank": 36,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/826.json",
+      "panel": 2,
+      "predicted_benefit": 0.021176144072055834,
+      "rank": 37,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/795.json",
+      "panel": 2,
+      "predicted_benefit": 0.02086069695695853,
+      "rank": 38,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/769.json",
+      "panel": 2,
+      "predicted_benefit": 0.020672368683567543,
+      "rank": 39,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1128.json",
+      "panel": 2,
+      "predicted_benefit": 0.020481676590360695,
+      "rank": 40,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/538.json",
+      "panel": 2,
+      "predicted_benefit": 0.0166515165852518,
+      "rank": 41,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/1289.json",
+      "panel": 2,
+      "predicted_benefit": 0.013455864019494335,
+      "rank": 42,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1436.json",
+      "panel": 2,
+      "predicted_benefit": 0.013315217885790473,
+      "rank": 43,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/410.json",
+      "panel": 2,
+      "predicted_benefit": 0.012568431834520364,
+      "rank": 44,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2626.json",
+      "panel": 2,
+      "predicted_benefit": 0.012537873971453966,
+      "rank": 45,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/216.json",
+      "panel": 2,
+      "predicted_benefit": 0.008699067733340313,
+      "rank": 46,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/694.json",
+      "panel": 2,
+      "predicted_benefit": 0.008016112302832126,
+      "rank": 47,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1255.json",
+      "panel": 2,
+      "predicted_benefit": 0.00781748151362116,
+      "rank": 48,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2743.json",
+      "panel": 2,
+      "predicted_benefit": 0.0008913285360345052,
+      "rank": 49,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/621.json",
+      "panel": 2,
+      "predicted_benefit": -0.004552091352698427,
+      "rank": 50,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/1714.json",
+      "panel": 2,
+      "predicted_benefit": -0.00867940265464472,
+      "rank": 51,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1265.json",
+      "panel": 2,
+      "predicted_benefit": -0.010675880424033765,
+      "rank": 52,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1804.json",
+      "panel": 2,
+      "predicted_benefit": -0.013255688747563204,
+      "rank": 53,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/975.json",
+      "panel": 2,
+      "predicted_benefit": -0.031696257331479454,
+      "rank": 54,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/965.json",
+      "panel": 3,
+      "predicted_benefit": 0.172614632616532,
+      "rank": 1,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1555.json",
+      "panel": 3,
+      "predicted_benefit": 0.1103126578630235,
+      "rank": 2,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/902.json",
+      "panel": 3,
+      "predicted_benefit": 0.1078405488203277,
+      "rank": 3,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/964.json",
+      "panel": 3,
+      "predicted_benefit": 0.0906686915117835,
+      "rank": 4,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1354.json",
+      "panel": 3,
+      "predicted_benefit": 0.08581652334529336,
+      "rank": 5,
+      "shorten": true
+    },
+    {
+      "question": "test/number_theory/978.json",
+      "panel": 3,
+      "predicted_benefit": 0.0846778582562856,
+      "rank": 6,
+      "shorten": true
+    },
+    {
+      "question": "test/geometry/686.json",
+      "panel": 3,
+      "predicted_benefit": 0.08090855672238012,
+      "rank": 7,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/1806.json",
+      "panel": 3,
+      "predicted_benefit": 0.0792962404513973,
+      "rank": 8,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/1934.json",
+      "panel": 3,
+      "predicted_benefit": 0.07339728814044412,
+      "rank": 9,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/2196.json",
+      "panel": 3,
+      "predicted_benefit": 0.0715012131610807,
+      "rank": 10,
+      "shorten": true
+    },
+    {
+      "question": "test/prealgebra/914.json",
+      "panel": 3,
+      "predicted_benefit": 0.06737514864741109,
+      "rank": 11,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/1199.json",
+      "panel": 3,
+      "predicted_benefit": 0.06359466627468988,
+      "rank": 12,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/776.json",
+      "panel": 3,
+      "predicted_benefit": 0.06284773125792024,
+      "rank": 13,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/43.json",
+      "panel": 3,
+      "predicted_benefit": 0.061043155436668196,
+      "rank": 14,
+      "shorten": true
+    },
+    {
+      "question": "test/intermediate_algebra/754.json",
+      "panel": 3,
+      "predicted_benefit": 0.05468358234327982,
+      "rank": 15,
+      "shorten": true
+    },
+    {
+      "question": "test/precalculus/801.json",
+      "panel": 3,
+      "predicted_benefit": 0.05223861195887506,
+      "rank": 16,
+      "shorten": true
+    },
+    {
+      "question": "test/counting_and_probability/1014.json",
+      "panel": 3,
+      "predicted_benefit": 0.04685776530042165,
+      "rank": 17,
+      "shorten": true
+    },
+    {
+      "question": "test/number_theory/109.json",
+      "panel": 3,
+      "predicted_benefit": 0.04302513632958935,
+      "rank": 18,
+      "shorten": true
+    },
+    {
+      "question": "test/algebra/2476.json",
+      "panel": 3,
+      "predicted_benefit": 0.04243937367082906,
+      "rank": 19,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/488.json",
+      "panel": 3,
+      "predicted_benefit": 0.03935316535777403,
+      "rank": 20,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1840.json",
+      "panel": 3,
+      "predicted_benefit": 0.03879702559844424,
+      "rank": 21,
+      "shorten": false
+    },
+    {
+      "question": "test/intermediate_algebra/860.json",
+      "panel": 3,
+      "predicted_benefit": 0.03704119345647483,
+      "rank": 22,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/230.json",
+      "panel": 3,
+      "predicted_benefit": 0.0362298192968595,
+      "rank": 23,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1553.json",
+      "panel": 3,
+      "predicted_benefit": 0.03557945076096394,
+      "rank": 24,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1272.json",
+      "panel": 3,
+      "predicted_benefit": 0.03321705808577832,
+      "rank": 25,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/515.json",
+      "panel": 3,
+      "predicted_benefit": 0.03012137948358555,
+      "rank": 26,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/297.json",
+      "panel": 3,
+      "predicted_benefit": 0.028882792244171424,
+      "rank": 27,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1961.json",
+      "panel": 3,
+      "predicted_benefit": 0.028623045970487697,
+      "rank": 28,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/282.json",
+      "panel": 3,
+      "predicted_benefit": 0.027250449887451185,
+      "rank": 29,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2253.json",
+      "panel": 3,
+      "predicted_benefit": 0.025458291452300365,
+      "rank": 30,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1114.json",
+      "panel": 3,
+      "predicted_benefit": 0.0250006557725261,
+      "rank": 31,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1339.json",
+      "panel": 3,
+      "predicted_benefit": 0.02477070573521376,
+      "rank": 32,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/802.json",
+      "panel": 3,
+      "predicted_benefit": 0.023535299007383194,
+      "rank": 33,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/46.json",
+      "panel": 3,
+      "predicted_benefit": 0.012772897690815466,
+      "rank": 34,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1995.json",
+      "panel": 3,
+      "predicted_benefit": 0.011586987171372623,
+      "rank": 35,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/398.json",
+      "panel": 3,
+      "predicted_benefit": 0.010839599586603112,
+      "rank": 36,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1184.json",
+      "panel": 3,
+      "predicted_benefit": 0.010229525640245155,
+      "rank": 37,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2470.json",
+      "panel": 3,
+      "predicted_benefit": 0.010197919099967489,
+      "rank": 38,
+      "shorten": false
+    },
+    {
+      "question": "test/counting_and_probability/894.json",
+      "panel": 3,
+      "predicted_benefit": 0.007661270738646693,
+      "rank": 39,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1187.json",
+      "panel": 3,
+      "predicted_benefit": 0.005524669146386161,
+      "rank": 40,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2080.json",
+      "panel": 3,
+      "predicted_benefit": 0.004877999339813224,
+      "rank": 41,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2159.json",
+      "panel": 3,
+      "predicted_benefit": 0.0038247162048399806,
+      "rank": 42,
+      "shorten": false
+    },
+    {
+      "question": "test/precalculus/826.json",
+      "panel": 3,
+      "predicted_benefit": 0.002574515777342249,
+      "rank": 43,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1973.json",
+      "panel": 3,
+      "predicted_benefit": 0.0015286848517356288,
+      "rank": 44,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/2102.json",
+      "panel": 3,
+      "predicted_benefit": 0.0005883109411829804,
+      "rank": 45,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1238.json",
+      "panel": 3,
+      "predicted_benefit": -0.0017775839567856846,
+      "rank": 46,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/691.json",
+      "panel": 3,
+      "predicted_benefit": -0.0031302339253314534,
+      "rank": 47,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1302.json",
+      "panel": 3,
+      "predicted_benefit": -0.004585016961059715,
+      "rank": 48,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/192.json",
+      "panel": 3,
+      "predicted_benefit": -0.006100397287185373,
+      "rank": 49,
+      "shorten": false
+    },
+    {
+      "question": "test/geometry/817.json",
+      "panel": 3,
+      "predicted_benefit": -0.009936196990325111,
+      "rank": 50,
+      "shorten": false
+    },
+    {
+      "question": "test/prealgebra/1655.json",
+      "panel": 3,
+      "predicted_benefit": -0.012784762679149502,
+      "rank": 51,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1814.json",
+      "panel": 3,
+      "predicted_benefit": -0.01658952332039426,
+      "rank": 52,
+      "shorten": false
+    },
+    {
+      "question": "test/number_theory/634.json",
+      "panel": 3,
+      "predicted_benefit": -0.020356265833594976,
+      "rank": 53,
+      "shorten": false
+    },
+    {
+      "question": "test/algebra/1078.json",
+      "panel": 3,
+      "predicted_benefit": -0.02699540216739217,
+      "rank": 54,
+      "shorten": false
+    }
+  ],
+  "training_questions": [
+    "test/algebra/1031.json",
+    "test/algebra/1035.json",
+    "test/algebra/1072.json",
+    "test/algebra/1082.json",
+    "test/algebra/109.json",
+    "test/algebra/114.json",
+    "test/algebra/1143.json",
+    "test/algebra/1214.json",
+    "test/algebra/1275.json",
+    "test/algebra/1282.json",
+    "test/algebra/1303.json",
+    "test/algebra/1332.json",
+    "test/algebra/1343.json",
+    "test/algebra/1349.json",
+    "test/algebra/1425.json",
+    "test/algebra/1457.json",
+    "test/algebra/1519.json",
+    "test/algebra/1529.json",
+    "test/algebra/1578.json",
+    "test/algebra/170.json",
+    "test/algebra/1787.json",
+    "test/algebra/1796.json",
+    "test/algebra/1837.json",
+    "test/algebra/1842.json",
+    "test/algebra/187.json",
+    "test/algebra/1936.json",
+    "test/algebra/1937.json",
+    "test/algebra/1960.json",
+    "test/algebra/2023.json",
+    "test/algebra/2036.json",
+    "test/algebra/2043.json",
+    "test/algebra/2046.json",
+    "test/algebra/2058.json",
+    "test/algebra/2064.json",
+    "test/algebra/2157.json",
+    "test/algebra/2176.json",
+    "test/algebra/2193.json",
+    "test/algebra/2199.json",
+    "test/algebra/2232.json",
+    "test/algebra/224.json",
+    "test/algebra/2251.json",
+    "test/algebra/2264.json",
+    "test/algebra/2391.json",
+    "test/algebra/24.json",
+    "test/algebra/2430.json",
+    "test/algebra/2486.json",
+    "test/algebra/251.json",
+    "test/algebra/2551.json",
+    "test/algebra/2570.json",
+    "test/algebra/2584.json",
+    "test/algebra/2592.json",
+    "test/algebra/2593.json",
+    "test/algebra/2680.json",
+    "test/algebra/2700.json",
+    "test/algebra/2735.json",
+    "test/algebra/276.json",
+    "test/algebra/2779.json",
+    "test/algebra/2780.json",
+    "test/algebra/2789.json",
+    "test/algebra/291.json",
+    "test/algebra/435.json",
+    "test/algebra/478.json",
+    "test/algebra/509.json",
+    "test/algebra/518.json",
+    "test/algebra/524.json",
+    "test/algebra/529.json",
+    "test/algebra/567.json",
+    "test/algebra/634.json",
+    "test/algebra/661.json",
+    "test/algebra/668.json",
+    "test/algebra/686.json",
+    "test/algebra/722.json",
+    "test/algebra/791.json",
+    "test/algebra/841.json",
+    "test/algebra/849.json",
+    "test/algebra/853.json",
+    "test/algebra/858.json",
+    "test/algebra/864.json",
+    "test/algebra/892.json",
+    "test/algebra/893.json",
+    "test/algebra/907.json",
+    "test/algebra/988.json",
+    "test/counting_and_probability/10.json",
+    "test/counting_and_probability/1003.json",
+    "test/counting_and_probability/1009.json",
+    "test/counting_and_probability/1060.json",
+    "test/counting_and_probability/1114.json",
+    "test/counting_and_probability/116.json",
+    "test/counting_and_probability/119.json",
+    "test/counting_and_probability/14.json",
+    "test/counting_and_probability/190.json",
+    "test/counting_and_probability/199.json",
+    "test/counting_and_probability/238.json",
+    "test/counting_and_probability/25149.json",
+    "test/counting_and_probability/339.json",
+    "test/counting_and_probability/377.json",
+    "test/counting_and_probability/389.json",
+    "test/counting_and_probability/430.json",
+    "test/counting_and_probability/51.json",
+    "test/counting_and_probability/525.json",
+    "test/counting_and_probability/666.json",
+    "test/counting_and_probability/71.json",
+    "test/counting_and_probability/737.json",
+    "test/counting_and_probability/765.json",
+    "test/counting_and_probability/870.json",
+    "test/geometry/106.json",
+    "test/geometry/1097.json",
+    "test/geometry/1108.json",
+    "test/geometry/1140.json",
+    "test/geometry/172.json",
+    "test/geometry/178.json",
+    "test/geometry/221.json",
+    "test/geometry/226.json",
+    "test/geometry/229.json",
+    "test/geometry/248.json",
+    "test/geometry/283.json",
+    "test/geometry/347.json",
+    "test/geometry/353.json",
+    "test/geometry/456.json",
+    "test/geometry/465.json",
+    "test/geometry/477.json",
+    "test/geometry/483.json",
+    "test/geometry/547.json",
+    "test/geometry/561.json",
+    "test/geometry/615.json",
+    "test/geometry/627.json",
+    "test/geometry/65.json",
+    "test/geometry/702.json",
+    "test/geometry/711.json",
+    "test/geometry/843.json",
+    "test/geometry/947.json",
+    "test/geometry/967.json",
+    "test/intermediate_algebra/1000.json",
+    "test/intermediate_algebra/101.json",
+    "test/intermediate_algebra/1014.json",
+    "test/intermediate_algebra/102.json",
+    "test/intermediate_algebra/1063.json",
+    "test/intermediate_algebra/1102.json",
+    "test/intermediate_algebra/1123.json",
+    "test/intermediate_algebra/1126.json",
+    "test/intermediate_algebra/1151.json",
+    "test/intermediate_algebra/1168.json",
+    "test/intermediate_algebra/117.json",
+    "test/intermediate_algebra/1197.json",
+    "test/intermediate_algebra/121.json",
+    "test/intermediate_algebra/1210.json",
+    "test/intermediate_algebra/1232.json",
+    "test/intermediate_algebra/1247.json",
+    "test/intermediate_algebra/1279.json",
+    "test/intermediate_algebra/128.json",
+    "test/intermediate_algebra/1300.json",
+    "test/intermediate_algebra/134.json",
+    "test/intermediate_algebra/1350.json",
+    "test/intermediate_algebra/1365.json",
+    "test/intermediate_algebra/1407.json",
+    "test/intermediate_algebra/1408.json",
+    "test/intermediate_algebra/1410.json",
+    "test/intermediate_algebra/1454.json",
+    "test/intermediate_algebra/1462.json",
+    "test/intermediate_algebra/1467.json",
+    "test/intermediate_algebra/149.json",
+    "test/intermediate_algebra/1508.json",
+    "test/intermediate_algebra/1510.json",
+    "test/intermediate_algebra/1566.json",
+    "test/intermediate_algebra/1572.json",
+    "test/intermediate_algebra/1779.json",
+    "test/intermediate_algebra/1791.json",
+    "test/intermediate_algebra/1797.json",
+    "test/intermediate_algebra/183.json",
+    "test/intermediate_algebra/1898.json",
+    "test/intermediate_algebra/190.json",
+    "test/intermediate_algebra/1981.json",
+    "test/intermediate_algebra/199.json",
+    "test/intermediate_algebra/1992.json",
+    "test/intermediate_algebra/1994.json",
+    "test/intermediate_algebra/2015.json",
+    "test/intermediate_algebra/2022.json",
+    "test/intermediate_algebra/2046.json",
+    "test/intermediate_algebra/207.json",
+    "test/intermediate_algebra/2146.json",
+    "test/intermediate_algebra/2152.json",
+    "test/intermediate_algebra/232.json",
+    "test/intermediate_algebra/279.json",
+    "test/intermediate_algebra/345.json",
+    "test/intermediate_algebra/428.json",
+    "test/intermediate_algebra/47.json",
+    "test/intermediate_algebra/558.json",
+    "test/intermediate_algebra/582.json",
+    "test/intermediate_algebra/607.json",
+    "test/intermediate_algebra/662.json",
+    "test/intermediate_algebra/752.json",
+    "test/intermediate_algebra/894.json",
+    "test/intermediate_algebra/955.json",
+    "test/intermediate_algebra/956.json",
+    "test/intermediate_algebra/960.json",
+    "test/intermediate_algebra/966.json",
+    "test/intermediate_algebra/991.json",
+    "test/number_theory/1000.json",
+    "test/number_theory/1055.json",
+    "test/number_theory/1065.json",
+    "test/number_theory/1090.json",
+    "test/number_theory/1128.json",
+    "test/number_theory/1201.json",
+    "test/number_theory/1257.json",
+    "test/number_theory/1287.json",
+    "test/number_theory/13.json",
+    "test/number_theory/132.json",
+    "test/number_theory/156.json",
+    "test/number_theory/183.json",
+    "test/number_theory/203.json",
+    "test/number_theory/22.json",
+    "test/number_theory/234.json",
+    "test/number_theory/239.json",
+    "test/number_theory/255.json",
+    "test/number_theory/342.json",
+    "test/number_theory/357.json",
+    "test/number_theory/368.json",
+    "test/number_theory/459.json",
+    "test/number_theory/466.json",
+    "test/number_theory/483.json",
+    "test/number_theory/521.json",
+    "test/number_theory/533.json",
+    "test/number_theory/572.json",
+    "test/number_theory/598.json",
+    "test/number_theory/631.json",
+    "test/number_theory/679.json",
+    "test/number_theory/686.json",
+    "test/number_theory/72.json",
+    "test/number_theory/737.json",
+    "test/number_theory/753.json",
+    "test/number_theory/820.json",
+    "test/number_theory/847.json",
+    "test/number_theory/864.json",
+    "test/number_theory/89.json",
+    "test/number_theory/911.json",
+    "test/number_theory/914.json",
+    "test/number_theory/928.json",
+    "test/prealgebra/1003.json",
+    "test/prealgebra/1044.json",
+    "test/prealgebra/105.json",
+    "test/prealgebra/1113.json",
+    "test/prealgebra/1139.json",
+    "test/prealgebra/1227.json",
+    "test/prealgebra/1233.json",
+    "test/prealgebra/1247.json",
+    "test/prealgebra/1251.json",
+    "test/prealgebra/1252.json",
+    "test/prealgebra/1297.json",
+    "test/prealgebra/1298.json",
+    "test/prealgebra/1353.json",
+    "test/prealgebra/1356.json",
+    "test/prealgebra/1388.json",
+    "test/prealgebra/1423.json",
+    "test/prealgebra/1458.json",
+    "test/prealgebra/1512.json",
+    "test/prealgebra/153.json",
+    "test/prealgebra/1555.json",
+    "test/prealgebra/1558.json",
+    "test/prealgebra/1572.json",
+    "test/prealgebra/1622.json",
+    "test/prealgebra/1640.json",
+    "test/prealgebra/1646.json",
+    "test/prealgebra/1730.json",
+    "test/prealgebra/1733.json",
+    "test/prealgebra/1742.json",
+    "test/prealgebra/1743.json",
+    "test/prealgebra/1747.json",
+    "test/prealgebra/1761.json",
+    "test/prealgebra/1784.json",
+    "test/prealgebra/1787.json",
+    "test/prealgebra/1807.json",
+    "test/prealgebra/1834.json",
+    "test/prealgebra/1865.json",
+    "test/prealgebra/1922.json",
+    "test/prealgebra/1924.json",
+    "test/prealgebra/1991.json",
+    "test/prealgebra/2019.json",
+    "test/prealgebra/2037.json",
+    "test/prealgebra/2057.json",
+    "test/prealgebra/2066.json",
+    "test/prealgebra/2086.json",
+    "test/prealgebra/260.json",
+    "test/prealgebra/307.json",
+    "test/prealgebra/378.json",
+    "test/prealgebra/505.json",
+    "test/prealgebra/805.json",
+    "test/prealgebra/874.json",
+    "test/prealgebra/951.json",
+    "test/prealgebra/977.json",
+    "test/prealgebra/993.json",
+    "test/prealgebra/996.json",
+    "test/precalculus/1056.json",
+    "test/precalculus/1105.json",
+    "test/precalculus/1133.json",
+    "test/precalculus/117.json",
+    "test/precalculus/1172.json",
+    "test/precalculus/1201.json",
+    "test/precalculus/1202.json",
+    "test/precalculus/1252.json",
+    "test/precalculus/1281.json",
+    "test/precalculus/1291.json",
+    "test/precalculus/1300.json",
+    "test/precalculus/1303.json",
+    "test/precalculus/1313.json",
+    "test/precalculus/190.json",
+    "test/precalculus/24313.json",
+    "test/precalculus/263.json",
+    "test/precalculus/323.json",
+    "test/precalculus/356.json",
+    "test/precalculus/441.json",
+    "test/precalculus/452.json",
+    "test/precalculus/477.json",
+    "test/precalculus/499.json",
+    "test/precalculus/541.json",
+    "test/precalculus/580.json",
+    "test/precalculus/625.json",
+    "test/precalculus/659.json",
+    "test/precalculus/675.json",
+    "test/precalculus/681.json",
+    "test/precalculus/695.json",
+    "test/precalculus/703.json",
+    "test/precalculus/742.json",
+    "test/precalculus/768.json",
+    "test/precalculus/779.json",
+    "test/precalculus/807.json",
+    "test/precalculus/819.json",
+    "test/precalculus/881.json",
+    "test/precalculus/920.json",
+    "test/precalculus/927.json",
+    "test/precalculus/96.json",
+    "test/precalculus/989.json"
+  ],
+  "token_price": 0.0009852275222714836,
+  "cohort_sha256": "f12a640c761f7b21338d64dc4969a7f0c2985dadd51c8deec9463f6560a1e8cb",
+  "problems_sha256": "0adfae5a6c6475a09f146e095756ada22766992075d2941ad1eed8c5a1fcd7a2",
+  "code_sha256": "cc2d35f7b6bdf2e499e5a841255b67be36851dfb9d6e7976fefe56d605a5bd7a",
+  "model_sha256": "ebd88081384e20812220527f5b1371eb8d7b05a34b2a79cf05f525087be4c8f9",
+  "generation_inputs": {
+    "chunk_000.json": "d5bb3f6dc95982e391c23cc13fbf4d6ee321ab8844b9e70fc6b78f9ca78b928b",
+    "chunk_001.json": "a28e519cddd8fa6f444a0464ec51d6f9de8daac8b2d24ab1722f1e0a8ea9000c",
+    "chunk_002.json": "ecaeff9b915e980b4ad9c3fc2de0744028faf5aa29c5c795f9a045f80ba5ddad",
+    "chunk_003.json": "23035f73f469a7a649d790167f3bf503d1b53469b29cecd4a42f818a4822e0de",
+    "chunk_004.json": "5ecf71862a0b3d4653d3c508ed61f9aaa8c8d2bbd3dc404bf39afca8ac8b0951",
+    "chunk_005.json": "b286bdd5ce2f4dec63dd1ad75d2c4c8448fbb6031cdd5397f8b6669a6abc37cf",
+    "chunk_006.json": "6e3cdfdd57804b39c22e524d140f543f13302ec26f05d83aec4fcb21646ce6fd",
+    "chunk_007.json": "34a3ab6fc8f615eae28e024e2290063fb392220ae41faf9d7a52715e7af41869",
+    "chunk_008.json": "4ad16f3a4109556aadad42725886ab35b627650549855f76948f0d20615789ac",
+    "chunk_009.json": "30f101bd93729d094cf315750090fcad17cd35cc453a41c9937006d61c5b2d95",
+    "chunk_010.json": "306e4960f8388ba2401e8802cab59360df8a3322584684a6526b9a72ba13f7eb",
+    "chunk_011.json": "6fcea5ede042ce76926eeb9ec426a4df2cba7b4a1f50ef53e189e466b5e747b4",
+    "chunk_012.json": "156aede329699fb40c4367b62fe9cc487a1b332ae2f4129a7a7c552346005867",
+    "chunk_013.json": "a20a3a1c4632554503d210c734e778193370227595c03e03831b9b7fc83e1035",
+    "chunk_014.json": "ede511fd3d37eace4bb85987748ead0dc419a88b9f1270abba309407e5d90fec",
+    "chunk_015.json": "157f0fcabf7efbf3d16afa8071e9e369e26bf44db58aaa32b797ee50e72dc2a7",
+    "chunk_016.json": "fc4e944385c55aaf5f2518434d82e29e14a5da10fb71531a510f44d41f603931",
+    "chunk_017.json": "c2f0242cf6eb29d22149de00350cdc43cbdb5edef80aa73dc6028d9724b0f558",
+    "chunk_018.json": "210f9a1df69737fcbdd1ecf15b5ac6215e678c3fcc17350825fa2e7f39002d76",
+    "chunk_019.json": "3b6019b9c0ccd6e0cce005538e3cf85fd0a4381e9b1aca0be2a117e0a272c7ff",
+    "chunk_020.json": "36374008562539bfefa7488cde52337331b7f7b6fc6115a4cc8efc0bd7a5a744",
+    "chunk_021.json": "200cd45c36da94018a43dd19bd18ac1d20e917acfa19f356bb51347ed8192fa0",
+    "chunk_022.json": "1d828f5b6259e848fbbdec51fa8bfa8fea9f3cc251ef4ebe6096802839651768",
+    "chunk_023.json": "ce86c56bd530f301024f0148e4f845e40bac05ac1363b317ae40a9d2ca440f6d",
+    "chunk_024.json": "6e76044f350a2a79e0e288e0d53a6bd134ee474b63b3ddd4100bce52757855d5"
+  }
+}

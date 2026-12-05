@@ -1,0 +1,13 @@
+JobID|JobName|State|ExitCode|Start|End|ElapsedRaw|AllocTRES|NodeList
+14237704|latte-queue-check|COMPLETED|0:0|2026-12-03T05:20:27|2026-12-03T05:23:55|208|billing=2,cpu=2,mem=4G,node=1|ins069
+14237706|latte-queued-budgets|CANCELLED by 563952|0:0|None|2026-12-03T05:32:38|0||None assigned
+14237745|latte-queue-report|COMPLETED|0:0|2026-12-03T05:32:46|2026-12-03T05:32:49|3|billing=2,cpu=2,mem=4G,node=1|ins072
+14237760|latte-queue-verify|COMPLETED|0:0|2026-12-03T05:32:12|2026-12-03T05:35:37|205|billing=2,cpu=2,mem=4G,node=1|ins072
+14237762|latte-queue-budgets|COMPLETED|0:0|2026-12-03T05:41:08|2026-12-03T09:49:00|14872|billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1|ins061
+14237770|latte-queue-report|COMPLETED|0:0|2026-12-03T09:49:25|2026-12-03T09:49:41|16|billing=2,cpu=2,mem=4G,node=1|ins078
+14237787|latte-queue-audit|COMPLETED|0:0|2026-12-03T09:49:57|2026-12-03T09:49:59|2|billing=2,cpu=2,mem=4G,node=1|ins078
+14237947|latte-cache-tail|COMPLETED|0:0|2026-12-03T09:49:25|2026-12-03T10:40:10|3045|billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1|ins063
+14237948|latte-cache-audit|COMPLETED|0:0|2026-12-03T10:40:29|2026-12-03T10:40:35|6|billing=2,cpu=2,mem=4G,node=1|ins078
+14237949|latte-queue-finalcpu|COMPLETED|0:0|2026-12-03T06:45:15|2026-12-03T06:48:38|203|billing=2,cpu=2,mem=4G,node=1|ins068
+14238910|latte-mixed-cache|COMPLETED|0:0|2026-12-03T10:40:29|2026-12-03T10:50:08|579|billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1|ins063
+14238911|latte-mixed-audit|COMPLETED|0:0|2026-12-03T10:50:27|2026-12-03T10:50:28|1|billing=2,cpu=2,mem=4G,node=1|ins078

@@ -1,0 +1,52 @@
+{
+  "raw_cells": 64,
+  "target_offers": 7581,
+  "unique_questions": 1644,
+  "background_offers": 62400,
+  "individual_request_timings": 69981,
+  "quarter_p95s": 256,
+  "passing_quarters": 141,
+  "missed_quarters": 115,
+  "statuses": {
+    "background": {
+      "completed": 62400
+    },
+    "target": {
+      "completed": 7033,
+      "no_answer": 548
+    }
+  },
+  "fully_timed_completions": {
+    "boundary": {
+      "background": 22608,
+      "target": 1152
+    },
+    "bursts": {
+      "background": 17184,
+      "target": 768
+    },
+    "routing": {
+      "background": 22608,
+      "target": 5661
+    }
+  },
+  "generated_actions": {
+    "boundary": {
+      "2048": 1152
+    },
+    "bursts": {
+      "2048": 768
+    },
+    "routing": {
+      "2048": 4403,
+      "1536": 1258
+    }
+  },
+  "max_dispatch_lag_s": 0.1754305005454171,
+  "cells_with_incomplete_power": [],
+  "raw_source_manifest": "976c112fa5f16c931a498dcb183c587a5296ae99fdeba3182e255362009f62be",
+  "checker_sha256": "93a23eb38318c4eb4d9d64e279c4a3bd65cffd6368b6eddb33b021c5f6b0908b",
+  "all_study_jobs_terminal": true,
+  "matched_selected_schedule": true,
+  "accounting_sha256": "fd02a6c2fb2dd111e267dec1c61624b4d053aeb11d6e77eb2f06f572036f2338"
+}

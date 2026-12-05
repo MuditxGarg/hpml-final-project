@@ -1,0 +1,386 @@
+[
+  {
+    "tag": "20261701-r750-s10",
+    "arm": "immediate",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261701-r750-s10",
+    "arm": "pace7250",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 2.6054270894040314,
+    "max_planned_wait_s": 3.3891766257100926
+  },
+  {
+    "tag": "20261701-r750-s10",
+    "arm": "pace6500",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 8.307084845440727,
+    "max_planned_wait_s": 9.09517227850182
+  },
+  {
+    "tag": "20261701-r750-s20",
+    "arm": "immediate",
+    "offered": 1132,
+    "targets": 297,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261701-r750-s20",
+    "arm": "pace7250",
+    "offered": 1132,
+    "targets": 297,
+    "p95_planned_wait_s": 2.7942072731987935,
+    "max_planned_wait_s": 3.6178145567443494
+  },
+  {
+    "tag": "20261701-r750-s20",
+    "arm": "pace6500",
+    "offered": 1132,
+    "targets": 297,
+    "p95_planned_wait_s": 8.437663337399712,
+    "max_planned_wait_s": 9.35019150927127
+  },
+  {
+    "tag": "20261701-r798-s10",
+    "arm": "immediate",
+    "offered": 1155,
+    "targets": 156,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261701-r798-s10",
+    "arm": "pace7250",
+    "offered": 1155,
+    "targets": 156,
+    "p95_planned_wait_s": 5.609351933583582,
+    "max_planned_wait_s": 6.428243565309685
+  },
+  {
+    "tag": "20261701-r798-s10",
+    "arm": "pace6500",
+    "offered": 1155,
+    "targets": 156,
+    "p95_planned_wait_s": 11.778677193299956,
+    "max_planned_wait_s": 12.704522079901096
+  },
+  {
+    "tag": "20261701-r798-s20",
+    "arm": "immediate",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261701-r798-s20",
+    "arm": "pace7250",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 5.640710764143279,
+    "max_planned_wait_s": 6.685657835765028
+  },
+  {
+    "tag": "20261701-r798-s20",
+    "arm": "pace6500",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 11.858128142960567,
+    "max_planned_wait_s": 12.972349002978177
+  },
+  {
+    "tag": "20261702-r750-s10",
+    "arm": "immediate",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261702-r750-s10",
+    "arm": "pace7250",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 3.099904161863094,
+    "max_planned_wait_s": 3.4839482065665948
+  },
+  {
+    "tag": "20261702-r750-s10",
+    "arm": "pace6500",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 8.56666306436918,
+    "max_planned_wait_s": 9.428227804552165
+  },
+  {
+    "tag": "20261702-r750-s20",
+    "arm": "immediate",
+    "offered": 1132,
+    "targets": 297,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261702-r750-s20",
+    "arm": "pace7250",
+    "offered": 1132,
+    "targets": 297,
+    "p95_planned_wait_s": 3.3486302855741883,
+    "max_planned_wait_s": 4.015629930124533
+  },
+  {
+    "tag": "20261702-r750-s20",
+    "arm": "pace6500",
+    "offered": 1132,
+    "targets": 297,
+    "p95_planned_wait_s": 8.60496730232957,
+    "max_planned_wait_s": 9.440823958398568
+  },
+  {
+    "tag": "20261702-r798-s10",
+    "arm": "immediate",
+    "offered": 1152,
+    "targets": 156,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261702-r798-s10",
+    "arm": "pace7250",
+    "offered": 1152,
+    "targets": 156,
+    "p95_planned_wait_s": 5.896046479011773,
+    "max_planned_wait_s": 6.521270707449418
+  },
+  {
+    "tag": "20261702-r798-s10",
+    "arm": "pace6500",
+    "offered": 1152,
+    "targets": 156,
+    "p95_planned_wait_s": 11.966004335698514,
+    "max_planned_wait_s": 12.937267236162285
+  },
+  {
+    "tag": "20261702-r798-s20",
+    "arm": "immediate",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261702-r798-s20",
+    "arm": "pace7250",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 6.07806253066525,
+    "max_planned_wait_s": 6.549925671017689
+  },
+  {
+    "tag": "20261702-r798-s20",
+    "arm": "pace6500",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 11.979740957518004,
+    "max_planned_wait_s": 12.917084543854799
+  },
+  {
+    "tag": "20261703-r750-s10",
+    "arm": "immediate",
+    "offered": 1087,
+    "targets": 150,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261703-r750-s10",
+    "arm": "pace7250",
+    "offered": 1087,
+    "targets": 150,
+    "p95_planned_wait_s": 2.739122261084603,
+    "max_planned_wait_s": 3.6945054778108783
+  },
+  {
+    "tag": "20261703-r750-s10",
+    "arm": "pace6500",
+    "offered": 1087,
+    "targets": 150,
+    "p95_planned_wait_s": 7.9906583706387835,
+    "max_planned_wait_s": 9.188042725974157
+  },
+  {
+    "tag": "20261703-r750-s20",
+    "arm": "immediate",
+    "offered": 1133,
+    "targets": 297,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261703-r750-s20",
+    "arm": "pace7250",
+    "offered": 1133,
+    "targets": 297,
+    "p95_planned_wait_s": 2.7943244184843223,
+    "max_planned_wait_s": 3.4217412096153197
+  },
+  {
+    "tag": "20261703-r750-s20",
+    "arm": "pace6500",
+    "offered": 1133,
+    "targets": 297,
+    "p95_planned_wait_s": 8.068162194475207,
+    "max_planned_wait_s": 9.124331187512837
+  },
+  {
+    "tag": "20261703-r798-s10",
+    "arm": "immediate",
+    "offered": 1155,
+    "targets": 159,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261703-r798-s10",
+    "arm": "pace7250",
+    "offered": 1155,
+    "targets": 159,
+    "p95_planned_wait_s": 5.57311494150764,
+    "max_planned_wait_s": 6.37386732809378
+  },
+  {
+    "tag": "20261703-r798-s10",
+    "arm": "pace6500",
+    "offered": 1155,
+    "targets": 159,
+    "p95_planned_wait_s": 11.721209346644144,
+    "max_planned_wait_s": 12.93577349520504
+  },
+  {
+    "tag": "20261703-r798-s20",
+    "arm": "immediate",
+    "offered": 1202,
+    "targets": 315,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261703-r798-s20",
+    "arm": "pace7250",
+    "offered": 1202,
+    "targets": 315,
+    "p95_planned_wait_s": 5.482819886910093,
+    "max_planned_wait_s": 6.35462594878328
+  },
+  {
+    "tag": "20261703-r798-s20",
+    "arm": "pace6500",
+    "offered": 1202,
+    "targets": 315,
+    "p95_planned_wait_s": 11.617379055125099,
+    "max_planned_wait_s": 12.914311956743802
+  },
+  {
+    "tag": "20261704-r750-s10",
+    "arm": "immediate",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261704-r750-s10",
+    "arm": "pace7250",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 3.456682690481969,
+    "max_planned_wait_s": 5.261765554408811
+  },
+  {
+    "tag": "20261704-r750-s10",
+    "arm": "pace6500",
+    "offered": 1088,
+    "targets": 147,
+    "p95_planned_wait_s": 8.520552783574686,
+    "max_planned_wait_s": 10.55217991708038
+  },
+  {
+    "tag": "20261704-r750-s20",
+    "arm": "immediate",
+    "offered": 1132,
+    "targets": 294,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261704-r750-s20",
+    "arm": "pace7250",
+    "offered": 1132,
+    "targets": 294,
+    "p95_planned_wait_s": 2.8303720382687345,
+    "max_planned_wait_s": 4.45062369589256
+  },
+  {
+    "tag": "20261704-r750-s20",
+    "arm": "pace6500",
+    "offered": 1132,
+    "targets": 294,
+    "p95_planned_wait_s": 8.196722078167511,
+    "max_planned_wait_s": 10.217557871638036
+  },
+  {
+    "tag": "20261704-r798-s10",
+    "arm": "immediate",
+    "offered": 1156,
+    "targets": 156,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261704-r798-s10",
+    "arm": "pace7250",
+    "offered": 1156,
+    "targets": 156,
+    "p95_planned_wait_s": 6.120115385830118,
+    "max_planned_wait_s": 8.382215981510953
+  },
+  {
+    "tag": "20261704-r798-s10",
+    "arm": "pace6500",
+    "offered": 1156,
+    "targets": 156,
+    "p95_planned_wait_s": 11.86156111732845,
+    "max_planned_wait_s": 14.088000848185473
+  },
+  {
+    "tag": "20261704-r798-s20",
+    "arm": "immediate",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 0.0,
+    "max_planned_wait_s": 0.0
+  },
+  {
+    "tag": "20261704-r798-s20",
+    "arm": "pace7250",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 5.636431449984855,
+    "max_planned_wait_s": 7.575089766997138
+  },
+  {
+    "tag": "20261704-r798-s20",
+    "arm": "pace6500",
+    "offered": 1200,
+    "targets": 315,
+    "p95_planned_wait_s": 11.77044921329474,
+    "max_planned_wait_s": 13.942557871638002
+  }
+]

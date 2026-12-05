@@ -1,0 +1,13 @@
+{
+  "evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/calibration/calibration.json": "f17cdd66f634c8b669c4a1473ee9e50b9e00b561e3c146e79d217fecffc81eb4",
+  "evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/calibration/anchor.json": "1f0952cb8e75153fb8ddefcb7547b1a4ede5bdf9132d5c205534397aa6bd48f7",
+  "evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/calibration/anchor.jsonl": "72e08f8e88a6bf0e14c6070f02616d002c68f92905dadb608c388590d431bcc0",
+  "evaluation-results/controller-three-seed-replication-20261202T093446Z/attempt-1/calibration/calibration.json": "ae51adcbc5adbdaaf9783d3476f09ba6965fd73ef1ec1ddfe3dcdd83134fee39",
+  "evaluation-results/controller-three-seed-replication-20261202T093446Z/attempt-1/calibration/anchor.json": "e278424bdd2077e3c3bacf7f4e6c75b9d047774209b3e971856194e4b5b15704",
+  "evaluation-results/controller-three-seed-replication-20261202T093446Z/attempt-1/calibration/anchor.jsonl": "1e567e9b4e47c865e81dfb5d9e3022eaac47d4c2a0b955b56818684a5650b1d0",
+  "evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/calibration.json": "04f84722b6c90d35d30e549aec6609c1d0c3c276ecffa5435e12c0a353a67974",
+  "evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/diagnostic-burst-1.json": "72ad12a8678038d5c66e0100cb46ec2fe286c477e8b1f53a629726a4b13f4264",
+  "evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/diagnostic-burst-1.jsonl": "f71d0f76876e0d503b0516e091602b7bed8f00bd37b75d93ef0e8a428acd2d30",
+  "evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/diagnostic-burst-2.json": "3379383fee13fb48c70266829d3aaea39245367997b831ae0380266f09634301",
+  "evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/diagnostic-burst-2.jsonl": "6eb65ccc10d0efee7c91169242cf9f0fd088776e6caf551564a4173dbbcd0814"
+}

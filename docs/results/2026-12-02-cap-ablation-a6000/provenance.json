@@ -1,0 +1,87 @@
+{
+  "frozen_utc": "2026-12-02T19:57:11.778698+00:00",
+  "previous_bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/input-bundle",
+  "exclusions": {
+    "docs/results/2026-11-15-baseline-4080/matched/scored.jsonl": {
+      "sha256": "d6966546ab0152f91ae506f793d5e8d66943861ca943d93727d7bb0c5bf99d46",
+      "questions": 50
+    },
+    "docs/results/2026-11-15-load-ladder-4080/ladder/scored.jsonl": {
+      "sha256": "e2d8b569cadd4914c5fb717b56d1bf791ffa101a4b4aec0e6a632d6d575978a6",
+      "questions": 50
+    },
+    "docs/results/2026-11-16-controller-150q-4080/fixed/scored.jsonl": {
+      "sha256": "4ed326ec32b8c5418b235d4fd6f7bc8c6ac6c8b22a1f5cdc614cac58ca8267a3",
+      "questions": 150
+    },
+    "docs/results/2026-11-16-controller-150q-4080/policies/scored.jsonl": {
+      "sha256": "f306d3f1c27e34ce1208c9f8e59dce88648126c3f777b40742468277f2db0ef2",
+      "questions": 150
+    },
+    "docs/results/2026-11-16-controller-4080/controller/scored.jsonl": {
+      "sha256": "47769e07cba62b428ffdb32f6ebc5199c3993802713659fc0f8db2bb5e8c9986",
+      "questions": 50
+    },
+    "docs/results/2026-11-16-controller-4080/mixture/scored.jsonl": {
+      "sha256": "d34f360a66fe2e0cd16a1b3555a0d6365840314e60ec24f6ee231e3beef61c45",
+      "questions": 50
+    },
+    "docs/results/2026-11-16-representative-cohort-4080/cohort/scored.jsonl": {
+      "sha256": "33ee2726ea17c2e594d4662ce7cdeef7676ff43a925991483983ba8056937508",
+      "questions": 150
+    },
+    "docs/results/2026-11-16-representative-cohort-assembled-4080/cohort/scored.jsonl": {
+      "sha256": "f163ef7cc2110dc287667f24530a1760c37127b11bc29ba26878c1f6e2fe5ebd",
+      "questions": 150
+    },
+    "docs/results/2026-11-22-controller-150q-three-seeds-4080/fixed/scored.jsonl": {
+      "sha256": "9b436d040522c3b447e471e670580c2b1c88a0ec51281a6c5f6c12882949d176",
+      "questions": 150
+    },
+    "docs/results/2026-11-22-controller-150q-three-seeds-4080/policies/scored.jsonl": {
+      "sha256": "944035acd288899b2af447382d018a2eaa413f417f70d754343fc3690040dc3c",
+      "questions": 150
+    },
+    "docs/results/2026-12-02-controller-absolute-ladder-a6000/scored.jsonl": {
+      "sha256": "78db950d2c154e62ec34807a4a8b515926ab97081cdc3e6140b01b6f90d0b521",
+      "questions": 75
+    },
+    "docs/results/2026-12-02-controller-width-ablation-a6000/scored.jsonl": {
+      "sha256": "9fb62dc053ac5a84e9dcf680a59b15d93492960e4b615fae0cd69a8d2eb55808",
+      "questions": 75
+    },
+    "docs/results/2026-12-02-dynamic-load-pilot-a6000/scored.jsonl": {
+      "sha256": "20584ff3d4a50f9b256f6c95f81167d2918519cb02ab6377e39f712a18922c0a",
+      "questions": 50
+    },
+    "docs/results/2026-12-02-early-final-a6000/scored.jsonl": {
+      "sha256": "3f6f3f3436f0834f13bf9d5802443b0f22d19c3b2e3c5982dde4ff748c91fb1f",
+      "questions": 50
+    },
+    "docs/results/2026-12-02-early-final-confirmation-a6000/scored.jsonl": {
+      "sha256": "eb34fdc916df2229789a2c1ff6044f81ee9d83805eefc9b5f29bb46ae19d4aa3",
+      "questions": 50
+    },
+    "docs/results/2026-11-12-real-answer-validation/plan.json": {
+      "sha256": "818b9fe512394a49cf0534a4496b2d454241d70597c2bcae53dc00a60c308df2",
+      "questions": 5
+    },
+    "docs/results/2026-11-15-baseline-4080/matched/plan.json": {
+      "sha256": "e5e7f00d274f349c187b71edabc1a2c8c8863810815ebf60d9dd5bf12fdd499f",
+      "questions": 50
+    },
+    "docs/results/2026-11-16-representative-cohort-4080/cohort/plan.json": {
+      "sha256": "1c8a0e26e7ea79829fc79971c45187140b591cf78ca6496bc96c633b37641dfb",
+      "questions": 150
+    }
+  },
+  "source": {
+    "name": "Azure public LLM inference conversation trace, 2023 release",
+    "url": "https://raw.githubusercontent.com/Azure/AzurePublicDataset/790921015d50dd6aae7f7e47f39ba0e235ad6b08/data/AzureLLMInferenceTrace_conv.csv",
+    "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+    "rows": 19366,
+    "license": "CC BY 4.0",
+    "attribution": "Patel et al., Splitwise, ISCA 2024. Selected excerpts and rescaled invocation times."
+  },
+  "study_sha256": "b2f8ebe58804f8aaf7aa197cd760e64c934b1ffe5d55d8ac18c0fe7755dc5a6c"
+}

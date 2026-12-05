@@ -1,0 +1,178 @@
+{
+  "gpu_seconds": 18684,
+  "jobs": {
+    "14241296": {
+      "JobID": "14241296",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T16:19:49",
+      "End": "2026-12-03T18:15:08",
+      "ElapsedRaw": "6919",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins063"
+    },
+    "14241351": {
+      "JobID": "14241351",
+      "State": "CANCELLED by 563952",
+      "ExitCode": "0:0",
+      "Start": "None",
+      "End": "2026-12-03T18:23:03",
+      "ElapsedRaw": "0",
+      "AllocTRES": "",
+      "NodeList": "None assigned"
+    },
+    "14241352": {
+      "JobID": "14241352",
+      "State": "CANCELLED by 563952",
+      "ExitCode": "0:0",
+      "Start": "None",
+      "End": "2026-12-03T18:23:03",
+      "ElapsedRaw": "0",
+      "AllocTRES": "",
+      "NodeList": "None assigned"
+    },
+    "14241355": {
+      "JobID": "14241355",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T15:46:30",
+      "End": "2026-12-03T15:49:56",
+      "ElapsedRaw": "206",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins001"
+    },
+    "14241418": {
+      "JobID": "14241418",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T22:27:36",
+      "End": "2026-12-03T22:28:04",
+      "ElapsedRaw": "28",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins016"
+    },
+    "14241437": {
+      "JobID": "14241437",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T22:28:11",
+      "End": "2026-12-03T22:28:16",
+      "ElapsedRaw": "5",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins016"
+    },
+    "14243995": {
+      "JobID": "14243995",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T19:11:00",
+      "End": "2026-12-03T22:27:05",
+      "ElapsedRaw": "11765",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins061"
+    },
+    "14244804": {
+      "JobID": "14244804",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T19:53:25",
+      "End": "2026-12-03T19:57:18",
+      "ElapsedRaw": "233",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins053"
+    }
+  },
+  "hardware": {
+    "boundary": [
+      {
+        "gpu": "NVIDIA L40S",
+        "uuid": "GPU-92a01c9d-07e5-9ca8-0951-6551f43c8a1a",
+        "memory_bytes": 47803596800,
+        "hostname": "ins063",
+        "driver": "550.54.14",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14241296"
+      }
+    ],
+    "bursts": [
+      {
+        "gpu": "NVIDIA L40S",
+        "uuid": "GPU-2b339976-866e-636d-c1de-fbc4789c6d88",
+        "memory_bytes": 47803596800,
+        "hostname": "ins061",
+        "driver": "550.54.14",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14243995"
+      }
+    ],
+    "routing": [
+      {
+        "gpu": "NVIDIA L40S",
+        "uuid": "GPU-2b339976-866e-636d-c1de-fbc4789c6d88",
+        "memory_bytes": 47803596800,
+        "hostname": "ins061",
+        "driver": "550.54.14",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14243995"
+      }
+    ]
+  },
+  "cpu_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "136",
+    "time": "201.549",
+    "timestamp": "2026-12-03T15:46:34.224551-05:00",
+    "hostname": "ins001"
+  },
+  "source_inputs": "4e1b62a900cd55e2916ea83764b874683e753ca9d33e9d0a2b6ac64533ed9812",
+  "source_options": "ead98103949e9464f7c7322a17ec612c9f213bc977e40b663f4573155937e1e5",
+  "boundary_fixture": "Validated 1,920 fresh candidate questions, nested boundary arrivals, balanced cache order, end-to-end request timing, fixed and quota HTTP grading and exact cap counts.",
+  "followup_fixture": "Validated each of four conditional branches, 32 held-out burst options, all intended share levels, paired payloads, exact quotas, offered token demand and order balance.",
+  "active_study_jobs": 0,
+  "superseded_zero_allocation_jobs": [
+    "14241351",
+    "14241352"
+  ],
+  "elapsed_from_first_gpu_submission_s": 24429,
+  "effective_kv_tokens_from_cell_logs": {
+    "boundary": [
+      55664,
+      111328
+    ],
+    "bursts": [
+      55664,
+      111328
+    ],
+    "routing": [
+      111328
+    ]
+  },
+  "cpu_suite_final": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "136",
+    "time": "228.156",
+    "timestamp": "2026-12-03T19:53:30.315910-05:00",
+    "hostname": "ins053"
+  }
+}

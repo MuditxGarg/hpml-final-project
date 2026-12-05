@@ -1,0 +1,174 @@
+{
+  "analysis": "Descriptive follow-up to the registered cache comparisons",
+  "population": "Background requests late with the original cache and timely with the larger cache",
+  "reduction": "Original duration minus larger-cache duration for each matched request, then median across requests with valid timestamps",
+  "source_sha256": "bce421fa647f25eefef930a06de1311f0be0db38674a742fe48bef28d3b653a9",
+  "analysis_sha256": "d84c7c973a925a1f0eef1eb8f7c142b333c31d361ccc59f51a8a795224aaccb2",
+  "conditions": [
+    {
+      "stage": "boundary",
+      "rate": "r650",
+      "shape": "square",
+      "matched_requests": 3496,
+      "transitions": [
+        {
+          "original": "late",
+          "larger": "timely",
+          "requests": 69
+        },
+        {
+          "original": "timely",
+          "larger": "timely",
+          "requests": 3427
+        }
+      ],
+      "original_late_larger_timely": 69,
+      "paired_median_reduction_s": {
+        "latency_s": 7.3251962380018085,
+        "queue_s": 0.3643675670027733,
+        "scheduled_to_first_s": 0.0031605500262230635,
+        "generation_s": 5.922596708871424
+      },
+      "valid_pairs": {
+        "latency_s": 69,
+        "queue_s": 69,
+        "scheduled_to_first_s": 69,
+        "generation_s": 69
+      }
+    },
+    {
+      "stage": "boundary",
+      "rate": "r700",
+      "shape": "square",
+      "matched_requests": 3768,
+      "transitions": [
+        {
+          "original": "late",
+          "larger": "timely",
+          "requests": 644
+        },
+        {
+          "original": "timely",
+          "larger": "timely",
+          "requests": 3124
+        }
+      ],
+      "original_late_larger_timely": 644,
+      "paired_median_reduction_s": {
+        "latency_s": 6.825613632099703,
+        "queue_s": 1.2734891824657097,
+        "scheduled_to_first_s": 0.0029391784919425845,
+        "generation_s": 4.9216006237547845
+      },
+      "valid_pairs": {
+        "latency_s": 644,
+        "queue_s": 644,
+        "scheduled_to_first_s": 644,
+        "generation_s": 644
+      }
+    },
+    {
+      "stage": "boundary",
+      "rate": "r750",
+      "shape": "square",
+      "matched_requests": 4040,
+      "transitions": [
+        {
+          "original": "late",
+          "larger": "late",
+          "requests": 24
+        },
+        {
+          "original": "late",
+          "larger": "timely",
+          "requests": 1341
+        },
+        {
+          "original": "timely",
+          "larger": "timely",
+          "requests": 2675
+        }
+      ],
+      "original_late_larger_timely": 1341,
+      "paired_median_reduction_s": {
+        "latency_s": 7.0257268119603395,
+        "queue_s": 3.4372929711826146,
+        "scheduled_to_first_s": 0.006528106052428484,
+        "generation_s": 3.5530473622493446
+      },
+      "valid_pairs": {
+        "latency_s": 1341,
+        "queue_s": 1341,
+        "scheduled_to_first_s": 1341,
+        "generation_s": 1341
+      }
+    },
+    {
+      "stage": "bursts",
+      "rate": "r798",
+      "shape": "long",
+      "matched_requests": 4296,
+      "transitions": [
+        {
+          "original": "late",
+          "larger": "late",
+          "requests": 6
+        },
+        {
+          "original": "late",
+          "larger": "timely",
+          "requests": 1181
+        },
+        {
+          "original": "timely",
+          "larger": "timely",
+          "requests": 3109
+        }
+      ],
+      "original_late_larger_timely": 1181,
+      "paired_median_reduction_s": {
+        "latency_s": 9.502222538227215,
+        "queue_s": 6.739973183022812,
+        "scheduled_to_first_s": 0.023854009108617902,
+        "generation_s": 2.6189873369876295
+      },
+      "valid_pairs": {
+        "latency_s": 1181,
+        "queue_s": 1181,
+        "scheduled_to_first_s": 1181,
+        "generation_s": 1181
+      }
+    },
+    {
+      "stage": "bursts",
+      "rate": "r798",
+      "shape": "short",
+      "matched_requests": 4296,
+      "transitions": [
+        {
+          "original": "late",
+          "larger": "timely",
+          "requests": 130
+        },
+        {
+          "original": "timely",
+          "larger": "timely",
+          "requests": 4166
+        }
+      ],
+      "original_late_larger_timely": 130,
+      "paired_median_reduction_s": {
+        "latency_s": 9.087898474535905,
+        "queue_s": 1.521431840956211e-06,
+        "scheduled_to_first_s": -0.0013116494519636035,
+        "generation_s": 8.07063500653021
+      },
+      "valid_pairs": {
+        "latency_s": 130,
+        "queue_s": 130,
+        "scheduled_to_first_s": 130,
+        "generation_s": 130
+      }
+    }
+  ]
+}

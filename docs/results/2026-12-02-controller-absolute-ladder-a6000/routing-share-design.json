@@ -1,0 +1,14 @@
+{
+  "created_unix_s": 1796225493.7994125,
+  "available_completed_seeds": [
+    20261204
+  ],
+  "known_seed_results": "For seed 20261204, two-action minus its frozen load-blind mixture was +0.598. Realized depth shares differ.",
+  "script_sha256": "c4e31e3f921a4c6aecdf0ffce1f3bc5ffeac7937cfd07877a6134946ba014a34",
+  "comparisons": [
+    "controller assignment replay versus a uniform assignment matching depth count within seed",
+    "controller assignment replay versus uniform matching depth count within seed and arrival-load level",
+    "controller replay versus actual live controller"
+  ],
+  "interpretation": "Post-hoc exploratory for one seed; same definitions applied without refitting to all complete seeds. No changes to any GPU experiment."
+}

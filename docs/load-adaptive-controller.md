@@ -26,6 +26,22 @@ A policy file is a JSON list. Each policy gets its own cell.
 
 The numbers in the example are placeholders, not recommendations.
 
+### Fixed token caps and early final answers
+
+A policy can use `1:0+cap@1024` to request one direct response capped at 1,024 generated tokens. The runner scores the last usable boxed answer and records a missing answer if the response supplies none. The standard `1:0` action allows 2,048 generated tokens. Both actions stop at the model's natural end of sequence.
+
+Within a policy, `1:0+final@1024` requests one non-thinking answer with an initial limit of 1,024 output tokens. If generation hits that limit without a usable boxed answer, the runner appends a final-answer cue to the original prompt and returned token IDs. It allows up to 48 tokens of greedy decoding under the same request deadline and charges both stages. An existing boxed answer is returned immediately. An early EOS without a box keeps the usual missing-answer grade.
+
+Both action strings work in threshold rules, fallbacks and mixtures. A one-entry mixture with share 1 applies its action to every target. Raw samples retain the stages actually requested and their token charges. Early-final samples also record the `final_requested` flag. Scored rows record the selected variant in `chosen`.
+
+The three-budget study assigns each fixed action to its own live cell and replays the same target and background arrivals in every cell. This measures the incremental contribution of the short final request under load. [Experiment design](results/2026-12-02-cap-ablation-a6000/design.md)
+
+### Matching the number of short answers exactly
+
+The `quota` policy accepts `standard`, `limited` and a `limited_count` for each matched cell. The queue mode prefers the shorter action when the latest server sample has a waiting request or the signal is over five seconds old or missing. With an empty queue it prefers standard. When only one budget has assignments left, it uses that budget for the remaining targets. The harness records the decision index, signal, selected action and any override. A repeated decision for the same question returns its original assignment.
+
+The blind mode selects the same number of short answers by sorting a seeded hash of the scheduled question IDs before the first target. This gives both routers exactly 16 short answers among 48 offers in the congestion study, so their comparison tests whether the timing of the shorter budget helps. The quota uses the known batch size of a replay experiment. [Policies](results/2026-12-03-queued-midpoint/policies.json) · [Serving design](results/2026-12-03-queued-midpoint/design.md)
+
 ## Freezing thresholds
 
 `18_freeze_policy.py` derives the thresholds from earlier matched runs instead of choosing them by hand:
@@ -58,7 +74,7 @@ On the 4080 runs the policies were frozen from (seeds 20261116 to 20261118), nea
 ## Rules for a valid comparison
 
 - Thresholds and mixture shares are frozen before the run and copied into the manifest. They must come from earlier runs with other seeds (calibration, profiling, earlier matched runs), never from the run being reported.
-- A mixture matched to a controller's realised shares needs those shares first. Take them from a pilot run on other seeds, then run controller and mixture together.
+- A probabilistic mixture can use action shares measured on separate pilot seeds. The quota comparison fixes a common short-action count for both routers before either one serves a target.
 - Every row of a policy cell records the chosen action, the rule that fired and the signal it saw (`policy_reason`, `policy_signal`). `summary.json` lists per policy how often each action and each reason occurred.
 - Report the fixed actions, the mixture and the controller together. A controller that matches the best fixed action is not a gain.
 
@@ -102,8 +118,8 @@ python freeze_kv_switch.py --calibration CAL/calibration.json --base-policies BA
 
 - The decision uses load at arrival only. A job admitted while the cache has room can still be caught by a later burst; nothing is cancelled or downgraded mid-flight.
 - The signal is up to one sampling interval old, and the controller's own jobs change it.
-- The controller does not look at the question. It cannot gain accuracy over the best fixed action; it can only keep extra compute where the server can afford it.
+- The feedback rules use arrival-time server signals. A different budget can change both the eventual answer and its arrival time. The serving report scores eventual correctness and correctness before each deadline separately.
 
 ## Tests
 
-`tests/test_load_policy.py` covers rule order, the missing-signal fallback, mixture shares and reproducibility, and runs policy cells end to end against `test_fake_vllm_server.py`.
+`tests/test_load_policy.py` covers rule order, the missing-signal fallback, mixture shares and reproducibility, and runs policy cells end to end against `test_fake_vllm_server.py`. `tests/test_queue_routing.py` covers quota decisions, telemetry, balanced crossover orders and hardware-calibrated arrival schedules.

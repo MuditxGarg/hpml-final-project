@@ -1,0 +1,11 @@
+{
+  "frozen_utc": "2026-12-04T18:37:08.417894+00:00",
+  "scripts": {
+    "finish.py": "6316b50193817b6a978861c9afc18d12f4a51d93117e15aafd97053cd3c84cc3",
+    "report_admission_pacing.py": "bf09b4e81566e6bdb141f97a0044b86e49bcc4f07b532c08c5285dd8dacade35",
+    "report_cache_budget_sweep.py": "83a1a30ee11dd3a32a39e0ddd19585da212b2360c39f945ffcfc7190c5ae5551",
+    "report_immediate_capacity.py": "37d6228fa7ab9918560795b444a3a78ab692ff5c5b361afc04d414f723c4290d",
+    "verify_admission_pacing.py": "05cbe9120eba80b443ae3e1c546de5f0f47b3409e698a9ad9e4aa80ce45abcba"
+  },
+  "manifest_sha256": "00b775c4950c53989b2f5649c145f50857cbf8da32aec42393a89cbeb845dac7"
+}

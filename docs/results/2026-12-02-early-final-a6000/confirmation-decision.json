@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-02T18:51:09.665675+00:00",
+  "checks": {
+    "two_seed_blocks": true,
+    "efficiency_gain": true,
+    "timely_quality": true,
+    "fixed_background": true,
+    "clean_power": true
+  },
+  "within_window": true,
+  "merit": true,
+  "pilot_result_sha256": "fb275f3ea076eb7f35206230ef072c27626dc5cb5dbf05d9e847251db1dfd39b",
+  "bundle_sha256": "92d42535744d0ae359cabfd0a35b012381a178243f492b4aa8a289780444d091",
+  "status": "submitted",
+  "gpu_job": "14231493",
+  "report_job": "14231494"
+}

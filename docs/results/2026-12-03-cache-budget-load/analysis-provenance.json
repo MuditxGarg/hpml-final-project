@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-12-03T16:38:22.816357+00:00",
+  "source_sha256": {
+    "report_cache_budget_sweep.py": "83a1a30ee11dd3a32a39e0ddd19585da212b2360c39f945ffcfc7190c5ae5551",
+    "summarize_cache_budget_sweep.py": "05e31dfab1bd0ba4475932fe6795278eb4ee075afef44616fedada0da2d03f16"
+  },
+  "validation": "Verified independent questions, nested traffic, counterbalanced orders, both generation budgets, rejected mismatched budget and symbolic HTTP grades.",
+  "analytic_check": "Known comparison effects, confidence bounds, decision criteria, incomplete power and wrong paired targets checked; figure and report exported.",
+  "fixture_sha256": "db0a7269eacd1f853f291e38804efe374108ef05198d03101cc9d309bc9d488e",
+  "analytic_fixture_sha256": "44008caa539ec3a560a747897ba7ff587258556996ed5bc085c4d9e809dbb9da"
+}

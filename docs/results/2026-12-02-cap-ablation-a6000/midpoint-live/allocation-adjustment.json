@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-02T20:19:17.559350+00:00",
+  "job_id": "14232982",
+  "command": [
+    "scontrol",
+    "update",
+    "JobId=14232982",
+    "MinMemoryNode=12288"
+  ],
+  "exit_code": 0,
+  "rationale": "Prior A6000 batch peaks were below 4.5 GiB. With 12 GiB the job can also fit a node with three available GPUs and 12,864 MiB unreserved RAM.",
+  "requested_memory_before": "16 GiB",
+  "requested_memory_after": "12 GiB",
+  "scheduler_message": ""
+}

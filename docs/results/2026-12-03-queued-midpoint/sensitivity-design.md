@@ -1,0 +1,9 @@
+# Sensitivity to shared traffic and energy use
+
+This supplementary analysis was specified while GPU job 14237762 was pending. It uses the complete five-condition blocks from the same frozen experiment. It leaves the primary decision margins and statistical analysis in the serving protocol unchanged. [Serving design](design.md)
+
+For fixed 1,536 versus standard 2,048, and queue-aware versus load-blind, resample entire matched traffic blocks with replacement 10,000 times using seed 20261234. Carry all questions and all conditions in a block together. Compute pooled timely correct answers per attributed GPU-second, the percentage-point change in timely accuracy and the relative change in each pair's efficiency. Report percentile intervals and the range of effects after leaving out each complete block. With fewer than two blocks, report point estimates only.
+
+Pair targets by serving seed and question. For every pair where only one strategy produces a correct answer by the loose deadline, classify the other outcome as a correct answer after the deadline, a completed wrong answer, no extracted boxed answer, or a transport failure. Report counts in both directions.
+
+Integrate each GPU's sampled power draw over the same first-to-last server generation-counter window used for whole-cell goodput. Use trapezoidal integration, linear interpolation inside the observed series and the nearest endpoint value for a gap of at most 2.5 seconds at either edge. Require positive finite power samples and no internal gap over 2.5 seconds. Report any missing measurements. For each matched pair, use blocks with valid measurements for both conditions to estimate the relative change in GPU joules per timely delivery. A delivery is a timely background request or a timely correct target. This includes GPU use during warm-up and drain and excludes host and facility power. The result characterizes each whole mixed workload. Archive raw-input hashes and block counts.
