@@ -156,3 +156,27 @@ def test_ladder_against_fake_server(fake_server, tmp_path):
     assert code == 0 and result['status'] == 'complete' and manifest['status'] == 'complete'
     with pytest.raises(FileExistsError):
         sc.main(argv)
+
+
+def test_diagnostic_bursts_repeat_trace_without_choosing_the_rates(fake_server, tmp_path):
+    (tmp_path / 'lengths.json').write_text('{"0": [5]}')
+    (tmp_path / 'prompts.json').write_text('[{"nothinking": "x", "thinking": "y"}]')
+    (tmp_path / 'hardware.json').write_text('{}')
+    out = tmp_path / 'calibration'
+    args = ['--url', fake_server, '--model', 'fake', '--lengths', str(tmp_path / 'lengths.json'),
+            '--prompts', str(tmp_path / 'prompts.json'), '--hardware-json', str(tmp_path / 'hardware.json'),
+            '--output', str(out), '--reference-budget', '0', '--rates', '1', '2', '--diagnose-anchor',
+            '--anchor-burst', '4', '--idle-reps', '2', '--warmup', '0.02', '--duration', '0.2',
+            '--idle-stable', '0', '--metrics-interval', '0.02']
+    code = sc.main(args)
+    assert code == 2  # these sparse rungs cannot establish sustained contention
+    assert json.loads((out / 'manifest.json').read_text())['ladder_rps'] == [1, 2]
+    assert json.loads((out / 'calibration.json').read_text())['contended_rate_rps'] is None
+    traces = []
+    for repeat in (1, 2):
+        burst = json.loads((out / f'diagnostic-burst-{repeat}.json').read_text())
+        assert burst['burst'] == 4 and burst['used_for_rate_selection'] is False
+        assert burst['started_unix_s'] <= burst['finished_unix_s']
+        rows = [json.loads(line) for line in (out / f'diagnostic-burst-{repeat}.jsonl').read_text().splitlines()]
+        traces.append([(r['id'], r['prompt_index'], r['lengths']) for r in rows])
+    assert len(traces[0]) == 4 and traces[0] == traces[1]

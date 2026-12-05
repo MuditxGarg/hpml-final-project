@@ -13,6 +13,7 @@ fitted; thresholds must come from earlier runs on other seeds. See docs/load-ada
 import hashlib
 import json
 from pathlib import Path
+import threading
 
 from sustained_calibration import KV, RUNNING, WAITING
 
@@ -22,9 +23,19 @@ CONDITIONS = dict(kv_below=('kv', lambda value, limit: value < limit),
 
 
 def parse_action(text):
-    n, budget = (int(part) for part in str(text).split(':'))
+    """Parse N:B and optional direct-generation limits +final@LIMIT or +cap@LIMIT."""
+    base, separator, variant = str(text).partition('+')
+    n, budget = (int(part) for part in base.split(':'))
     if n < 1 or budget < 0:
         raise ValueError(f'bad action {text!r}')
+    if separator:
+        kind, marker, limit = variant.partition('@')
+        if not marker or kind not in ('cap', 'final'):
+            raise ValueError(f'bad generation limit {text!r}')
+        cap = int(limit)
+        if budget != 0 or not 0 < cap < 2048:
+            raise ValueError(f'bad capped action {text!r}')
+        return (n, budget, cap, 'cap') if kind == 'cap' else (n, budget, cap)
     return n, budget
 
 
@@ -81,9 +92,70 @@ class Mixture:
         return self.shares[-1][0], 'mixture'
 
 
+class Quota:
+    """Compare live queue feedback and a load-blind choice with identical action counts."""
+    kind = 'quota'
+
+    def __init__(self, spec):
+        self.name = spec['name']
+        self.mode = spec['mode']
+        self.count = spec['limited_count']
+        self.standard = parse_action(spec['standard'])
+        self.limited = parse_action(spec['limited'])
+        self.max_age_s = float(spec.get('max_signal_age_s', 5))
+        if self.mode not in ('queue', 'blind') or type(self.count) is not int or self.count < 0:
+            raise ValueError('Quota requires a nonnegative integer count and queue or blind mode')
+        if self.standard == self.limited or self.max_age_s < 0:
+            raise ValueError('Quota requires two distinct actions and a nonnegative signal age')
+
+    def for_cell(self, targets, seed):
+        return QuotaCell(self, targets, seed)
+
+
+class QuotaCell:
+    def __init__(self, policy, targets, seed):
+        self.policy = policy
+        self.name = policy.name
+        self.seed = seed
+        self.targets = set(targets)
+        if len(self.targets) != len(targets) or policy.count > len(targets):
+            raise ValueError('Quota count exceeds the cohort or target IDs repeat in the cell')
+        ranking = sorted(targets, key=lambda q: hashlib.sha256(f'{self.name}:{seed}:{q}'.encode()).digest())
+        self.blind = set(ranking[:policy.count])
+        self.assigned = {}
+        self.limited_used = 0
+        self.lock = threading.Lock()
+
+    def choose(self, signal, seed, question_id):
+        if seed != self.seed or question_id not in self.targets:
+            raise ValueError('Quota decision outside its bound cell')
+        with self.lock:
+            if question_id not in self.assigned:
+                p = self.policy
+                if p.mode == 'blind':
+                    limited, reason = question_id in self.blind, 'seeded assignment'
+                else:
+                    stale = signal is None or signal['age_s'] > p.max_age_s
+                    limited = stale or signal['waiting'] > 0
+                    reason = 'no fresh signal' if stale else ('queue occupied' if limited else 'queue empty')
+                    remaining = len(self.targets) - len(self.assigned)
+                    needed = p.count - self.limited_used
+                    if limited and needed == 0:
+                        limited, reason = False, 'quota override to standard'
+                    elif not limited and needed == remaining:
+                        limited, reason = True, 'quota override to limited'
+                self.limited_used += int(limited)
+                self.assigned[question_id] = (p.limited if limited else p.standard, reason, len(self.assigned))
+            return self.assigned[question_id][:2]
+
+    def decision_index(self, question_id):
+        with self.lock:
+            return self.assigned[question_id][2]
+
+
 def load_policies(path):
     specs = json.loads(Path(path).read_text())
-    policies = [dict(threshold=Threshold, mixture=Mixture)[spec['kind']](spec) for spec in specs]
+    policies = [dict(threshold=Threshold, mixture=Mixture, quota=Quota)[spec['kind']](spec) for spec in specs]
     names = [p.name for p in policies]
     if len(set(names)) != len(names) or any(not name or not name.replace('-', '').isalnum() for name in names):
         raise ValueError('policy names must be distinct and use only letters, digits and hyphens')

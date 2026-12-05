@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import json
 import math
+import os
 from pathlib import Path
 import re
 import socket
@@ -89,7 +90,9 @@ def _nvml_sample():
             try:
                 import pynvml
                 pynvml.nvmlInit()
-                _nvml.update(handle=pynvml.nvmlDeviceGetHandleByIndex(0), module=pynvml)
+                gpu_uuid = os.environ.get('LATTE_GPU_UUID')
+                handle = pynvml.nvmlDeviceGetHandleByUUID(gpu_uuid) if gpu_uuid else pynvml.nvmlDeviceGetHandleByIndex(0)
+                _nvml.update(handle=handle, module=pynvml)
             except Exception:
                 _nvml['failed'] = True
                 return None
@@ -122,7 +125,8 @@ def _smi_sample():
         _nvml['smi_fields'] = GPU_FIELDS + SMI_STATE_QUERY
     fields = _nvml['smi_fields']
     try:
-        out = subprocess.check_output(['nvidia-smi', '--query-gpu=' + ','.join(fields), '--format=csv,noheader,nounits'],
+        device = ['--id=' + os.environ['LATTE_GPU_UUID']] if os.environ.get('LATTE_GPU_UUID') else []
+        out = subprocess.check_output(['nvidia-smi', '--query-gpu=' + ','.join(fields), '--format=csv,noheader,nounits', *device],
                                       text=True, stderr=subprocess.DEVNULL, timeout=5)
     except subprocess.CalledProcessError:
         if fields == GPU_FIELDS:
@@ -136,7 +140,7 @@ def _smi_sample():
 
 
 def gpu_sample():
-    """GPU 0: utilisation, memory, power, temperature and machine state. NVML in-process when it loads, else nvidia-smi.
+    """LATTE_GPU_UUID (GPU 0 by default): utilisation, memory, power, temperature and machine state.
 
     nvidia-smi can stall for seconds on a loaded WSL machine, and whole cells lost their power samples that way."""
     return _nvml_sample() or _smi_sample()

@@ -60,6 +60,33 @@ def test_shallow_cap_and_missing_tokens_are_not_silently_accepted():
     assert deep['status']=='error' and 'token_ids' in deep['error']
 
 
+def test_shallow_final_continues_capped_work_with_a_shared_deadline():
+    tok = Tokenizer()
+    calls = []
+    def send(body, timeout):
+        calls.append((body, timeout))
+        choice = (dict(text='unfinished', token_ids=[88, 89], finish_reason='length') if len(calls) == 1
+                  else dict(text='42}', token_ids=[52, 50, 125], finish_reason='stop'))
+        return dict(choices=[choice], usage=dict(completion_tokens=len(choice['token_ids'])))
+    result = m.generate_sample({'nothinking': 'p'}, 0, 7, tok, send, 10, shallow_final_after=2)
+    assert result['status'] == 'completed' and result['pred'] == '42'
+    assert result['final_requested'] and result['shallow_cap_hit'] and not result['cap_hit']
+    first, final = (call[0] for call in calls)
+    assert first['max_tokens'] == 2 and first['seed'] == 7 and not first['ignore_eos']
+    assert final['prompt'] == tok.encode('p') + [88, 89] + tok.encode(m.SHALLOW_FINAL)
+    assert final['temperature'] == 0 and final['max_tokens'] == 48 and calls[1][1] <= calls[0][1]
+    assert result['completion_tokens'] == 5
+    for reason, content, expected in [('length', r'\boxed{0}', '0'), ('stop', 'unfinished', None)]:
+        def single(body, timeout):
+            return dict(choices=[dict(text=content, finish_reason=reason)], usage=dict(completion_tokens=2))
+        single_result = m.generate_sample({'nothinking': 'p'}, 0, 7, tok, single, 10, shallow_final_after=2)
+        assert single_result['pred'] == expected and not single_result['final_requested'] and len(single_result['stages']) == 1
+    def missing(body, timeout):
+        return dict(choices=[dict(text='unfinished', finish_reason='length')], usage=dict(completion_tokens=2))
+    failed = m.generate_sample({'nothinking': 'p'}, 0, 7, tok, missing, 10, shallow_final_after=2)
+    assert failed['status'] == 'error' and failed['completion_tokens'] == 2 and 'token_ids' in failed['error']
+
+
 def test_failed_sample_cannot_be_a_successful_vote_and_late_correct_is_miss():
     assert hasattr(m, 'aggregate')
     parts=[{'status':'completed','pred':'2'},{'status':'completed','pred':'1'},{'status':'completed','pred':'1'},{'status':'timeout','pred':None}]

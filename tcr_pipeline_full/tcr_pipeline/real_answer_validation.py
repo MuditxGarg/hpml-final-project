@@ -21,6 +21,7 @@ MODEL = 'Qwen/Qwen3-1.7B'
 REVISION = '70d244cc86ccca08cf5af4e1e306ecf908b1ad5e'
 NATURAL = '</think>\n\nThe final answer is $\\boxed{'
 FORCED = '\n\nConsidering the limited time, I have to give the final answer now.\n</think>\n\nThe final answer is $\\boxed{'
+SHALLOW_FINAL = '\n\nThe final answer is $\\boxed{'
 ACTIONS = [(1, 0), (4, 0), (1, 2048)]
 
 
@@ -29,7 +30,12 @@ def select_questions(rows, seed):
     return [rng.choice(sorted([r for r in rows if int(r['level']) == lv], key=lambda r:r['id'])) for lv in range(1, 6)]
 
 
-def generate_sample(prompts, budget, seed, tokenizer, send, timeout_s):
+def generate_sample(prompts, budget, seed, tokenizer, send, timeout_s, *, shallow_final_after=None, shallow_cap=None):
+    if shallow_final_after is not None and shallow_cap is not None:
+        raise ValueError('Choose one direct-generation limit')
+    limit = shallow_final_after if shallow_final_after is not None else shallow_cap
+    if limit is not None and (budget != 0 or type(limit) is not int or not 0 < limit < 2048):
+        raise ValueError('A direct-generation limit requires a non-thinking action and a token limit from 1 to 2047')
     start = time.monotonic()
     stages = []
     result = dict(status='pending', pred=None, stages=stages, seed=seed)
@@ -65,8 +71,21 @@ def generate_sample(prompts, budget, seed, tokenizer, send, timeout_s):
         return choice
     try:
         if budget == 0:
-            choice = call(enc(prompts['nothinking']), 2048)
+            base = enc(prompts['nothinking'])
+            choice = call(base, limit or 2048)
             result.update(pred=last_boxed(choice['text']), cap_hit=choice['finish_reason']=='length')
+            if shallow_cap is not None:
+                result['shallow_cap'] = shallow_cap
+            if shallow_final_after is not None:
+                result.update(shallow_final_after=shallow_final_after, shallow_cap_hit=result['cap_hit'],
+                              final_requested=False)
+                if result['cap_hit'] and norm_key(result['pred']) is None:
+                    ids = choice.get('token_ids')
+                    if not isinstance(ids, list) or not ids:
+                        raise ValueError('server omitted token_ids for the shallow continuation')
+                    result['final_requested'] = True
+                    final = call(base + ids + enc(SHALLOW_FINAL), 48, final=True)
+                    result.update(pred=last_boxed('\\boxed{' + final['text']), cap_hit=final['finish_reason']=='length')
         else:
             # Preserve the original labeler's explicit opening marker for comparability.
             base = enc(prompts['thinking']+'<think>\n')
