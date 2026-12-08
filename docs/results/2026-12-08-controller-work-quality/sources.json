@@ -1,0 +1,29 @@
+{
+  "commit": "6f85f8a20965c5c965fda0ddf997db3293f95bca",
+  "sources": {
+    "routing_targets": {
+      "path": "docs/results/2026-12-03-capacity-followup/targets.csv",
+      "sha256": "92e578ade6c3a5ef0af1f3dc94454202be1e125a19800657517fe6e439f73b9a"
+    },
+    "routing_conditions": {
+      "path": "docs/results/2026-12-03-capacity-followup/conditions.csv",
+      "sha256": "e5c547289b706e9528066015ebf8f265c2b0c5d1ac994073dfca60683688a639"
+    },
+    "cache_targets": {
+      "path": "docs/results/2026-12-03-cache-budget-load/targets.csv",
+      "sha256": "7fd737e29056e599135aaf8c752acd8e8a291a0eaa676977f7746ffff9877ab2"
+    },
+    "cache_conditions": {
+      "path": "docs/results/2026-12-03-cache-budget-load/conditions.csv",
+      "sha256": "36e4245fc08a0ede97bac7cc99d07bd39526e0ebd4b687f0bb58ad89263097ec"
+    },
+    "queued_targets": {
+      "path": "docs/results/2026-12-03-queued-midpoint/followup/across-session-targets.csv",
+      "sha256": "26adaa0b42714b1648ba4c68ac77ddc9e05c860916dd7b3e8e911ba9ac3c7bb7"
+    },
+    "queued_cells": {
+      "path": "docs/results/2026-12-03-queued-midpoint/followup/across-session-cells.csv",
+      "sha256": "89c1a23e1a364fe5e525a66a86fafb5de47228679707944fbad5a9c8562e677e"
+    }
+  }
+}

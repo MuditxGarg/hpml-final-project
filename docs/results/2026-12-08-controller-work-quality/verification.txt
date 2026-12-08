@@ -1,0 +1,2 @@
+PASS: six source hashes, unique per-condition paired joins, gain/loss identities, per-panel quota accounting, monotone tail/exposure sensitivity, zero tail at 2048, and hindsight covers every long response under each panel quota.
+Three figures visually inspected. No GPU or causal policy simulation.
