@@ -1,0 +1,102 @@
+{
+  "stage": "primary",
+  "complete": true,
+  "protocol_sha256": "38b65573c04c73b64ef07830315929fe0ac40d226d01cd2fb1968f229465c6f6",
+  "groups": [
+    "primary-e3-r1",
+    "primary-e4-r1",
+    "primary-e3-r2",
+    "primary-e4-r2"
+  ],
+  "starts": 12,
+  "measured_offers": 25000,
+  "conditions": [
+    {
+      "passed": 46,
+      "intervals": 48,
+      "background": 7544,
+      "timely_background": 7154,
+      "math": 1184,
+      "timely_math": 739,
+      "correct_math": 760,
+      "delivered": 7893,
+      "wall_s": 2621.6422437615693,
+      "active_gpu_s": 2621.6422437615693,
+      "reserved_gpu_s": 2621.6422437615693,
+      "transport_failures": 0,
+      "deferred": 0,
+      "arm": "mixed2048",
+      "measured_cells": 4,
+      "worst_s": 45.946019249600454,
+      "goodput": 3.010708275998411,
+      "deliveries_per_gpu_hour": 10838.549793594279
+    },
+    {
+      "passed": 46,
+      "intervals": 48,
+      "background": 7544,
+      "timely_background": 7196,
+      "math": 0,
+      "timely_math": 0,
+      "correct_math": 0,
+      "delivered": 7196,
+      "wall_s": 2610.7082830159925,
+      "active_gpu_s": 2610.7082830159925,
+      "reserved_gpu_s": 2610.7082830159925,
+      "transport_failures": 0,
+      "deferred": 0,
+      "arm": "background",
+      "measured_cells": 4,
+      "worst_s": 39.03555782875759,
+      "goodput": 2.7563401268589454,
+      "deliveries_per_gpu_hour": 9922.824456692204
+    },
+    {
+      "passed": 46,
+      "intervals": 48,
+      "background": 7544,
+      "timely_background": 7157,
+      "math": 1184,
+      "timely_math": 725,
+      "correct_math": 743,
+      "delivered": 7882,
+      "wall_s": 2617.1891341838054,
+      "active_gpu_s": 2617.1891341838054,
+      "reserved_gpu_s": 2617.1891341838054,
+      "transport_failures": 0,
+      "deferred": 0,
+      "arm": "mixed1536",
+      "measured_cells": 4,
+      "worst_s": 44.90193367340146,
+      "goodput": 3.0116279702720354,
+      "deliveries_per_gpu_hour": 10841.860692979328
+    }
+  ],
+  "quality": [
+    {
+      "candidate": "mixed1536",
+      "reference": "mixed2048",
+      "unique_questions": 592,
+      "paired_offers": 1184,
+      "timely": {
+        "difference": -0.011824324324324325,
+        "ci95": [
+          -0.030405405405405407,
+          0.0059121621621621625
+        ]
+      },
+      "correct": {
+        "difference": -0.014358108108108109,
+        "ci95": [
+          -0.032939189189189186,
+          0.0033783783783783786
+        ]
+      }
+    }
+  ],
+  "next_stage": "capacity",
+  "next_windows": [
+    "old-4"
+  ],
+  "allocated_gpu_hours": 2.4363888888888887
+}

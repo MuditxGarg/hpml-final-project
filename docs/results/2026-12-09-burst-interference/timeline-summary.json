@@ -1,0 +1,42 @@
+[
+  {
+    "excerpt": 3,
+    "repetition": 1,
+    "peak_start_measured_s": 2.5488530161427363,
+    "offers": 136,
+    "background": 121,
+    "target": 15,
+    "peak_waiting": 15.0,
+    "peak_running": 128.0
+  },
+  {
+    "excerpt": 3,
+    "repetition": 2,
+    "peak_start_measured_s": 2.5488530161427363,
+    "offers": 136,
+    "background": 121,
+    "target": 15,
+    "peak_waiting": 15.0,
+    "peak_running": 128.0
+  },
+  {
+    "excerpt": 4,
+    "repetition": 1,
+    "peak_start_measured_s": 449.8407643312102,
+    "offers": 240,
+    "background": 206,
+    "target": 34,
+    "peak_waiting": 193.0,
+    "peak_running": 128.0
+  },
+  {
+    "excerpt": 4,
+    "repetition": 2,
+    "peak_start_measured_s": 449.8407643312102,
+    "offers": 240,
+    "background": 206,
+    "target": 34,
+    "peak_waiting": 191.0,
+    "peak_running": 128.0
+  }
+]

@@ -208,6 +208,8 @@ tempCodeRunnerFile.py
 # Per-run evaluation resources and raw outputs; curated reports live in docs/results/.
 evaluation-resources/
 evaluation-results/
+# The scheduler writes this interim snapshot before the final report.
+docs/results/*/six-hour-status.md
 
 # Ruff stuff:
 .ruff_cache/

@@ -1,0 +1,8 @@
+{
+  "frozen_utc": "2026-12-06T00:23:27.855881+00:00",
+  "scope": "Secondary bin-alignment sensitivity. Half-open 50-second intervals starting every integer second from 0 to 550. This leaves the registered decision unchanged.",
+  "known_outcomes": [
+    "pair-1/r700 at 9/12, worst p95 28.76 s"
+  ],
+  "source_sha256": "6d00f9c1b30da7436fedf3a51f6cd0b0314c8c286499319c31afcda40069a5ed"
+}

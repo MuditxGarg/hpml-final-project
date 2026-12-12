@@ -1,0 +1,504 @@
+{
+  "registered_utc": "2026-12-06T00:07:41.372673+00:00",
+  "source_url": "https://raw.githubusercontent.com/HPMLL/BurstGPT/d895a53bb7b8ec137d0d2fe203b335835a78c10a/data/BurstGPT_1.csv",
+  "source_sha256": "46fc9480ef0b748ecb2b51d512ff08c196b031782cbe6f78e28044d768e86d5a",
+  "source_rows": 1429737,
+  "source_license": "CC BY 4.0",
+  "source_attribution": "Wang et al., BurstGPT, KDD 2025",
+  "design_sha256": "6d41a5f637a8c4da552d92618de296b6710ac61a0b566854ba69b2adcec02f84",
+  "preparation_sha256": "aac8171d1272914e27296592ad9aaa510665867e58ddd05662d3e3dd41c90673",
+  "schedule_sha256": "4fe86d049867acfd314d4174b34a35f67ddcc36b4734ef6072e33b0fb19c5026",
+  "parent_verification_sha256": "6d7be460d72d8bd4eb27d943c9302688c66cf2eba2d26b5d5d957142378a97c1",
+  "deadline_s": 24.74587801564485,
+  "warmup_s": 45,
+  "measurement_s": 600,
+  "interval_s": 50,
+  "seeds": [
+    20262001,
+    20262002,
+    20262003,
+    20262004
+  ],
+  "pairs": [
+    {
+      "lane": "pair-1",
+      "seed": 20262001,
+      "order": [
+        "r700",
+        "r712"
+      ],
+      "source": {
+        "stratum": 1,
+        "candidates": 5,
+        "selection_seed": 20262010,
+        "first_row": 42496,
+        "last_row": 46591,
+        "first_timestamp": 822940,
+        "exclusive_end_timestamp": 823800,
+        "source_span_s": 860
+      },
+      "rates": {
+        "r700": {
+          "reference_counts": [
+            302,
+            296,
+            148,
+            155,
+            232,
+            350,
+            210,
+            141,
+            116,
+            265,
+            298,
+            313
+          ],
+          "background_counts": [
+            282,
+            276,
+            139,
+            145,
+            217,
+            327,
+            196,
+            131,
+            108,
+            246,
+            278,
+            292
+          ],
+          "target_counts": [
+            44,
+            43,
+            22,
+            22,
+            34,
+            51,
+            31,
+            21,
+            17,
+            39,
+            44,
+            46
+          ],
+          "background_tokens": 2659634,
+          "planned_target_share": 0.09943332254733758,
+          "planned_tokens": 2953289.375,
+          "parent_token_ratio": 0.999898090133775,
+          "trace_sha256": "9bdd52c2d6ddfd446a68e2fdf3b45f2767ef64c7524af6e7e1c2dc173c523d15"
+        },
+        "r712": {
+          "reference_counts": [
+            307,
+            301,
+            151,
+            158,
+            236,
+            356,
+            214,
+            143,
+            118,
+            269,
+            303,
+            318
+          ],
+          "background_counts": [
+            286,
+            280,
+            141,
+            147,
+            220,
+            332,
+            199,
+            133,
+            110,
+            250,
+            282,
+            296
+          ],
+          "target_counts": [
+            45,
+            44,
+            22,
+            23,
+            35,
+            52,
+            32,
+            21,
+            17,
+            40,
+            45,
+            47
+          ],
+          "background_tokens": 2699262,
+          "planned_target_share": 0.10003636472070714,
+          "planned_tokens": 2999301.1875,
+          "parent_token_ratio": 1.0,
+          "trace_sha256": "ad8fc1c81b01a3a54e4afc0bc0aad201499ce95fcb9794798daf4681cbb776d2"
+        }
+      },
+      "input_sha256": "e8e9d10f38b5fefc10fa09ba4be059b96583d41bfb6f550347928dbced576dd9",
+      "parent_input_sha256": "e7a9934438ff9f81ec59d2658d9fcce733234ecaa6a4f24ff3cb1803ea0d20b3"
+    },
+    {
+      "lane": "pair-2",
+      "seed": 20262002,
+      "order": [
+        "r712",
+        "r700"
+      ],
+      "source": {
+        "stratum": 2,
+        "candidates": 22,
+        "selection_seed": 20262011,
+        "first_row": 595002,
+        "last_row": 599097,
+        "first_timestamp": 1881815,
+        "exclusive_end_timestamp": 1883361,
+        "source_span_s": 1546
+      },
+      "rates": {
+        "r700": {
+          "reference_counts": [
+            350,
+            319,
+            310,
+            339,
+            145,
+            197,
+            259,
+            211,
+            187,
+            175,
+            160,
+            174
+          ],
+          "background_counts": [
+            326,
+            297,
+            289,
+            317,
+            136,
+            183,
+            241,
+            197,
+            174,
+            163,
+            149,
+            162
+          ],
+          "target_counts": [
+            51,
+            47,
+            45,
+            50,
+            22,
+            28,
+            38,
+            31,
+            27,
+            25,
+            24,
+            26
+          ],
+          "background_tokens": 2636693,
+          "planned_target_share": 0.10021176236426155,
+          "planned_tokens": 2930348.375,
+          "parent_token_ratio": 0.9984265577829661,
+          "trace_sha256": "40edc8e35d541aff93096916f63b1157d82cc265809d9debc7c98d0c510cbcc9"
+        },
+        "r712": {
+          "reference_counts": [
+            356,
+            324,
+            315,
+            345,
+            148,
+            200,
+            263,
+            215,
+            190,
+            178,
+            163,
+            177
+          ],
+          "background_counts": [
+            332,
+            302,
+            294,
+            322,
+            138,
+            186,
+            245,
+            200,
+            177,
+            166,
+            152,
+            165
+          ],
+          "target_counts": [
+            52,
+            48,
+            46,
+            51,
+            22,
+            29,
+            39,
+            32,
+            28,
+            26,
+            24,
+            26
+          ],
+          "background_tokens": 2681463,
+          "planned_target_share": 0.10063356275837045,
+          "planned_tokens": 2981502.1875,
+          "parent_token_ratio": 1.0,
+          "trace_sha256": "eb44681ee53eedaa4065bfdec3aa3d14c3633a200b08f9c0f87ec09649f386cc"
+        }
+      },
+      "input_sha256": "c2a3a37c8e42008fa01ee8f71b0de7de48fd9e28b43db66a1c8a67701c1e3735",
+      "parent_input_sha256": "d74f93552ce1c8f90c28fe8a7647dfe8249134ec86451850ef6679ef91bb8b46"
+    },
+    {
+      "lane": "pair-3",
+      "seed": 20262003,
+      "order": [
+        "r712",
+        "r700"
+      ],
+      "source": {
+        "stratum": 3,
+        "candidates": 15,
+        "selection_seed": 20262012,
+        "first_row": 903284,
+        "last_row": 907379,
+        "first_timestamp": 3526384,
+        "exclusive_end_timestamp": 3533178,
+        "source_span_s": 6794
+      },
+      "rates": {
+        "r700": {
+          "reference_counts": [
+            329,
+            350,
+            234,
+            203,
+            266,
+            257,
+            200,
+            209,
+            207,
+            138,
+            263,
+            170
+          ],
+          "background_counts": [
+            308,
+            327,
+            219,
+            189,
+            249,
+            240,
+            186,
+            196,
+            194,
+            128,
+            245,
+            159
+          ],
+          "target_counts": [
+            48,
+            51,
+            34,
+            29,
+            39,
+            38,
+            30,
+            30,
+            30,
+            21,
+            38,
+            26
+          ],
+          "background_tokens": 2661644,
+          "planned_target_share": 0.09936569454998108,
+          "planned_tokens": 2955299.375,
+          "parent_token_ratio": 1.000441436033054,
+          "trace_sha256": "c6c9812cd36e45cf4de64d337b5b3da921a55594e1e87030b2a95ee06a04ca43"
+        },
+        "r712": {
+          "reference_counts": [
+            335,
+            356,
+            238,
+            206,
+            271,
+            261,
+            203,
+            213,
+            211,
+            140,
+            267,
+            173
+          ],
+          "background_counts": [
+            312,
+            332,
+            222,
+            192,
+            253,
+            243,
+            189,
+            199,
+            197,
+            130,
+            249,
+            161
+          ],
+          "target_counts": [
+            49,
+            52,
+            35,
+            30,
+            40,
+            39,
+            30,
+            31,
+            31,
+            21,
+            39,
+            26
+          ],
+          "background_tokens": 2699241,
+          "planned_target_share": 0.10003706514331782,
+          "planned_tokens": 2999280.1875,
+          "parent_token_ratio": 1.0,
+          "trace_sha256": "db1434a0c9f719bf0ab1d8d40316fb6a342347d349ec7505223ef4bf3b7170d8"
+        }
+      },
+      "input_sha256": "560ef806f6be76ca56f1e41e5f7a11f2dd20c6ba36ad543fa588b96bb1e07e12",
+      "parent_input_sha256": "a7ca5aaa1a5b4298ae9582c5bd8efb91d489d28eda5fdf55d25fabdf9431b7b9"
+    },
+    {
+      "lane": "pair-4",
+      "seed": 20262004,
+      "order": [
+        "r700",
+        "r712"
+      ],
+      "source": {
+        "stratum": 4,
+        "candidates": 9,
+        "selection_seed": 20262013,
+        "first_row": 1209518,
+        "last_row": 1213613,
+        "first_timestamp": 4737774,
+        "exclusive_end_timestamp": 4756717,
+        "source_span_s": 18943
+      },
+      "rates": {
+        "r700": {
+          "reference_counts": [
+            213,
+            338,
+            300,
+            292,
+            231,
+            222,
+            138,
+            217,
+            162,
+            119,
+            244,
+            350
+          ],
+          "background_counts": [
+            198,
+            316,
+            280,
+            273,
+            216,
+            207,
+            128,
+            203,
+            152,
+            112,
+            228,
+            327
+          ],
+          "target_counts": [
+            31,
+            50,
+            44,
+            43,
+            34,
+            32,
+            21,
+            31,
+            24,
+            18,
+            35,
+            51
+          ],
+          "background_tokens": 2666893,
+          "planned_target_share": 0.09918952092785852,
+          "planned_tokens": 2960548.375,
+          "parent_token_ratio": 1.0017930804908808,
+          "trace_sha256": "c2f0637a4f87ff6d6ed067ae6f756e0c03fa04f2d51ab53c454ce5d3152f47b0"
+        },
+        "r712": {
+          "reference_counts": [
+            216,
+            344,
+            305,
+            297,
+            235,
+            226,
+            140,
+            221,
+            165,
+            121,
+            248,
+            356
+          ],
+          "background_counts": [
+            201,
+            320,
+            284,
+            277,
+            219,
+            210,
+            130,
+            206,
+            154,
+            113,
+            231,
+            331
+          ],
+          "target_counts": [
+            32,
+            51,
+            45,
+            44,
+            35,
+            33,
+            21,
+            32,
+            24,
+            18,
+            36,
+            52
+          ],
+          "background_tokens": 2703495,
+          "planned_target_share": 0.09989537949948839,
+          "planned_tokens": 3003534.1875,
+          "parent_token_ratio": 1.0,
+          "trace_sha256": "c33c1ee37a41cb674d862890353c149469113d83d30d0bdef8130fd3b268e984"
+        }
+      },
+      "input_sha256": "b6e2e1bc1afbff585068f25f0154bbc9cb6a1d433eaeb5f7f62e61c1c584eadd",
+      "parent_input_sha256": "6193397a9e7aea0a98c5438a4fe5f22ef0c31c821da6a472233dbe999f706b88"
+    }
+  ]
+}

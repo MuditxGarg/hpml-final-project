@@ -1,0 +1,18 @@
+{
+  "screening": {
+    "protocol_sha256": "14e52d008cb44e7e1fe71ad2eb48715518c85b2b64b28a0bb5fe8a8a273e40bd",
+    "runs": 16,
+    "eligible": [
+      "r600"
+    ],
+    "intervals": 192,
+    "measured_offers": 43594
+  },
+  "eligible": [
+    "r600"
+  ],
+  "confirmed": [],
+  "runs": 20,
+  "intervals": 240,
+  "measured_offers": 54058
+}

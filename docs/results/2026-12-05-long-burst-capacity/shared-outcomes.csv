@@ -1,0 +1,9 @@
+lane,stream,shared,timely_r700,timely_r712,gained,lost,higher_only,timely_higher_only
+pair-1,background,2637,2288,2136,0,152,39,32
+pair-1,target,414,257,260,25,22,9,6
+pair-2,background,2634,2593,2184,0,409,45,38
+pair-2,target,414,270,274,16,12,9,6
+pair-3,background,2640,2413,2370,0,43,39,38
+pair-3,target,414,259,258,20,21,9,5
+pair-4,background,2640,2540,2295,0,245,36,30
+pair-4,target,414,266,259,15,22,9,6

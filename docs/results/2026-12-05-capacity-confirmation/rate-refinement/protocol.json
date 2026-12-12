@@ -1,0 +1,150 @@
+{
+  "registered_utc": "2026-12-05T22:51:12.621343+00:00",
+  "design_sha256": "3560a6339ccbb8cf0c00bd04f435ce29ed51354c7f2fb58589c1f9355130db38",
+  "preparation_sha256": "3d588a871424e515e57cf2d3363f752b1ed7b95257385f34b37e2a42878bc988",
+  "parent_verified_sha256": "6b9d22d1a431708d6801f35166618c56e381fca52c12a83963f574e76eadda19",
+  "lanes": [
+    {
+      "name": "pair-1",
+      "seed": 20261901,
+      "previous_pool_seed": 20261801,
+      "parent_inputs_sha256": "d679fb89bef95bf479343a691366a9a2e0ad46a55f8eee6ec3f8ccddd5715277",
+      "order": [
+        "r700",
+        "r712"
+      ],
+      "input_sha256": "e7a9934438ff9f81ec59d2658d9fcce733234ecaa6a4f24ff3cb1803ea0d20b3",
+      "traces": {
+        "20261901-r700-s10": {
+          "sha256": "feee086da91b7b5a0c791671ded0bb85c621299f8c8a7d42673326183f89b81e",
+          "measured": 1017,
+          "targets": 138,
+          "master_counts": [
+            350,
+            121,
+            350,
+            121
+          ]
+        },
+        "20261901-r712-s10": {
+          "sha256": "023b7991cc7d2fbd3f243113cce5bc583545d41a529892d06ec5f53e36ec9d9a",
+          "measured": 1033,
+          "targets": 141,
+          "master_counts": [
+            356,
+            123,
+            356,
+            123
+          ]
+        }
+      }
+    },
+    {
+      "name": "pair-2",
+      "seed": 20261902,
+      "previous_pool_seed": 20261802,
+      "parent_inputs_sha256": "f1b5ec133cb0438065a7f9292a977bd505c3b136d08ee9576e0a9849e18e9a85",
+      "order": [
+        "r712",
+        "r700"
+      ],
+      "input_sha256": "d74f93552ce1c8f90c28fe8a7647dfe8249134ec86451850ef6679ef91bb8b46",
+      "traces": {
+        "20261902-r712-s10": {
+          "sha256": "232088752fb0e1e3da262a344f6f7272d0527495fef079444927ef94a0cb4e39",
+          "measured": 1034,
+          "targets": 141,
+          "master_counts": [
+            356,
+            123,
+            356,
+            123
+          ]
+        },
+        "20261902-r700-s10": {
+          "sha256": "ebacc95403d5a01d7fe4820e020ceb6f34915cb2d0fc20d3408c94f2d79ae26c",
+          "measured": 1016,
+          "targets": 138,
+          "master_counts": [
+            350,
+            121,
+            350,
+            121
+          ]
+        }
+      }
+    },
+    {
+      "name": "pair-3",
+      "seed": 20261903,
+      "previous_pool_seed": 20261803,
+      "parent_inputs_sha256": "2400f3d223c810bd5be74ae498c427a196bcd3ef2c261d6cc61c33f31ae1fb02",
+      "order": [
+        "r712",
+        "r700"
+      ],
+      "input_sha256": "a7ca5aaa1a5b4298ae9582c5bd8efb91d489d28eda5fdf55d25fabdf9431b7b9",
+      "traces": {
+        "20261903-r712-s10": {
+          "sha256": "eb259a540a0ab2dbd19b4a52f97f58d6ba5c06d88887cb6f5144bb11eb9e8410",
+          "measured": 1034,
+          "targets": 141,
+          "master_counts": [
+            356,
+            123,
+            356,
+            123
+          ]
+        },
+        "20261903-r700-s10": {
+          "sha256": "0e90b24e99dea8e0a1d592a7f035fb970ca6724461a01106cd0d1af856b86c14",
+          "measured": 1018,
+          "targets": 138,
+          "master_counts": [
+            350,
+            121,
+            350,
+            121
+          ]
+        }
+      }
+    },
+    {
+      "name": "pair-4",
+      "seed": 20261904,
+      "previous_pool_seed": 20261804,
+      "parent_inputs_sha256": "eb046003ecfe16674bdf499a5be6992c82176b2766eb2893cf0e15f2dc1d8273",
+      "order": [
+        "r700",
+        "r712"
+      ],
+      "input_sha256": "6193397a9e7aea0a98c5438a4fe5f22ef0c31c821da6a472233dbe999f706b88",
+      "traces": {
+        "20261904-r700-s10": {
+          "sha256": "377b7908456e62eab77a35c865c53d3e15ff26a4054edb697667fd5f49c4fc14",
+          "measured": 1018,
+          "targets": 138,
+          "master_counts": [
+            350,
+            121,
+            350,
+            121
+          ]
+        },
+        "20261904-r712-s10": {
+          "sha256": "76db13da449deb49c9ff029aecef4ee6d912151dcfdb32767fc0fb88086e9f66",
+          "measured": 1033,
+          "targets": 141,
+          "master_counts": [
+            356,
+            123,
+            356,
+            123
+          ]
+        }
+      }
+    }
+  ],
+  "distinct_questions": 786,
+  "deadline_s": 24.74587801564485
+}

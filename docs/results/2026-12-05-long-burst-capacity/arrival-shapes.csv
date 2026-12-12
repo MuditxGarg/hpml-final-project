@@ -1,0 +1,25 @@
+lane,load,stream,offers,mean_rps,fixed_50s_peak_rps,rolling_50s_peak_rps,rolling_10s_peak_rps
+pair-1,r700,reference,2826,4.71,7.0,8.16,12.3
+pair-1,r700,all measured,3051,5.085,7.56,8.86,13.3
+pair-1,r700,background,2637,4.395,6.54,7.66,11.8
+pair-1,r712,reference,2874,4.79,7.12,8.32,12.5
+pair-1,r712,all measured,3099,5.165,7.68,9.02,13.6
+pair-1,r712,background,2676,4.46,6.64,7.78,12.0
+pair-2,r712,reference,2874,4.79,7.12,7.5,8.7
+pair-2,r712,all measured,3102,5.17,7.68,8.06,9.3
+pair-2,r712,background,2679,4.465,6.64,6.94,8.0
+pair-2,r700,reference,2826,4.71,7.0,7.38,8.5
+pair-2,r700,all measured,3048,5.08,7.54,7.92,9.0
+pair-2,r700,background,2634,4.39,6.52,6.82,7.8
+pair-3,r712,reference,2874,4.79,7.12,7.58,11.6
+pair-3,r712,all measured,3102,5.17,7.68,8.14,12.0
+pair-3,r712,background,2679,4.465,6.64,7.08,10.6
+pair-3,r700,reference,2826,4.71,7.0,7.46,11.6
+pair-3,r700,all measured,3054,5.09,7.56,8.02,11.7
+pair-3,r700,background,2640,4.4,6.54,6.98,10.3
+pair-4,r700,reference,2826,4.71,7.0,7.3,10.7
+pair-4,r700,all measured,3054,5.09,7.56,7.8,11.7
+pair-4,r700,background,2640,4.4,6.54,6.86,9.8
+pair-4,r712,reference,2874,4.79,7.12,7.38,11.0
+pair-4,r712,all measured,3099,5.165,7.66,7.88,12.0
+pair-4,r712,background,2676,4.46,6.62,6.98,10.0

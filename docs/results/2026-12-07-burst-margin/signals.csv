@@ -1,0 +1,13 @@
+stage,family,excerpt,repetition,lane,seed,load,share,samples,max_sample_gap_s,gaps_over_2_5s,longest_flat_s,start_s,end_s,observed_recurrence,min_running,flat_gpu_samples,flat_gpu_median_pct
+screen,old,3,1,screen-3-rep1,20262003,r600,10,597,1.0105780665762722,0,0.0,,,False,,0,
+screen,old,3,1,screen-3-rep1,20262003,r550,10,597,1.0101918252184987,0,0.0,,,False,,0,
+screen,old,3,2,screen-3-rep2,20262003,r550,10,597,1.009967649821192,0,0.0,,,False,,0,
+screen,old,3,2,screen-3-rep2,20262003,r600,10,597,1.0085093071684241,0,0.0,,,False,,0,
+screen,old,4,1,screen-4-rep1,20262004,r550,10,597,1.0094159999862313,0,0.0,,,False,,0,
+screen,old,4,1,screen-4-rep1,20262004,r600,10,597,1.18590870173648,0,0.0,,,False,,0,
+screen,old,4,2,screen-4-rep2,20262004,r600,10,597,1.0104140411131084,0,0.0,,,False,,0,
+screen,old,4,2,screen-4-rep2,20262004,r550,10,597,1.027912269346416,0,0.0,,,False,,0,
+repeat500,old,3,1,old-3-r500-rep1,20262003,r500,10,596,1.3894328749738634,0,0.0,,,False,,0,
+repeat500,old,3,2,old-3-r500-rep2,20262003,r500,10,596,1.0122084999457002,0,0.0,,,False,,0,
+repeat500,old,4,1,old-4-r500-rep1,20262004,r500,10,597,1.0092372368089855,0,0.0,,,False,,0,
+repeat500,old,4,2,old-4-r500-rep2,20262004,r500,10,596,1.0143248899839818,0,0.0,,,False,,0,

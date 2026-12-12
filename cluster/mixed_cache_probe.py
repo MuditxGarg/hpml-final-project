@@ -1,6 +1,7 @@
 """Run a time-bounded real-answer check if both background cache pairs favor doubling."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from pathlib import Path
 import hashlib
 import os
@@ -32,7 +33,8 @@ def trigger(follow):
     return passed, differences
 
 
-def measure(url, trace, questions, tokenizer, policy, calibration, directory, admission_offsets=None):
+def measure(url, trace, questions, tokenizer, policy, calibration, directory, admission_offsets=None,
+            host_log=None):
     from matched_real_answers import make_runner, policy_runner, server_process_start
     from matched_serving import run_cell, wait_idle
     from profiling_pass import Sampler
@@ -41,8 +43,12 @@ def measure(url, trace, questions, tokenizer, policy, calibration, directory, ad
     wait_idle(url)
     epoch = server_process_start(url)
     monitor = Sampler(url, 1, gpu=True)
-    monitor.start()
-    try:
+    with ExitStack() as cleanup:
+        monitor.start()
+        cleanup.callback(monitor.stop)
+        if host_log is not None:
+            from serving_host_timing import sample_host
+            cleanup.enter_context(sample_host(host_log, directory, monitor.t0))
         if hasattr(policy, 'for_cell'):
             targets = [e['question_id'] for e in trace['events'] if e['stream']=='target' and e['measured']]
             policy = policy.for_cell(targets, trace['seed'])
@@ -50,8 +56,6 @@ def measure(url, trace, questions, tokenizer, policy, calibration, directory, ad
         admission = {} if admission_offsets is None else {'admission_offsets': admission_offsets}
         jobs = run_cell(trace, url, 'm', 1, 0, calibration['reference_budget'], timeout_s=120, drain_s=120,
                         max_inflight=512, job_runner=runner, **admission)
-    finally:
-        monitor.stop()
     if server_process_start(url) != epoch:
         raise ValueError('Server restarted during the mixed cache measurement')
     write_rows(directory/'jobs.jsonl', jobs)

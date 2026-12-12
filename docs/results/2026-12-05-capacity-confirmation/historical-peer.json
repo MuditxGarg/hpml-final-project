@@ -1,0 +1,113 @@
+{
+  "original_study": "immediate-capacity-20261204T182937Z",
+  "devices": {
+    "20261701-r725-s20": {
+      "job": "14258709",
+      "gpu_uuid": "GPU-4006cc34-bf7b-5205-5b8a-faeeb23c7b37",
+      "node": "ins038"
+    },
+    "20261702-r700-s10": {
+      "job": "14258710",
+      "gpu_uuid": "GPU-18f2dc76-dcf4-86b9-1055-5c8aa56e7db0",
+      "node": "ins038"
+    }
+  },
+  "clocks": {
+    "20261701-r725-s20": {
+      "responses": 285,
+      "client_lo": 1796447485.618256,
+      "client_hi": 1796447488.047868,
+      "sampler_lo": 1796447483.6069202,
+      "sampler_hi": 1796447488.047868,
+      "start_lag_bound_s": 2.011335786897689
+    },
+    "20261702-r700-s10": {
+      "responses": 138,
+      "client_lo": 1796447453.8212795,
+      "client_hi": 1796447455.607152,
+      "sampler_lo": 1796447451.8103702,
+      "sampler_hi": 1796447455.607152,
+      "start_lag_bound_s": 2.010909290984273
+    }
+  },
+  "exact_observed_flat_s": 22.124945344869047,
+  "affected_generation_counter": 126155.0,
+  "conservative_overlap_utc": [
+    "2026-12-05T05:12:15.321+00:00",
+    "2026-12-05T05:12:31.999+00:00"
+  ],
+  "conservative_overlap_s": 16.67752766609192,
+  "peer_counter_observations": [
+    [
+      84.44732934096828,
+      354941.0
+    ],
+    [
+      85.45484529668465,
+      361528.0
+    ],
+    [
+      86.45976378489286,
+      368048.0
+    ],
+    [
+      87.46475282590836,
+      374660.0
+    ],
+    [
+      88.46960215177387,
+      381429.0
+    ],
+    [
+      89.47454124689102,
+      388081.0
+    ],
+    [
+      90.4794909087941,
+      394859.0
+    ],
+    [
+      91.48572684591636,
+      401380.0
+    ],
+    [
+      92.49100916367024,
+      408032.0
+    ],
+    [
+      93.49593736883253,
+      414430.0
+    ],
+    [
+      94.50361620308831,
+      420695.0
+    ]
+  ],
+  "minimum_peer_tokens": 65754.0,
+  "api_target_creation": {
+    "20261701-r725-s20": {
+      "distinct_target_requests": 31,
+      "distinct_logged_seconds": 15
+    },
+    "20261702-r700-s10": {
+      "distinct_target_requests": 12,
+      "distinct_logged_seconds": 9
+    }
+  },
+  "raw_sources_sha256": {
+    "lane-p0/blocks/20261701-r725-s20/job-14258709/immediate/jobs.jsonl": "68bd72cae6c2d40ba3fac7b9c4500b7b23c03eb9e1cee18bb2129fdf3cdd9bbe",
+    "lane-p0/blocks/20261701-r725-s20/job-14258709/immediate/server.jsonl": "98dcc07733c1c2b1af71e55df0f27d3eec3cced50138787770685aa24c7c7d8a",
+    "lane-p0/blocks/20261701-r725-s20/job-14258709/immediate/gpu.jsonl": "f35597e5a5d53ddbc35852eb114304b451b7be596dd7b638e2aec00288e1d8e5",
+    "lane-p0/blocks/20261701-r725-s20/job-14258709/immediate-server/command.json": "a3b417d8a3385000ee8eb9b52ae846a83f8f4be3b5541fd335ff4e7e6ee09772",
+    "lane-p0/blocks/20261701-r725-s20/job-14258709/immediate-server/server.log": "89dd54bcc34144534de09619ed8a3888ca443673224751212efe16bbbc8528c7",
+    "lane-p0/blocks/20261701-r725-s20/done.json": "939a10e276960a73f61f94bdfb6c2c28eb38e672100a2359af48874dd25419a3",
+    "lane-p0/job-14258709/hardware.json": "428bfd7638de82a0ff1ec24beb3cc0251ea7bd9394581df2e6c2b9f874c0a975",
+    "lane-p1/blocks/20261702-r700-s10/job-14258710/immediate/jobs.jsonl": "801eb32dffad03eb1bc457f46c34d5e39dc94c1f346783d8b44561186486e7ed",
+    "lane-p1/blocks/20261702-r700-s10/job-14258710/immediate/server.jsonl": "6b80eee2a7267d4e46d08cefc5a7234550dd26d392936bcbabbd7991aab18bb2",
+    "lane-p1/blocks/20261702-r700-s10/job-14258710/immediate/gpu.jsonl": "7e3666f76b35ea132ee0bff2971257577c1727e81cd99476c308b327cf57c24b",
+    "lane-p1/blocks/20261702-r700-s10/job-14258710/immediate-server/command.json": "a0cb131b09d4e6d51b7ce02b5b9795e6d2463890efb459a21d4982d261ba704b",
+    "lane-p1/blocks/20261702-r700-s10/job-14258710/immediate-server/server.log": "f925554e8e678bf4a4cbd6c389657e19015f2350f0c7a7e54e180c7059403c69",
+    "lane-p1/blocks/20261702-r700-s10/done.json": "001cd0ac6a8350d7b81b4ca99993710364cab36fafd92a6df33e6d4d508fc7c1",
+    "lane-p1/job-14258710/hardware.json": "24b2be4c9616e8641f047d331ca11d6281433ad21f6572bb3a239093102dc173"
+  }
+}

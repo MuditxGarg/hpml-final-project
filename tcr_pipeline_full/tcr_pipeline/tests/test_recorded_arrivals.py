@@ -28,7 +28,7 @@ def test_capped_generation_stops_after_one_call_and_charges_the_prefix():
 
 
 def test_recorded_blocks_use_requested_order_slots_and_subset(fake_server, tmp_path, monkeypatch):
-    monkeypatch.setattr(matched, 'load_tokenizer', Tokenizer)
+    monkeypatch.setattr(matched, 'load_tokenizer', lambda model, revision: Tokenizer())
     cohort = questions(4)
     order = ['cap-only', [0, 0], [1, 0], 'cap-plus-final']
     frozen = dict(source={'test':'recorded'}, targets_per_block=2, measurement_intervals=2,
