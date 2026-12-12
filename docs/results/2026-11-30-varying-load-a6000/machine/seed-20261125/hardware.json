@@ -1,0 +1,12 @@
+{
+  "name": "NVIDIA RTX A6000",
+  "uuid": "GPU-8d59c20e-811b-9336-c483-cb4a882b7920",
+  "driver_version": "575.57.08",
+  "memory.total": "49140 MiB",
+  "power.limit": "300.00 W",
+  "power.default_limit": "300.00 W",
+  "node": "ins084",
+  "job": "14140588",
+  "cluster": "Insomnia",
+  "kv_cache_tokens_required": 55664
+}

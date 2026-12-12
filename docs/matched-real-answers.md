@@ -30,6 +30,8 @@ For the 150-question cohort on the 4080, the window is 1,218 s. That gives `step
 - **Metrics.** The whole-window metrics are reported per schedule exactly as for a constant rate. `summary.json` also holds `phases`: the same entries and paired differences per schedule and load level, with bootstrap intervals. Each cell lists the background requests and p95 latency per load level. GPU seconds are attributed over the whole cell, so per-GPU-second values by phase are approximate.
 - `--schedules` cannot be combined with `--rates`. `resume` refuses to continue a run whose schedules have changed. `assemble` accepts schedule blocks only when every source has the same phases and the same frozen rates.
 
+- **Switching load.** `run --patterns NAME=LABEL:SECONDS,LABEL:SECONDS ...` runs one block per pattern instead of one per rate. The background switches between the named rates (the frozen pair, or those given by `--rates`), repeating the phases from the start of the window; the warmup runs at the first phase's rate. A Poisson stream at the highest phase rate is thinned to each phase's rate, so the background is still identical in every cell of a block. The target schedule is unchanged, and every target job records the phase it is scheduled to arrive in. `score` adds per-phase results (`phases`), with jobs arriving within `--transition-s` (default: the loose target) of a change of rate in a separate `transition` segment. It also adds each policy against the best fixed action of the pattern (`pattern_verdicts`) and a per-phase hindsight reference (`hindsight_per_phase`). The pre-registered protocol is [plans/varying-load.md](plans/varying-load.md).
+
 ## Per-job policies
 
 `run --policies FILE` adds one cell per policy to every block; with an empty `--actions` the block holds the control and the policies only, which is how a baseline mixture is run on the seeds of an earlier controller run. A policy sets the action of each target job on arrival, from server load or from fixed shares. See [load-adaptive controller](load-adaptive-controller.md).
@@ -105,4 +107,4 @@ A block that ran while the machine was in a different state (for example at redu
 
 ## Tests
 
-`tests/test_matched_real_answers.py` covers cohort selection, the matched target schedule and the bootstrap with fixed inputs, and runs `run` and `score` against `test_fake_vllm_server.py`, which answers every real request with a fixed boxed answer.
+`tests/test_matched_real_answers.py` covers cohort selection, the matched target schedule, the switching-load schedule and the bootstrap with fixed inputs, and runs `run` and `score` (constant rates and patterns) against `test_fake_vllm_server.py`, which answers every real request with a fixed boxed answer.
