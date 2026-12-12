@@ -1,0 +1,10 @@
+# Analysis specification — frozen before computing extended results
+
+Date: 2026-12-08. Use only committed tables at the source commit in sources.json. No new inference or server runs.
+
+1. Analyze each experiment/configuration separately. Do not pool different workloads/hardware or count repeated questions as new independent examples.
+2. Actual evidence: join target records by panel/seed and question within a configuration. Compare fixed 1536 vs fixed 2048, and queue-aware vs matched-quota random where observed. Report eventual/timely gains and losses, target-token changes, and published aggregate whole-server goodput changes. Bootstrap paired target correctness within panel (10,000 draws, seed 20261208), conditional on measured runs; do not use question CIs for server-level throughput.
+3. Descriptive hypothetical evidence: for fixed-2048 output length L, removed tail at cap B is max(L-B,0), B in {256,512,768,1024,1536,2048}. Divide by measured fixed-run output tokens (target + background) where available. This holds outputs and background demand fixed and is neither a GPU-time bound nor a counterfactual throughput estimate.
+4. Quality risk: count fixed-run correct answers with L>B. Call these 'correct answers exposed to truncation', not lost answers. End-of-output length does not reveal whether a correct answer appeared before B. No synthetic accuracy curve.
+5. At B=1536, compare the tail selected by the observed queue/random assignment with expected random selection at the same per-panel quota and hindsight top-tail selection at that quota. Never splice outcomes from different serving runs into a simulated online controller. Hindsight uses unknown future lengths and is not deployable. Keep cap hit-rate, share of removable tail selected, and whole-server output fraction distinct.
+6. Deliver English results text, machine-readable derived tables, and three standalone figures with actual vs hypothetical labeling. Report negative results and limitations, including synthetic background traffic, batching-dependent outcomes, limited independent panels and previous exploration.

@@ -128,3 +128,7 @@ Each W&B run holds metrics and settings only; questions, model outputs and per-j
 The December A6000 and L40S reports include per-condition measurements, scored outcomes and hashes identifying the raw inputs. Full response traces and server telemetry are retained in the cluster archive. [Reproduction and archive layout](docs/cluster-dynamic-load.md)
 
 Reproduction: [matched replay](docs/matched-serving.md), [idle real answers](docs/real-answer-validation.md), and [real-answer load comparison](docs/real-answer-load.md). The reports retain the failed setup attempt and final allocation accounting. GPU experiments require an explicitly provisioned server; the local tests do not allocate GPUs.
+
+## Offline controller work and quality analysis
+
+[December 8 analysis and figures](docs/results/2026-12-08-controller-work-quality/README.md) separates actual paired budget/quality results from fixed-trace tail accounting. At the 1,536-token cap, hindsight selection at the existing quota covers 0.66% / 1.27% of total output in the 10% / 20% target-work conditions. These are output-token estimates, not GPU-time or throughput bounds. The package includes preserved inputs, scripts and presentation notes; no new GPU experiments were run.
