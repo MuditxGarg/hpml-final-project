@@ -1,0 +1,101 @@
+{
+  "assignment_sha256": "12c23a9ba6677f1533c3b47be004b74b8f999f3e6abe830c5e4822791c445f41",
+  "scored_sha256": "78db950d2c154e62ec34807a4a8b515926ab97081cdc3e6140b01b6f90d0b521",
+  "questions": 75,
+  "depth_questions": 8,
+  "deep_share": 0.10666666666666667,
+  "seeds": [
+    20261204,
+    20261205,
+    20261206
+  ],
+  "totals": {
+    "text": {
+      "timely_correct": 148.0,
+      "attributed_gpu_s": 51.97151575121436,
+      "efficiency": 2.8477137497484253
+    },
+    "cheap": {
+      "timely_correct": 156.0,
+      "attributed_gpu_s": 48.50725572627578,
+      "efficiency": 3.2160137213348214
+    },
+    "blind": {
+      "timely_correct": 148.53333333333333,
+      "attributed_gpu_s": 54.96503546150768,
+      "efficiency": 2.7023239789839133
+    }
+  },
+  "per_seed": {
+    "20261204": {
+      "text": {
+        "timely_correct": 50.0,
+        "attributed_gpu_s": 17.732907808340485,
+        "efficiency": 2.8196165310509893
+      },
+      "cheap": {
+        "timely_correct": 53.0,
+        "attributed_gpu_s": 16.629266981319244,
+        "efficiency": 3.187151908712417
+      },
+      "blind": {
+        "timely_correct": 50.226666666666645,
+        "attributed_gpu_s": 18.69186459752285,
+        "efficiency": 2.68708701609806
+      }
+    },
+    "20261205": {
+      "text": {
+        "timely_correct": 48.0,
+        "attributed_gpu_s": 17.197411701126256,
+        "efficiency": 2.7911176887657163
+      },
+      "cheap": {
+        "timely_correct": 50.0,
+        "attributed_gpu_s": 15.765327673683624,
+        "efficiency": 3.1715167001230697
+      },
+      "blind": {
+        "timely_correct": 47.76,
+        "attributed_gpu_s": 17.988122293583988,
+        "efficiency": 2.655085351350711
+      }
+    },
+    "20261206": {
+      "text": {
+        "timely_correct": 50.0,
+        "attributed_gpu_s": 17.041196241747592,
+        "efficiency": 2.9340663232026984
+      },
+      "cheap": {
+        "timely_correct": 53.0,
+        "attributed_gpu_s": 16.112661071272882,
+        "efficiency": 3.289338723477106
+      },
+      "blind": {
+        "timely_correct": 50.54666666666665,
+        "attributed_gpu_s": 18.285048570400836,
+        "efficiency": 2.7643714738876732
+      }
+    }
+  },
+  "text_minus": {
+    "cheap": {
+      "efficiency_gap": -0.36829997158639616,
+      "efficiency_gap_ci95": [
+        -0.8039249936744566,
+        -0.06013277336272051
+      ],
+      "timely_count_gap": -8.0
+    },
+    "blind": {
+      "efficiency_gap": 0.14538977076451198,
+      "efficiency_gap_ci95": [
+        -0.2018455548688597,
+        0.507045812357969
+      ],
+      "timely_count_gap": -0.5333333333333314
+    }
+  },
+  "scope": "Secondary offline estimates under fixed-action cell latencies and costs. Action assignment is fixed across seeds. The mixed workload would change server load. The uniform comparator uses expected totals. Intervals are pointwise and paired by question."
+}

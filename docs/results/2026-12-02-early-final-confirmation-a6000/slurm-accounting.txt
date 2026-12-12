@@ -1,0 +1,4 @@
+JobID|State|ExitCode|Start|End|ElapsedRaw|TimelimitRaw|AllocTRES|NodeList
+14231493|COMPLETED|0:0|2026-12-02T13:56:50|2026-12-02T14:23:56|1626|42|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|ins093
+14231493.batch|COMPLETED|0:0|2026-12-02T13:56:50|2026-12-02T14:23:56|1626||cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|ins093
+14231493.extern|COMPLETED|0:0|2026-12-02T13:56:50|2026-12-02T14:23:56|1626||billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|ins093

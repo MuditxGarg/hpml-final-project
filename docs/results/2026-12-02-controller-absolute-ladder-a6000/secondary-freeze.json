@@ -1,0 +1,19 @@
+{
+  "frozen_unix_s": 1796219797.970314,
+  "comparison_started": false,
+  "admissions": [],
+  "current_gpu_job": "14229145",
+  "assigned_sha256": "12c23a9ba6677f1533c3b47be004b74b8f999f3e6abe830c5e4822791c445f41",
+  "source_sha256": "ebd88081384e20812220527f5b1371eb8d7b05a34b2a79cf05f525087be4c8f9",
+  "fallback_source_sha256": "2892ed7c2323341da76460ae0a7425a047818be1db195e64b7e6d1bec50e7ace",
+  "command": [
+    "/insomnia001/home/wt2358/projects/hpml-final-project/.venv/bin/python",
+    "-B",
+    "cluster/screen_prompt_routing.py",
+    "freeze",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/study.json",
+    "--output",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/prompt-assignments.json"
+  ],
+  "scope": "Additional exploratory CPU screen using historical training labels. Frozen before any target requests in the current experiment."
+}

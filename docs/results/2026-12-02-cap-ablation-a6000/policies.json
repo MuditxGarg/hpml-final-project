@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "mixture",
+    "name": "cap-only",
+    "shares": {
+      "1:0+cap@1024": 1.0
+    }
+  },
+  {
+    "kind": "mixture",
+    "name": "cap-plus-final",
+    "shares": {
+      "1:0+final@1024": 1.0
+    }
+  }
+]

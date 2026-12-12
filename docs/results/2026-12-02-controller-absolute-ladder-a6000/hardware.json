@@ -1,0 +1,15 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+  "memory_bytes": 50897289216,
+  "hostname": "ins093",
+  "driver": "575.57.08",
+  "dtype": "bfloat16",
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "kv_cache_tokens_requested": 55664,
+  "kv_cache_memory_bytes": 6383992832,
+  "cuda_visible_devices": "0",
+  "slurm_job_id": "14229145",
+  "kv_cache_tokens_actual": 55664
+}

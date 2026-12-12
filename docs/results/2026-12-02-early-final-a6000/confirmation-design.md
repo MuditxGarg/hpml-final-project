@@ -1,0 +1,11 @@
+# Conditional check on a separate cohort
+
+The two pilot seeds both place the fixed early-final action first. A separate check can test the same action on different questions with standard cheap inference running first. This design was recorded during the pilot's background-only calibration, before any pilot target was served.
+
+Advance the fixed early-final candidate if both pilot seed blocks complete, its observed efficiency exceeds standard cheap, its observed timely-correct fraction is within five percentage points of standard cheap or higher, every fixed early-final background phase meets the loose deadline, and the power check is clean. These point estimates screen a candidate for further testing. The joint confidence-interval criteria in the original [pilot design](design.md) still govern a recommendation to change defaults.
+
+Reserve 50 separate MATH-500 questions, sampled proportionally by difficulty with cohort seed 20261211. Exclude all 175 IDs from the development pilot, controller replication and early-final pilot. Serving seed 20261210 runs standard cheap first, fixed early final second and a background-only control third. Use the original matched runner, grading and token attribution, eight alternating phases, 60-second warm-up and 2,000 paired question resamples. Select the cohort and cell order before examining the pilot outcomes.
+
+Use a fresh A6000 and independently recheck the pilot's two selected sustained rates after measuring idle p95. Require both rates to pass the existing stability and rate-selection criteria. Keep the results separate because the cohort, server and latency threshold can differ. Report timely counts, eventual correctness, efficiency, whole-cell goodput, background by phase and the paired differences. One additional serving seed addresses the reversed order and the question cohort together. It cannot separate those two effects.
+
+Run only if a complete three-condition block can fit the remaining unattended window. Allow at most 42 more GPU minutes, request a minimum allocation of 38 minutes, and require a start by 19:01 UTC. End GPU work before 19:39 UTC on December 2. Record the decision even if the screen or time window prevents submission.

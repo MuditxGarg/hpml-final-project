@@ -1,0 +1,7 @@
+JobID|JobName|State|ExitCode|Start|End|ElapsedRaw|TimelimitRaw|AllocCPUS|AllocTRES|MaxRSS|NodeList
+14225419|latte-study-watchdog|COMPLETED|0:0|2026-12-02T01:39:16|2026-12-02T03:43:27|7451|340|1|billing=1,cpu=1,mem=2G,node=1||ins051
+14225419.batch|batch|COMPLETED|0:0|2026-12-02T01:39:16|2026-12-02T03:43:27|7451||1|cpu=1,mem=2G,node=1|128556K|ins051
+14225419.extern|extern|COMPLETED|0:0|2026-12-02T01:39:16|2026-12-02T03:43:27|7451||1|billing=1,cpu=1,mem=2G,node=1||ins051
+14225420|latte-width-1796192410|COMPLETED|0:0|2026-12-02T02:06:23|2026-12-02T03:41:58|5735|135|8|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1||ins083
+14225420.batch|batch|COMPLETED|0:0|2026-12-02T02:06:23|2026-12-02T03:41:58|5735||8|cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|4540896K|ins083
+14225420.extern|extern|COMPLETED|0:0|2026-12-02T02:06:23|2026-12-02T03:41:58|5735||8|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1||ins083

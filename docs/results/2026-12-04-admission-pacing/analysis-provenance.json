@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-04T13:26:20.606508+00:00",
+  "scripts": {
+    "finish.py": "12b1657dea7fc19f5d8b73982a53a5a8492b12c51b19dd112bfabf77eac443bb",
+    "publish_admission_pacing.py": "463829afbf73f000ba8b8b8d83f20046c46400435c91799c58f4f804d2d2144b",
+    "report_admission_pacing.py": "fb610f027ea096be57bf769b4cd0072679b37ab3d5357966ba12716d338ae995",
+    "report_cache_budget_sweep.py": "83a1a30ee11dd3a32a39e0ddd19585da212b2360c39f945ffcfc7190c5ae5551",
+    "verify_admission_pacing.py": "c9800912586c6f234dd5151c7cbdbb86f2ec40edf65db777816a62355c0a9798"
+  },
+  "manifest_sha256": "5cb7b02befa37f607d45423c8a49a0f454a594dfb4279a439e51246fa5b42afd",
+  "original_manifest_sha256": "1c940116ef7c0f7178cb30e432cf3771443510048708854173da07b6dce5430b",
+  "publication_amendment_utc": "2026-12-04T14:32:17.209004+00:00",
+  "publication_amendment": "Count contributing allocations and physical GPUs from the measured cells after Slurm preemption. The primary report, verification and statistical code retain their original hashes.",
+  "final_publication": {
+    "utc": "2026-12-04T17:09:15.205622+00:00",
+    "source_path": "publication/publish_admission_pacing.py",
+    "sha256": "8656568412fc080e54f28164776ebf5064b8e6598238f3322fd34b9598520020",
+    "verified_result_sha256": "919c82d27d9876e74181accc8be01ff8126ae497182d2fa9f0a7ce44c4c773ce",
+    "accounting_sha256": "f4c404027c122df1fb4b7a6ac6bd8925a6935395ab8e3e301d40b6f41844e679",
+    "report_sha256": "3f752a7d21ffd20aaa5a5f4cc9f4b1e032560b98e8db9788a8c2b23181fa43fb",
+    "notes": "Adds the measured clock comparison, the Slurm accounting and the next experiment to the verified report."
+  }
+}

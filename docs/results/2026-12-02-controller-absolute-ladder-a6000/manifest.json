@@ -1,0 +1,271 @@
+{
+  "experiment": "matched real-answer comparison of fixed actions and per-job policies; synthetic background, real target answers; assembled from the complete blocks of several runs",
+  "configuration": {
+    "command": "run",
+    "plan": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/input-bundle/cohort/plan.json",
+    "calibration": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/calibration.json",
+    "lengths": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/input-bundle/lengths.json",
+    "prompts": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/input-bundle/prompts.json",
+    "hardware_json": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/hardware.json",
+    "out": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261204",
+    "url": "http://127.0.0.1:57099",
+    "model": "m",
+    "actions": [
+      "1:0",
+      "4:0",
+      "1:2048"
+    ],
+    "seeds": [
+      20261204,
+      20261205,
+      20261206
+    ],
+    "target_fraction": 0.05,
+    "policies": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/input-bundle/policies.json",
+    "rates": null,
+    "schedules": [
+      "square"
+    ],
+    "phase_s": 41.666666666666664,
+    "warmup": 60,
+    "timeout": 300,
+    "idle_timeout": 900,
+    "idle_stable": 1,
+    "max_inflight": 512,
+    "metrics_interval": 1,
+    "deadline_epoch": 1796236380.4384232,
+    "no_gpu": false,
+    "power_tolerance": 0.1
+  },
+  "hardware_user_supplied": {
+    "gpu": "NVIDIA RTX A6000",
+    "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+    "memory_bytes": 50897289216,
+    "hostname": "ins093",
+    "driver": "575.57.08",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "kv_cache_tokens_requested": 55664,
+    "kv_cache_memory_bytes": 6383992832,
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "14229145",
+    "kv_cache_tokens_actual": 55664
+  },
+  "plan_sha256": "6eb78e339440e3aaea3af533f842d3e1f48c435cd267091671ded1c3e3e6f4f3",
+  "calibration_sha256": "287ecf2aa781be5ff11adde5734dc9b9d1ab9fadaee26c896556488abbff20bb",
+  "calibration_source": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/calibration/calibration.json",
+  "rates_rps": {
+    "light": 2.5,
+    "contended": 4.5
+  },
+  "target_rate_rps": 0.225,
+  "window_s": 333.3333333333333,
+  "reference_budget": 1024,
+  "latency_targets_s": [
+    13.143764771986753,
+    26.287529543973505
+  ],
+  "questions": 75,
+  "background_prompts": 425,
+  "lengths_sha256": "481985f997557d7f79fb14411cb5b435ca6be5fb3f2b9ad84d91956519cc3c23",
+  "control_definition": "(0,0): background only; target jobs retained but not offered",
+  "schedules": {
+    "square": [
+      {
+        "phase": "warmup",
+        "rate_label": "light",
+        "rate_rps": 2.5,
+        "start_s": 0.0,
+        "end_s": 60.0
+      },
+      {
+        "phase": "1-light",
+        "rate_label": "light",
+        "rate_rps": 2.5,
+        "start_s": 60,
+        "end_s": 101.66666666666666
+      },
+      {
+        "phase": "2-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.5,
+        "start_s": 101.66666666666666,
+        "end_s": 143.33333333333331
+      },
+      {
+        "phase": "3-light",
+        "rate_label": "light",
+        "rate_rps": 2.5,
+        "start_s": 143.33333333333331,
+        "end_s": 184.99999999999997
+      },
+      {
+        "phase": "4-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.5,
+        "start_s": 184.99999999999997,
+        "end_s": 226.66666666666663
+      },
+      {
+        "phase": "5-light",
+        "rate_label": "light",
+        "rate_rps": 2.5,
+        "start_s": 226.66666666666663,
+        "end_s": 268.3333333333333
+      },
+      {
+        "phase": "6-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.5,
+        "start_s": 268.3333333333333,
+        "end_s": 310.0
+      },
+      {
+        "phase": "7-light",
+        "rate_label": "light",
+        "rate_rps": 2.5,
+        "start_s": 310.0,
+        "end_s": 351.6666666666667
+      },
+      {
+        "phase": "8-contended",
+        "rate_label": "contended",
+        "rate_rps": 4.5,
+        "start_s": 351.6666666666667,
+        "end_s": 393.3333333333333
+      }
+    ]
+  },
+  "status": "complete",
+  "completed": [
+    "seed-20261204-square",
+    "seed-20261205-square",
+    "seed-20261206-square"
+  ],
+  "skipped": [],
+  "environment": {
+    "assembled_at_unix_s": 1796232021.3385715,
+    "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+    "git_dirty": true,
+    "client_platform": "Linux-5.14.0-362.8.1.el9_3.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.16",
+    "nvidia_smi": null
+  },
+  "assembled_from": [
+    {
+      "run": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261204",
+      "block": "seed-20261204-square",
+      "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+      "started_unix_s": 1796221982.4249737,
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+        "memory_bytes": 50897289216,
+        "hostname": "ins093",
+        "driver": "575.57.08",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14229145",
+        "kv_cache_tokens_actual": 55664
+      }
+    },
+    {
+      "run": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261205",
+      "block": "seed-20261205-square",
+      "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+      "started_unix_s": 1796225325.8375504,
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+        "memory_bytes": 50897289216,
+        "hostname": "ins093",
+        "driver": "575.57.08",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14229145",
+        "kv_cache_tokens_actual": 55664
+      }
+    },
+    {
+      "run": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261206",
+      "block": "seed-20261206-square",
+      "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+      "started_unix_s": 1796228644.5418348,
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "uuid": "GPU-0d79d040-4919-325d-ced4-45d4b94a5595",
+        "memory_bytes": 50897289216,
+        "hostname": "ins093",
+        "driver": "575.57.08",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14229145",
+        "kv_cache_tokens_actual": 55664
+      }
+    }
+  ],
+  "policies": [
+    {
+      "kind": "threshold",
+      "name": "kv-ladder",
+      "fallback": "1:0",
+      "rules": [
+        {
+          "action": "1:2048",
+          "kv_below": 0.5
+        },
+        {
+          "action": "4:0",
+          "kv_below": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "mixture",
+      "name": "mix-kv-ladder",
+      "shares": {
+        "1:0": 0.07666666666666666,
+        "1:2048": 0.595,
+        "4:0": 0.3283333333333333
+      }
+    },
+    {
+      "kind": "threshold",
+      "name": "two-action-kv",
+      "fallback": "1:0",
+      "max_signal_age_s": 5,
+      "rules": [
+        {
+          "action": "1:2048",
+          "kv_below": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "mixture",
+      "name": "mix-two-action-kv",
+      "shares": {
+        "1:0": 0.3,
+        "1:2048": 0.7
+      }
+    }
+  ],
+  "source_manifests": [
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261204/manifest.json",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261205/manifest.json",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-absolute-ladder-20261202T134140Z/attempt-1/runs/seed-20261206/manifest.json"
+  ]
+}

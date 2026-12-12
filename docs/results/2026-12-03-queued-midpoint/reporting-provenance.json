@@ -1,0 +1,18 @@
+{
+  "location": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/queue-midpoint-flex-20261203T103045Z/reporting",
+  "sources": {
+    "controller_report.py": "e3959f08c0b9a3e90bc9b66146d612e4c4ad1c7e4ce69b3ac8444f8137dcf887",
+    "controller_study.py": "0781fdcd88e9dfb58c1ed24a6ce1ae9bbe45e0533b8979b3171b9a7ddeca8a9f",
+    "prepare_queued_midpoint.py": "e48c4c717241ba960f2b122006f01d1cfb3ee1807a759cf991c99e123f528db2",
+    "pressure_workload.py": "899ff2c9f32eec83865e8af27aeef367a1491ed680446cbed37e2a6f9ebcb1f5",
+    "report_cap_ablation.py": "d85df925621dbaa39da9481e6692e9d072e400489a2586f6091443f7c2eb3b91",
+    "report_midpoint.py": "99b2baaa547ac7e4ab0aac25a376adf3ec8517546ee9f2758cca521b8b197da8",
+    "report_queued_midpoint.py": "a53d6feef7abf6478f077a0a4a32b8a3ad5d24fc4923bb44e5b266ca52460694",
+    "run_dynamic_load.py": "cdd12a2f4f88409c2448cbd6a582bcd0b70540b7a1fe61905a840c8cab47b24b"
+  },
+  "display_update": {
+    "previous_report_sha256": "baf42c2952352562bc7bc35fbf2f72c73bfdd9a83c3034b6065d7a64e09a2e04",
+    "utc": "2026-12-03T11:21:09.203132+00:00",
+    "change": "Clarify that fractional rates describe nominal counts rounded to whole background arrivals per quarter."
+  }
+}

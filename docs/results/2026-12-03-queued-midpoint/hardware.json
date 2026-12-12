@@ -1,0 +1,15 @@
+{
+  "gpu": "NVIDIA L40S",
+  "uuid": "GPU-6f1de0a3-3137-29b5-1375-48627a1179f8",
+  "memory_bytes": 47803596800,
+  "hostname": "ins061",
+  "driver": "550.54.14",
+  "dtype": "bfloat16",
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "kv_cache_tokens_requested": 55664,
+  "kv_cache_memory_bytes": 6383992832,
+  "cuda_visible_devices": "0",
+  "slurm_job_id": "14237762",
+  "kv_cache_tokens_actual": 55664
+}

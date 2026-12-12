@@ -1,0 +1,44 @@
+{
+  "full_suite": {
+    "passed": 107,
+    "seconds": 163.61,
+    "log": "cpu-tests.log",
+    "junit": "cpu-tests.xml"
+  },
+  "additional_focused_suite": {
+    "passed": 11,
+    "includes_new_watchdog_ownership_test": true
+  },
+  "pip_check": "No broken requirements found.",
+  "syntax_checks": "Python compilation and bash -n passed",
+  "collector_integration": {
+    "passed": 1,
+    "seconds": 37.14,
+    "log": "collector-test.log",
+    "junit": "collector-test.xml",
+    "description": "CPU fake server, eight conditions, 75 questions, 525 target decisions, full collector and seven plots"
+  },
+  "production_symbolic_scorer_smoke": {
+    "status": "passed",
+    "synthetic_test_fixture": "/var/tmp/pytest-of-wt2358/pytest-5/test_complete_matrix_collects_0",
+    "seconds": 38.89055275917053,
+    "questions": 75,
+    "target_decisions": 525,
+    "bootstrap_draws": 2000,
+    "math_verify": true,
+    "gpu_allocated": false
+  },
+  "pre_execution_time_budget_checks": {
+    "passed": 22,
+    "seconds": 0.11,
+    "checks": "controller study and GPU UUID tests, including actual Slurm time-left parsing",
+    "live_cpu_allocation_time_left": "5:11:55",
+    "parsed_seconds": 18715
+  },
+  "final_full_suite": {
+    "passed": 117,
+    "seconds": 199.27,
+    "log": "cpu-tests-final.log",
+    "junit": "cpu-tests-final.xml"
+  }
+}

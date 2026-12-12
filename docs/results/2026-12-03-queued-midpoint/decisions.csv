@@ -1,0 +1,865 @@
+seed,arm,question,phase,decision,limited,signal_fresh,waiting,reason,overridden
+20261301,blind-midpoint,test/geometry/383.json,interval-1,0,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/intermediate_algebra/2158.json,interval-1,1,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/195.json,interval-1,2,True,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1401.json,interval-1,3,False,True,24.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/1126.json,interval-1,4,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1528.json,interval-1,5,False,True,24.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/444.json,interval-1,6,True,True,48.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1377.json,interval-1,7,False,True,58.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/1119.json,interval-1,8,True,True,38.0,seeded assignment,False
+20261301,blind-midpoint,test/intermediate_algebra/242.json,interval-1,9,False,True,86.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/980.json,interval-1,10,False,True,98.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/407.json,interval-1,11,False,True,58.0,seeded assignment,False
+20261301,blind-midpoint,test/prealgebra/1073.json,interval-2,12,False,True,51.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/15.json,interval-2,13,True,True,81.0,seeded assignment,False
+20261301,blind-midpoint,test/prealgebra/1122.json,interval-2,14,True,True,116.0,seeded assignment,False
+20261301,blind-midpoint,test/counting_and_probability/497.json,interval-2,15,True,True,135.0,seeded assignment,False
+20261301,blind-midpoint,test/counting_and_probability/65.json,interval-2,16,True,True,23.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/319.json,interval-2,17,False,True,84.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/2127.json,interval-2,18,True,True,61.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/1239.json,interval-2,19,False,True,66.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/2329.json,interval-2,20,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/832.json,interval-2,21,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/662.json,interval-2,22,True,True,29.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/2341.json,interval-2,23,True,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/2101.json,interval-3,24,True,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/precalculus/419.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/counting_and_probability/347.json,interval-3,26,True,True,50.0,seeded assignment,False
+20261301,blind-midpoint,test/precalculus/217.json,interval-3,27,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/prealgebra/1539.json,interval-3,28,True,True,8.0,seeded assignment,False
+20261301,blind-midpoint,test/intermediate_algebra/246.json,interval-3,29,False,True,83.0,seeded assignment,False
+20261301,blind-midpoint,test/precalculus/654.json,interval-3,30,False,True,111.0,seeded assignment,False
+20261301,blind-midpoint,test/prealgebra/1459.json,interval-3,31,False,True,37.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/464.json,interval-3,32,True,True,88.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/388.json,interval-3,33,False,True,143.0,seeded assignment,False
+20261301,blind-midpoint,test/prealgebra/375.json,interval-3,34,False,True,161.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1916.json,interval-3,35,False,True,96.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1991.json,interval-4,36,False,True,138.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/1252.json,interval-4,37,True,True,145.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1548.json,interval-4,38,False,True,144.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/989.json,interval-4,39,True,True,39.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/1318.json,interval-4,40,False,True,60.0,seeded assignment,False
+20261301,blind-midpoint,test/counting_and_probability/274.json,interval-4,41,False,True,89.0,seeded assignment,False
+20261301,blind-midpoint,test/algebra/2578.json,interval-4,42,False,True,99.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/1038.json,interval-4,43,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/intermediate_algebra/1055.json,interval-4,44,False,True,43.0,seeded assignment,False
+20261301,blind-midpoint,test/intermediate_algebra/2018.json,interval-4,45,False,True,48.0,seeded assignment,False
+20261301,blind-midpoint,test/number_theory/1179.json,interval-4,46,False,True,0.0,seeded assignment,False
+20261301,blind-midpoint,test/geometry/189.json,interval-4,47,False,True,0.0,seeded assignment,False
+20261301,queue-midpoint,test/geometry/383.json,interval-1,0,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/intermediate_algebra/2158.json,interval-1,1,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/geometry/195.json,interval-1,2,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/algebra/1401.json,interval-1,3,True,True,19.0,queue occupied,False
+20261301,queue-midpoint,test/geometry/1126.json,interval-1,4,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/algebra/1528.json,interval-1,5,True,True,34.0,queue occupied,False
+20261301,queue-midpoint,test/number_theory/444.json,interval-1,6,True,True,40.0,queue occupied,False
+20261301,queue-midpoint,test/algebra/1377.json,interval-1,7,True,True,60.0,queue occupied,False
+20261301,queue-midpoint,test/number_theory/1119.json,interval-1,8,True,True,43.0,queue occupied,False
+20261301,queue-midpoint,test/intermediate_algebra/242.json,interval-1,9,True,True,81.0,queue occupied,False
+20261301,queue-midpoint,test/number_theory/980.json,interval-1,10,True,True,91.0,queue occupied,False
+20261301,queue-midpoint,test/number_theory/407.json,interval-1,11,True,True,58.0,queue occupied,False
+20261301,queue-midpoint,test/prealgebra/1073.json,interval-2,12,True,True,49.0,queue occupied,False
+20261301,queue-midpoint,test/geometry/15.json,interval-2,13,True,True,83.0,queue occupied,False
+20261301,queue-midpoint,test/prealgebra/1122.json,interval-2,14,True,True,111.0,queue occupied,False
+20261301,queue-midpoint,test/counting_and_probability/497.json,interval-2,15,True,True,134.0,queue occupied,False
+20261301,queue-midpoint,test/counting_and_probability/65.json,interval-2,16,True,True,23.0,queue occupied,False
+20261301,queue-midpoint,test/geometry/319.json,interval-2,17,True,True,69.0,queue occupied,False
+20261301,queue-midpoint,test/algebra/2127.json,interval-2,18,True,True,66.0,queue occupied,False
+20261301,queue-midpoint,test/number_theory/1239.json,interval-2,19,True,True,70.0,queue occupied,False
+20261301,queue-midpoint,test/algebra/2329.json,interval-2,20,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/number_theory/832.json,interval-2,21,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/algebra/662.json,interval-2,22,False,True,36.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/2341.json,interval-2,23,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/algebra/2101.json,interval-3,24,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/precalculus/419.json,interval-3,25,False,True,5.0,quota override to standard,True
+20261301,queue-midpoint,test/counting_and_probability/347.json,interval-3,26,False,True,60.0,quota override to standard,True
+20261301,queue-midpoint,test/precalculus/217.json,interval-3,27,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/prealgebra/1539.json,interval-3,28,False,True,11.0,quota override to standard,True
+20261301,queue-midpoint,test/intermediate_algebra/246.json,interval-3,29,False,True,101.0,quota override to standard,True
+20261301,queue-midpoint,test/precalculus/654.json,interval-3,30,False,True,112.0,quota override to standard,True
+20261301,queue-midpoint,test/prealgebra/1459.json,interval-3,31,False,True,29.0,quota override to standard,True
+20261301,queue-midpoint,test/geometry/464.json,interval-3,32,False,True,105.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/388.json,interval-3,33,False,True,143.0,quota override to standard,True
+20261301,queue-midpoint,test/prealgebra/375.json,interval-3,34,False,True,154.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/1916.json,interval-3,35,False,True,119.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/1991.json,interval-4,36,False,True,146.0,quota override to standard,True
+20261301,queue-midpoint,test/number_theory/1252.json,interval-4,37,False,True,144.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/1548.json,interval-4,38,False,True,129.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/989.json,interval-4,39,False,True,46.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/1318.json,interval-4,40,False,True,87.0,quota override to standard,True
+20261301,queue-midpoint,test/counting_and_probability/274.json,interval-4,41,False,True,70.0,quota override to standard,True
+20261301,queue-midpoint,test/algebra/2578.json,interval-4,42,False,True,105.0,quota override to standard,True
+20261301,queue-midpoint,test/geometry/1038.json,interval-4,43,False,True,0.0,queue empty,False
+20261301,queue-midpoint,test/intermediate_algebra/1055.json,interval-4,44,False,True,43.0,quota override to standard,True
+20261301,queue-midpoint,test/intermediate_algebra/2018.json,interval-4,45,False,True,53.0,quota override to standard,True
+20261301,queue-midpoint,test/number_theory/1179.json,interval-4,46,False,True,46.0,quota override to standard,True
+20261301,queue-midpoint,test/geometry/189.json,interval-4,47,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/intermediate_algebra/1192.json,interval-1,0,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/counting_and_probability/166.json,interval-1,1,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/intermediate_algebra/1646.json,interval-1,2,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/counting_and_probability/796.json,interval-1,3,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/algebra/2186.json,interval-1,4,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/algebra/398.json,interval-1,5,True,True,49.0,queue occupied,False
+20261302,queue-midpoint,test/algebra/1624.json,interval-1,6,True,True,40.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/708.json,interval-1,7,True,True,63.0,queue occupied,False
+20261302,queue-midpoint,test/prealgebra/138.json,interval-1,8,True,True,95.0,queue occupied,False
+20261302,queue-midpoint,test/geometry/48.json,interval-1,9,True,True,117.0,queue occupied,False
+20261302,queue-midpoint,test/geometry/76.json,interval-1,10,True,True,45.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/1176.json,interval-1,11,True,True,113.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/1128.json,interval-2,12,True,True,128.0,queue occupied,False
+20261302,queue-midpoint,test/algebra/1770.json,interval-2,13,True,True,140.0,queue occupied,False
+20261302,queue-midpoint,test/number_theory/584.json,interval-2,14,True,True,57.0,queue occupied,False
+20261302,queue-midpoint,test/algebra/679.json,interval-2,15,True,True,91.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/1615.json,interval-2,16,True,True,89.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/773.json,interval-2,17,True,True,95.0,queue occupied,False
+20261302,queue-midpoint,test/geometry/667.json,interval-2,18,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/prealgebra/1485.json,interval-2,19,True,True,40.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/259.json,interval-2,20,True,True,55.0,queue occupied,False
+20261302,queue-midpoint,test/counting_and_probability/875.json,interval-2,21,True,True,64.0,queue occupied,False
+20261302,queue-midpoint,test/intermediate_algebra/1562.json,interval-2,22,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/counting_and_probability/1047.json,interval-2,23,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/algebra/1142.json,interval-3,24,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/intermediate_algebra/23.json,interval-3,25,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/intermediate_algebra/851.json,interval-3,26,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/counting_and_probability/281.json,interval-3,27,False,True,10.0,quota override to standard,True
+20261302,queue-midpoint,test/precalculus/505.json,interval-3,28,False,True,8.0,quota override to standard,True
+20261302,queue-midpoint,test/intermediate_algebra/1318.json,interval-3,29,False,True,9.0,quota override to standard,True
+20261302,queue-midpoint,test/algebra/426.json,interval-3,30,False,True,19.0,quota override to standard,True
+20261302,queue-midpoint,test/prealgebra/1323.json,interval-3,31,False,True,78.0,quota override to standard,True
+20261302,queue-midpoint,test/geometry/415.json,interval-3,32,False,True,45.0,quota override to standard,True
+20261302,queue-midpoint,test/prealgebra/1707.json,interval-3,33,False,True,39.0,quota override to standard,True
+20261302,queue-midpoint,test/algebra/1713.json,interval-3,34,False,True,77.0,quota override to standard,True
+20261302,queue-midpoint,test/number_theory/187.json,interval-3,35,False,True,165.0,quota override to standard,True
+20261302,queue-midpoint,test/intermediate_algebra/930.json,interval-4,36,False,True,156.0,quota override to standard,True
+20261302,queue-midpoint,test/number_theory/453.json,interval-4,37,False,True,61.0,quota override to standard,True
+20261302,queue-midpoint,test/algebra/1108.json,interval-4,38,False,True,116.0,quota override to standard,True
+20261302,queue-midpoint,test/counting_and_probability/474.json,interval-4,39,False,True,109.0,quota override to standard,True
+20261302,queue-midpoint,test/intermediate_algebra/374.json,interval-4,40,False,True,118.0,quota override to standard,True
+20261302,queue-midpoint,test/intermediate_algebra/601.json,interval-4,41,False,True,17.0,quota override to standard,True
+20261302,queue-midpoint,test/counting_and_probability/867.json,interval-4,42,False,True,35.0,quota override to standard,True
+20261302,queue-midpoint,test/geometry/628.json,interval-4,43,False,True,67.0,quota override to standard,True
+20261302,queue-midpoint,test/counting_and_probability/898.json,interval-4,44,False,True,96.0,quota override to standard,True
+20261302,queue-midpoint,test/prealgebra/1776.json,interval-4,45,False,True,0.0,queue empty,False
+20261302,queue-midpoint,test/intermediate_algebra/1612.json,interval-4,46,False,True,25.0,quota override to standard,True
+20261302,queue-midpoint,test/number_theory/927.json,interval-4,47,False,True,36.0,quota override to standard,True
+20261302,blind-midpoint,test/intermediate_algebra/1192.json,interval-1,0,True,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/166.json,interval-1,1,True,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1646.json,interval-1,2,True,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/796.json,interval-1,3,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/2186.json,interval-1,4,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/398.json,interval-1,5,False,True,48.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/1624.json,interval-1,6,False,True,31.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/708.json,interval-1,7,True,True,58.0,seeded assignment,False
+20261302,blind-midpoint,test/prealgebra/138.json,interval-1,8,True,True,94.0,seeded assignment,False
+20261302,blind-midpoint,test/geometry/48.json,interval-1,9,False,True,114.0,seeded assignment,False
+20261302,blind-midpoint,test/geometry/76.json,interval-1,10,True,True,37.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1176.json,interval-1,11,False,True,121.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1128.json,interval-2,12,False,True,132.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/1770.json,interval-2,13,False,True,76.0,seeded assignment,False
+20261302,blind-midpoint,test/number_theory/584.json,interval-2,14,False,True,42.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/679.json,interval-2,15,True,True,102.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1615.json,interval-2,16,True,True,90.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/773.json,interval-2,17,False,True,1.0,seeded assignment,False
+20261302,blind-midpoint,test/geometry/667.json,interval-2,18,False,True,28.0,seeded assignment,False
+20261302,blind-midpoint,test/prealgebra/1485.json,interval-2,19,False,True,37.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/259.json,interval-2,20,True,True,52.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/875.json,interval-2,21,True,True,59.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1562.json,interval-2,22,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/1047.json,interval-2,23,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/1142.json,interval-3,24,False,True,24.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/23.json,interval-3,25,True,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/851.json,interval-3,26,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/281.json,interval-3,27,True,True,23.0,seeded assignment,False
+20261302,blind-midpoint,test/precalculus/505.json,interval-3,28,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1318.json,interval-3,29,True,True,3.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/426.json,interval-3,30,False,True,68.0,seeded assignment,False
+20261302,blind-midpoint,test/prealgebra/1323.json,interval-3,31,False,True,100.0,seeded assignment,False
+20261302,blind-midpoint,test/geometry/415.json,interval-3,32,False,True,25.0,seeded assignment,False
+20261302,blind-midpoint,test/prealgebra/1707.json,interval-3,33,False,True,59.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/1713.json,interval-3,34,False,True,96.0,seeded assignment,False
+20261302,blind-midpoint,test/number_theory/187.json,interval-3,35,False,True,169.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/930.json,interval-4,36,True,True,162.0,seeded assignment,False
+20261302,blind-midpoint,test/number_theory/453.json,interval-4,37,False,True,64.0,seeded assignment,False
+20261302,blind-midpoint,test/algebra/1108.json,interval-4,38,True,True,125.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/474.json,interval-4,39,False,True,114.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/374.json,interval-4,40,False,True,122.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/601.json,interval-4,41,False,True,39.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/867.json,interval-4,42,True,True,56.0,seeded assignment,False
+20261302,blind-midpoint,test/geometry/628.json,interval-4,43,False,True,78.0,seeded assignment,False
+20261302,blind-midpoint,test/counting_and_probability/898.json,interval-4,44,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/prealgebra/1776.json,interval-4,45,False,True,0.0,seeded assignment,False
+20261302,blind-midpoint,test/intermediate_algebra/1612.json,interval-4,46,False,True,26.0,seeded assignment,False
+20261302,blind-midpoint,test/number_theory/927.json,interval-4,47,False,True,29.0,seeded assignment,False
+20261303,queue-midpoint,test/intermediate_algebra/1616.json,interval-1,0,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/precalculus/805.json,interval-1,1,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/prealgebra/2045.json,interval-1,2,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/algebra/1149.json,interval-1,3,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/intermediate_algebra/1033.json,interval-1,4,True,True,16.0,queue occupied,False
+20261303,queue-midpoint,test/counting_and_probability/682.json,interval-1,5,True,True,30.0,queue occupied,False
+20261303,queue-midpoint,test/algebra/2687.json,interval-1,6,True,True,45.0,queue occupied,False
+20261303,queue-midpoint,test/precalculus/988.json,interval-1,7,True,True,47.0,queue occupied,False
+20261303,queue-midpoint,test/prealgebra/1951.json,interval-1,8,True,True,67.0,queue occupied,False
+20261303,queue-midpoint,test/algebra/838.json,interval-1,9,True,True,98.0,queue occupied,False
+20261303,queue-midpoint,test/geometry/135.json,interval-1,10,True,True,136.0,queue occupied,False
+20261303,queue-midpoint,test/number_theory/957.json,interval-1,11,True,True,65.0,queue occupied,False
+20261303,queue-midpoint,test/counting_and_probability/1103.json,interval-2,12,True,True,101.0,queue occupied,False
+20261303,queue-midpoint,test/intermediate_algebra/55.json,interval-2,13,True,True,138.0,queue occupied,False
+20261303,queue-midpoint,test/precalculus/1161.json,interval-2,14,True,True,139.0,queue occupied,False
+20261303,queue-midpoint,test/geometry/460.json,interval-2,15,True,True,47.0,queue occupied,False
+20261303,queue-midpoint,test/precalculus/829.json,interval-2,16,True,True,93.0,queue occupied,False
+20261303,queue-midpoint,test/intermediate_algebra/580.json,interval-2,17,True,True,74.0,queue occupied,False
+20261303,queue-midpoint,test/prealgebra/1534.json,interval-2,18,True,True,80.0,queue occupied,False
+20261303,queue-midpoint,test/counting_and_probability/496.json,interval-2,19,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/prealgebra/84.json,interval-2,20,True,True,33.0,queue occupied,False
+20261303,queue-midpoint,test/algebra/2278.json,interval-2,21,False,True,48.0,quota override to standard,True
+20261303,queue-midpoint,test/number_theory/1227.json,interval-2,22,False,True,55.0,quota override to standard,True
+20261303,queue-midpoint,test/prealgebra/1178.json,interval-2,23,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/number_theory/990.json,interval-3,24,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/intermediate_algebra/1374.json,interval-3,25,False,True,13.0,quota override to standard,True
+20261303,queue-midpoint,test/algebra/2590.json,interval-3,26,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/precalculus/1038.json,interval-3,27,False,True,53.0,quota override to standard,True
+20261303,queue-midpoint,test/intermediate_algebra/1068.json,interval-3,28,False,True,62.0,quota override to standard,True
+20261303,queue-midpoint,test/number_theory/59.json,interval-3,29,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/algebra/2009.json,interval-3,30,False,True,30.0,quota override to standard,True
+20261303,queue-midpoint,test/algebra/1778.json,interval-3,31,False,True,106.0,quota override to standard,True
+20261303,queue-midpoint,test/intermediate_algebra/1008.json,interval-3,32,False,True,132.0,quota override to standard,True
+20261303,queue-midpoint,test/intermediate_algebra/488.json,interval-3,33,False,True,148.0,quota override to standard,True
+20261303,queue-midpoint,test/counting_and_probability/1051.json,interval-3,34,False,True,91.0,quota override to standard,True
+20261303,queue-midpoint,test/precalculus/1275.json,interval-3,35,False,True,137.0,quota override to standard,True
+20261303,queue-midpoint,test/precalculus/1208.json,interval-4,36,False,True,150.0,quota override to standard,True
+20261303,queue-midpoint,test/intermediate_algebra/2095.json,interval-4,37,False,True,64.0,quota override to standard,True
+20261303,queue-midpoint,test/number_theory/954.json,interval-4,38,False,True,73.0,quota override to standard,True
+20261303,queue-midpoint,test/algebra/2137.json,interval-4,39,False,True,106.0,quota override to standard,True
+20261303,queue-midpoint,test/number_theory/690.json,interval-4,40,False,True,136.0,quota override to standard,True
+20261303,queue-midpoint,test/prealgebra/1282.json,interval-4,41,False,True,140.0,quota override to standard,True
+20261303,queue-midpoint,test/algebra/2706.json,interval-4,42,False,True,31.0,quota override to standard,True
+20261303,queue-midpoint,test/precalculus/316.json,interval-4,43,False,True,76.0,quota override to standard,True
+20261303,queue-midpoint,test/algebra/559.json,interval-4,44,False,True,71.0,quota override to standard,True
+20261303,queue-midpoint,test/number_theory/291.json,interval-4,45,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/algebra/1650.json,interval-4,46,False,True,0.0,queue empty,False
+20261303,queue-midpoint,test/intermediate_algebra/44.json,interval-4,47,False,True,12.0,quota override to standard,True
+20261303,blind-midpoint,test/intermediate_algebra/1616.json,interval-1,0,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/805.json,interval-1,1,True,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/prealgebra/2045.json,interval-1,2,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/1149.json,interval-1,3,True,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/1033.json,interval-1,4,True,True,18.0,seeded assignment,False
+20261303,blind-midpoint,test/counting_and_probability/682.json,interval-1,5,True,True,24.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/2687.json,interval-1,6,True,True,42.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/988.json,interval-1,7,False,True,38.0,seeded assignment,False
+20261303,blind-midpoint,test/prealgebra/1951.json,interval-1,8,False,True,62.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/838.json,interval-1,9,True,True,104.0,seeded assignment,False
+20261303,blind-midpoint,test/geometry/135.json,interval-1,10,True,True,136.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/957.json,interval-1,11,False,True,64.0,seeded assignment,False
+20261303,blind-midpoint,test/counting_and_probability/1103.json,interval-2,12,False,True,89.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/55.json,interval-2,13,False,True,135.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/1161.json,interval-2,14,True,True,140.0,seeded assignment,False
+20261303,blind-midpoint,test/geometry/460.json,interval-2,15,False,True,43.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/829.json,interval-2,16,False,True,86.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/580.json,interval-2,17,True,True,75.0,seeded assignment,False
+20261303,blind-midpoint,test/prealgebra/1534.json,interval-2,18,False,True,80.0,seeded assignment,False
+20261303,blind-midpoint,test/counting_and_probability/496.json,interval-2,19,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/prealgebra/84.json,interval-2,20,False,True,27.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/2278.json,interval-2,21,False,True,48.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/1227.json,interval-2,22,True,True,51.0,seeded assignment,False
+20261303,blind-midpoint,test/prealgebra/1178.json,interval-2,23,True,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/990.json,interval-3,24,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/1374.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/2590.json,interval-3,26,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/1038.json,interval-3,27,False,True,56.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/1068.json,interval-3,28,True,True,62.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/59.json,interval-3,29,True,True,73.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/2009.json,interval-3,30,False,True,29.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/1778.json,interval-3,31,True,True,107.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/1008.json,interval-3,32,False,True,131.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/488.json,interval-3,33,False,True,145.0,seeded assignment,False
+20261303,blind-midpoint,test/counting_and_probability/1051.json,interval-3,34,False,True,84.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/1275.json,interval-3,35,True,True,132.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/1208.json,interval-4,36,False,True,145.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/2095.json,interval-4,37,False,True,61.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/954.json,interval-4,38,False,True,76.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/2137.json,interval-4,39,False,True,106.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/690.json,interval-4,40,True,True,137.0,seeded assignment,False
+20261303,blind-midpoint,test/prealgebra/1282.json,interval-4,41,False,True,140.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/2706.json,interval-4,42,False,True,32.0,seeded assignment,False
+20261303,blind-midpoint,test/precalculus/316.json,interval-4,43,False,True,73.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/559.json,interval-4,44,False,True,67.0,seeded assignment,False
+20261303,blind-midpoint,test/number_theory/291.json,interval-4,45,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/algebra/1650.json,interval-4,46,False,True,0.0,seeded assignment,False
+20261303,blind-midpoint,test/intermediate_algebra/44.json,interval-4,47,False,True,26.0,seeded assignment,False
+20261304,queue-midpoint,test/geometry/326.json,interval-1,0,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/prealgebra/1440.json,interval-1,1,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/prealgebra/171.json,interval-1,2,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/prealgebra/2058.json,interval-1,3,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/algebra/329.json,interval-1,4,True,True,10.0,queue occupied,False
+20261304,queue-midpoint,test/number_theory/1019.json,interval-1,5,True,True,64.0,queue occupied,False
+20261304,queue-midpoint,test/algebra/1287.json,interval-1,6,True,True,57.0,queue occupied,False
+20261304,queue-midpoint,test/algebra/1089.json,interval-1,7,True,True,77.0,queue occupied,False
+20261304,queue-midpoint,test/algebra/1543.json,interval-1,8,True,True,102.0,queue occupied,False
+20261304,queue-midpoint,test/intermediate_algebra/2007.json,interval-1,9,True,True,133.0,queue occupied,False
+20261304,queue-midpoint,test/precalculus/1176.json,interval-1,10,True,True,54.0,queue occupied,False
+20261304,queue-midpoint,test/precalculus/964.json,interval-1,11,True,True,130.0,queue occupied,False
+20261304,queue-midpoint,test/precalculus/1171.json,interval-2,12,True,True,138.0,queue occupied,False
+20261304,queue-midpoint,test/algebra/1862.json,interval-2,13,True,True,114.0,queue occupied,False
+20261304,queue-midpoint,test/prealgebra/588.json,interval-2,14,True,True,40.0,queue occupied,False
+20261304,queue-midpoint,test/algebra/702.json,interval-2,15,True,True,87.0,queue occupied,False
+20261304,queue-midpoint,test/prealgebra/1074.json,interval-2,16,True,True,96.0,queue occupied,False
+20261304,queue-midpoint,test/intermediate_algebra/861.json,interval-2,17,True,True,81.0,queue occupied,False
+20261304,queue-midpoint,test/intermediate_algebra/2010.json,interval-2,18,True,True,6.0,queue occupied,False
+20261304,queue-midpoint,test/prealgebra/1741.json,interval-2,19,True,True,35.0,queue occupied,False
+20261304,queue-midpoint,test/precalculus/1140.json,interval-2,20,False,True,49.0,quota override to standard,True
+20261304,queue-midpoint,test/algebra/1182.json,interval-2,21,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/prealgebra/965.json,interval-2,22,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/geometry/1014.json,interval-2,23,False,True,4.0,quota override to standard,True
+20261304,queue-midpoint,test/number_theory/1218.json,interval-3,24,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/counting_and_probability/357.json,interval-3,25,False,True,28.0,quota override to standard,True
+20261304,queue-midpoint,test/intermediate_algebra/1638.json,interval-3,26,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/number_theory/542.json,interval-3,27,False,True,65.0,quota override to standard,True
+20261304,queue-midpoint,test/intermediate_algebra/1982.json,interval-3,28,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/number_theory/876.json,interval-3,29,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/counting_and_probability/996.json,interval-3,30,False,True,27.0,quota override to standard,True
+20261304,queue-midpoint,test/precalculus/880.json,interval-3,31,False,True,101.0,quota override to standard,True
+20261304,queue-midpoint,test/precalculus/1288.json,interval-3,32,False,True,139.0,quota override to standard,True
+20261304,queue-midpoint,test/number_theory/33.json,interval-3,33,False,True,55.0,quota override to standard,True
+20261304,queue-midpoint,test/counting_and_probability/781.json,interval-3,34,False,True,97.0,quota override to standard,True
+20261304,queue-midpoint,test/algebra/1164.json,interval-3,35,False,True,148.0,quota override to standard,True
+20261304,queue-midpoint,test/algebra/1535.json,interval-4,36,False,True,159.0,quota override to standard,True
+20261304,queue-midpoint,test/number_theory/1035.json,interval-4,37,False,True,96.0,quota override to standard,True
+20261304,queue-midpoint,test/intermediate_algebra/336.json,interval-4,38,False,True,121.0,quota override to standard,True
+20261304,queue-midpoint,test/number_theory/530.json,interval-4,39,False,True,135.0,quota override to standard,True
+20261304,queue-midpoint,test/prealgebra/1171.json,interval-4,40,False,True,125.0,quota override to standard,True
+20261304,queue-midpoint,test/algebra/1023.json,interval-4,41,False,True,28.0,quota override to standard,True
+20261304,queue-midpoint,test/geometry/406.json,interval-4,42,False,True,82.0,quota override to standard,True
+20261304,queue-midpoint,test/number_theory/782.json,interval-4,43,False,True,92.0,quota override to standard,True
+20261304,queue-midpoint,test/algebra/543.json,interval-4,44,False,True,96.0,quota override to standard,True
+20261304,queue-midpoint,test/geometry/256.json,interval-4,45,False,True,0.0,queue empty,False
+20261304,queue-midpoint,test/geometry/970.json,interval-4,46,False,True,39.0,quota override to standard,True
+20261304,queue-midpoint,test/intermediate_algebra/463.json,interval-4,47,False,True,49.0,quota override to standard,True
+20261304,blind-midpoint,test/geometry/326.json,interval-1,0,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/1440.json,interval-1,1,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/171.json,interval-1,2,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/2058.json,interval-1,3,False,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/329.json,interval-1,4,False,True,10.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/1019.json,interval-1,5,True,True,64.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1287.json,interval-1,6,False,True,57.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1089.json,interval-1,7,False,True,78.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1543.json,interval-1,8,False,True,104.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/2007.json,interval-1,9,True,True,132.0,seeded assignment,False
+20261304,blind-midpoint,test/precalculus/1176.json,interval-1,10,False,True,52.0,seeded assignment,False
+20261304,blind-midpoint,test/precalculus/964.json,interval-1,11,False,True,132.0,seeded assignment,False
+20261304,blind-midpoint,test/precalculus/1171.json,interval-2,12,False,True,135.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1862.json,interval-2,13,False,True,116.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/588.json,interval-2,14,False,True,39.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/702.json,interval-2,15,False,True,84.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/1074.json,interval-2,16,False,True,97.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/861.json,interval-2,17,True,True,22.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/2010.json,interval-2,18,True,True,1.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/1741.json,interval-2,19,False,True,33.0,seeded assignment,False
+20261304,blind-midpoint,test/precalculus/1140.json,interval-2,20,False,True,53.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1182.json,interval-2,21,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/965.json,interval-2,22,False,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/geometry/1014.json,interval-2,23,False,True,9.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/1218.json,interval-3,24,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/counting_and_probability/357.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/1638.json,interval-3,26,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/542.json,interval-3,27,False,True,55.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/1982.json,interval-3,28,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/876.json,interval-3,29,False,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/counting_and_probability/996.json,interval-3,30,False,True,1.0,seeded assignment,False
+20261304,blind-midpoint,test/precalculus/880.json,interval-3,31,True,True,94.0,seeded assignment,False
+20261304,blind-midpoint,test/precalculus/1288.json,interval-3,32,True,True,137.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/33.json,interval-3,33,True,True,58.0,seeded assignment,False
+20261304,blind-midpoint,test/counting_and_probability/781.json,interval-3,34,False,True,96.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1164.json,interval-3,35,False,True,149.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1535.json,interval-4,36,False,True,162.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/1035.json,interval-4,37,False,True,93.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/336.json,interval-4,38,False,True,126.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/530.json,interval-4,39,True,True,137.0,seeded assignment,False
+20261304,blind-midpoint,test/prealgebra/1171.json,interval-4,40,False,True,125.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/1023.json,interval-4,41,False,True,29.0,seeded assignment,False
+20261304,blind-midpoint,test/geometry/406.json,interval-4,42,False,True,84.0,seeded assignment,False
+20261304,blind-midpoint,test/number_theory/782.json,interval-4,43,False,True,87.0,seeded assignment,False
+20261304,blind-midpoint,test/algebra/543.json,interval-4,44,False,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/geometry/256.json,interval-4,45,True,True,0.0,seeded assignment,False
+20261304,blind-midpoint,test/geometry/970.json,interval-4,46,False,True,35.0,seeded assignment,False
+20261304,blind-midpoint,test/intermediate_algebra/463.json,interval-4,47,False,True,46.0,seeded assignment,False
+20261305,blind-midpoint,test/number_theory/173.json,interval-1,0,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/2031.json,interval-1,1,True,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/precalculus/168.json,interval-1,2,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/851.json,interval-1,3,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/1607.json,interval-1,4,False,True,22.0,seeded assignment,False
+20261305,blind-midpoint,test/geometry/819.json,interval-1,5,False,True,46.0,seeded assignment,False
+20261305,blind-midpoint,test/counting_and_probability/974.json,interval-1,6,True,True,52.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/999.json,interval-1,7,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/889.json,interval-1,8,True,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/150.json,interval-1,9,False,True,110.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/455.json,interval-1,10,False,True,146.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/1293.json,interval-1,11,False,True,54.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/1969.json,interval-2,12,True,True,95.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/2496.json,interval-2,13,False,True,131.0,seeded assignment,False
+20261305,blind-midpoint,test/number_theory/1109.json,interval-2,14,True,True,142.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/2073.json,interval-2,15,False,True,32.0,seeded assignment,False
+20261305,blind-midpoint,test/number_theory/20.json,interval-2,16,False,True,76.0,seeded assignment,False
+20261305,blind-midpoint,test/precalculus/904.json,interval-2,17,False,True,94.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/2332.json,interval-2,18,True,True,96.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/589.json,interval-2,19,True,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/1179.json,interval-2,20,True,True,47.0,seeded assignment,False
+20261305,blind-midpoint,test/precalculus/153.json,interval-2,21,False,True,14.0,seeded assignment,False
+20261305,blind-midpoint,test/number_theory/951.json,interval-2,22,True,True,14.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/1790.json,interval-2,23,True,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/1693.json,interval-3,24,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/1886.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/1418.json,interval-3,26,True,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/1446.json,interval-3,27,False,True,44.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/1488.json,interval-3,28,False,True,49.0,seeded assignment,False
+20261305,blind-midpoint,test/counting_and_probability/74.json,interval-3,29,True,True,2.0,seeded assignment,False
+20261305,blind-midpoint,test/precalculus/312.json,interval-3,30,False,True,40.0,seeded assignment,False
+20261305,blind-midpoint,test/number_theory/69.json,interval-3,31,False,True,99.0,seeded assignment,False
+20261305,blind-midpoint,test/geometry/167.json,interval-3,32,False,True,35.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/1246.json,interval-3,33,False,True,79.0,seeded assignment,False
+20261305,blind-midpoint,test/number_theory/1140.json,interval-3,34,False,True,79.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/771.json,interval-3,35,True,True,149.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/1995.json,interval-4,36,True,True,131.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/2008.json,interval-4,37,False,True,89.0,seeded assignment,False
+20261305,blind-midpoint,test/precalculus/1158.json,interval-4,38,False,True,105.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/1354.json,interval-4,39,True,True,106.0,seeded assignment,False
+20261305,blind-midpoint,test/geometry/199.json,interval-4,40,False,True,106.0,seeded assignment,False
+20261305,blind-midpoint,test/intermediate_algebra/444.json,interval-4,41,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/precalculus/528.json,interval-4,42,False,True,56.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/178.json,interval-4,43,True,True,78.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/1968.json,interval-4,44,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/geometry/23916.json,interval-4,45,False,True,0.0,seeded assignment,False
+20261305,blind-midpoint,test/prealgebra/2039.json,interval-4,46,False,True,4.0,seeded assignment,False
+20261305,blind-midpoint,test/algebra/143.json,interval-4,47,False,True,18.0,seeded assignment,False
+20261305,queue-midpoint,test/number_theory/173.json,interval-1,0,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/prealgebra/2031.json,interval-1,1,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/precalculus/168.json,interval-1,2,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/prealgebra/851.json,interval-1,3,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/intermediate_algebra/1607.json,interval-1,4,True,True,37.0,queue occupied,False
+20261305,queue-midpoint,test/geometry/819.json,interval-1,5,True,True,44.0,queue occupied,False
+20261305,queue-midpoint,test/counting_and_probability/974.json,interval-1,6,True,True,50.0,queue occupied,False
+20261305,queue-midpoint,test/prealgebra/999.json,interval-1,7,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/algebra/889.json,interval-1,8,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/intermediate_algebra/150.json,interval-1,9,True,True,109.0,queue occupied,False
+20261305,queue-midpoint,test/algebra/455.json,interval-1,10,True,True,146.0,queue occupied,False
+20261305,queue-midpoint,test/algebra/1293.json,interval-1,11,True,True,56.0,queue occupied,False
+20261305,queue-midpoint,test/intermediate_algebra/1969.json,interval-2,12,True,True,95.0,queue occupied,False
+20261305,queue-midpoint,test/algebra/2496.json,interval-2,13,True,True,127.0,queue occupied,False
+20261305,queue-midpoint,test/number_theory/1109.json,interval-2,14,True,True,141.0,queue occupied,False
+20261305,queue-midpoint,test/intermediate_algebra/2073.json,interval-2,15,True,True,29.0,queue occupied,False
+20261305,queue-midpoint,test/number_theory/20.json,interval-2,16,True,True,76.0,queue occupied,False
+20261305,queue-midpoint,test/precalculus/904.json,interval-2,17,True,True,96.0,queue occupied,False
+20261305,queue-midpoint,test/algebra/2332.json,interval-2,18,True,True,94.0,queue occupied,False
+20261305,queue-midpoint,test/intermediate_algebra/589.json,interval-2,19,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/algebra/1179.json,interval-2,20,True,True,34.0,queue occupied,False
+20261305,queue-midpoint,test/precalculus/153.json,interval-2,21,True,True,22.0,queue occupied,False
+20261305,queue-midpoint,test/number_theory/951.json,interval-2,22,True,True,22.0,queue occupied,False
+20261305,queue-midpoint,test/intermediate_algebra/1790.json,interval-2,23,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/algebra/1693.json,interval-3,24,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/intermediate_algebra/1886.json,interval-3,25,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/prealgebra/1418.json,interval-3,26,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/intermediate_algebra/1446.json,interval-3,27,False,True,28.0,quota override to standard,True
+20261305,queue-midpoint,test/prealgebra/1488.json,interval-3,28,False,True,1.0,quota override to standard,True
+20261305,queue-midpoint,test/counting_and_probability/74.json,interval-3,29,False,True,23.0,quota override to standard,True
+20261305,queue-midpoint,test/precalculus/312.json,interval-3,30,False,True,28.0,quota override to standard,True
+20261305,queue-midpoint,test/number_theory/69.json,interval-3,31,False,True,101.0,quota override to standard,True
+20261305,queue-midpoint,test/geometry/167.json,interval-3,32,False,True,23.0,quota override to standard,True
+20261305,queue-midpoint,test/algebra/1246.json,interval-3,33,False,True,82.0,quota override to standard,True
+20261305,queue-midpoint,test/number_theory/1140.json,interval-3,34,False,True,82.0,quota override to standard,True
+20261305,queue-midpoint,test/intermediate_algebra/771.json,interval-3,35,False,True,153.0,quota override to standard,True
+20261305,queue-midpoint,test/intermediate_algebra/1995.json,interval-4,36,False,True,57.0,quota override to standard,True
+20261305,queue-midpoint,test/algebra/2008.json,interval-4,37,False,True,90.0,quota override to standard,True
+20261305,queue-midpoint,test/precalculus/1158.json,interval-4,38,False,True,99.0,quota override to standard,True
+20261305,queue-midpoint,test/prealgebra/1354.json,interval-4,39,False,True,116.0,quota override to standard,True
+20261305,queue-midpoint,test/geometry/199.json,interval-4,40,False,True,83.0,quota override to standard,True
+20261305,queue-midpoint,test/intermediate_algebra/444.json,interval-4,41,False,True,28.0,quota override to standard,True
+20261305,queue-midpoint,test/precalculus/528.json,interval-4,42,False,True,60.0,quota override to standard,True
+20261305,queue-midpoint,test/algebra/178.json,interval-4,43,False,True,68.0,quota override to standard,True
+20261305,queue-midpoint,test/algebra/1968.json,interval-4,44,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/geometry/23916.json,interval-4,45,False,True,0.0,queue empty,False
+20261305,queue-midpoint,test/prealgebra/2039.json,interval-4,46,False,True,32.0,quota override to standard,True
+20261305,queue-midpoint,test/algebra/143.json,interval-4,47,False,True,40.0,quota override to standard,True
+20261306,queue-midpoint,test/number_theory/848.json,interval-1,0,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/geometry/979.json,interval-1,1,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/number_theory/1289.json,interval-1,2,True,True,22.0,queue occupied,False
+20261306,queue-midpoint,test/counting_and_probability/938.json,interval-1,3,True,True,2.0,queue occupied,False
+20261306,queue-midpoint,test/intermediate_algebra/911.json,interval-1,4,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/prealgebra/861.json,interval-1,5,True,True,54.0,queue occupied,False
+20261306,queue-midpoint,test/number_theory/586.json,interval-1,6,True,True,68.0,queue occupied,False
+20261306,queue-midpoint,test/number_theory/247.json,interval-1,7,True,True,84.0,queue occupied,False
+20261306,queue-midpoint,test/algebra/640.json,interval-1,8,True,True,93.0,queue occupied,False
+20261306,queue-midpoint,test/prealgebra/1519.json,interval-1,9,True,True,89.0,queue occupied,False
+20261306,queue-midpoint,test/intermediate_algebra/1095.json,interval-1,10,True,True,135.0,queue occupied,False
+20261306,queue-midpoint,test/geometry/1103.json,interval-1,11,True,True,149.0,queue occupied,False
+20261306,queue-midpoint,test/counting_and_probability/528.json,interval-2,12,True,True,63.0,queue occupied,False
+20261306,queue-midpoint,test/algebra/536.json,interval-2,13,True,True,115.0,queue occupied,False
+20261306,queue-midpoint,test/prealgebra/238.json,interval-2,14,True,True,116.0,queue occupied,False
+20261306,queue-midpoint,test/intermediate_algebra/1985.json,interval-2,15,True,True,94.0,queue occupied,False
+20261306,queue-midpoint,test/intermediate_algebra/1198.json,interval-2,16,True,True,18.0,queue occupied,False
+20261306,queue-midpoint,test/counting_and_probability/825.json,interval-2,17,True,True,51.0,queue occupied,False
+20261306,queue-midpoint,test/prealgebra/926.json,interval-2,18,True,True,74.0,queue occupied,False
+20261306,queue-midpoint,test/intermediate_algebra/1290.json,interval-2,19,False,True,81.0,quota override to standard,True
+20261306,queue-midpoint,test/counting_and_probability/277.json,interval-2,20,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/prealgebra/144.json,interval-2,21,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/algebra/2374.json,interval-2,22,False,True,31.0,quota override to standard,True
+20261306,queue-midpoint,test/prealgebra/1482.json,interval-2,23,False,True,43.0,quota override to standard,True
+20261306,queue-midpoint,test/algebra/785.json,interval-3,24,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/geometry/1119.json,interval-3,25,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/geometry/602.json,interval-3,26,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/number_theory/805.json,interval-3,27,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/number_theory/1284.json,interval-3,28,False,True,0.0,queue empty,False
+20261306,queue-midpoint,test/algebra/2021.json,interval-3,29,False,True,39.0,quota override to standard,True
+20261306,queue-midpoint,test/number_theory/383.json,interval-3,30,False,True,23.0,quota override to standard,True
+20261306,queue-midpoint,test/number_theory/117.json,interval-3,31,False,True,17.0,quota override to standard,True
+20261306,queue-midpoint,test/intermediate_algebra/1876.json,interval-3,32,False,True,80.0,quota override to standard,True
+20261306,queue-midpoint,test/algebra/1260.json,interval-3,33,False,True,124.0,quota override to standard,True
+20261306,queue-midpoint,test/algebra/1748.json,interval-3,34,False,True,123.0,quota override to standard,True
+20261306,queue-midpoint,test/algebra/1428.json,interval-3,35,False,True,116.0,quota override to standard,True
+20261306,queue-midpoint,test/precalculus/350.json,interval-4,36,False,True,113.0,quota override to standard,True
+20261306,queue-midpoint,test/precalculus/878.json,interval-4,37,False,True,126.0,quota override to standard,True
+20261306,queue-midpoint,test/geometry/818.json,interval-4,38,False,True,144.0,quota override to standard,True
+20261306,queue-midpoint,test/algebra/158.json,interval-4,39,False,True,28.0,quota override to standard,True
+20261306,queue-midpoint,test/prealgebra/1699.json,interval-4,40,False,True,92.0,quota override to standard,True
+20261306,queue-midpoint,test/prealgebra/1291.json,interval-4,41,False,True,105.0,quota override to standard,True
+20261306,queue-midpoint,test/prealgebra/1552.json,interval-4,42,False,True,106.0,quota override to standard,True
+20261306,queue-midpoint,test/prealgebra/1096.json,interval-4,43,False,True,5.0,quota override to standard,True
+20261306,queue-midpoint,test/precalculus/677.json,interval-4,44,False,True,41.0,quota override to standard,True
+20261306,queue-midpoint,test/intermediate_algebra/715.json,interval-4,45,False,True,57.0,quota override to standard,True
+20261306,queue-midpoint,test/intermediate_algebra/1181.json,interval-4,46,False,True,65.0,quota override to standard,True
+20261306,queue-midpoint,test/precalculus/1097.json,interval-4,47,False,True,0.0,queue empty,False
+20261306,blind-midpoint,test/number_theory/848.json,interval-1,0,True,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/geometry/979.json,interval-1,1,False,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/1289.json,interval-1,2,False,True,22.0,seeded assignment,False
+20261306,blind-midpoint,test/counting_and_probability/938.json,interval-1,3,True,True,2.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/911.json,interval-1,4,False,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/861.json,interval-1,5,True,True,55.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/586.json,interval-1,6,False,True,67.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/247.json,interval-1,7,True,True,89.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/640.json,interval-1,8,False,True,96.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/1519.json,interval-1,9,True,True,92.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/1095.json,interval-1,10,False,True,136.0,seeded assignment,False
+20261306,blind-midpoint,test/geometry/1103.json,interval-1,11,False,True,154.0,seeded assignment,False
+20261306,blind-midpoint,test/counting_and_probability/528.json,interval-2,12,True,True,69.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/536.json,interval-2,13,False,True,114.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/238.json,interval-2,14,True,True,119.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/1985.json,interval-2,15,False,True,99.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/1198.json,interval-2,16,False,True,19.0,seeded assignment,False
+20261306,blind-midpoint,test/counting_and_probability/825.json,interval-2,17,False,True,49.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/926.json,interval-2,18,False,True,76.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/1290.json,interval-2,19,True,True,79.0,seeded assignment,False
+20261306,blind-midpoint,test/counting_and_probability/277.json,interval-2,20,True,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/144.json,interval-2,21,False,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/2374.json,interval-2,22,False,True,35.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/1482.json,interval-2,23,False,True,46.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/785.json,interval-3,24,True,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/geometry/1119.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/geometry/602.json,interval-3,26,False,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/805.json,interval-3,27,True,True,6.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/1284.json,interval-3,28,False,True,0.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/2021.json,interval-3,29,True,True,45.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/383.json,interval-3,30,False,True,22.0,seeded assignment,False
+20261306,blind-midpoint,test/number_theory/117.json,interval-3,31,False,True,33.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/1876.json,interval-3,32,False,True,80.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/1260.json,interval-3,33,False,True,132.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/1748.json,interval-3,34,False,True,144.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/1428.json,interval-3,35,True,True,94.0,seeded assignment,False
+20261306,blind-midpoint,test/precalculus/350.json,interval-4,36,False,True,113.0,seeded assignment,False
+20261306,blind-midpoint,test/precalculus/878.json,interval-4,37,False,True,140.0,seeded assignment,False
+20261306,blind-midpoint,test/geometry/818.json,interval-4,38,True,True,153.0,seeded assignment,False
+20261306,blind-midpoint,test/algebra/158.json,interval-4,39,False,True,65.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/1699.json,interval-4,40,False,True,94.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/1291.json,interval-4,41,False,True,76.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/1552.json,interval-4,42,False,True,94.0,seeded assignment,False
+20261306,blind-midpoint,test/prealgebra/1096.json,interval-4,43,True,True,5.0,seeded assignment,False
+20261306,blind-midpoint,test/precalculus/677.json,interval-4,44,False,True,29.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/715.json,interval-4,45,True,True,76.0,seeded assignment,False
+20261306,blind-midpoint,test/intermediate_algebra/1181.json,interval-4,46,False,True,77.0,seeded assignment,False
+20261306,blind-midpoint,test/precalculus/1097.json,interval-4,47,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/2.json,interval-1,0,True,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/2139.json,interval-1,1,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/1542.json,interval-1,2,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/664.json,interval-1,3,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/1064.json,interval-1,4,False,True,43.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/2152.json,interval-1,5,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/geometry/24.json,interval-1,6,False,True,16.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/366.json,interval-1,7,True,True,64.0,seeded assignment,False
+20261307,blind-midpoint,test/prealgebra/808.json,interval-1,8,True,True,94.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/370.json,interval-1,9,True,True,34.0,seeded assignment,False
+20261307,blind-midpoint,test/prealgebra/1933.json,interval-1,10,False,True,64.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/269.json,interval-1,11,True,True,141.0,seeded assignment,False
+20261307,blind-midpoint,test/geometry/808.json,interval-2,12,False,True,156.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/198.json,interval-2,13,True,True,41.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/1419.json,interval-2,14,False,True,81.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/671.json,interval-2,15,False,True,95.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/2109.json,interval-2,16,False,True,98.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/1145.json,interval-2,17,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/515.json,interval-2,18,True,True,46.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/1656.json,interval-2,19,False,True,42.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/396.json,interval-2,20,False,True,47.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/821.json,interval-2,21,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/537.json,interval-2,22,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/276.json,interval-2,23,True,True,25.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/803.json,interval-3,24,False,True,10.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/807.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/998.json,interval-3,26,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/158.json,interval-3,27,False,True,68.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/1457.json,interval-3,28,True,True,80.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/424.json,interval-3,29,True,True,12.0,seeded assignment,False
+20261307,blind-midpoint,test/prealgebra/2064.json,interval-3,30,True,True,86.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/836.json,interval-3,31,False,True,124.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/827.json,interval-3,32,False,True,45.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/804.json,interval-3,33,False,True,58.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/764.json,interval-3,34,True,True,155.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/1729.json,interval-3,35,True,True,170.0,seeded assignment,False
+20261307,blind-midpoint,test/prealgebra/1794.json,interval-4,36,True,True,165.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/137.json,interval-4,37,False,True,105.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/135.json,interval-4,38,True,True,120.0,seeded assignment,False
+20261307,blind-midpoint,test/intermediate_algebra/25.json,interval-4,39,False,True,124.0,seeded assignment,False
+20261307,blind-midpoint,test/prealgebra/2078.json,interval-4,40,False,True,133.0,seeded assignment,False
+20261307,blind-midpoint,test/precalculus/1035.json,interval-4,41,False,True,21.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/2.json,interval-4,42,False,True,68.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/2738.json,interval-4,43,True,True,82.0,seeded assignment,False
+20261307,blind-midpoint,test/prealgebra/1109.json,interval-4,44,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/algebra/2130.json,interval-4,45,False,True,0.0,seeded assignment,False
+20261307,blind-midpoint,test/number_theory/1231.json,interval-4,46,False,True,34.0,seeded assignment,False
+20261307,blind-midpoint,test/counting_and_probability/16.json,interval-4,47,False,True,44.0,seeded assignment,False
+20261307,queue-midpoint,test/number_theory/2.json,interval-1,0,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/intermediate_algebra/2139.json,interval-1,1,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/intermediate_algebra/1542.json,interval-1,2,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/intermediate_algebra/664.json,interval-1,3,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/precalculus/1064.json,interval-1,4,True,True,44.0,queue occupied,False
+20261307,queue-midpoint,test/algebra/2152.json,interval-1,5,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/geometry/24.json,interval-1,6,True,True,15.0,queue occupied,False
+20261307,queue-midpoint,test/counting_and_probability/366.json,interval-1,7,True,True,64.0,queue occupied,False
+20261307,queue-midpoint,test/prealgebra/808.json,interval-1,8,True,True,96.0,queue occupied,False
+20261307,queue-midpoint,test/number_theory/370.json,interval-1,9,True,True,33.0,queue occupied,False
+20261307,queue-midpoint,test/prealgebra/1933.json,interval-1,10,True,True,58.0,queue occupied,False
+20261307,queue-midpoint,test/number_theory/269.json,interval-1,11,True,True,148.0,queue occupied,False
+20261307,queue-midpoint,test/geometry/808.json,interval-2,12,True,True,159.0,queue occupied,False
+20261307,queue-midpoint,test/number_theory/198.json,interval-2,13,True,True,40.0,queue occupied,False
+20261307,queue-midpoint,test/intermediate_algebra/1419.json,interval-2,14,True,True,82.0,queue occupied,False
+20261307,queue-midpoint,test/number_theory/671.json,interval-2,15,True,True,90.0,queue occupied,False
+20261307,queue-midpoint,test/algebra/2109.json,interval-2,16,True,True,96.0,queue occupied,False
+20261307,queue-midpoint,test/algebra/1145.json,interval-2,17,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/precalculus/515.json,interval-2,18,True,True,46.0,queue occupied,False
+20261307,queue-midpoint,test/algebra/1656.json,interval-2,19,True,True,53.0,queue occupied,False
+20261307,queue-midpoint,test/counting_and_probability/396.json,interval-2,20,True,True,54.0,queue occupied,False
+20261307,queue-midpoint,test/number_theory/821.json,interval-2,21,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/counting_and_probability/537.json,interval-2,22,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/precalculus/276.json,interval-2,23,True,True,14.0,queue occupied,False
+20261307,queue-midpoint,test/precalculus/803.json,interval-3,24,False,True,4.0,quota override to standard,True
+20261307,queue-midpoint,test/number_theory/807.json,interval-3,25,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/intermediate_algebra/998.json,interval-3,26,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/counting_and_probability/158.json,interval-3,27,False,True,60.0,quota override to standard,True
+20261307,queue-midpoint,test/intermediate_algebra/1457.json,interval-3,28,False,True,54.0,quota override to standard,True
+20261307,queue-midpoint,test/precalculus/424.json,interval-3,29,False,True,40.0,quota override to standard,True
+20261307,queue-midpoint,test/prealgebra/2064.json,interval-3,30,False,True,90.0,quota override to standard,True
+20261307,queue-midpoint,test/precalculus/836.json,interval-3,31,False,True,116.0,quota override to standard,True
+20261307,queue-midpoint,test/algebra/827.json,interval-3,32,False,True,72.0,quota override to standard,True
+20261307,queue-midpoint,test/counting_and_probability/804.json,interval-3,33,False,True,49.0,quota override to standard,True
+20261307,queue-midpoint,test/number_theory/764.json,interval-3,34,False,True,160.0,quota override to standard,True
+20261307,queue-midpoint,test/intermediate_algebra/1729.json,interval-3,35,False,True,175.0,quota override to standard,True
+20261307,queue-midpoint,test/prealgebra/1794.json,interval-4,36,False,True,72.0,quota override to standard,True
+20261307,queue-midpoint,test/intermediate_algebra/137.json,interval-4,37,False,True,118.0,quota override to standard,True
+20261307,queue-midpoint,test/number_theory/135.json,interval-4,38,False,True,128.0,quota override to standard,True
+20261307,queue-midpoint,test/intermediate_algebra/25.json,interval-4,39,False,True,101.0,quota override to standard,True
+20261307,queue-midpoint,test/prealgebra/2078.json,interval-4,40,False,True,26.0,quota override to standard,True
+20261307,queue-midpoint,test/precalculus/1035.json,interval-4,41,False,True,71.0,quota override to standard,True
+20261307,queue-midpoint,test/counting_and_probability/2.json,interval-4,42,False,True,86.0,quota override to standard,True
+20261307,queue-midpoint,test/algebra/2738.json,interval-4,43,False,True,90.0,quota override to standard,True
+20261307,queue-midpoint,test/prealgebra/1109.json,interval-4,44,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/algebra/2130.json,interval-4,45,False,True,0.0,queue empty,False
+20261307,queue-midpoint,test/number_theory/1231.json,interval-4,46,False,True,46.0,quota override to standard,True
+20261307,queue-midpoint,test/counting_and_probability/16.json,interval-4,47,False,True,0.0,queue empty,False
+20261308,blind-midpoint,test/algebra/1295.json,interval-1,0,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/1451.json,interval-1,1,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/972.json,interval-1,2,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/counting_and_probability/244.json,interval-1,3,False,True,4.0,seeded assignment,False
+20261308,blind-midpoint,test/counting_and_probability/763.json,interval-1,4,False,True,17.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/2235.json,interval-1,5,True,True,17.0,seeded assignment,False
+20261308,blind-midpoint,test/counting_and_probability/582.json,interval-1,6,False,True,10.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1596.json,interval-1,7,False,True,14.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/1290.json,interval-1,8,False,True,104.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/1279.json,interval-1,9,True,True,111.0,seeded assignment,False
+20261308,blind-midpoint,test/geometry/373.json,interval-1,10,True,True,34.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/2457.json,interval-1,11,False,True,105.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/177.json,interval-2,12,False,True,131.0,seeded assignment,False
+20261308,blind-midpoint,test/number_theory/1178.json,interval-2,13,False,True,11.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/2122.json,interval-2,14,False,True,14.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/1287.json,interval-2,15,True,True,63.0,seeded assignment,False
+20261308,blind-midpoint,test/counting_and_probability/747.json,interval-2,16,False,True,79.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/1999.json,interval-2,17,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/744.json,interval-2,18,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/1227.json,interval-2,19,False,True,39.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/581.json,interval-2,20,True,True,37.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/834.json,interval-2,21,True,True,37.0,seeded assignment,False
+20261308,blind-midpoint,test/precalculus/1248.json,interval-2,22,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1731.json,interval-2,23,True,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1809.json,interval-3,24,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/geometry/670.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/2565.json,interval-3,26,False,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/2082.json,interval-3,27,False,True,15.0,seeded assignment,False
+20261308,blind-midpoint,test/number_theory/0.json,interval-3,28,True,True,47.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/859.json,interval-3,29,True,True,17.0,seeded assignment,False
+20261308,blind-midpoint,test/counting_and_probability/876.json,interval-3,30,False,True,35.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/2796.json,interval-3,31,False,True,85.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/1438.json,interval-3,32,True,True,95.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/1204.json,interval-3,33,False,True,26.0,seeded assignment,False
+20261308,blind-midpoint,test/counting_and_probability/136.json,interval-3,34,True,True,95.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1699.json,interval-3,35,False,True,136.0,seeded assignment,False
+20261308,blind-midpoint,test/number_theory/1229.json,interval-4,36,False,True,171.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/289.json,interval-4,37,False,True,57.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/104.json,interval-4,38,True,True,110.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/1499.json,interval-4,39,False,True,100.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1633.json,interval-4,40,False,True,7.0,seeded assignment,False
+20261308,blind-midpoint,test/prealgebra/1479.json,interval-4,41,True,True,27.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1019.json,interval-4,42,False,True,27.0,seeded assignment,False
+20261308,blind-midpoint,test/intermediate_algebra/1403.json,interval-4,43,True,True,65.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1044.json,interval-4,44,False,True,68.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1238.json,interval-4,45,True,True,0.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1511.json,interval-4,46,False,True,22.0,seeded assignment,False
+20261308,blind-midpoint,test/algebra/1423.json,interval-4,47,True,True,31.0,seeded assignment,False
+20261308,queue-midpoint,test/algebra/1295.json,interval-1,0,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/intermediate_algebra/1451.json,interval-1,1,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/prealgebra/972.json,interval-1,2,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/counting_and_probability/244.json,interval-1,3,True,True,8.0,queue occupied,False
+20261308,queue-midpoint,test/counting_and_probability/763.json,interval-1,4,True,True,17.0,queue occupied,False
+20261308,queue-midpoint,test/algebra/2235.json,interval-1,5,True,True,18.0,queue occupied,False
+20261308,queue-midpoint,test/counting_and_probability/582.json,interval-1,6,True,True,6.0,queue occupied,False
+20261308,queue-midpoint,test/algebra/1596.json,interval-1,7,True,True,9.0,queue occupied,False
+20261308,queue-midpoint,test/prealgebra/1290.json,interval-1,8,True,True,105.0,queue occupied,False
+20261308,queue-midpoint,test/prealgebra/1279.json,interval-1,9,True,True,111.0,queue occupied,False
+20261308,queue-midpoint,test/geometry/373.json,interval-1,10,True,True,34.0,queue occupied,False
+20261308,queue-midpoint,test/algebra/2457.json,interval-1,11,True,True,98.0,queue occupied,False
+20261308,queue-midpoint,test/prealgebra/177.json,interval-2,12,True,True,130.0,queue occupied,False
+20261308,queue-midpoint,test/number_theory/1178.json,interval-2,13,True,True,10.0,queue occupied,False
+20261308,queue-midpoint,test/algebra/2122.json,interval-2,14,True,True,14.0,queue occupied,False
+20261308,queue-midpoint,test/prealgebra/1287.json,interval-2,15,True,True,62.0,queue occupied,False
+20261308,queue-midpoint,test/counting_and_probability/747.json,interval-2,16,True,True,79.0,queue occupied,False
+20261308,queue-midpoint,test/prealgebra/1999.json,interval-2,17,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/algebra/744.json,interval-2,18,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/intermediate_algebra/1227.json,interval-2,19,True,True,39.0,queue occupied,False
+20261308,queue-midpoint,test/algebra/581.json,interval-2,20,True,True,35.0,queue occupied,False
+20261308,queue-midpoint,test/algebra/834.json,interval-2,21,False,True,35.0,quota override to standard,True
+20261308,queue-midpoint,test/precalculus/1248.json,interval-2,22,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/algebra/1731.json,interval-2,23,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/algebra/1809.json,interval-3,24,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/geometry/670.json,interval-3,25,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/algebra/2565.json,interval-3,26,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/algebra/2082.json,interval-3,27,False,True,12.0,quota override to standard,True
+20261308,queue-midpoint,test/number_theory/0.json,interval-3,28,False,True,53.0,quota override to standard,True
+20261308,queue-midpoint,test/prealgebra/859.json,interval-3,29,False,True,9.0,quota override to standard,True
+20261308,queue-midpoint,test/counting_and_probability/876.json,interval-3,30,False,True,32.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/2796.json,interval-3,31,False,True,79.0,quota override to standard,True
+20261308,queue-midpoint,test/intermediate_algebra/1438.json,interval-3,32,False,True,112.0,quota override to standard,True
+20261308,queue-midpoint,test/prealgebra/1204.json,interval-3,33,False,True,23.0,quota override to standard,True
+20261308,queue-midpoint,test/counting_and_probability/136.json,interval-3,34,False,True,96.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/1699.json,interval-3,35,False,True,126.0,quota override to standard,True
+20261308,queue-midpoint,test/number_theory/1229.json,interval-4,36,False,True,164.0,quota override to standard,True
+20261308,queue-midpoint,test/intermediate_algebra/289.json,interval-4,37,False,True,53.0,quota override to standard,True
+20261308,queue-midpoint,test/intermediate_algebra/104.json,interval-4,38,False,True,111.0,quota override to standard,True
+20261308,queue-midpoint,test/intermediate_algebra/1499.json,interval-4,39,False,True,99.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/1633.json,interval-4,40,False,True,6.0,quota override to standard,True
+20261308,queue-midpoint,test/prealgebra/1479.json,interval-4,41,False,True,30.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/1019.json,interval-4,42,False,True,30.0,quota override to standard,True
+20261308,queue-midpoint,test/intermediate_algebra/1403.json,interval-4,43,False,True,65.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/1044.json,interval-4,44,False,True,67.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/1238.json,interval-4,45,False,True,0.0,queue empty,False
+20261308,queue-midpoint,test/algebra/1511.json,interval-4,46,False,True,22.0,quota override to standard,True
+20261308,queue-midpoint,test/algebra/1423.json,interval-4,47,False,True,29.0,quota override to standard,True
+20261309,blind-midpoint,test/number_theory/829.json,interval-1,0,True,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1355.json,interval-1,1,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1737.json,interval-1,2,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1849.json,interval-1,3,True,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/2498.json,interval-1,4,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/intermediate_algebra/2035.json,interval-1,5,False,True,34.0,seeded assignment,False
+20261309,blind-midpoint,test/intermediate_algebra/2113.json,interval-1,6,False,True,8.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/2295.json,interval-1,7,False,True,4.0,seeded assignment,False
+20261309,blind-midpoint,test/geometry/722.json,interval-1,8,False,True,41.0,seeded assignment,False
+20261309,blind-midpoint,test/geometry/273.json,interval-1,9,False,True,89.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/269.json,interval-1,10,False,True,36.0,seeded assignment,False
+20261309,blind-midpoint,test/precalculus/596.json,interval-1,11,False,True,77.0,seeded assignment,False
+20261309,blind-midpoint,test/precalculus/1295.json,interval-2,12,False,True,123.0,seeded assignment,False
+20261309,blind-midpoint,test/precalculus/808.json,interval-2,13,False,True,127.0,seeded assignment,False
+20261309,blind-midpoint,test/counting_and_probability/182.json,interval-2,14,True,True,109.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/410.json,interval-2,15,True,True,28.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1391.json,interval-2,16,False,True,81.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1750.json,interval-2,17,False,True,83.0,seeded assignment,False
+20261309,blind-midpoint,test/number_theory/1082.json,interval-2,18,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/counting_and_probability/628.json,interval-2,19,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/precalculus/399.json,interval-2,20,True,True,44.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/1302.json,interval-2,21,True,True,36.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1976.json,interval-2,22,True,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/geometry/110.json,interval-2,23,True,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/125.json,interval-3,24,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/188.json,interval-3,25,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/intermediate_algebra/2172.json,interval-3,26,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/counting_and_probability/453.json,interval-3,27,False,True,49.0,seeded assignment,False
+20261309,blind-midpoint,test/counting_and_probability/662.json,interval-3,28,False,True,27.0,seeded assignment,False
+20261309,blind-midpoint,test/precalculus/287.json,interval-3,29,False,True,45.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1669.json,interval-3,30,False,True,64.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/1976.json,interval-3,31,False,True,116.0,seeded assignment,False
+20261309,blind-midpoint,test/geometry/865.json,interval-3,32,False,True,31.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1422.json,interval-3,33,True,True,95.0,seeded assignment,False
+20261309,blind-midpoint,test/counting_and_probability/24085.json,interval-3,34,False,True,139.0,seeded assignment,False
+20261309,blind-midpoint,test/intermediate_algebra/604.json,interval-3,35,True,True,138.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/1043.json,interval-4,36,False,True,60.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/1288.json,interval-4,37,True,True,76.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/2603.json,interval-4,38,False,True,106.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/2618.json,interval-4,39,True,True,128.0,seeded assignment,False
+20261309,blind-midpoint,test/number_theory/495.json,interval-4,40,True,True,19.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/2723.json,interval-4,41,False,True,62.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/1220.json,interval-4,42,False,True,85.0,seeded assignment,False
+20261309,blind-midpoint,test/number_theory/186.json,interval-4,43,True,True,83.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/557.json,interval-4,44,False,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1562.json,interval-4,45,True,True,0.0,seeded assignment,False
+20261309,blind-midpoint,test/prealgebra/1230.json,interval-4,46,True,True,28.0,seeded assignment,False
+20261309,blind-midpoint,test/algebra/1899.json,interval-4,47,False,True,23.0,seeded assignment,False
+20261309,queue-midpoint,test/number_theory/829.json,interval-1,0,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/prealgebra/1355.json,interval-1,1,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/prealgebra/1737.json,interval-1,2,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/prealgebra/1849.json,interval-1,3,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/algebra/2498.json,interval-1,4,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/intermediate_algebra/2035.json,interval-1,5,True,True,37.0,queue occupied,False
+20261309,queue-midpoint,test/intermediate_algebra/2113.json,interval-1,6,True,True,11.0,queue occupied,False
+20261309,queue-midpoint,test/algebra/2295.json,interval-1,7,True,True,7.0,queue occupied,False
+20261309,queue-midpoint,test/geometry/722.json,interval-1,8,True,True,41.0,queue occupied,False
+20261309,queue-midpoint,test/geometry/273.json,interval-1,9,True,True,88.0,queue occupied,False
+20261309,queue-midpoint,test/algebra/269.json,interval-1,10,True,True,39.0,queue occupied,False
+20261309,queue-midpoint,test/precalculus/596.json,interval-1,11,True,True,75.0,queue occupied,False
+20261309,queue-midpoint,test/precalculus/1295.json,interval-2,12,True,True,122.0,queue occupied,False
+20261309,queue-midpoint,test/precalculus/808.json,interval-2,13,True,True,119.0,queue occupied,False
+20261309,queue-midpoint,test/counting_and_probability/182.json,interval-2,14,True,True,104.0,queue occupied,False
+20261309,queue-midpoint,test/algebra/410.json,interval-2,15,True,True,25.0,queue occupied,False
+20261309,queue-midpoint,test/prealgebra/1391.json,interval-2,16,True,True,78.0,queue occupied,False
+20261309,queue-midpoint,test/prealgebra/1750.json,interval-2,17,True,True,89.0,queue occupied,False
+20261309,queue-midpoint,test/number_theory/1082.json,interval-2,18,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/counting_and_probability/628.json,interval-2,19,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/precalculus/399.json,interval-2,20,True,True,40.0,queue occupied,False
+20261309,queue-midpoint,test/algebra/1302.json,interval-2,21,True,True,37.0,queue occupied,False
+20261309,queue-midpoint,test/prealgebra/1976.json,interval-2,22,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/geometry/110.json,interval-2,23,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/algebra/125.json,interval-3,24,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/algebra/188.json,interval-3,25,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/intermediate_algebra/2172.json,interval-3,26,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/counting_and_probability/453.json,interval-3,27,True,True,51.0,queue occupied,False
+20261309,queue-midpoint,test/counting_and_probability/662.json,interval-3,28,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/precalculus/287.json,interval-3,29,False,True,8.0,quota override to standard,True
+20261309,queue-midpoint,test/prealgebra/1669.json,interval-3,30,False,True,74.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/1976.json,interval-3,31,False,True,121.0,quota override to standard,True
+20261309,queue-midpoint,test/geometry/865.json,interval-3,32,False,True,27.0,quota override to standard,True
+20261309,queue-midpoint,test/prealgebra/1422.json,interval-3,33,False,True,90.0,quota override to standard,True
+20261309,queue-midpoint,test/counting_and_probability/24085.json,interval-3,34,False,True,141.0,quota override to standard,True
+20261309,queue-midpoint,test/intermediate_algebra/604.json,interval-3,35,False,True,153.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/1043.json,interval-4,36,False,True,59.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/1288.json,interval-4,37,False,True,66.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/2603.json,interval-4,38,False,True,119.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/2618.json,interval-4,39,False,True,121.0,quota override to standard,True
+20261309,queue-midpoint,test/number_theory/495.json,interval-4,40,False,True,22.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/2723.json,interval-4,41,False,True,63.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/1220.json,interval-4,42,False,True,87.0,quota override to standard,True
+20261309,queue-midpoint,test/number_theory/186.json,interval-4,43,False,True,84.0,quota override to standard,True
+20261309,queue-midpoint,test/prealgebra/557.json,interval-4,44,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/prealgebra/1562.json,interval-4,45,False,True,0.0,queue empty,False
+20261309,queue-midpoint,test/prealgebra/1230.json,interval-4,46,False,True,33.0,quota override to standard,True
+20261309,queue-midpoint,test/algebra/1899.json,interval-4,47,False,True,37.0,quota override to standard,True

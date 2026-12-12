@@ -1,0 +1,10 @@
+JobID|JobName|State|ExitCode|Start|End|ElapsedRaw|TimelimitRaw|AllocCPUS|AllocTRES|MaxRSS|NodeList
+14226496|latte-three-seed-watchdog|COMPLETED|0:0|2026-12-02T04:36:25|2026-12-02T05:08:53|1948|358|1|billing=1,cpu=1,mem=2G,node=1||ins051
+14226496.batch|batch|COMPLETED|0:0|2026-12-02T04:36:25|2026-12-02T05:08:53|1948||1|cpu=1,mem=2G,node=1|27456K|ins051
+14226496.extern|extern|COMPLETED|0:0|2026-12-02T04:36:25|2026-12-02T05:08:53|1948||1|billing=1,cpu=1,mem=2G,node=1||ins051
+14226497|latte-width-1796204086|FAILED|1:0|2026-12-02T04:37:06|2026-12-02T05:08:49|1903|270|8|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1||ins094
+14226497.batch|batch|FAILED|1:0|2026-12-02T04:37:06|2026-12-02T05:08:49|1903||8|cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|3797372K|ins094
+14226497.extern|extern|COMPLETED|0:0|2026-12-02T04:37:06|2026-12-02T05:08:49|1903||8|billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1||ins094
+14226512|latte-replication-report|COMPLETED|0:0|2026-12-02T05:09:00|2026-12-02T05:09:02|2|15|1|billing=1,cpu=1,mem=2G,node=1||ins051
+14226512.batch|batch|COMPLETED|0:0|2026-12-02T05:09:00|2026-12-02T05:09:02|2||1|cpu=1,mem=2G,node=1|5672K|ins051
+14226512.extern|extern|COMPLETED|0:0|2026-12-02T05:09:00|2026-12-02T05:09:02|2||1|billing=1,cpu=1,mem=2G,node=1||ins051

@@ -1,0 +1,519 @@
+{
+  "study": "Exploratory CPU screen selected after the two early-final pilot blocks. Only the earlier development cohort was used.",
+  "cohort": 50,
+  "billed_tokens": 41529,
+  "retokenized_tokens": 41485,
+  "parsed_first_box": 44,
+  "trailing_tokens": 180,
+  "trailing_fraction": 0.0043389176810895505,
+  "answers_changed": 0,
+  "original_correct": 30,
+  "first_correct": 30,
+  "gains": 0,
+  "losses": 0,
+  "trace_sha256": "5a471dd788dbc20aa680ce6bace734fc51249cc36f9f6fb34f0a931fd6e59cad",
+  "scorer": "The project symbolic grader, verified against the recorded unmodified answers.",
+  "limitation": "Original output token IDs were pruned. Offsets come from re-tokenizing the returned text with the pinned model tokenizer. The calculation describes token tails and answer changes. Latency, queue effects and interruption overhead require live serving.",
+  "rows": [
+    {
+      "question": "test/prealgebra/1572.json",
+      "billed": 300,
+      "retokenized": 299,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/prealgebra/874.json",
+      "billed": 1054,
+      "retokenized": 1053,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/prealgebra/1787.json",
+      "billed": 261,
+      "retokenized": 260,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/number_theory/864.json",
+      "billed": 249,
+      "retokenized": 248,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/2251.json",
+      "billed": 229,
+      "retokenized": 228,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/intermediate_algebra/2046.json",
+      "billed": 572,
+      "retokenized": 571,
+      "has_early_box": true,
+      "trailing_tokens": 16,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/intermediate_algebra/956.json",
+      "billed": 2048,
+      "retokenized": 2048,
+      "has_early_box": false,
+      "trailing_tokens": 0,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/prealgebra/2086.json",
+      "billed": 337,
+      "retokenized": 336,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/precalculus/323.json",
+      "billed": 1344,
+      "retokenized": 1343,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/prealgebra/1730.json",
+      "billed": 348,
+      "retokenized": 347,
+      "has_early_box": true,
+      "trailing_tokens": 17,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/counting_and_probability/1060.json",
+      "billed": 466,
+      "retokenized": 465,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/number_theory/820.json",
+      "billed": 1175,
+      "retokenized": 1174,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/precalculus/703.json",
+      "billed": 1829,
+      "retokenized": 1828,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/number_theory/928.json",
+      "billed": 525,
+      "retokenized": 524,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/geometry/947.json",
+      "billed": 1632,
+      "retokenized": 1631,
+      "has_early_box": true,
+      "trailing_tokens": 24,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/number_theory/13.json",
+      "billed": 723,
+      "retokenized": 722,
+      "has_early_box": true,
+      "trailing_tokens": 18,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/algebra/849.json",
+      "billed": 198,
+      "retokenized": 197,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/567.json",
+      "billed": 467,
+      "retokenized": 466,
+      "has_early_box": true,
+      "trailing_tokens": 17,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/1425.json",
+      "billed": 261,
+      "retokenized": 260,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/prealgebra/1807.json",
+      "billed": 293,
+      "retokenized": 292,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/geometry/465.json",
+      "billed": 2048,
+      "retokenized": 2048,
+      "has_early_box": false,
+      "trailing_tokens": 0,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/prealgebra/1113.json",
+      "billed": 139,
+      "retokenized": 138,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/counting_and_probability/1003.json",
+      "billed": 2048,
+      "retokenized": 2048,
+      "has_early_box": false,
+      "trailing_tokens": 0,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/precalculus/681.json",
+      "billed": 1065,
+      "retokenized": 1064,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/algebra/276.json",
+      "billed": 538,
+      "retokenized": 537,
+      "has_early_box": true,
+      "trailing_tokens": 18,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/1578.json",
+      "billed": 681,
+      "retokenized": 680,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/counting_and_probability/116.json",
+      "billed": 374,
+      "retokenized": 373,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/intermediate_algebra/1000.json",
+      "billed": 1823,
+      "retokenized": 1822,
+      "has_early_box": true,
+      "trailing_tokens": 17,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/2036.json",
+      "billed": 321,
+      "retokenized": 320,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/number_theory/598.json",
+      "billed": 413,
+      "retokenized": 412,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/intermediate_algebra/345.json",
+      "billed": 2048,
+      "retokenized": 2048,
+      "has_early_box": false,
+      "trailing_tokens": 0,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/geometry/1108.json",
+      "billed": 304,
+      "retokenized": 303,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/intermediate_algebra/1981.json",
+      "billed": 503,
+      "retokenized": 502,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/number_theory/1257.json",
+      "billed": 375,
+      "retokenized": 374,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/prealgebra/1834.json",
+      "billed": 199,
+      "retokenized": 198,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/187.json",
+      "billed": 321,
+      "retokenized": 320,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/2592.json",
+      "billed": 218,
+      "retokenized": 217,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/841.json",
+      "billed": 450,
+      "retokenized": 449,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/counting_and_probability/765.json",
+      "billed": 661,
+      "retokenized": 660,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/precalculus/768.json",
+      "billed": 648,
+      "retokenized": 647,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/precalculus/1313.json",
+      "billed": 829,
+      "retokenized": 828,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/intermediate_algebra/279.json",
+      "billed": 1368,
+      "retokenized": 1367,
+      "has_early_box": true,
+      "trailing_tokens": 17,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/algebra/893.json",
+      "billed": 841,
+      "retokenized": 840,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/geometry/561.json",
+      "billed": 2048,
+      "retokenized": 2048,
+      "has_early_box": false,
+      "trailing_tokens": 0,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/prealgebra/1742.json",
+      "billed": 451,
+      "retokenized": 450,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/intermediate_algebra/2022.json",
+      "billed": 2048,
+      "retokenized": 2048,
+      "has_early_box": false,
+      "trailing_tokens": 0,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    },
+    {
+      "question": "test/algebra/518.json",
+      "billed": 389,
+      "retokenized": 388,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/intermediate_algebra/1151.json",
+      "billed": 1901,
+      "retokenized": 1900,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/algebra/2157.json",
+      "billed": 213,
+      "retokenized": 212,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": true,
+      "first_correct": true
+    },
+    {
+      "question": "test/geometry/229.json",
+      "billed": 1953,
+      "retokenized": 1952,
+      "has_early_box": true,
+      "trailing_tokens": 1,
+      "answer_changed": false,
+      "original_correct": false,
+      "first_correct": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "pilot": {
+    "questions": 50,
+    "serving_seeds": [
+      20261208,
+      20261209
+    ],
+    "target_requests": 100,
+    "fixed_early_timely": 77,
+    "fixed_early_tokens": 57064,
+    "final_calls": 15,
+    "final_tokens": 353,
+    "timely_from_final": 2,
+    "cap_only_timely_on_recorded_prefixes": 75,
+    "cap_only_tokens": 56711,
+    "paired_difference_sd": 0.22223355980148637,
+    "observed_quality_difference": -0.04,
+    "approximate_questions_if_true_gap_is_zero": 156,
+    "approximate_questions_if_true_gap_is_minus_two_points": 431,
+    "scored_sha256": "3f6f3f3436f0834f13bf9d5802443b0f22d19c3b2e3c5982dde4ff748c91fb1f",
+    "trace_sha256": {
+      "attempt-1/runs/seed-20261208/seed-20261208-square/cell-0-P-fixed-early-final.jsonl": "9383700dd0bdc1ab77fa5577962d6136fa77d2343e73488be18d2de75a7b4b77",
+      "attempt-1/runs/seed-20261209/seed-20261209-square/cell-0-P-fixed-early-final.jsonl": "8c4040bd868296a87be6f67d0f6379daac6e00e7374b1a93eec729d298f9467f"
+    }
+  },
+  "independent_check": {
+    "questions": 50,
+    "serving_seeds": [
+      20261210
+    ],
+    "target_requests": 50,
+    "fixed_early_timely": 26,
+    "fixed_early_tokens": 33281,
+    "final_calls": 15,
+    "final_tokens": 415,
+    "timely_from_final": 0,
+    "cap_only_timely_on_recorded_prefixes": 26,
+    "cap_only_tokens": 32866,
+    "paired_difference_sd": 0.31879876577744853,
+    "observed_quality_difference": -0.02,
+    "approximate_questions_if_true_gap_is_zero": 320,
+    "approximate_questions_if_true_gap_is_minus_two_points": 887,
+    "scored_sha256": "eb34fdc916df2229789a2c1ff6044f81ee9d83805eefc9b5f29bb46ae19d4aa3",
+    "trace_sha256": {
+      "attempt-1/runs/seed-20261210/seed-20261210-square/cell-1-P-fixed-early-final.jsonl": "dd2fb04a37179af23c3908598a22ff2efad698877b973356219619345b90e220"
+    }
+  },
+  "stage_method": "Remove only second-stage generations from recorded fixed early-final responses. Every triggered first-stage prefix ends at 1024 billed tokens and has no usable box. Keep non-triggered traces and timings fixed. This does not simulate a changed server.",
+  "size_method": "For each question average the fixed early-final minus standard binary timely grades across its serving repeats. Use its sample standard deviation s in ceil(((z(.975)+z(.80))*s/(true_gap+.05))^2). Estimate each cohort separately. This approximates 80% power for the quality guard alone under a normal approximation."
+}

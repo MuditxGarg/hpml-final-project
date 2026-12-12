@@ -1,0 +1,12 @@
+{
+  "cpu": "14232678",
+  "gpu": "14232679",
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/cap-ablation-20261202T194910Z",
+  "report": "14232910",
+  "final_cpu": "14232932",
+  "load_analysis": "14232933",
+  "midpoint_gpu": "14232982",
+  "midpoint_report": "14232995",
+  "synthesis": "14232996",
+  "release_cpu": "14234512"
+}

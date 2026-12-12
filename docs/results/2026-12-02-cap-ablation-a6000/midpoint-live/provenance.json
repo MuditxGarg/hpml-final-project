@@ -1,0 +1,16 @@
+{
+  "frozen_utc": "2026-12-02T20:15:45.469466+00:00",
+  "parent_bundle_sha256": "58e34b732a641164f78c64fbb04ba408f986767d3285e19516e160488ae6e96a",
+  "parent_target_comparisons_started": false,
+  "parent_stage": "calibration",
+  "screen_sha256": "8e34e8c1d6d2ec5642de5dba29399936e968060b31c7beb462db842d43e13f66",
+  "cohort_sha256": "f12a640c761f7b21338d64dc4969a7f0c2985dadd51c8deec9463f6560a1e8cb",
+  "source": {
+    "name": "Azure public LLM inference conversation trace, 2023 release",
+    "url": "https://raw.githubusercontent.com/Azure/AzurePublicDataset/790921015d50dd6aae7f7e47f39ba0e235ad6b08/data/AzureLLMInferenceTrace_conv.csv",
+    "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+    "rows": 19366,
+    "license": "CC BY 4.0",
+    "attribution": "Patel et al., Splitwise, ISCA 2024. Selected excerpts and rescaled invocation times."
+  }
+}

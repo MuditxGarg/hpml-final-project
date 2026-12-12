@@ -1,0 +1,7 @@
+# Completing any panels excluded by the allocation time limit
+
+Slurm granted the primary L40S job 4 hours 35 minutes. This contingency was specified during calibration, before any target offers. Use it only if the primary allocation qualifies a pressure waveform and the remaining allocation time would exclude one or more complete panels. The one-allocation decision in the primary design remains in force. [Primary design](../design.md)
+
+If needed and time permits, request one additional L40S allocation, with no overlap in GPU use. Use the same frozen questions, answer keys, prompts, inference settings, KV capacity, calibrated rates, absolute deadlines, selected waveform and matched orders. Record the device UUID and driver. Re-run the two background-only pilot seeds at the selected pressure level. Require both to pass the original queue and delivery checks and confirm that the derived arrival layout is byte-identical to the primary one. Release the GPU if these checks fail.
+
+Only complete previously unscored panels, in their original order, following a time-limited primary run. Do not replace any scored result. End all GPU work before 11:02 Eastern and reporting by 11:10 Eastern. Report the primary allocation and continuation separately. If both produce complete blocks, additionally describe all unique matched blocks with their session labels. The across-session analysis is supplementary. Decisions to request an allocation or admit a block use scheduling progress and available time.

@@ -1,0 +1,9 @@
+{
+  "raw_root": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-a6000-20261202T141200Z",
+  "bundle_manifest_sha256": "60cf2067b7300ca67e93491861f44c4271b0c11122b60b629c36b2ff6b52f665",
+  "gpu_job": "14229243",
+  "complete_blocks": [
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-a6000-20261202T141200Z/attempt-1/runs/seed-20261208/seed-20261208-square",
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-a6000-20261202T141200Z/attempt-1/runs/seed-20261209/seed-20261209-square"
+  ]
+}

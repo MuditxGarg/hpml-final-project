@@ -1,0 +1,52 @@
+{
+  "cpu_python": "3.12.16",
+  "suite": {
+    "passed": 121,
+    "seconds": 242.013,
+    "junit": "cpu-tests.xml"
+  },
+  "dependencies": "No broken requirements found.",
+  "checks": [
+    "Direct continuation from original token IDs, no duplicate final on completed answer, shared deadline and token accounting",
+    "End-to-end matched fake HTTP server including selected early-final action in pooled scores",
+    "Complete-block admission accounts for five cells",
+    "Cohort excludes all 125 prior serving questions"
+  ],
+  "report_fixture": "One synthetic 50-question block through fake HTTP, frozen choices, two-stage output, symbolic grading, pooling and report. All 200 targets, 40 phases and final-stage token charges verified.",
+  "final_cpu_verification": {
+    "passed": 121,
+    "seconds": 201.535,
+    "scheduler": {
+      "JobID": "14229540",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "ElapsedRaw": "223",
+      "NodeList": "ins075"
+    },
+    "junit": "cpu-tests-final.xml"
+  },
+  "phase_report_fixture": "Checked paired outcome counts and all eight strategy/arrival-rate cells against 200 synthetic target decisions. Repeated rendering produced one copy of each section.",
+  "conditional_study_fixture": "Exercised a synthetic failed and successful screen, duplicate submission protection, missing measurements, reversed cell order, a fresh two-rate calibration record, 100 paired target decisions and 24 background phases using a fake HTTP service and scheduler.",
+  "latest_repository_verification": {
+    "passed": 121,
+    "seconds": 201.027,
+    "scheduler": {
+      "JobID": "14231560",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-02T14:01:38",
+      "End": "2026-12-02T14:05:02",
+      "ElapsedRaw": "204",
+      "TimelimitRaw": "15",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins017",
+      "role": "repository CPU suite after the report changes"
+    },
+    "junit": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/early-final-confirmation-20261202T174206Z/final-cpu/cpu-tests-slurm.xml",
+    "analysis_checks": [
+      "Original equal-share controller replay reproduced its complete archived JSON.",
+      "Both early-final routers reproduced their measured efficiencies and all 100 matched fixed cases.",
+      "Phase and routing outputs were regenerated on the independent fake HTTP fixture."
+    ]
+  }
+}

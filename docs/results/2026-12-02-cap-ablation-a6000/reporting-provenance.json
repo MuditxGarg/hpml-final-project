@@ -1,0 +1,15 @@
+{
+  "frozen_utc": "2026-12-02T20:08:00.828757+00:00",
+  "comparison_started": false,
+  "completed_seeds": [],
+  "files": {
+    "controller_report.py": "e3959f08c0b9a3e90bc9b66146d612e4c4ad1c7e4ce69b3ac8444f8137dcf887",
+    "controller_study.py": "67712cbeba9d23d5f223cdf8a0e2d4537d2a0f6a917c6f245e331b32c8e66a70",
+    "report_cap_ablation.py": "d5047a1183098fc92f9873dc6d99f3735b30f4877e86663fd73ef8339ca13514",
+    "run_dynamic_load.py": "cdd12a2f4f88409c2448cbd6a582bcd0b70540b7a1fe61905a840c8cab47b24b"
+  },
+  "secondary_descriptions": [
+    "counts at the calibrated tight and loose deadlines and eventual grades",
+    "whole-cell goodput differences for each replayed arrival block"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "experiment": "matched real-answer comparison of fixed actions and per-job policies; synthetic background, real target answers; assembled from the complete blocks of several runs",
+  "configuration": {
+    "command": "run",
+    "plan": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v2/cohort/plan.json",
+    "calibration": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/calibration/calibration.json",
+    "lengths": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v2/lengths.json",
+    "prompts": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v2/prompts.json",
+    "hardware_json": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/hardware.json",
+    "out": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/runs/seed-20261204",
+    "url": "http://127.0.0.1:52195",
+    "model": "m",
+    "actions": [
+      "1:0",
+      "4:0",
+      "1:2048"
+    ],
+    "seeds": [
+      20261204
+    ],
+    "target_fraction": 0.05,
+    "policies": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v2/policies.json",
+    "rates": null,
+    "schedules": [
+      "square"
+    ],
+    "phase_s": 47.44746454784595,
+    "warmup": 60,
+    "timeout": 300,
+    "idle_timeout": 900,
+    "idle_stable": 1,
+    "max_inflight": 512,
+    "metrics_interval": 1,
+    "deadline_epoch": 1796203163.5236492,
+    "no_gpu": false,
+    "power_tolerance": 0.1
+  },
+  "hardware_user_supplied": {
+    "gpu": "NVIDIA RTX A6000",
+    "uuid": "GPU-156f7399-4100-e58d-35ad-152dac424ea0",
+    "memory_bytes": 50897289216,
+    "hostname": "ins083",
+    "driver": "575.57.08",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "kv_cache_tokens_requested": 55664,
+    "kv_cache_memory_bytes": 6383992832,
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "14225420",
+    "kv_cache_tokens_actual": 55664
+  },
+  "plan_sha256": "6eb78e339440e3aaea3af533f842d3e1f48c435cd267091671ded1c3e3e6f4f3",
+  "calibration_sha256": "6bf8a8781ae678db433609bed51247438360348351c37b2ab844482d33939f9b",
+  "calibration_source": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/calibration/calibration.json",
+  "rates_rps": {
+    "light": 2.1278595057430096,
+    "contended": 3.951739082094161
+  },
+  "target_rate_rps": 0.19758695410470806,
+  "window_s": 379.5797163827676,
+  "reference_budget": 1024,
+  "latency_targets_s": [
+    13.776946088299155,
+    27.55389217659831
+  ],
+  "questions": 75,
+  "background_prompts": 425,
+  "lengths_sha256": "481985f997557d7f79fb14411cb5b435ca6be5fb3f2b9ad84d91956519cc3c23",
+  "control_definition": "(0,0): background only; target jobs retained but not offered",
+  "schedules": {
+    "square": [
+      {
+        "phase": "warmup",
+        "rate_label": "light",
+        "rate_rps": 2.1278595057430096,
+        "start_s": 0.0,
+        "end_s": 60.0
+      },
+      {
+        "phase": "1-light",
+        "rate_label": "light",
+        "rate_rps": 2.1278595057430096,
+        "start_s": 60,
+        "end_s": 107.44746454784595
+      },
+      {
+        "phase": "2-contended",
+        "rate_label": "contended",
+        "rate_rps": 3.951739082094161,
+        "start_s": 107.44746454784595,
+        "end_s": 154.8949290956919
+      },
+      {
+        "phase": "3-light",
+        "rate_label": "light",
+        "rate_rps": 2.1278595057430096,
+        "start_s": 154.8949290956919,
+        "end_s": 202.34239364353786
+      },
+      {
+        "phase": "4-contended",
+        "rate_label": "contended",
+        "rate_rps": 3.951739082094161,
+        "start_s": 202.34239364353786,
+        "end_s": 249.78985819138381
+      },
+      {
+        "phase": "5-light",
+        "rate_label": "light",
+        "rate_rps": 2.1278595057430096,
+        "start_s": 249.78985819138381,
+        "end_s": 297.23732273922974
+      },
+      {
+        "phase": "6-contended",
+        "rate_label": "contended",
+        "rate_rps": 3.951739082094161,
+        "start_s": 297.23732273922974,
+        "end_s": 344.68478728707566
+      },
+      {
+        "phase": "7-light",
+        "rate_label": "light",
+        "rate_rps": 2.1278595057430096,
+        "start_s": 344.68478728707566,
+        "end_s": 392.1322518349216
+      },
+      {
+        "phase": "8-contended",
+        "rate_label": "contended",
+        "rate_rps": 3.951739082094161,
+        "start_s": 392.1322518349216,
+        "end_s": 439.5797163827676
+      }
+    ]
+  },
+  "status": "complete",
+  "completed": [
+    "seed-20261204-square"
+  ],
+  "skipped": [],
+  "environment": {
+    "assembled_at_unix_s": 1796200939.0644522,
+    "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+    "git_dirty": true,
+    "client_platform": "Linux-5.14.0-362.8.1.el9_3.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.16",
+    "nvidia_smi": null
+  },
+  "assembled_from": [
+    {
+      "run": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/runs/seed-20261204",
+      "block": "seed-20261204-square",
+      "git_commit": "5ffba14a8a34327560908482f31deec948637aca",
+      "started_unix_s": 1796197197.8334813,
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "uuid": "GPU-156f7399-4100-e58d-35ad-152dac424ea0",
+        "memory_bytes": 50897289216,
+        "hostname": "ins083",
+        "driver": "575.57.08",
+        "dtype": "bfloat16",
+        "model": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "kv_cache_tokens_requested": 55664,
+        "kv_cache_memory_bytes": 6383992832,
+        "cuda_visible_devices": "0",
+        "slurm_job_id": "14225420",
+        "kv_cache_tokens_actual": 55664
+      }
+    }
+  ],
+  "policies": [
+    {
+      "kind": "threshold",
+      "name": "kv-ladder",
+      "fallback": "1:0",
+      "rules": [
+        {
+          "action": "1:2048",
+          "kv_below": 0.5
+        },
+        {
+          "action": "4:0",
+          "kv_below": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "mixture",
+      "name": "mix-kv-ladder",
+      "shares": {
+        "1:0": 0.07666666666666666,
+        "1:2048": 0.595,
+        "4:0": 0.3283333333333333
+      }
+    },
+    {
+      "kind": "threshold",
+      "name": "two-action-kv",
+      "fallback": "1:0",
+      "max_signal_age_s": 5,
+      "rules": [
+        {
+          "action": "1:2048",
+          "kv_below": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "mixture",
+      "name": "mix-two-action-kv",
+      "shares": {
+        "1:0": 0.3,
+        "1:2048": 0.7
+      }
+    }
+  ],
+  "source_manifests": [
+    "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/attempt-1/runs/seed-20261204/manifest.json"
+  ]
+}

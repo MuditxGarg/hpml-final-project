@@ -1,0 +1,100 @@
+{
+  "alpha_per_candidate": 0.016666666666666666,
+  "candidates": {
+    "cap-only": {
+      "preselected_requirements": {
+        "efficiency": false,
+        "quality": false,
+        "background": true,
+        "power": true,
+        "complete": true
+      },
+      "meets_all": false,
+      "efficiency_lower": -0.017337867545953605,
+      "quality_lower": -0.11419753086419748,
+      "relative_efficiency_change": {
+        "value": 0.07512527718856754,
+        "ci95": [
+          -0.010473472602771226,
+          0.16918233457612794
+        ],
+        "selection_lower": -0.017337867545953605
+      },
+      "timely_quality_change": {
+        "value": -0.0679012345679012,
+        "ci95": [
+          -0.11111111111111105,
+          -0.024691358024691357
+        ],
+        "selection_lower": -0.11419753086419748
+      },
+      "tokens_saved": 0.16139182740366642,
+      "whole_cell_goodput_change": -0.0022444346450317676
+    },
+    "cap-plus-final": {
+      "preselected_requirements": {
+        "efficiency": false,
+        "quality": false,
+        "background": true,
+        "power": true,
+        "complete": true
+      },
+      "meets_all": false,
+      "efficiency_lower": 0.03521851841514469,
+      "quality_lower": -0.07098765432098768,
+      "relative_efficiency_change": {
+        "value": 0.13180265401975122,
+        "ci95": [
+          0.04208853371700505,
+          0.23190014938345696
+        ],
+        "selection_lower": 0.03521851841514469
+      },
+      "timely_quality_change": {
+        "value": -0.02777777777777779,
+        "ci95": [
+          -0.06790123456790131,
+          0.012345679012345734
+        ],
+        "selection_lower": -0.07098765432098768
+      },
+      "tokens_saved": 0.15425971158610263,
+      "whole_cell_goodput_change": 0.00023990405466856046
+    },
+    "midpoint-cap": {
+      "preselected_requirements": {
+        "efficiency": false,
+        "quality": true,
+        "background": true,
+        "power": true,
+        "complete": true
+      },
+      "meets_all": false,
+      "efficiency_lower": 0.009663868699326861,
+      "quality_lower": -0.024691358024691357,
+      "relative_efficiency_change": {
+        "value": 0.07217742580604614,
+        "ci95": [
+          0.013620425587111096,
+          0.13443662533948791
+        ],
+        "selection_lower": 0.009663868699326861
+      },
+      "timely_quality_change": {
+        "value": 0.006172839506172867,
+        "ci95": [
+          -0.021604938271604923,
+          0.03395061728395066
+        ],
+        "selection_lower": -0.024691358024691357
+      },
+      "tokens_saved": 0.05928593572827001,
+      "whole_cell_goodput_change": 0.0033629608016645385
+    }
+  },
+  "qualified": [],
+  "distinct_questions": 162,
+  "cells": 42,
+  "target_offers": 1620,
+  "gpu_seconds": 18248
+}

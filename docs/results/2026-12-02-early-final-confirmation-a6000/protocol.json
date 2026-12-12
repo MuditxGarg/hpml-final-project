@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "questions": 50,
+  "cohort_seed": 20261211,
+  "serving_seeds": [
+    20261210
+  ],
+  "actions": [
+    "1:0"
+  ],
+  "measurement_phases": 8,
+  "warmup_s": 60,
+  "target_fraction": 0.05,
+  "bootstrap_draws": 2000,
+  "calibration_ladder": {
+    "rates_rps": [
+      2.0,
+      4.0
+    ],
+    "diagnose_anchor": false
+  },
+  "primary": "fixed-early-final minus 1:0, correct within loose target per generated-token-attributed GPU-second",
+  "timely_quality_margin": -0.05,
+  "background_constraint": "failure-aware nearest-rank p95 per seed/arrival phase",
+  "design_sha256": "8a6dc0b78c0d2f28767ed1052e72d0af0324263fe8cc61cc70f696191de5db11"
+}

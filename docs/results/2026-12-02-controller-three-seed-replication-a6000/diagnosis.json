@@ -1,0 +1,21 @@
+{
+  "status": "calibration_failed_no_contention",
+  "checked_utc": "2026-12-02T12:49:51.548478+00:00",
+  "selection_status": "no contended or light rung satisfies the rule; extend or refine the ladder",
+  "comparison_started": false,
+  "completed_seed_blocks": 0,
+  "tested_rungs": 7,
+  "stable_rungs": 7,
+  "tested_rate_min_rps": 0.4515196960389871,
+  "tested_rate_max_rps": 1.9565853495022776,
+  "maximum_rung_p95_s": 10.211813241717039,
+  "tight_target_s": 13.22987999022007,
+  "loose_target_s": 26.45975998044014,
+  "maximum_waiting_requests": 0.0,
+  "anchor_rps": 1.5050656534632905,
+  "previous_study_anchor_rps": 3.0397992939185854,
+  "previous_study_highest_tested_rps": 3.951739082094161,
+  "explanation": "The finite-burst proxy placed the ladder at lower rates than the previous successful calibration. None of the tested loads reached the frozen contention criterion. The underlying cause of the lower burst proxy has not been established.",
+  "next_step": "Diagnose the burst proxy and specify a bounded upward extension of the calibration ladder while preserving the existing rate-acceptance criteria, then perform a fresh replication.",
+  "no_retry": "The frozen watchdog forbids retry after rate-selection failure; the queue cutoff has also passed."
+}

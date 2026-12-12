@@ -1,0 +1,11 @@
+{
+  "background_count_scale": 1.375,
+  "active_target_fraction": 0.04363636363636363,
+  "calibrated_rate_rps": 5.5,
+  "sha256": {
+    "arrivals-130.json": "846482863cc4caa2b9fc88ba0222c7dcede59664662b9fbc0dce4b2d15a640c4",
+    "arrivals-145.json": "a2b30382bb6a341a0af723ecf1afaf696397e474dea4ad172955af0b9ba0c14e",
+    "arrivals-160.json": "7d05c159aefff7ccad5d8c62451d6a1f8d6f2c346f31f6be29ea5380a052cd18",
+    "arrivals-175.json": "80b1a425f80b3bd497a6dbbe442ca0c4e6396deb0408c16608f1cbe70597a70f"
+  }
+}

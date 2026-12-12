@@ -11,6 +11,12 @@ This is a synthetic-length measurement. Every request replays an empirical compl
 3. **Rungs, in ascending order.** Each rung is a persisted Poisson trace at one rate: warm-up, a sustained measurement window (default 180 s), then a drain. The server must be idle (running and waiting both zero) before and after every rung. Requests that arrive in the window form the measured cohort.
 4. **Early stop.** The ladder stops after the first unstable rung (`--stop-after-unstable`). Skipped rungs are listed in the manifest.
 
+With an absolute ladder, `--diagnose-anchor` runs two identical bursts after the
+idle reference and records their timing and individual requests in
+`diagnostic-burst-{1,2}.json` and `.jsonl`. This measures the combined effects of
+warm-up, scheduling and cache reuse. The sustained experiments use the rates
+given in `--rates`.
+
 ## Per-rung record
 
 - `completion_rate`: completed requests over all scheduled requests in the window. Drops, timeouts, errors and censored requests stay in the denominator and are counted in `statuses`.

@@ -1,0 +1,28 @@
+{
+  "at_unix_s": 1796195105.3423839,
+  "job_id": "14225420",
+  "state": "PENDING|(JobHeldUser)",
+  "reason": "Honor actual Slurm allocation duration and permit shorter backfill allocations; reject allocation after queue cutoff",
+  "prior_bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle",
+  "new_bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v2",
+  "measurement_started": false,
+  "protocol_changes": [],
+  "changed_files": [
+    "cluster/controller_study.py",
+    "provenance.json"
+  ],
+  "original_sha256": "0f004f76916181284f4943ab2a8a81b2e28426b9ca1a65ab83b7789008f77b6e",
+  "new_sha256": "2361a2f696da49448daaa2d7f13e5f1919f5052a36e4086dadb72c1a3d03f24b",
+  "archived_prior_bundle": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z/input-bundle-v1",
+  "slurm_update_command": [
+    "scontrol",
+    "update",
+    "JobId=14225420",
+    "TimeLimit=269",
+    "TimeMin=135"
+  ],
+  "slurm_update_exit_code": 0,
+  "slurm_update_stdout": "",
+  "slurm_update_stderr": "",
+  "completed_unix_s": 1796195166.2094412
+}

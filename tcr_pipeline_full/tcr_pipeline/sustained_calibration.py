@@ -12,6 +12,7 @@ quality). Standard library only; never launches a server. See docs/sustained-cal
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import random
@@ -28,14 +29,24 @@ TOKENS = 'vllm:generation_tokens_total'
 MIN_TELEMETRY = 5  # fewer in-window samples than this cannot verify a rung
 
 
+def _replace(path, lines):
+    """Write to a temporary file next to `path`, then rename it over `path`: a process stopped mid-write leaves the old file or none."""
+    path = Path(path)
+    temporary = path.with_name(f'.{path.name}.partial')
+    with temporary.open('w') as f:
+        for line in lines:
+            f.write(line)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temporary, path)
+
+
 def write_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2) + '\n')
+    _replace(path, [json.dumps(value, indent=2) + '\n'])
 
 
 def write_rows(path, rows):
-    with Path(path).open('w') as f:
-        for row in rows:
-            f.write(json.dumps(row) + '\n')
+    _replace(path, (json.dumps(row) + '\n' for row in rows))
 
 
 def slope(points):
@@ -212,10 +223,12 @@ def parse_args(argv=None):
         p.add_argument('--' + name, required=True)
     p.add_argument('--reference-budget', type=int, required=True, help='budget B of the background request; must be a key of --lengths')
     ladder = p.add_mutually_exclusive_group()
-    ladder.add_argument('--rates', type=float, nargs='+', help='absolute ladder in requests/s; skips the anchor burst')
+    ladder.add_argument('--rates', type=float, nargs='+', help='absolute ladder in requests/s, independent of the anchor burst')
     ladder.add_argument('--fractions', type=float, nargs='+', default=[.3, .5, .7, .85, 1., 1.15, 1.3],
                         help='ladder as fractions of the anchor burst throughput (default)')
     p.add_argument('--anchor-burst', type=int, default=64)
+    p.add_argument('--diagnose-anchor', action='store_true',
+                   help='with --rates, record two identical bursts after the idle reference to measure repeatability')
     p.add_argument('--idle-reps', type=int, default=24)
     p.add_argument('--target-multipliers', type=float, nargs='+', default=[2., 4.], help='latency targets as multiples of idle p95')
     p.add_argument('--seed', type=int, default=42)
@@ -232,6 +245,8 @@ def parse_args(argv=None):
     p.add_argument('--light-max-ratio', type=float, default=.6)
     p.add_argument('--stop-after-unstable', type=int, default=1, help='stop the ascending ladder after this many unstable rungs')
     args = p.parse_args(argv)
+    if args.diagnose_anchor and not args.rates:
+        p.error('--diagnose-anchor requires an independently specified ladder (--rates)')
     if min(args.rates or args.fractions) <= 0 or min(args.target_multipliers) <= 0 or len(args.target_multipliers) < 2:
         p.error('rates, fractions and target multipliers must be positive; give at least two multipliers')
     if min(args.idle_reps, args.anchor_burst, args.stop_after_unstable) < 1 or args.duration <= 0 or args.warmup < 0:
@@ -271,6 +286,17 @@ def main(argv=None):
         anchor = None
         if args.rates:
             rates = sorted(set(args.rates))
+            if args.diagnose_anchor:
+                for repeat in (1, 2):
+                    idle_wait()
+                    started = time.time()
+                    burst, rows = measure_anchor(url, args.model, prompts, pool, budget,
+                                                 args.anchor_burst, args.seed, args.timeout)
+                    burst.update(repeat=repeat, started_unix_s=started, finished_unix_s=time.time(),
+                                 used_for_rate_selection=False)
+                    write_rows(out / f'diagnostic-burst-{repeat}.jsonl', rows)
+                    write_json(out / f'diagnostic-burst-{repeat}.json', burst)
+                    print(f'DIAGNOSTIC_BURST {repeat}/2 {burst["requests_per_s"]:.3f} req/s', flush=True)
         else:
             idle_wait()
             anchor, rows = measure_anchor(url, args.model, prompts, pool, budget, args.anchor_burst, args.seed, args.timeout)

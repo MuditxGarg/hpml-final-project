@@ -1,0 +1,9 @@
+[
+  {
+    "kind": "mixture",
+    "name": "fixed-early-final",
+    "shares": {
+      "1:0+final@1024": 1.0
+    }
+  }
+]

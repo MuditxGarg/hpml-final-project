@@ -1,0 +1,144 @@
+{
+  "measure": "Fixed-run completion length above 1,536 for the same question and generation seed on the same panel.",
+  "scope": "The association describes the observed fixed run. Batching can change the realized token sequence across policies.",
+  "analysis_sha256": "43675fd85ddb10693fc110f3f76d3ad78d37f51b8049a1a07bb7892c861fc712",
+  "target_file_sha256": "92e578ade6c3a5ef0af1f3dc94454202be1e125a19800657517fe6e439f73b9a",
+  "conditions": [
+    {
+      "planned_share": 10,
+      "total": 627,
+      "completed_fixed": 627,
+      "fixed_over_1536": 70,
+      "selected_per_router": 209,
+      "selected_by_both": 68,
+      "long_selected_by_queue": 24,
+      "long_selected_by_random": 18,
+      "observed_queue_signals": {
+        "queue-midpoint": {
+          "capped": 209,
+          "capped_with_positive_wait": 209,
+          "decisions_with_positive_wait": 296,
+          "quota_overrides": 87,
+          "stale_signals": 0
+        },
+        "blind-midpoint": {
+          "capped": 209,
+          "capped_with_positive_wait": 95,
+          "decisions_with_positive_wait": 292,
+          "quota_overrides": 0,
+          "stale_signals": 0
+        }
+      },
+      "panels": [
+        {
+          "seed": 20261621,
+          "total": 156,
+          "completed_fixed": 156,
+          "fixed_over_1536": 15,
+          "selected_per_router": 52,
+          "selected_by_both": 15,
+          "long_selected_by_queue": 5,
+          "long_selected_by_random": 2
+        },
+        {
+          "seed": 20261622,
+          "total": 159,
+          "completed_fixed": 159,
+          "fixed_over_1536": 23,
+          "selected_per_router": 53,
+          "selected_by_both": 19,
+          "long_selected_by_queue": 8,
+          "long_selected_by_random": 9
+        },
+        {
+          "seed": 20261623,
+          "total": 156,
+          "completed_fixed": 156,
+          "fixed_over_1536": 16,
+          "selected_per_router": 52,
+          "selected_by_both": 14,
+          "long_selected_by_queue": 6,
+          "long_selected_by_random": 2
+        },
+        {
+          "seed": 20261624,
+          "total": 156,
+          "completed_fixed": 156,
+          "fixed_over_1536": 16,
+          "selected_per_router": 52,
+          "selected_by_both": 20,
+          "long_selected_by_queue": 5,
+          "long_selected_by_random": 5
+        }
+      ]
+    },
+    {
+      "planned_share": 20,
+      "total": 1260,
+      "completed_fixed": 1260,
+      "fixed_over_1536": 141,
+      "selected_per_router": 420,
+      "selected_by_both": 127,
+      "long_selected_by_queue": 41,
+      "long_selected_by_random": 35,
+      "observed_queue_signals": {
+        "queue-midpoint": {
+          "capped": 420,
+          "capped_with_positive_wait": 420,
+          "decisions_with_positive_wait": 642,
+          "quota_overrides": 222,
+          "stale_signals": 0
+        },
+        "blind-midpoint": {
+          "capped": 420,
+          "capped_with_positive_wait": 197,
+          "decisions_with_positive_wait": 623,
+          "quota_overrides": 0,
+          "stale_signals": 0
+        }
+      },
+      "panels": [
+        {
+          "seed": 20261621,
+          "total": 315,
+          "completed_fixed": 315,
+          "fixed_over_1536": 31,
+          "selected_per_router": 105,
+          "selected_by_both": 32,
+          "long_selected_by_queue": 8,
+          "long_selected_by_random": 5
+        },
+        {
+          "seed": 20261622,
+          "total": 315,
+          "completed_fixed": 315,
+          "fixed_over_1536": 42,
+          "selected_per_router": 105,
+          "selected_by_both": 32,
+          "long_selected_by_queue": 14,
+          "long_selected_by_random": 17
+        },
+        {
+          "seed": 20261623,
+          "total": 315,
+          "completed_fixed": 315,
+          "fixed_over_1536": 38,
+          "selected_per_router": 105,
+          "selected_by_both": 30,
+          "long_selected_by_queue": 13,
+          "long_selected_by_random": 6
+        },
+        {
+          "seed": 20261624,
+          "total": 315,
+          "completed_fixed": 315,
+          "fixed_over_1536": 30,
+          "selected_per_router": 105,
+          "selected_by_both": 33,
+          "long_selected_by_queue": 6,
+          "long_selected_by_random": 7
+        }
+      ]
+    }
+  ]
+}

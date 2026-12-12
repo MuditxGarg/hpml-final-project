@@ -1,0 +1,35 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": null,
+  "dataset": "HuggingFaceH4/MATH-500",
+  "dataset_fingerprint": null,
+  "dataset_source_file": "/insomnia001/depts/edu/users/wt2358/hpml-final-project/math500.json",
+  "dataset_source_sha256": "0adfae5a6c6475a09f146e095756ada22766992075d2941ad1eed8c5a1fcd7a2",
+  "questions": 500,
+  "layers": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "shape": [
+    500,
+    8,
+    2048
+  ],
+  "dtype": "float16",
+  "gpu": "NVIDIA RTX A6000",
+  "python": "3.12.16",
+  "torch": "2.13.0+cu129",
+  "transformers": "5.19.0",
+  "prompt_template": "Solve the following math problem carefully. Think through the steps internally. After finishing your thinking, give ONLY the final answer formatted as \\boxed{ANSWER}, with no additional explanation in the final response.\n\n{problem}",
+  "prompt_mode": "enable_thinking=True",
+  "median_prefill_ms": 31.38391301035881,
+  "extraction_seconds": 19.38171819387935,
+  "provenance": "Regenerated on NVIDIA RTX A6000 with FP16 eager attention; distinct from original RTX4080 BF16 features",
+  "hidden_sha256": "f0de3bfed98ca63300b4b80f54488860482f7f77b4bbf7623969bd87f1539ab2"
+}

@@ -1,0 +1,184 @@
+{
+  "status": "verified",
+  "checked_utc": "2026-12-03T15:50:44.475306+00:00",
+  "wall_elapsed_seconds": 20408,
+  "window_end_utc": "2026-12-03T16:10:36+00:00",
+  "gpu_seconds": 18496,
+  "gpu_hours": 5.137777777777778,
+  "primary_hardware": "NVIDIA L40S",
+  "primary_job": "14237762",
+  "followup_job": "14237947",
+  "primary_blocks": [
+    20261301,
+    20261302,
+    20261303,
+    20261304,
+    20261305,
+    20261306,
+    20261307,
+    20261308,
+    20261309
+  ],
+  "continuation_blocks": [
+    20261310
+  ],
+  "all_questions": 480,
+  "all_target_offers": 1920,
+  "target_statuses": {
+    "completed": 1730,
+    "no_answer": 190
+  },
+  "total_matched_cells": 50,
+  "total_matched_background_quarters": 200,
+  "cache_pairs": 2,
+  "active_study_jobs": 0,
+  "accounting": {
+    "14237704": {
+      "JobID": "14237704",
+      "JobName": "latte-queue-check",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T05:20:27",
+      "End": "2026-12-03T05:23:55",
+      "ElapsedRaw": "208",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins069"
+    },
+    "14237706": {
+      "JobID": "14237706",
+      "JobName": "latte-queued-budgets",
+      "State": "CANCELLED by 563952",
+      "ExitCode": "0:0",
+      "Start": "None",
+      "End": "2026-12-03T05:32:38",
+      "ElapsedRaw": "0",
+      "AllocTRES": "",
+      "NodeList": "None assigned"
+    },
+    "14237745": {
+      "JobID": "14237745",
+      "JobName": "latte-queue-report",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T05:32:46",
+      "End": "2026-12-03T05:32:49",
+      "ElapsedRaw": "3",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins072"
+    },
+    "14237760": {
+      "JobID": "14237760",
+      "JobName": "latte-queue-verify",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T05:32:12",
+      "End": "2026-12-03T05:35:37",
+      "ElapsedRaw": "205",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins072"
+    },
+    "14237762": {
+      "JobID": "14237762",
+      "JobName": "latte-queue-budgets",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T05:41:08",
+      "End": "2026-12-03T09:49:00",
+      "ElapsedRaw": "14872",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins061"
+    },
+    "14237770": {
+      "JobID": "14237770",
+      "JobName": "latte-queue-report",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T09:49:25",
+      "End": "2026-12-03T09:49:41",
+      "ElapsedRaw": "16",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins078"
+    },
+    "14237787": {
+      "JobID": "14237787",
+      "JobName": "latte-queue-audit",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T09:49:57",
+      "End": "2026-12-03T09:49:59",
+      "ElapsedRaw": "2",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins078"
+    },
+    "14237947": {
+      "JobID": "14237947",
+      "JobName": "latte-cache-tail",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T09:49:25",
+      "End": "2026-12-03T10:40:10",
+      "ElapsedRaw": "3045",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins063"
+    },
+    "14237948": {
+      "JobID": "14237948",
+      "JobName": "latte-cache-audit",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T10:40:29",
+      "End": "2026-12-03T10:40:35",
+      "ElapsedRaw": "6",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins078"
+    },
+    "14237949": {
+      "JobID": "14237949",
+      "JobName": "latte-queue-finalcpu",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T06:45:15",
+      "End": "2026-12-03T06:48:38",
+      "ElapsedRaw": "203",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins068"
+    },
+    "14238910": {
+      "JobID": "14238910",
+      "JobName": "latte-mixed-cache",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T10:40:29",
+      "End": "2026-12-03T10:50:08",
+      "ElapsedRaw": "579",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins063"
+    },
+    "14238911": {
+      "JobID": "14238911",
+      "JobName": "latte-mixed-audit",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Start": "2026-12-03T10:50:27",
+      "End": "2026-12-03T10:50:28",
+      "ElapsedRaw": "1",
+      "AllocTRES": "billing=2,cpu=2,mem=4G,node=1",
+      "NodeList": "ins078"
+    }
+  },
+  "inputs": {
+    "parent_sha256": "c7083d62341bf8940e063dea355f80a4caf8a6741d634ee2c665a21defce331d",
+    "followup_sha256": "4bad3cfb7fa1c09d2590f3f64f7c9c92e878d44df24eed1736c75f156382b693",
+    "mixed_sha256": "46a5f0b5dcd738ddcbda5e8256df22a39622e7bd925eec745ac90ead903cd21e"
+  },
+  "proof": {
+    "disjoint_from_math500": true,
+    "all_fresh_problem_texts_unique": true,
+    "matched_question_and_seed_per_arm": true,
+    "exact_short_assignments_per_router_per_block": 16,
+    "no_overlapping_gpu_allocations": true,
+    "cpu_suite": 133
+  },
+  "mixed_cache_job": "14238910",
+  "mixed_repeated_target_offers": 96
+}

@@ -1,0 +1,7 @@
+# Does the recent arrival rate change the value of a cap?
+
+This secondary analysis uses the same six matched live blocks. It asks whether a shorter fixed budget has a larger effect in busier parts of these workloads. The primary quality, efficiency and background decisions are specified separately. [Primary design](design.md)
+
+Count the common scheduled background invocations in the ten seconds preceding each target arrival. Include warm-up traffic. Exclude invocations with the same timestamp as the target. Rank target offers within each block by this count and split them equally into quieter and busier halves. Break count ties by a fixed hash of the serving seed and question ID. This classification uses only the workload offered to the server.
+
+Report timely accuracy and target efficiency for each fixed strategy in each half. Estimate the difference between the cap-plus-final treatment effects in the busier and quieter halves, each relative to standard cheap. Report the corresponding cap-only comparison as descriptive. For accuracy, use percentage points. For efficiency, subtract the two relative percentage gains. Pair all arms, resample questions separately within their three original panels and keep both serving repeats together. Use 10,000 draws with seed 20261214. These exploratory intervals condition on the six traffic excerpts. A live router would also change the queue seen by subsequent requests.

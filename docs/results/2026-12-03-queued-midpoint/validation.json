@@ -1,0 +1,57 @@
+{
+  "cpu_job": "14237760",
+  "cpu_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "130",
+    "time": "200.989",
+    "timestamp": "2026-12-03T05:32:15.383099-05:00",
+    "hostname": "ins072"
+  },
+  "http_integration": "Passed HTTP workload failure gate, positive pilot telemetry audit, all 10 cells, 48 symbolic target grades, exact live and blind quotas, whole-server intervals and figure export.",
+  "http_fixture_sha256": "259e5ed35802da22ded1b5f76da0033ffb27cfc8ccfcc21d40fec3d3c74ffbb6",
+  "recorded_utc": "2026-12-03T10:36:20.703777+00:00",
+  "supplementary": {
+    "known_power_trapezoid_and_coverage": "passed",
+    "known_paired_bootstrap": "passed",
+    "known_background_service_gaps": "passed",
+    "independent_mixed_budget_total_check": "passed",
+    "historical_cells_mean_power_check": "all 18 within 2% of observed raw mean power",
+    "cpu_packages": {
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "followup_fixture": "Validated frozen follow-up inputs, real HTTP background replay, exact paired offers, cache report and duplicate-panel rejection.",
+  "followup_fixture_sha256": "7391657c9648375b26e77a0cd9daa53eb9b97c33de017851c6d60d6e5f6c8b43",
+  "final_cpu_job": "14237949",
+  "final_cpu_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "133",
+    "time": "198.905",
+    "timestamp": "2026-12-03T06:45:18.125311-05:00",
+    "hostname": "ins068"
+  },
+  "first_measured_block_audit": {
+    "checked_utc": "2026-12-03T11:54:42.029972+00:00",
+    "seeds": [
+      20261301
+    ],
+    "targets": 192,
+    "cells": 5,
+    "quarters": 20,
+    "router_decisions": 96,
+    "queue_telemetry_points": 1288,
+    "status": "Independent raw grades, token charges, arrival hashes and quota assignment replay passed."
+  },
+  "mixed_cache_http_fixture": "Validated paired mixed traffic, original request identities, generation seeds, 1,536-token caps, symbolic grades and mixed goodput through HTTP.",
+  "mixed_cache_http_fixture_sha256": "b9fff8543bafda85d74b2b0a86ccf6f5da52c02e70ad45c204581c6b15fab52f"
+}

@@ -1,0 +1,21 @@
+{
+  "prior_full_suite": {
+    "passed": 117,
+    "source": "/insomnia001/home/wt2358/projects/hpml-final-project/docs/results/2026-12-02-controller-width-ablation-a6000/validation.json",
+    "note": "Scientific implementation unchanged; complete prior suite retained."
+  },
+  "current_focused_suite": {
+    "passed": 22,
+    "seconds": 0.06,
+    "command": ".venv/bin/python -m pytest -q tcr_pipeline_full/tcr_pipeline/tests/test_controller_study.py tcr_pipeline_full/tcr_pipeline/tests/test_dynamic_load_launcher.py"
+  },
+  "batch_syntax": "bash -n passed for both study scripts",
+  "frozen_input_check": "50 scientific/protocol/runner files byte-identical to prior executed bundle",
+  "postprocessing_fixture": {
+    "status": "passed",
+    "fixture": "/var/tmp/replication-postprocess-jx2peco_",
+    "source_study": "/insomnia001/home/wt2358/projects/hpml-final-project/evaluation-results/controller-width-ablation-20261202T062010Z",
+    "note": "CPU audit, figures, telemetry scopes and terminal accounting against the previous completed study in an isolated output/repository fixture; no new GPU data or production output changed."
+  },
+  "figure_failure_tail_fixture": "passed; a synthetic missing/infinite p95 tail remains visible as a failure annotation"
+}

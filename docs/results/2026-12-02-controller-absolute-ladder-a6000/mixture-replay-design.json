@@ -1,0 +1,6 @@
+{
+  "created_unix_s": 1796220596.7194674,
+  "source_sha256": "6edf246e8300c635dca3b824cb4bee32eb707ade73e916fe73881029c2cc36b1",
+  "comparison_started": false,
+  "description": "Validate fixed-action replay against the observed deterministic assignments and performance of both load-blind mixtures. Keep serving seeds together within question resamples."
+}
