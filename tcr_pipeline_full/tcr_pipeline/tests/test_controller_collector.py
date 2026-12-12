@@ -15,7 +15,7 @@ from test_sustained_calibration import fake_server  # noqa: F401
 
 
 def test_complete_matrix_collects_and_preserves_missing_power_warning(fake_server, tmp_path, monkeypatch):
-    monkeypatch.setattr(matched, 'load_tokenizer', lambda: Tokenizer())
+    monkeypatch.setattr(matched, 'load_tokenizer', lambda model, revision: Tokenizer())
     cohort = [dict(questions()[i % 5], id=f'q{i}') for i in range(75)]
     bundle = tmp_path / 'bundle'
     (bundle / 'cohort').mkdir(parents=True)
@@ -66,7 +66,11 @@ def test_complete_matrix_collects_and_preserves_missing_power_warning(fake_serve
     assert (output / 'design.md').read_text() == 'Matched CPU test workload.\n'
     assert not (output / 'approved-plan.md').exists()
     summary = study.read(output / 'summary.json')
-    assert len(summary['blocks_scored']) == 1 and len(summary['cells']) == 8 and len(summary['actions']) == 7
+    assert len(summary['blocks_scored']) == 1 and len(summary['cells']) == 8
+    assert {report.entry(a) for a in summary['actions']} == {
+        '1:0', '4:0', '1:2048', 'kv-ladder', 'two-action-kv', 'mix-kv-ladder', 'mix-two-action-kv',
+        matched.HINDSIGHT}
+    assert not any(line.startswith('| '+matched.HINDSIGHT+' |') for line in (output/'README.md').read_text().splitlines())
     assert len(report.rows(output / 'scored.jsonl')) == 75 * 7
     assert study.read(output / 'manifest.json')['policies'] == study.policies(original)
     assert len(list(csv.DictReader((output / 'background-by-phase.csv').open()))) == 8 * 8

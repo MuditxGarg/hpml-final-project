@@ -207,8 +207,11 @@ def run(study):
                     state.update(block=block['tag'], arm=arm)
                     write(session/'state.json', state)
                     offsets = release_times(trace, protocol['policies'][arm], protocol['target_cost'])
-                    with server(protocol['server_command'], 2, attempt/(arm+'-server')) as url:
-                        measure(url, trace, questions, tokenizer, policy, cal, attempt/arm, admission_offsets=offsets)
+                    server_dir = attempt/(arm+'-server')
+                    with server(protocol['server_command'], 2, server_dir) as url:
+                        host_log = server_dir/'server.log' if protocol.get('sample_host_cpu') else None
+                        measure(url, trace, questions, tokenizer, policy, cal, attempt/arm,
+                                admission_offsets=offsets, host_log=host_log)
                     print('Completed', block['tag'], arm, flush=True)
                 write(done, dict(block=block, job=job, uuid=hw['uuid'], inputs_sha256=seal))
             state.update(status='complete', block=None, arm=None)

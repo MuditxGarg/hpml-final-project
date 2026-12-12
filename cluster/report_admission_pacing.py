@@ -147,13 +147,15 @@ def collect(study, allow_partial=False):
             if sum(r['useful'] for r in bg)!=summary['timely_background'] or sum(r['useful'] for r in target)!=summary['timely']:
                 raise ValueError('Measured delivery counts differ')
             cell_quarters = []
-            for i, original in enumerate(summary.pop('quarters'), 1):
-                phase = f'interval-{i}'
+            schedule = [entry for entry in trace['schedule'] if entry['phase']!='warmup']
+            for i, (interval,original) in enumerate(zip(schedule,summary.pop('quarters'),strict=True), 1):
+                phase = interval['phase']
+                period = interval.get('period', 'pressure' if i%2 else 'recovery')
                 subset = [r for r in bg if r['phase']==phase]
                 downstream = phase_background([dict(r, latency_s=r['after_dispatch_s']) for r in subset], limit)
                 if phase_background(subset,limit)!=original:
                     raise ValueError('Original-offer interval reconstruction differs')
-                cell_quarters.append(dict(**meta, phase=phase, period='pressure' if i%2 else 'recovery', **original,
+                cell_quarters.append(dict(**meta, phase=phase, period=period, **original,
                     after_dispatch_p95_s=downstream['unconditional_p95_s'], after_dispatch_pass=downstream['meets_loose'],
                     extra_dispatch_only_pass=downstream['meets_loose'] and not original['meets_loose'],
                     dispatch_wait_p95_s=quantile(r['dispatch_wait_s'] for r in subset),
@@ -206,12 +208,14 @@ def summarize(protocol, cells, grades, quarters, timings):
         delivered = summed['timely']+summed['timely_background']
         goodput = delivered/summed['wall_s']
         p95s = [q['unconditional_p95_s'] for q in qs]
+        pressure = [q for q in qs if q['period']=='pressure']
+        recovery = [q for q in qs if q['period']=='recovery']
         conditions[k] = dict(load=load,share=share,arm=arm,panels=len(batch),quarters=len(qs), **summed,
             goodput=goodput, max_p95_s=max(p95s) if None not in p95s else None,
-            pressure_passes=sum(q['meets_loose'] for q in qs if q['period']=='pressure'),
-            recovery_passes=sum(q['meets_loose'] for q in qs if q['period']=='recovery'),
+            pressure_passes=sum(q['meets_loose'] for q in pressure) if pressure else None,
+            recovery_passes=sum(q['meets_loose'] for q in recovery) if recovery else None,
             actual_target_token_share=summed['target_tokens']/(summed['target_tokens']+summed['bg_tokens']),
-            observed_pressure_bg_rps=sum(q['jobs'] for q in qs if q['period']=='pressure')/(100*len(batch)),
+            observed_pressure_bg_rps=sum(q['jobs'] for q in pressure)/(protocol.get('interval_s',50)*len(pressure)) if pressure else None,
             bg_latency_p95_s=phase_background(bg,protocol['deadline_s'])['unconditional_p95_s'],
             bg_dispatch_p50_s=quantile((r['dispatch_wait_s'] for r in bg),.5),
             bg_dispatch_p95_s=quantile(r['dispatch_wait_s'] for r in bg),

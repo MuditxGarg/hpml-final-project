@@ -1,0 +1,5 @@
+lane,seed,load,share,samples,max_sample_gap_s,gaps_over_2_5s,longest_flat_s,start_s,end_s,observed_recurrence,min_running,flat_gpu_samples,flat_gpu_median_pct
+pair-1,20262001,recorded,10,597,1.0131304059177637,0,0.0,,,False,,0,
+pair-1,20262001,even,10,597,1.0186287323012948,0,0.0,,,False,,0,
+pair-2,20262002,even,10,597,1.01246618013829,0,0.0,,,False,,0,
+pair-2,20262002,recorded,10,596,1.6004792149178684,0,0.0,,,False,,0,

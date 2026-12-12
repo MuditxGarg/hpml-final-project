@@ -5,15 +5,20 @@ When an LLM server is busy, a request that "thinks more" (longer reasoning, or m
 
 **Status:** labels, cap-check measurements, load sweep and exploratory routing scripts are available. A corrected nested evaluation and matched-replay harness are now implemented; live end-to-end routing gains remain unproven.
 
-**L40S serving capacity.** With immediate admission, a 111,328-token KV cache and a fixed 2,048-token generation cap, **7.00 reference requests/s** was the highest tested peak that met the 24.75-second background p95 deadline at both target shares. Each reference rate describes the background workload before substituting MATH questions for part of the output work. [Capacity report and figure](docs/results/2026-12-04-immediate-capacity/README.md)
+**On the hardest BurstGPT excerpt, background traffic alone exceeded the 24.75-second p95 deadline on one L40S.** At a reference peak of 5.00 requests/s, the worst background p95 was 45.95 s with a 2,048-token MATH cap, 44.90 s with a 1,536-token cap and 39.04 s with MATH requests removed. Each condition passed 46 of 48 intervals across two excerpts and two repetitions. All six misses occurred in the same 50-second interval. [Burst interference study](docs/results/2026-12-09-burst-interference/README.md) · [Per-interval measurements](docs/results/2026-12-09-burst-interference/primary/intervals.csv)
 
-| Reference peak (requests/s) | Passing intervals at 10% target work | Passing intervals at 20% target work |
-|---:|---:|---:|
-| 7.00 | 16/16 | 16/16 |
-| 7.25 | 16/16 | 14/16 |
-| 7.50 | 16/16 | 13/16 |
+On the four original ten-minute excerpts at 10% target work, 7.00 reference requests/s passed 41/48 intervals and 7.12 passed 35/48. At 6.50, 45/48 passed in both repetitions. At 6.00, all 48 passed twice, but only 46/48 passed on four held-out excerpts, with a worst p95 of 57.90 s. The reference peak is the busiest fixed 50-second interval in the background workload before substituting MATH questions. [7.00 and 7.12 results](docs/results/2026-12-05-long-burst-capacity/INTERPRETATION.md) · [Held-out results](docs/results/2026-12-06-lower-burst-capacity/README.md) · [5.00 and 5.50 follow-up](docs/results/2026-12-07-burst-margin/README.md)
 
-The earlier run with identical 7.50 offers passed 15/16 intervals at 10% target work and 14/16 at 20%. At 10%, 7.25 was therefore the highest tested peak with a consistent pass. [Matched interval results](docs/results/2026-12-04-immediate-capacity/anchor-repeat.csv)
+The earlier square-wave workloads used the same immediate admission, 111,328-token KV cache and 2,048-token generation cap. At 7.00 requests/s they passed all 48 intervals tested at 10% target work and all 32 at 20%. At 10%, 7.12 also passed all 16 intervals in its four-pair test. The table gives the square-wave results. [7.12 follow-up](docs/results/2026-12-05-capacity-confirmation/rate-refinement/README.md) · [Fresh-panel results](docs/results/2026-12-05-capacity-confirmation/measurements.md) · [Original capacity sweep](docs/results/2026-12-04-immediate-capacity/README.md)
+
+| Reference peak (requests/s) | Original at 10% | Confirmation at 10% | Midpoint study at 10% | Original at 20% | Confirmation at 20% |
+|---:|---:|---:|---:|---:|---:|
+| 7.00 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
+| 7.12 | — | — | 16/16 | — | — |
+| 7.25 | 16/16 | 13/16 | — | 14/16 | — |
+| 7.50 | 16/16 | — | — | 13/16 | — |
+
+An earlier run with identical 7.50 offers passed 15/16 intervals at 10% target work and 14/16 at 20%. [Matched interval results](docs/results/2026-12-04-immediate-capacity/anchor-repeat.csv)
 
 In the higher-load L40S routing test, the queue-aware and random policies each shortened one third of targets. The queue-aware policy delivered 2.6% fewer timely requests per second at 10% target work and 2.8% fewer at 20%. [Routing comparison](docs/results/2026-12-03-capacity-followup/README.md)
 
@@ -78,7 +83,7 @@ python run_pipeline.py main --hours 48
 
 Details and the file list are in `tcr_pipeline_full/tcr_pipeline/README.md`.
 
-The published request timestamps are sufficient to recalculate all six L40S capacity results on CPU. The capacity study passed its 148 CPU tests with Python 3.12. [Recalculate the interval p95s](docs/cluster-dynamic-load.md#check-the-published-capacity-results) · [CPU environment](docs/evaluation.md) · [Test results](docs/results/2026-12-04-immediate-capacity/cpu-tests.xml)
+The published request timestamps let you recalculate the L40S background p95s on CPU. All 225 CPU tests passed with Python 3.12.16 for the burst interference study. [Recalculate the capacity results](docs/cluster-dynamic-load.md#check-the-published-capacity-results) · [Check the two latest burst studies](docs/cluster-dynamic-load.md#check-the-burst-margin-and-interference-results) · [CPU environment](docs/evaluation.md) · [Test results](docs/results/2026-12-09-burst-interference/cpu-tests.xml)
 
 ## Next
 
@@ -87,7 +92,7 @@ The published request timestamps are sufficient to recalculate all six L40S capa
 3. Train the success probe (cross-validated).
 4. Simulator and allocator with a p95 controller.
 5. Evaluate on the 400 held-out questions against fixed actions, a fixed-cost router, difficulty bins and an oracle, with confidence intervals; spot-check on the real server.
-6. Replay the 7.25 requests/s workload at 20% target work with engine-step and host CPU timing. Both missed intervals came from one run in which generation paused for 22.1 seconds. Confirm 7.00 at both shares and 7.25 at 10% on fresh workloads. [Pause analysis](docs/results/2026-12-04-immediate-capacity/serving-pause.md)
+6. Compare one and two L40S replicas on excerpt 4 at the same total demand and 2,048-token MATH cap. Check every interval against the deadline in both repetitions and report timely correct answers and timely deliveries per active GPU-hour. [Registered comparison](docs/results/2026-12-09-burst-interference/design.md) · [Study status](docs/results/2026-12-09-burst-interference/README.md)
 
 ## Latest experiment reports
 
@@ -122,6 +127,13 @@ Read these in order; each report includes raw evidence, configuration and limita
 27. In the capacity follow-up with 48 targets per measurement, the larger cache improved timely throughput by 49.0% at 7.50 requests/s. The study also replayed recorded Azure bursts and compared routing policies at higher target-work shares. [Capacity, burst and routing results](docs/results/2026-12-03-capacity-followup/README.md)
 28. Immediate admission and two FIFO pacing rates were compared in 48 matched runs. At the 7.98 requests/s peak, only 1/64 paced background intervals met the deadline measured from the original offer. Measuring from dispatch gave 64/64. [Admission pacing and end-to-end latency](docs/results/2026-12-04-admission-pacing/README.md)
 29. The immediate-admission capacity study verified 25,760 measured offers across four workloads and 24 L40S runs. Eight runs repeated the exact 7.50 offers from the pacing study to check whether interval decisions held on replay. [Operating range and verification](docs/results/2026-12-04-immediate-capacity/README.md)
+30. Four fresh panels confirmed 7.00 requests/s at both target shares. At 7.25 and 10% target work, the worst fresh background p95 reached 25.62 seconds. Six exact replays at 20% passed all 24 intervals. During the original 22.1-second pause, a second GPU on the same host generated at least 65,754 tokens. [Capacity confirmation and pause diagnosis](docs/results/2026-12-05-capacity-confirmation/README.md)
+31. On four additional arrival patterns at 10% target work, 7.12 requests/s passed 16/16 intervals with a worst background p95 of 23.17 seconds. The matched 7.00 baseline also passed 16/16, with a worst p95 of 22.69 seconds. [Midpoint measurements and workload design](docs/results/2026-12-05-capacity-confirmation/rate-refinement/README.md)
+32. Across four ten-minute BurstGPT excerpts, the worst background p95 reached 32.80 seconds at 7.00 reference requests/s and 34.01 seconds at 7.12. Of the shared background requests, 849 finished on time at 7.00 and missed the deadline at 7.12. [Rate comparison](docs/results/2026-12-05-long-burst-capacity/README.md) · [Within-interval timing control](docs/results/2026-12-05-long-burst-capacity/timing-control/README.md)
+33. At 7.00, evenly spacing the same requests inside each 50-second interval cleared four deadline misses on one excerpt and introduced two on another. [Matched timing-control results](docs/results/2026-12-05-long-burst-capacity/timing-control/README.md)
+34. The lower-rate screening audit verified 43,594 offers over 16 L40S starts. Reversing the rate order reproduced all 48 interval decisions at each rate. [Lower-rate measurements and confirmation](docs/results/2026-12-06-lower-burst-capacity/README.md)
+35. On the two difficult held-out excerpts, 5.50 and 5.00 reference requests/s each passed 46/48 intervals over two repetitions. At 5.00 the worst p95 was 45.50 s. [Burst margin study](docs/results/2026-12-07-burst-margin/README.md)
+36. On the same excerpts at 5.00, reducing the MATH cap from 2,048 to 1,536 tokens yielded 725 timely correct answers versus 739 out of 1,184 paired offers. Removing MATH entirely still left two background deadline misses. [Primary results and replica follow-up](docs/results/2026-12-09-burst-interference/README.md)
 
 Each W&B run holds metrics and settings only; questions, model outputs and per-job records stay in the committed `summary.json` and `scored.jsonl` files of each folder.
 

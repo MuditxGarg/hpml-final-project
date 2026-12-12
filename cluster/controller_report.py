@@ -244,11 +244,15 @@ def collect(study):
              '## Pooled conditions', '',
              '| Condition | Accuracy | Correct within loose | Correct within loose / attributed GPU-s | Whole-cell goodput / s | Preemptions in measurement window |',
              '|---|---:|---:|---:|---:|---:|']
-    for action in summary['actions']:
+    measured_conditions = {entry(c) for c in summary['cells']}
+    measured_actions = [a for a in summary['actions'] if entry(a) in measured_conditions]
+    for action in measured_actions:
         cells = [c for c in summary['cells'] if entry(c) == entry(action)]
         goodput = sum(c['target_correct_loose'] + c['background_within_loose'] for c in cells) / sum(c['cell_wall_s'] for c in cells)
         lines.append(f'| {entry(action)} | {fmt(action["accuracy"]["value"])} | {fmt(action["correct_within_loose"]["value"])} | '
                      f'{fmt(action["correct_within_loose_per_gpu_s"]["value"])} | {goodput:.3f} | {sum(c["preemptions"] or 0 for c in cells):.0f} |')
+    if len(measured_actions) < len(summary['actions']):
+        lines += ['', 'The scoring summary also includes a hindsight reference calculated from the measured fixed actions.']
     lines += ['', '## Secondary paired differences', '',
               '| New controller minus | Correct within loose | Correct within loose / attributed GPU-s |', '|---|---:|---:|']
     for other in ('1:0', '1:2048', '4:0', 'kv-ladder', 'mix-kv-ladder', 'mix-two-action-kv'):
@@ -263,7 +267,7 @@ def collect(study):
         lines.append(f'| {c["seed"]} | {entry(c)} | {c["target_correct_loose"]}/{c["target_jobs"]} | {fmt(efficiency)} | '
                      f'{fmt(c["background_p95_s"])} | {violated} | {fmt(c["preemptions"], 0)} |')
     lines += ['', '## Actual policy shares and failures', '']
-    for a in summary['actions']:
+    for a in measured_actions:
         if a['policy']:
             lines.append(f'- {a["policy"]}: {a.get("chosen")}; reasons: {a.get("reasons")}.')
         lines.append(f'- {entry(a)} status counts: {a["statuses"]}.')

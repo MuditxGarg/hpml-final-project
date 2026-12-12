@@ -1,0 +1,44 @@
+{
+  "registered_utc": "2026-12-06T00:26:16.481664+00:00",
+  "parent_protocol_sha256": "0535a1e635bae46d7c3dc0cca03c464a3f411ad6b489b124b2f64d034c70d916",
+  "design_sha256": "2600299dc61e6a2ff6dfec8f32f198d06f0acb6c1d8624539c1123b87693477f",
+  "preparation_sha256": "22d92a1202320c25d016a6361dbf5e40e76da38e6060bf813694ab8d0ea969ab",
+  "pairs": [
+    {
+      "lane": "pair-1",
+      "seed": 20262001,
+      "order": [
+        "recorded",
+        "even"
+      ],
+      "trace_sha256": {
+        "recorded": "9bdd52c2d6ddfd446a68e2fdf3b45f2767ef64c7524af6e7e1c2dc173c523d15",
+        "even": "7db006ca3851e377ec82f693e714bd0622151f4c008b9b5d94b3e30c4c1fd825"
+      },
+      "parent_input_sha256": "e8e9d10f38b5fefc10fa09ba4be059b96583d41bfb6f550347928dbced576dd9",
+      "parent_recorded_sha256": "9bdd52c2d6ddfd446a68e2fdf3b45f2767ef64c7524af6e7e1c2dc173c523d15",
+      "input_sha256": "a4ec2b371a07eb4115b6ece7f935e374534a80dda949bb3c168d4b60652d2343"
+    },
+    {
+      "lane": "pair-2",
+      "seed": 20262002,
+      "order": [
+        "even",
+        "recorded"
+      ],
+      "trace_sha256": {
+        "even": "37941531597926fc68dbbfa4191d594a271b604d47eb9044dfd16781890b9d3f",
+        "recorded": "40edc8e35d541aff93096916f63b1157d82cc265809d9debc7c98d0c510cbcc9"
+      },
+      "parent_input_sha256": "c2a3a37c8e42008fa01ee8f71b0de7de48fd9e28b43db66a1c8a67701c1e3735",
+      "parent_recorded_sha256": "40edc8e35d541aff93096916f63b1157d82cc265809d9debc7c98d0c510cbcc9",
+      "input_sha256": "75f3dce2ddda587f7831eaba5cdf26dacc378ccbf778862a2737291d9f3fa917"
+    }
+  ],
+  "deadline_s": 24.74587801564485,
+  "measurement_s": 600,
+  "interval_s": 50,
+  "prior_observed": [
+    "pair-1/r700"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "jobs": {
+    "14271660": {
+      "JobIDRaw": "14271660",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "ElapsedRaw": "594",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins060",
+      "Start": "2026-12-05T18:04:23",
+      "End": "2026-12-05T18:14:17"
+    },
+    "14271661": {
+      "JobIDRaw": "14271661",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "ElapsedRaw": "574",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins059",
+      "Start": "2026-12-05T18:11:21",
+      "End": "2026-12-05T18:20:55"
+    },
+    "14271662": {
+      "JobIDRaw": "14271662",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "ElapsedRaw": "574",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins060",
+      "Start": "2026-12-05T18:14:56",
+      "End": "2026-12-05T18:24:30"
+    },
+    "14271663": {
+      "JobIDRaw": "14271663",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "ElapsedRaw": "573",
+      "AllocTRES": "billing=8,cpu=8,gres/gpu:l40s=1,gres/gpu=1,mem=10G,node=1",
+      "NodeList": "ins059",
+      "Start": "2026-12-05T18:21:21",
+      "End": "2026-12-05T18:30:54"
+    }
+  },
+  "gpu_hours": 0.6430555555555556
+}

@@ -1,0 +1,49 @@
+{
+  "status": "verified",
+  "lanes": 10,
+  "pairs": [
+    [
+      "exact-1-plain",
+      "exact-1-timed"
+    ],
+    [
+      "exact-2-timed",
+      "exact-2-plain"
+    ],
+    [
+      "exact-3-plain",
+      "exact-3-timed"
+    ]
+  ],
+  "exact_trace_sha256": "27f962629c24408839f6c83b154826fa9bd0266d26bc0044b27c324921b3d5db",
+  "fresh_panel_questions": {
+    "fresh-1": 284,
+    "fresh-2": 283,
+    "fresh-3": 281,
+    "fresh-4": 281
+  },
+  "fresh_distinct_questions": 1129,
+  "measured_offers": {
+    "exact": 6558,
+    "fresh": 12506
+  },
+  "input_hashes": {
+    "exact-1-plain": "d65ffe485a807fb5dfb6ced52276bfed6c798780ea4e1a50df13002a7031342d",
+    "exact-1-timed": "28e6d6c917103b7b3e4b66dfebfbae538925ce61a24cb75f0d4c00acb2412a38",
+    "exact-2-timed": "28e6d6c917103b7b3e4b66dfebfbae538925ce61a24cb75f0d4c00acb2412a38",
+    "exact-2-plain": "d65ffe485a807fb5dfb6ced52276bfed6c798780ea4e1a50df13002a7031342d",
+    "exact-3-plain": "d65ffe485a807fb5dfb6ced52276bfed6c798780ea4e1a50df13002a7031342d",
+    "exact-3-timed": "28e6d6c917103b7b3e4b66dfebfbae538925ce61a24cb75f0d4c00acb2412a38",
+    "fresh-1": "d679fb89bef95bf479343a691366a9a2e0ad46a55f8eee6ec3f8ccddd5715277",
+    "fresh-2": "f1b5ec133cb0438065a7f9292a977bd505c3b136d08ee9576e0a9849e18e9a85",
+    "fresh-3": "2400f3d223c810bd5be74ae498c427a196bcd3ef2c261d6cc61c33f31ae1fb02",
+    "fresh-4": "eb046003ecfe16674bdf499a5be6992c82176b2766eb2893cf0e15f2dc1d8273"
+  },
+  "earlier_question_overlap": {
+    "2026-12-03-cache-budget-load": 159,
+    "2026-12-03-capacity-followup": 0,
+    "2026-12-03-queued-midpoint": 377,
+    "2026-12-04-admission-pacing": 0,
+    "2026-12-04-immediate-capacity": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "verified",
+  "source_rows": 16384,
+  "distinct_questions": 1692,
+  "counts": {
+    "r700": 12207,
+    "r712": 12402
+  },
+  "measured_offers": 24609,
+  "nested_pairs": [
+    {
+      "lane": "pair-1",
+      "seed": 20262001,
+      "common": 3051,
+      "higher_only": 48
+    },
+    {
+      "lane": "pair-2",
+      "seed": 20262002,
+      "common": 3048,
+      "higher_only": 54
+    },
+    {
+      "lane": "pair-3",
+      "seed": 20262003,
+      "common": 3054,
+      "higher_only": 48
+    },
+    {
+      "lane": "pair-4",
+      "seed": 20262004,
+      "common": 3054,
+      "higher_only": 45
+    }
+  ],
+  "protocol_sha256": "0535a1e635bae46d7c3dc0cca03c464a3f411ad6b489b124b2f64d034c70d916"
+}
