@@ -61,25 +61,39 @@ def run(args):
     write(out/'execution.json',status)
     tokenizer=real.load_tokenizer()
     background=data['background']
-    # Fixed 64-request calibration; throughput proxy only, no outcome-based searching.
-    trace=serving.generate_trace({'0':[512]},background,2026121200,0,0,0,1,1)
-    trace['duration_s']=0
-    trace['events']=[dict(id=f'cal-{i}',stream='background',at_s=0,measured=True,phase='calibration',
-                         prompt_index=i%len(background),lengths={'0':[512]}) for i in range(64)]
-    serving.wait_idle(args.url,timeout_s=30)
-    telemetry=[]
-    rows=serving.run_cell(trace,args.url,'m',0,0,0,timeout_s=120,drain_s=120,max_inflight=256,telemetry=telemetry)
-    write(out/'calibration-rows.json',rows);write(out/'calibration-telemetry.json',telemetry)
-    if any(r['status']!='completed' for r in rows):raise RuntimeError('Calibration transport failed')
-    elapsed=max(r['latency_s'] for r in rows)
-    c=64/elapsed
-    write(out/'calibration.json',dict(finite_burst_proxy_rps=c,light=.25*c,high=.85*c,deadline_background_s=30,deadline_target_s=87))
-    for panel,seed in enumerate(SEEDS):
+    if args.qualify_pressure:
+        from pressure_qualification import qualify
+        q=qualify(background,args.url,out/'qualification',args.deadline_epoch,real,serving,write)
+        if q['status']!='qualified':
+            status.update(status=q['status'],finished=time.time())
+            write(out/'execution.json',status)
+            return
+        light,high=q['light'],q['chosen']
+        write(out/'calibration.json',dict(method='background pressure with two confirmation seeds',light=light,high=high,
+              deadline_background_s=30,deadline_target_s=87))
+        seeds=[2026121301,2026121302,2026121303]
+    else:
+        # Fixed 64-request calibration; throughput proxy only, no outcome-based searching.
+        trace=serving.generate_trace({'0':[512]},background,2026121200,0,0,0,1,1)
+        trace['duration_s']=0
+        trace['events']=[dict(id=f'cal-{i}',stream='background',at_s=0,measured=True,phase='calibration',
+                             prompt_index=i%len(background),lengths={'0':[512]}) for i in range(64)]
+        serving.wait_idle(args.url,timeout_s=30)
+        telemetry=[]
+        rows=serving.run_cell(trace,args.url,'m',0,0,0,timeout_s=120,drain_s=120,max_inflight=256,telemetry=telemetry)
+        write(out/'calibration-rows.json',rows);write(out/'calibration-telemetry.json',telemetry)
+        if any(r['status']!='completed' for r in rows):raise RuntimeError('Calibration transport failed')
+        elapsed=max(r['latency_s'] for r in rows)
+        c=64/elapsed
+        write(out/'calibration.json',dict(finite_burst_proxy_rps=c,light=.25*c,high=.85*c,deadline_background_s=30,deadline_target_s=87))
+        light,high=.25*c,.85*c
+        seeds=SEEDS
+    for panel,seed in enumerate(seeds):
         # Five cells: 20 warmup + 200 offers + 120 drain + two 30s idle waits.
         if args.deadline_epoch-time.time()<5*400+30:
             status['status']='partial_deadline';break
         questions=data['panels'][panel]
-        trace=build_trace(questions,background,seed,.25*c,.85*c,panel==1)
+        trace=build_trace(questions,background,seed,light,high,panel==1)
         ids=[r['question_id'] for r in trace['events'] if r['stream']=='target']
         order=CONDITIONS[panel:]+CONDITIONS[:panel]
         folder=out/f'panel-{panel+1}';folder.mkdir()
@@ -119,6 +133,7 @@ def run(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--input',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--qualify-pressure',action='store_true')
     p.add_argument('--url',default='http://127.0.0.1:8001');p.add_argument('--deadline-epoch',type=float,required=True)
     a=p.parse_args()
     try:run(a)
