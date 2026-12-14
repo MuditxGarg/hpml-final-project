@@ -32,10 +32,10 @@ def assess(samples,rows):
         high_waiting_fraction=fraction,longest_waiting_s=longest,recovered=recovered,all_completed=completed,
         phase_p95_s=phases,waiting_max=max((w for t,w in valid),default=None))
 
-def qualify(background,url,out,deadline_epoch,real,serving,write):
+def qualify(background,url,out,deadline_epoch,real,serving,write, *, reserve_s=4030, seed_base=2026121300):
     out.mkdir()
     result=dict(status='running',light=LIGHT,candidates=list(RATES),trials=[],chosen=None)
-    stop=min(time.time()+1800,deadline_epoch-4030)
+    stop=min(time.time()+1800,deadline_epoch-reserve_s)
     def trial(rate,seed,label):
         # Preserve a bounded qualification budget and room for two complete matched panels.
         if stop-time.time()<300:return None
@@ -57,12 +57,12 @@ def qualify(background,url,out,deadline_epoch,real,serving,write):
         serving.wait_idle(url,timeout_s=30)
         return a
     for i,rate in enumerate(RATES):
-        screening=trial(rate,2026121300,f'screen-{i}')
+        screening=trial(rate,seed_base,f'screen-{i}')
         if screening is None:result['status']='unqualified_time';break
         if not screening['qualified']:continue
         # Freeze the first passing candidate; confirmation failure aborts, never search on test results.
         result['candidate']=rate
-        checks=[trial(rate,2026121310+j,f'confirm-{j}') for j in range(2)]
+        checks=[trial(rate,seed_base+10+j,f'confirm-{j}') for j in range(2)]
         if all(c is not None and c['qualified'] for c in checks):
             result.update(status='qualified',chosen=rate)
         else:result['status']='unqualified_confirmation'
