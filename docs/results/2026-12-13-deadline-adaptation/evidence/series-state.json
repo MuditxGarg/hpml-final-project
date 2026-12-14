@@ -1,0 +1,54 @@
+{
+  "status": "stopped_invalid_regime_or_incomplete",
+  "jobs": [
+    {
+      "stage": 1,
+      "mode": "standard",
+      "job_id": 14400737,
+      "status": "COMPLETED",
+      "accounting": {
+        "JobID": "14400737",
+        "State": "COMPLETED",
+        "ElapsedRaw": "3794",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=32G,node=1",
+        "ExitCode": "0:0"
+      },
+      "elapsed_s": 3794,
+      "decision": {
+        "status": "complete",
+        "stage": 1,
+        "mode": "standard",
+        "controls_valid": true,
+        "transports_valid": true,
+        "continue_series": true,
+        "oracle": 90,
+        "random": 80,
+        "realtime": 85,
+        "n": 120
+      }
+    },
+    {
+      "stage": 2,
+      "mode": "standard",
+      "job_id": 14402273,
+      "status": "COMPLETED",
+      "accounting": {
+        "JobID": "14402273",
+        "State": "COMPLETED",
+        "ElapsedRaw": "942",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu:a6000=1,gres/gpu=1,mem=32G,node=1",
+        "ExitCode": "0:0"
+      },
+      "elapsed_s": 942,
+      "decision": {
+        "status": "unqualified_confirmation",
+        "continue_series": false
+      }
+    }
+  ],
+  "allocated_seconds": 4736,
+  "max_gpu_seconds": 21600,
+  "max_jobs": 3,
+  "started": 1797213251.2154229,
+  "updated": 1797223225.625568
+}

@@ -1,0 +1,10 @@
+panel,baseline,n,timely_accuracy_delta_pp,gains,losses,delivery_rate_relative_delta,both_background_feasible
+panel-1,fixed-direct,60,3.3333333333333335,4,2,-0.005136864634673,True
+panel-1,fixed-reasoning,60,-6.666666666666667,2,6,0.04685306248802923,True
+panel-1,matched-random,60,-3.3333333333333335,3,5,0.029539945070539142,True
+panel-2,fixed-direct,60,3.3333333333333335,2,0,-0.02297673189434435,True
+panel-2,fixed-reasoning,60,1.6666666666666667,4,3,0.0010220465772021736,True
+panel-2,matched-random,60,1.6666666666666667,1,0,-0.024273375970958133,True
+panel-3,fixed-direct,60,5.0,3,0,-0.0018153111568812719,True
+panel-3,fixed-reasoning,60,5.0,3,0,0.05355817728579759,True
+panel-3,matched-random,60,5.0,3,0,0.010539952004016362,True

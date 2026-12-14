@@ -1,0 +1,49 @@
+stage,panel,baseline,group,metric,n,gains,losses,net
+1,panel-1,known-load,all,correct_30s,60,0,3,-3
+1,panel-1,known-load,all,correct_87s,60,0,3,-3
+1,panel-1,known-load,quota completion,correct_30s,6,0,0,0
+1,panel-1,known-load,quota completion,correct_87s,6,0,0,0
+1,panel-1,known-load,not forced completion,correct_30s,54,0,3,-3
+1,panel-1,known-load,not forced completion,correct_87s,54,0,3,-3
+1,panel-1,matched-random,all,correct_30s,60,8,7,1
+1,panel-1,matched-random,all,correct_87s,60,7,7,0
+1,panel-1,matched-random,quota completion,correct_30s,6,0,0,0
+1,panel-1,matched-random,quota completion,correct_87s,6,0,0,0
+1,panel-1,matched-random,not forced completion,correct_30s,54,8,7,1
+1,panel-1,matched-random,not forced completion,correct_87s,54,7,7,0
+1,panel-1,fixed-direct,all,correct_30s,60,8,4,4
+1,panel-1,fixed-direct,all,correct_87s,60,8,4,4
+1,panel-1,fixed-direct,quota completion,correct_30s,6,0,0,0
+1,panel-1,fixed-direct,quota completion,correct_87s,6,0,0,0
+1,panel-1,fixed-direct,not forced completion,correct_30s,54,8,4,4
+1,panel-1,fixed-direct,not forced completion,correct_87s,54,8,4,4
+1,panel-1,fixed-reasoning,all,correct_30s,60,8,3,5
+1,panel-1,fixed-reasoning,all,correct_87s,60,3,8,-5
+1,panel-1,fixed-reasoning,quota completion,correct_30s,6,2,0,2
+1,panel-1,fixed-reasoning,quota completion,correct_87s,6,0,0,0
+1,panel-1,fixed-reasoning,not forced completion,correct_30s,54,6,3,3
+1,panel-1,fixed-reasoning,not forced completion,correct_87s,54,3,8,-5
+1,panel-2,known-load,all,correct_30s,60,0,2,-2
+1,panel-2,known-load,all,correct_87s,60,0,2,-2
+1,panel-2,known-load,quota completion,correct_30s,19,0,0,0
+1,panel-2,known-load,quota completion,correct_87s,19,0,0,0
+1,panel-2,known-load,not forced completion,correct_30s,41,0,2,-2
+1,panel-2,known-load,not forced completion,correct_87s,41,0,2,-2
+1,panel-2,matched-random,all,correct_30s,60,6,2,4
+1,panel-2,matched-random,all,correct_87s,60,3,4,-1
+1,panel-2,matched-random,quota completion,correct_30s,19,1,0,1
+1,panel-2,matched-random,quota completion,correct_87s,19,1,0,1
+1,panel-2,matched-random,not forced completion,correct_30s,41,5,2,3
+1,panel-2,matched-random,not forced completion,correct_87s,41,2,4,-2
+1,panel-2,fixed-direct,all,correct_30s,60,3,2,1
+1,panel-2,fixed-direct,all,correct_87s,60,3,2,1
+1,panel-2,fixed-direct,quota completion,correct_30s,19,2,0,2
+1,panel-2,fixed-direct,quota completion,correct_87s,19,2,0,2
+1,panel-2,fixed-direct,not forced completion,correct_30s,41,1,2,-1
+1,panel-2,fixed-direct,not forced completion,correct_87s,41,1,2,-1
+1,panel-2,fixed-reasoning,all,correct_30s,60,6,4,2
+1,panel-2,fixed-reasoning,all,correct_87s,60,0,6,-6
+1,panel-2,fixed-reasoning,quota completion,correct_30s,19,0,1,-1
+1,panel-2,fixed-reasoning,quota completion,correct_87s,19,0,1,-1
+1,panel-2,fixed-reasoning,not forced completion,correct_30s,41,6,3,3
+1,panel-2,fixed-reasoning,not forced completion,correct_87s,41,0,5,-5
