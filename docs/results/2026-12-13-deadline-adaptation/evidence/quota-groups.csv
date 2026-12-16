@@ -1,0 +1,7 @@
+stage,panel,reason,n,deep,high_phase,correct_30s,correct_87s,earliest_offer,latest_offer
+1,panel-1,high current load,30,0,24,20,20,61.666666666666664,198.33333333333334
+1,panel-1,low current load,24,24,0,18,18,21.666666666666668,165.0
+1,panel-1,quota completion,6,6,6,5,5,201.66666666666666,218.33333333333334
+1,panel-2,high current load,30,0,26,20,20,21.666666666666668,155.0
+1,panel-2,low current load,11,11,0,5,5,81.66666666666666,118.33333333333333
+1,panel-2,quota completion,19,19,4,17,17,158.33333333333334,218.33333333333334
