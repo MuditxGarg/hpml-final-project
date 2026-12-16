@@ -1,0 +1,279 @@
+{
+ "arms": {
+  "64": {
+   "jobs": 1800,
+   "seeds": [
+    20261901,
+    20261902,
+    20261903
+   ],
+   "correct_within_loose": {
+    "(1,2048)": 0.37777777777777777,
+    "(1,0)": 0.6333333333333333,
+    "(4,0)": 0.5488888888888889,
+    "hindsight": 0.6777777777777778,
+    "kv-switch": 0.6555555555555556
+   },
+   "best_fixed": "(1,0)",
+   "hindsight_choice": {
+    "light": [
+     "4:0"
+    ],
+    "contended": [
+     "1:0"
+    ]
+   },
+   "headroom": {
+    "value": 0.04444444444444451,
+    "ci95": [
+     0.022222222222222254,
+     0.06666666666666665
+    ]
+   },
+   "kv_switch_minus_best": {
+    "value": 0.022222222222222254,
+    "ci95": [
+     -0.02444444444444449,
+     0.07333333333333336
+    ]
+   },
+   "kv_switch_passes": false,
+   "kv_switch_depth_share": {
+    "light": 0.9911111111111112,
+    "contended": 0.08
+   },
+   "kv_switch_chosen_values": [
+    "1:0",
+    "1:2048"
+   ],
+   "server": {
+    "control": {
+     "preemptions": 0.0,
+     "waiting_share": 0.2956008363397148,
+     "waiting_max": 47.0,
+     "running_max": 64.0,
+     "kv_max": 0.8280621046578494,
+     "background_within_tight": 0.625660323865248
+    },
+    "kv-switch": {
+     "preemptions": 0.0,
+     "waiting_share": 0.42187352093491554,
+     "waiting_max": 143.0,
+     "running_max": 64.0,
+     "kv_max": 0.8384128809660725,
+     "background_within_tight": 0.3948284869158754
+    },
+    "(1,2048)": {
+     "preemptions": 0.0,
+     "waiting_share": 0.4464440678031441,
+     "waiting_max": 264.0,
+     "running_max": 64.0,
+     "kv_max": 0.8487636572742956,
+     "background_within_tight": 0.37421057691694837
+    },
+    "(1,0)": {
+     "preemptions": 0.0,
+     "waiting_share": 0.39021933848281815,
+     "waiting_max": 119.0,
+     "running_max": 64.0,
+     "kv_max": 0.7981598619896493,
+     "background_within_tight": 0.45374305857144703
+    },
+    "(4,0)": {
+     "preemptions": 0.0,
+     "waiting_share": 0.4522379688949287,
+     "waiting_max": 318.0,
+     "running_max": 64.0,
+     "kv_max": 0.8916043703277746,
+     "background_within_tight": 0.3801636330026173
+    }
+   }
+  },
+  "128": {
+   "jobs": 1800,
+   "seeds": [
+    20261901,
+    20261902,
+    20261903
+   ],
+   "correct_within_loose": {
+    "(1,2048)": 0.4577777777777778,
+    "(1,0)": 0.6777777777777778,
+    "(4,0)": 0.6711111111111111,
+    "hindsight": 0.7333333333333333,
+    "kv-switch": 0.7133333333333334
+   },
+   "best_fixed": "(1,0)",
+   "hindsight_choice": {
+    "light": [
+     "4:0"
+    ],
+    "contended": [
+     "1:0"
+    ]
+   },
+   "headroom": {
+    "value": 0.05555555555555547,
+    "ci95": [
+     0.026666666666666616,
+     0.08666666666666667
+    ]
+   },
+   "kv_switch_minus_best": {
+    "value": 0.03555555555555556,
+    "ci95": [
+     -0.004444444444444473,
+     0.07777777777777772
+    ]
+   },
+   "kv_switch_passes": false,
+   "kv_switch_depth_share": {
+    "light": 1.0,
+    "contended": 0.07555555555555556
+   },
+   "kv_switch_chosen_values": [
+    "1:0",
+    "1:2048"
+   ],
+   "server": {
+    "control": {
+     "preemptions": 144.0,
+     "waiting_share": 0.0015889830508474577,
+     "waiting_max": 23.0,
+     "running_max": 89.0,
+     "kv_max": 0.9976998274870615,
+     "background_within_tight": 0.8404344929012135
+    },
+    "kv-switch": {
+     "preemptions": 1553.0,
+     "waiting_share": 0.03097355658438967,
+     "waiting_max": 39.0,
+     "running_max": 97.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.5765050540337806
+    },
+    "(1,2048)": {
+     "preemptions": 6545.0,
+     "waiting_share": 0.28517154519532123,
+     "waiting_max": 171.0,
+     "running_max": 128.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.3814827138981783
+    },
+    "(1,0)": {
+     "preemptions": 911.0,
+     "waiting_share": 0.013389711064129667,
+     "waiting_max": 36.0,
+     "running_max": 97.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.6058039489636965
+    },
+    "(4,0)": {
+     "preemptions": 6542.0,
+     "waiting_share": 0.29123032211440264,
+     "waiting_max": 193.0,
+     "running_max": 128.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.4029326715324713
+    }
+   }
+  },
+  "256": {
+   "jobs": 1800,
+   "seeds": [
+    20261901,
+    20261902,
+    20261903
+   ],
+   "correct_within_loose": {
+    "(1,2048)": 0.4822222222222222,
+    "(1,0)": 0.7111111111111111,
+    "(4,0)": 0.6444444444444445,
+    "hindsight": 0.7444444444444445,
+    "kv-switch": 0.7022222222222222
+   },
+   "best_fixed": "(1,0)",
+   "hindsight_choice": {
+    "light": [
+     "1:2048"
+    ],
+    "contended": [
+     "1:0"
+    ]
+   },
+   "headroom": {
+    "value": 0.033333333333333326,
+    "ci95": [
+     -0.0022222222222222365,
+     0.06888888888888889
+    ]
+   },
+   "kv_switch_minus_best": {
+    "value": -0.008888888888888946,
+    "ci95": [
+     -0.05555555555555558,
+     0.03777777777777769
+    ]
+   },
+   "kv_switch_passes": false,
+   "kv_switch_depth_share": {
+    "light": 1.0,
+    "contended": 0.08
+   },
+   "kv_switch_chosen_values": [
+    "1:0",
+    "1:2048"
+   ],
+   "server": {
+    "control": {
+     "preemptions": 138.0,
+     "waiting_share": 0.00211864406779661,
+     "waiting_max": 20.0,
+     "running_max": 90.0,
+     "kv_max": 0.9959746981023577,
+     "background_within_tight": 0.8336599559147625
+    },
+    "kv-switch": {
+     "preemptions": 1580.0,
+     "waiting_share": 0.03450608528618537,
+     "waiting_max": 39.0,
+     "running_max": 97.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.5709461314638166
+    },
+    "(1,2048)": {
+     "preemptions": 7731.0,
+     "waiting_share": 0.2608556200322409,
+     "waiting_max": 166.0,
+     "running_max": 197.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.3816038897044766
+    },
+    "(1,0)": {
+     "preemptions": 969.0,
+     "waiting_share": 0.016199677076921704,
+     "waiting_max": 32.0,
+     "running_max": 96.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.6359109861263103
+    },
+    "(4,0)": {
+     "preemptions": 10960.0,
+     "waiting_share": 0.2906880879695533,
+     "waiting_max": 186.0,
+     "running_max": 231.0,
+     "kv_max": 1.0,
+     "background_within_tight": 0.39503877618019345
+    }
+   }
+  }
+ },
+ "headroom_64_minus_128": {
+  "value": -0.01111111111111096,
+  "ci95": [
+   -0.04222222222222216,
+   0.01777777777777778
+  ],
+  "questions": 150
+ }
+}

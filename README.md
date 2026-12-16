@@ -134,6 +134,7 @@ Read these in order; each report includes raw evidence, configuration and limita
 34. The lower-rate screening audit verified 43,594 offers over 16 L40S starts. Reversing the rate order reproduced all 48 interval decisions at each rate. [Lower-rate measurements and confirmation](docs/results/2026-12-06-lower-burst-capacity/README.md)
 35. On the two difficult held-out excerpts, 5.50 and 5.00 reference requests/s each passed 46/48 intervals over two repetitions. At 5.00 the worst p95 was 45.50 s. [Burst margin study](docs/results/2026-12-07-burst-margin/README.md)
 36. On the same excerpts at 5.00, reducing the MATH cap from 2,048 to 1,536 tokens yielded 725 timely correct answers versus 739 out of 1,184 paired offers. Removing MATH entirely still left two background deadline misses. [Primary results and replica follow-up](docs/results/2026-12-09-burst-interference/README.md)
+37. Under changing load on the A100, server request limits of 64, 128 and 256 gave hindsight per-phase headroom over (1,0) of +0.044, +0.056 and +0.033 correct within the loose target; the 64 minus 128 difference was -0.011 [-0.042, +0.018]. `kv-switch` did not beat (1,0) at any limit. [Request-limit study](docs/results/2026-12-16-request-limit-a100/INTERPRETATION.md)
 
 Each W&B run holds metrics and settings only; questions, model outputs and per-job records stay in the committed `summary.json` and `scored.jsonl` files of each folder.
 
