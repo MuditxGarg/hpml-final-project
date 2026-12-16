@@ -395,6 +395,9 @@ def test_schedules_split_the_window_into_light_and_contended_phases():
     assert [(p['phase'], p['rate_rps'], p['start_s'], p['end_s']) for p in step] == [
         ('warmup', 1., 0., 60.), ('1-light', 1., 60., 360.), ('2-contended', 4., 360., 660.), ('3-light', 1., 660., 960.)]
     square = m.schedule_phases('square', rates, 60., 1000., 300.)
+    reverse = m.schedule_phases('square-contended-first', rates, 60., 1000., 300.)
+    assert [(p['start_s'], p['end_s']) for p in reverse] == [(p['start_s'], p['end_s']) for p in square]
+    assert [p['rate_rps'] for p in reverse] == [4., 4., 1., 4., 1.]
     assert [(p['phase'], p['start_s'], p['end_s']) for p in square] == [
         ('warmup', 0., 60.), ('1-light', 60., 360.), ('2-contended', 360., 660.), ('3-light', 660., 960.), ('4-contended', 960., 1060.)]
     assert [p['phase'] for p in m.schedule_phases('square', rates, 0., 600., 300.)] == ['1-light', '2-contended']  # no warm-up phase

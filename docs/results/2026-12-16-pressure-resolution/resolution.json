@@ -1,0 +1,323 @@
+{
+  "blocks": 6,
+  "ordered": 46656,
+  "multiplicities": 462,
+  "seed": 984103,
+  "omitted": [
+    {
+      "differing_blocks": 0,
+      "exact": 1.0,
+      "seeded_min": 1.0,
+      "seeded_max": 1.0
+    },
+    {
+      "differing_blocks": 1,
+      "exact": 0.3348979766803842,
+      "seeded_min": 0.32935,
+      "seeded_max": 0.3379
+    },
+    {
+      "differing_blocks": 2,
+      "exact": 0.08779149519890257,
+      "seeded_min": 0.0834,
+      "seeded_max": 0.09
+    },
+    {
+      "differing_blocks": 3,
+      "exact": 0.015625,
+      "seeded_min": 0.01415,
+      "seeded_max": 0.01675
+    },
+    {
+      "differing_blocks": 4,
+      "exact": 0.0013717421124828527,
+      "seeded_min": 0.0009,
+      "seeded_max": 0.00165
+    },
+    {
+      "differing_blocks": 5,
+      "exact": 2.1433470507544573e-05,
+      "seeded_min": 0.0,
+      "seeded_max": 5e-05
+    },
+    {
+      "differing_blocks": 6,
+      "exact": 0.0,
+      "seeded_min": 0.0,
+      "seeded_max": 0.0
+    }
+  ],
+  "patterns": [
+    {
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "pooled": 0,
+      "nonpositive": 1.0,
+      "lower_hits": 0.0,
+      "positive": false
+    },
+    {
+      "wins": 0,
+      "losses": 1,
+      "ties": 5,
+      "pooled": -1,
+      "nonpositive": 1.0,
+      "lower_hits": -3.0,
+      "positive": false
+    },
+    {
+      "wins": 0,
+      "losses": 2,
+      "ties": 4,
+      "pooled": -2,
+      "nonpositive": 1.0,
+      "lower_hits": -4.0,
+      "positive": false
+    },
+    {
+      "wins": 0,
+      "losses": 3,
+      "ties": 3,
+      "pooled": -3,
+      "nonpositive": 1.0,
+      "lower_hits": -5.0,
+      "positive": false
+    },
+    {
+      "wins": 0,
+      "losses": 4,
+      "ties": 2,
+      "pooled": -4,
+      "nonpositive": 1.0,
+      "lower_hits": -6.0,
+      "positive": false
+    },
+    {
+      "wins": 0,
+      "losses": 5,
+      "ties": 1,
+      "pooled": -5,
+      "nonpositive": 1.0,
+      "lower_hits": -6.0,
+      "positive": false
+    },
+    {
+      "wins": 0,
+      "losses": 6,
+      "ties": 0,
+      "pooled": -6,
+      "nonpositive": 1.0,
+      "lower_hits": -6.0,
+      "positive": false
+    },
+    {
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "pooled": 1,
+      "nonpositive": 0.33489797668038407,
+      "lower_hits": 0.0,
+      "positive": false
+    },
+    {
+      "wins": 1,
+      "losses": 1,
+      "ties": 4,
+      "pooled": 0,
+      "nonpositive": 0.64184670781893,
+      "lower_hits": -2.0,
+      "positive": false
+    },
+    {
+      "wins": 1,
+      "losses": 2,
+      "ties": 3,
+      "pooled": -1,
+      "nonpositive": 0.8144075788751715,
+      "lower_hits": -4.0,
+      "positive": false
+    },
+    {
+      "wins": 1,
+      "losses": 3,
+      "ties": 2,
+      "pooled": -2,
+      "nonpositive": 0.909164951989026,
+      "lower_hits": -5.0,
+      "positive": false
+    },
+    {
+      "wins": 1,
+      "losses": 4,
+      "ties": 1,
+      "pooled": -3,
+      "nonpositive": 0.9595550411522634,
+      "lower_hits": -6.0,
+      "positive": false
+    },
+    {
+      "wins": 1,
+      "losses": 5,
+      "ties": 0,
+      "pooled": -4,
+      "nonpositive": 0.9912980109739369,
+      "lower_hits": -6.0,
+      "positive": false
+    },
+    {
+      "wins": 2,
+      "losses": 0,
+      "ties": 4,
+      "pooled": 2,
+      "nonpositive": 0.0877914951989026,
+      "lower_hits": 0.0,
+      "positive": false
+    },
+    {
+      "wins": 2,
+      "losses": 1,
+      "ties": 3,
+      "pooled": 1,
+      "nonpositive": 0.3782578875171468,
+      "lower_hits": -2.0,
+      "positive": false
+    },
+    {
+      "wins": 2,
+      "losses": 2,
+      "ties": 2,
+      "pooled": 0,
+      "nonpositive": 0.5967078189300411,
+      "lower_hits": -3.0,
+      "positive": false
+    },
+    {
+      "wins": 2,
+      "losses": 3,
+      "ties": 1,
+      "pooled": -1,
+      "nonpositive": 0.7560013717421125,
+      "lower_hits": -4.0,
+      "positive": false
+    },
+    {
+      "wins": 2,
+      "losses": 4,
+      "ties": 0,
+      "pooled": -2,
+      "nonpositive": 0.8998628257887518,
+      "lower_hits": -6.0,
+      "positive": false
+    },
+    {
+      "wins": 3,
+      "losses": 0,
+      "ties": 3,
+      "pooled": 3,
+      "nonpositive": 0.015625,
+      "lower_hits": 1.0,
+      "positive": true
+    },
+    {
+      "wins": 3,
+      "losses": 1,
+      "ties": 2,
+      "pooled": 2,
+      "nonpositive": 0.2040895061728395,
+      "lower_hits": -1.0,
+      "positive": false
+    },
+    {
+      "wins": 3,
+      "losses": 2,
+      "ties": 1,
+      "pooled": 1,
+      "nonpositive": 0.4099151234567901,
+      "lower_hits": -3.0,
+      "positive": false
+    },
+    {
+      "wins": 3,
+      "losses": 3,
+      "ties": 0,
+      "pooled": 0,
+      "nonpositive": 0.65625,
+      "lower_hits": -4.0,
+      "positive": false
+    },
+    {
+      "wins": 4,
+      "losses": 0,
+      "ties": 2,
+      "pooled": 4,
+      "nonpositive": 0.0013717421124828531,
+      "lower_hits": 2.0,
+      "positive": true
+    },
+    {
+      "wins": 4,
+      "losses": 1,
+      "ties": 1,
+      "pooled": 3,
+      "nonpositive": 0.10133744855967078,
+      "lower_hits": 0.0,
+      "positive": false
+    },
+    {
+      "wins": 4,
+      "losses": 2,
+      "ties": 0,
+      "pooled": 2,
+      "nonpositive": 0.3196159122085048,
+      "lower_hits": -2.0,
+      "positive": false
+    },
+    {
+      "wins": 5,
+      "losses": 0,
+      "ties": 1,
+      "pooled": 5,
+      "nonpositive": 2.143347050754458e-05,
+      "lower_hits": 3.0,
+      "positive": true
+    },
+    {
+      "wins": 5,
+      "losses": 1,
+      "ties": 0,
+      "pooled": 4,
+      "nonpositive": 0.062285665294924554,
+      "lower_hits": 0.0,
+      "positive": false
+    },
+    {
+      "wins": 6,
+      "losses": 0,
+      "ties": 0,
+      "pooled": 6,
+      "nonpositive": 0.0,
+      "lower_hits": 6.0,
+      "positive": true
+    }
+  ],
+  "archive": [
+    0,
+    0,
+    4,
+    0,
+    0,
+    0
+  ],
+  "versions": {
+    "numpy": "2.5.5"
+  },
+  "sources": {
+    "pressure": "f5db7e0e7d1fa11e6476c07b8622c6e413470e8c7a765826f53ddb22eeae82c9",
+    "lock": "dda2c6d51d47456f56b4619c39bd37e19f2ebfbfeaf896f1c5e367cafbf1bd55",
+    "input_design": "ae39ca4aeea41a6f4fbb04ea929c1a3c161c60c30d89996f52d8c1afa7931662",
+    "design": "e6035b8a5e825da7bae1e03725952e43c20e58e81a34c1adf5b216554e76642e",
+    "audit": "e861a60405c9762b276bf075308cf57d1ec91d9f11d92833d96c55145d79c139",
+    "code": "a810c4b6b23800cfcaf2f7dd82bc70a5a2d08bde8f439b38e1570137193849f9"
+  }
+}

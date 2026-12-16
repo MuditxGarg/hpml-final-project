@@ -47,6 +47,12 @@ def runner(study,script,arg,python):
     return '--wrap='+shlex.join(env+[str(python),'-B','-u',str(root/'code'/script),str(root/'study.json'),arg])
 
 
+def audit_runner(study, stage):
+    script = study.get('audit_script', 'run_burst_interference.py')
+    python = study.get('cpu_python') or Path(study['repo'])/'.venv/bin/python'
+    return runner(study, script, stage, python)
+
+
 def submit(study,spec,stage,windows):
     root=Path(study['root'])
     names=sorted((n for n,g in spec['groups'].items() if g['stage']==stage and g['window'] in windows),
@@ -93,7 +99,7 @@ def submit(study,spec,stage,windows):
         if gate not in ledger:
             options=['--partition=edu1,short','--qos=free','--cpus-per-task=2','--mem=7G','--time=00:25:00',
                      *dependency([ledger[n]['job'] for n in names],'afterany'),
-                     runner(study,'run_burst_interference.py',stage,Path(study['repo'])/'.venv/bin/python')]
+                     audit_runner(study,stage)]
             ledger[gate]=dict(batch(root,gate,options),kind='audit',stage=stage)
             write(root/'jobs.json',ledger)
     return True
@@ -133,7 +139,7 @@ def recover(study,spec,stage,names):
         old=ledger[gate]
         options=['--partition=edu1,short','--qos=free','--cpus-per-task=2','--mem=7G','--time=00:25:00',
                  *dependency([ledger[n]['job'] for n in failed],'afterany'),
-                 runner(study,'run_burst_interference.py',stage,Path(study['repo'])/'.venv/bin/python')]
+                 audit_runner(study,stage)]
         ledger[gate]=dict(batch(root,gate+'-retry',options),kind='audit',stage=stage,previous_attempts=[old])
         write(root/'jobs.json',ledger)
         return True

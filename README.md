@@ -3,7 +3,11 @@
 
 When an LLM server is busy, a request that "thinks more" (longer reasoning, or more parallel samples) slows down everyone else, not just itself. This project asks whether choosing the amount of test-time compute per question, and per server load, beats any fixed strategy on correct answers per GPU-second at a p95 latency target.
 
-**Status:** labels, cap-check measurements, load sweep and exploratory routing scripts are available. A corrected nested evaluation and matched-replay harness are now implemented; live end-to-end routing gains remain unproven.
+**No tested controller has established a repeatable throughput advantage over the best fixed action under changing load.** In nine repeated comparisons using whole GPU time, two adaptive point estimates were positive. Both changed sign across serving seeds. Combining separately reset light and busy runs gave a larger gain, but a simple per-load choice captured nearly all of it on the A100. [Whole-device measurements](docs/results/2026-12-16-whole-gpu/README.md) · [Deadline and action checks](docs/results/2026-12-16-deadline-sensitivity/README.md)
+
+In the five-seed A100 light-to-contended replay, `kv-switch` delivered 535/750 timely correct answers and the best fixed action delivered 533/750. The paired difference was +0.27 percentage points (95% CI −3.20 to +3.47). [Recovered A100 measurements](docs/results/2026-12-02-a100-switching-load/README.md)
+
+On 6,400 archived thinking paths, allowing a single intermediate answer to trigger a stop saved at most 5.44% of thinking tokens among the learned rules that met the quality margin. A prompt-based direct-or-full rule and a direct-first restart rule each saved about 30% of total generation. Both missed the margin. On 100 separate confirmation questions, the registered draft-based policy saved 30.73% of thinking tokens. Paying for the draft increased total generation by 14.35%. Its live comparison is pending. [Early exits](docs/results/2026-12-16-prefix-stopping/README.md) · [Prompt allocation](docs/results/2026-12-16-allocation/README.md) · [Restarts](docs/results/2026-12-16-direct-first/README.md)
 
 **On the hardest BurstGPT excerpt, background traffic alone exceeded the 24.75-second p95 deadline on one L40S.** At a reference peak of 5.00 requests/s, the worst background p95 was 45.95 s with a 2,048-token MATH cap, 44.90 s with a 1,536-token cap and 39.04 s with MATH requests removed. Each condition passed 46 of 48 intervals across two excerpts and two repetitions. All six misses occurred in the same 50-second interval. [Burst interference study](docs/results/2026-12-09-burst-interference/README.md) · [Per-interval measurements](docs/results/2026-12-09-burst-interference/primary/intervals.csv)
 
@@ -83,16 +87,17 @@ python run_pipeline.py main --hours 48
 
 Details and the file list are in `tcr_pipeline_full/tcr_pipeline/README.md`.
 
-The published request timestamps let you recalculate the L40S background p95s on CPU. All 225 CPU tests passed with Python 3.12.16 for the burst interference study. [Recalculate the capacity results](docs/cluster-dynamic-load.md#check-the-published-capacity-results) · [Check the two latest burst studies](docs/cluster-dynamic-load.md#check-the-burst-margin-and-interference-results) · [CPU environment](docs/evaluation.md) · [Test results](docs/results/2026-12-09-burst-interference/cpu-tests.xml)
+The published request timestamps let you recalculate the L40S background p95s on CPU. The December 9 burst study passed its 225 CPU tests with Python 3.12.16. [Recalculate the capacity results](docs/cluster-dynamic-load.md#check-the-published-capacity-results) · [Check the two latest burst studies](docs/cluster-dynamic-load.md#check-the-burst-margin-and-interference-results) · [CPU environment](docs/evaluation.md) · [Test results](docs/results/2026-12-09-burst-interference/cpu-tests.xml)
 
-## Next
+For the December 16 studies, [all 301 CPU tests passed](docs/results/2026-12-16-vote-cancellation/cpu-tests.xml). Each report includes its input sources and CPU checks. The learned stopping model has a [separate refit check](docs/results/2026-12-16-prefix-stopping/README.md#refit-sensitivity) for differences between numerical libraries.
 
-1. Re-label B=0 with a 2048-token cap.
-2. Fit a cost model (does p95 collapse onto one curve of total token load?).
-3. Train the success probe (cross-validated).
-4. Simulator and allocator with a p95 controller.
-5. Evaluate on the 400 held-out questions against fixed actions, a fixed-cost router, difficulty bins and an oracle, with confidence intervals; spot-check on the real server.
-6. Compare one and two L40S replicas on excerpt 4 at the same total demand and 2,048-token MATH cap. Check every interval against the deadline in both repetitions and report timely correct answers and timely deliveries per active GPU-hour. [Registered comparison](docs/results/2026-12-09-burst-interference/design.md) · [Study status](docs/results/2026-12-09-burst-interference/README.md)
+## Next decisions
+
+1. In the [first L40S replica pair](docs/results/2026-12-16-replica-interim/README.md), two devices passed 12/12 intervals. The reversed-order run must bring that to 24/24. Both pooled accuracy differences need lower 95% bounds of at least −5 points before opening the four reserved windows. [Registered validation](docs/results/2026-12-12-replica-validation/design.md)
+2. For the frozen stopping study, retain the 87-second target and compare adaptive throughput against all 25 fixed actions and four load-blind controls. Check whether pressure actually changes decisions. [Registered test and block sensitivity](docs/results/2026-12-16-pressure-resolution/README.md)
+3. Use burst forecasts to select stress cases. A schedule that looks safe still needs measurement. A 50-second mean missed every transfer failure in the [arrival-only study](docs/results/2026-12-16-burst-preflight/README.md).
+
+The original direct-cap correction and prompt probe have [reproduction instructions](docs/evaluation.md). The 400 development questions have now supported multiple exploratory analyses. Future claims about a new simulator or allocation policy need fresh evaluation data.
 
 ## Latest experiment reports
 
@@ -134,6 +139,17 @@ Read these in order; each report includes raw evidence, configuration and limita
 34. The lower-rate screening audit verified 43,594 offers over 16 L40S starts. Reversing the rate order reproduced all 48 interval decisions at each rate. [Lower-rate measurements and confirmation](docs/results/2026-12-06-lower-burst-capacity/README.md)
 35. On the two difficult held-out excerpts, 5.50 and 5.00 reference requests/s each passed 46/48 intervals over two repetitions. At 5.00 the worst p95 was 45.50 s. [Burst margin study](docs/results/2026-12-07-burst-margin/README.md)
 36. On the same excerpts at 5.00, reducing the MATH cap from 2,048 to 1,536 tokens yielded 725 timely correct answers versus 739 out of 1,184 paired offers. Removing MATH entirely still left two background deadline misses. [Primary results and replica follow-up](docs/results/2026-12-09-burst-interference/README.md)
+37. On 8,000 archived thinking traces, the confidence-based stopping rule that met the two-point accuracy margin saved 4.03% of thinking tokens. Targeting 25% savings cost 6.33 to 7.55 accuracy points. [Question-level cross-validation and token accounting](docs/results/2026-12-16-thinking-stops/README.md)
+38. On 100 separate questions, a prompt router improved correct answers per generated token by 46.1% over direct answering but lost 16.69 accuracy points versus full thinking. The quality-constrained router always chose full thinking. In the independent-draft study, pressure changed four of 1,152 archived exits across the 72 questions scheduled for live scoring. [Budget choices, pressure audit and reproducible checks](docs/results/2026-12-16-budget-routing/README.md)
+39. On the A100, `kv-switch` delivered 6.13% more timely correct answers per whole GPU-second than the strongest fixed action across independent light and busy runs. An earlier two-entry load rule came within 0.22% of the switch. In the continuous replay the switch gained just 0.09% over direct answering. [Matched rates and seed uncertainty across 17 series](docs/results/2026-12-16-whole-gpu/README.md)
+40. At matched cost on 100 questions, short reasoning added 0.69 accuracy points over selectively spending the same tokens on direct answers [−3.30, +5.10]. A rule that answered every request saved 30.09% of generated tokens on 400 questions and missed the accuracy margin. [Allocation controls and transfer to separately generated answers](docs/results/2026-12-16-allocation/README.md)
+41. Allowing a single intermediate answer to trigger a stop still missed the 25% thinking target at acceptable accuracy. Even with hindsight and free choice of probes, beating direct on correct answers per token required at least 1,126 wrong early returns among 6,400 paths. These included errors that full reasoning would also make. [Single-stream bounds and held-out policies](docs/results/2026-12-16-prefix-stopping/README.md)
+42. Returning direct answers that finish within 768 tokens and restarting the others with full thinking saved 31.08% of output tokens. Accuracy fell by 2.81 points and matched a fixed-action mixture at the same cost within 0.02 points. [Direct-first experiment and five serving panels](docs/results/2026-12-16-direct-first/README.md)
+43. In the registered six-block live test, an adaptive rule that differs from one comparator in only two blocks, with identical counts and durations elsewhere, cannot clear the lower bound. [Exact resampling check and post-run diagnostics](docs/results/2026-12-16-pressure-resolution/README.md)
+44. Using arrival times alone, a backlog estimate flagged all four unsafe transfer schedules with one false interval alarm. The ten-second peak had lower average latency error. A refit missed an unsafe schedule. [Burst preflight comparisons and limitations](docs/results/2026-12-16-burst-preflight/README.md)
+45. Across 12 comparisons with individual answer times, a fixed action won on average between the two original deadlines. One narrow 4080 light-load win occurred with exactly the same deep action on every offer. [Deadline curves and action audit](docs/results/2026-12-16-deadline-sensitivity/README.md)
+46. On the first L40S replica pair, two replicas passed 12/12 intervals versus 11/12 for one. Timely correct MATH answers rose from 178 to 183 while the rate per active GPU-hour fell 48.2%. The reversed-order repetition is required. [Provisional results and paired answers](docs/results/2026-12-16-replica-interim/README.md)
+47. Canceling four parallel direct samples once the winner was certain preserved every selected answer and saved 3.91% of output. Serial voting saved 28.65% but required 2.34 times as many decode rounds. [Vote cancellation and A6000 timing bounds](docs/results/2026-12-16-vote-cancellation/README.md)
 
 Each W&B run holds metrics and settings only; questions, model outputs and per-job records stay in the committed `summary.json` and `scored.jsonl` files of each folder.
 

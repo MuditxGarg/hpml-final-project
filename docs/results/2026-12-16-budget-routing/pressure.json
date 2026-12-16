@@ -1,0 +1,205 @@
+{
+  "confirmation": {
+    "questions": 100,
+    "paths": 1600,
+    "affected_questions": 1,
+    "changed_paths": 4,
+    "changes": [
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 1,
+        "light": 1577,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 558
+      },
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 7,
+        "light": 1934,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 915
+      },
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 10,
+        "light": 1901,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 882
+      },
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 11,
+        "light": 2048,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 1029
+      }
+    ],
+    "no_change_probability": 0.75,
+    "mean_thinking_saved": 2.1025,
+    "mean_generated_saved": 2.115,
+    "profiles": {
+      "light": {
+        "thinking": 1177.119375,
+        "correct": 0.75875,
+        "draft": 746.95,
+        "readout": 29.0575,
+        "paid": 1953.126875,
+        "full": 1697.710625,
+        "paid_base": 1707.06,
+        "base": 0.753125,
+        "early_rate": 0.548125,
+        "changed_vs_light": 0
+      },
+      "busy": {
+        "thinking": 1175.016875,
+        "correct": 0.75875,
+        "draft": 746.95,
+        "readout": 29.045,
+        "paid": 1951.011875,
+        "full": 1697.710625,
+        "paid_base": 1707.06,
+        "base": 0.753125,
+        "early_rate": 0.550625,
+        "changed_vs_light": 4
+      },
+      "light_busy_light": {
+        "thinking": 1177.119375,
+        "correct": 0.75875,
+        "draft": 746.95,
+        "readout": 29.0575,
+        "paid": 1953.126875,
+        "full": 1697.710625,
+        "paid_base": 1707.06,
+        "base": 0.753125,
+        "early_rate": 0.548125,
+        "changed_vs_light": 0
+      },
+      "busy_light_busy": {
+        "thinking": 1175.016875,
+        "correct": 0.75875,
+        "draft": 746.95,
+        "readout": 29.045,
+        "paid": 1951.011875,
+        "full": 1697.710625,
+        "paid_base": 1707.06,
+        "base": 0.753125,
+        "early_rate": 0.550625,
+        "changed_vs_light": 4
+      }
+    }
+  },
+  "scheduled": {
+    "questions": 72,
+    "paths": 1152,
+    "affected_questions": 1,
+    "changed_paths": 4,
+    "changes": [
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 1,
+        "light": 1577,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 558
+      },
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 7,
+        "light": 1934,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 915
+      },
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 10,
+        "light": 1901,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 882
+      },
+      {
+        "question": "test/number_theory/931.json",
+        "trace": 11,
+        "light": 2048,
+        "busy": 1024,
+        "correct_delta": 0,
+        "tokens_saved": 1029
+      }
+    ],
+    "no_change_probability": 0.75,
+    "mean_thinking_saved": 2.920138888888889,
+    "mean_generated_saved": 2.9375,
+    "profiles": {
+      "light": {
+        "thinking": 1145.592013888889,
+        "correct": 0.7534722222222222,
+        "draft": 741.5095486111111,
+        "readout": 26.177083333333332,
+        "paid": 1913.2786458333333,
+        "full": 1700.921875,
+        "paid_base": 1709.6145833333333,
+        "base": 0.7508680555555556,
+        "early_rate": 0.5572916666666666,
+        "changed_vs_light": 0
+      },
+      "busy": {
+        "thinking": 1142.671875,
+        "correct": 0.7534722222222222,
+        "draft": 741.5095486111111,
+        "readout": 26.15972222222222,
+        "paid": 1910.3411458333333,
+        "full": 1700.921875,
+        "paid_base": 1709.6145833333333,
+        "base": 0.7508680555555556,
+        "early_rate": 0.5607638888888888,
+        "changed_vs_light": 4
+      },
+      "light_busy_light": {
+        "thinking": 1145.592013888889,
+        "correct": 0.7534722222222222,
+        "draft": 741.5095486111111,
+        "readout": 26.177083333333332,
+        "paid": 1913.2786458333333,
+        "full": 1700.921875,
+        "paid_base": 1709.6145833333333,
+        "base": 0.7508680555555556,
+        "early_rate": 0.5572916666666666,
+        "changed_vs_light": 0
+      },
+      "busy_light_busy": {
+        "thinking": 1142.671875,
+        "correct": 0.7534722222222222,
+        "draft": 741.5095486111111,
+        "readout": 26.15972222222222,
+        "paid": 1910.3411458333333,
+        "full": 1700.921875,
+        "paid_base": 1709.6145833333333,
+        "base": 0.7508680555555556,
+        "early_rate": 0.5607638888888888,
+        "changed_vs_light": 4
+      }
+    },
+    "changed_paths_by_block": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0
+    ]
+  },
+  "inputs": {
+    "decisions.csv.gz": "a7636efcd57d0f5c705c35454902c3cf022ed728c792f5187b9342d70b636268",
+    "live-design.json": "ae39ca4aeea41a6f4fbb04ea929c1a3c161c60c30d89996f52d8c1afa7931662",
+    "live-lock.json": "dda2c6d51d47456f56b4619c39bd37e19f2ebfbfeaf896f1c5e367cafbf1bd55",
+    "split.json": "3125d185c3741f0785e51dba9e61acfce80ffa4e37690b638f7393960f22aa42",
+    "summary.json": "ea88de186e262a817caa066fe9a9ce8bf8fc3d28aad1270d8965c5f0e83185ec"
+  },
+  "code": "e861a60405c9762b276bf075308cf57d1ec91d9f11d92833d96c55145d79c139",
+  "design": "0bdd7663efbefc98143fb57c069bd8197c1ebdcbc43d3452ce805ed0f7a183e3"
+}

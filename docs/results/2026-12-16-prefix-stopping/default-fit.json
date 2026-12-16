@@ -1,0 +1,100 @@
+{
+  "original": "4e94cf269896b4c304dfd512a595fca3c63022aeb1a43a59dfc0dabab8a0a369",
+  "refit": "65d257101978316e8d8defc52ba14801242407eb9841c9cbbb2523a325440f53",
+  "refit_report": "df450877591fdb55adc2a0f41060d7e6b6ce2ba753aba0e8abfe84ef3e961b05",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "changed_scores": 72908,
+  "largest_score_change": 0.004481655910414356,
+  "changed_actions": {
+    "prefix_net_savings": 10,
+    "prefix_net_quality": 2,
+    "prefix_error_savings": 2,
+    "prefix_error_quality": 0,
+    "prompt_net_savings": 5,
+    "prompt_net_quality": 0,
+    "prompt_error_savings": 3,
+    "prompt_error_quality": 0,
+    "first": 0,
+    "agreement": 0,
+    "full": 0,
+    "direct": 0
+  },
+  "changed_results": {
+    "prefix_net_savings": {
+      "correct": [
+        4333,
+        4330
+      ],
+      "thinking": [
+        8267107,
+        8263241
+      ],
+      "generated": [
+        8473473,
+        8469585
+      ]
+    },
+    "prefix_net_quality": {
+      "correct": [
+        4860,
+        4860
+      ],
+      "thinking": [
+        10544073,
+        10546121
+      ],
+      "generated": [
+        10787743,
+        10789804
+      ]
+    },
+    "prefix_error_savings": {
+      "correct": [
+        4301,
+        4300
+      ],
+      "thinking": [
+        8221023,
+        8221672
+      ],
+      "generated": [
+        8439082,
+        8439727
+      ]
+    },
+    "prompt_net_savings": {
+      "correct": [
+        4508,
+        4508
+      ],
+      "thinking": [
+        8365802,
+        8362730
+      ],
+      "generated": [
+        8571755,
+        8568656
+      ]
+    },
+    "prompt_error_savings": {
+      "correct": [
+        4320,
+        4319
+      ],
+      "thinking": [
+        8384752,
+        8383216
+      ],
+      "generated": [
+        8600938,
+        8599340
+      ]
+    }
+  },
+  "identical_results": false
+}

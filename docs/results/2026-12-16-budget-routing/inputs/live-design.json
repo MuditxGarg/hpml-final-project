@@ -1,0 +1,63 @@
+{
+  "snapshot": "/insomnia001/depts/edu/users/wt2358/hpml-final-project/hf-cache/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "gpu_python": "/insomnia001/depts/edu/users/wt2358/hpml-final-project/gpu-env/bin/python",
+  "original_source": "/insomnia001/home/wt2358/projects/hpml-final-project/tcr_pipeline_full/tcr_pipeline",
+  "primary": "adaptive",
+  "fixed_widths": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "fixed_budgets": [
+    0,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "other_controls": [
+    "selected-light",
+    "selected-busy",
+    "old-light",
+    "old-busy"
+  ],
+  "deadline_s": 87,
+  "blocks": 6,
+  "targets_per_block": 12,
+  "busy_threshold": 1,
+  "workload": "First 28 confirmation questions for ungraded calibration and background; final 72 for six blocks of twelve. New per-question/lane/stream seeds (SHA-256 namespace live-v2/20261214); identical offers and seeds in each paired block. Randomize all 30 arms inside each block with Random(342009+block).",
+  "arrivals_in_units": [
+    0,
+    0.45,
+    0.9,
+    1.45,
+    1.53,
+    1.61,
+    1.69,
+    1.77,
+    1.85,
+    3.6,
+    4.15,
+    4.7
+  ],
+  "load": "One time unit is median of four measured full-thinking width-one calibration services clamped to [4,24] seconds. Two simultaneous half-bursts at offsets 1.42 and 1.74 units of fixed 768-token background sequences drawn from setup prompts. Select first of 24/48/72 background requests with observed waiting at >=2 busy-phase samples, idle/zero wait before and in the final phase. Same background volume, seeds and arrival times for all arms; charge all background time.",
+  "engine": {
+    "dtype": "bfloat16",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "finalizer_temperature": 0,
+    "finalizer_cap": 48,
+    "draft_cap": 2048,
+    "max_model_len": 8192,
+    "max_num_seqs": 16,
+    "gpu_memory_utilization": 0.82,
+    "enable_prefix_caching": true,
+    "reset_prefix_cache_between_cells": true
+  },
+  "runtime": "Async vLLM engine on one allocated GPU. Adaptive thinking uses a single native sampled stream and greedy readouts forked from exactly its observed token IDs. Abort the native stream once a stop is chosen. Continued generation while awaiting readouts/draft is measured and charged. Per-cell timing from scheduled first target to all real target and background work drained; late responses are scored for raw accuracy but miss the 87-second deadline. Gold is consulted after the clock stops. Fixed actions emit a plurality over independently seeded lanes; earliest nonempty key breaks ties.",
+  "telemetry": "Record real scheduler waiting/running counters at 250ms and at each policy decision. Fresh scheduler information determines busy; no current telemetry defaults to light and is recorded. A load-responsive claim requires observing both pressures at adaptive decisions and passing primary endpoint.",
+  "pass": "Complete six blocks/all 30 arms with every target accounted, no serving failures or missing block. Correct-on-time targets divided by single whole-GPU seconds; compare adaptive with strongest of all 25 fixed and four load-blind comparators; also report best fixed grid alone. One-sided 95% lower bound of minimum paired difference via 20,000 block-bootstrap draws, reselecting best fixed/control per draw. Positive point and lower bound required. No optional early wins."
+}

@@ -1,0 +1,15 @@
+# How much can six serving blocks distinguish?
+
+This supplemental check is specified while Slurm 14447738 is still pending. It preserves the [registered decision](../2026-12-16-budget-routing/inputs/live-design.json) and the frozen live code. No measurements collected by that job have been used. The previous offline pressure audit found a single scheduled block with any pressure-sensitive archived exit.
+
+## Before the run
+
+Suppose the adaptive policy and one of its comparators have exactly the same timely counts and durations in all but k of the six blocks. Any draw omitting those k blocks ties that comparator or loses to a stronger one. Report the exact probability of omission for k from zero through six and the full range over choices of k blocks with the registered 20,000 seeded draws. Use an additional stylized check with equal durations and a one-answer win, tie or one-answer loss in each block against one comparator. Count which win/tie/loss patterns could have both a positive pooled difference and a positive one-sided lower 95% bootstrap percentile. No synthetic rows are merged with measured outcomes. No assumption about equal live times follows from archived agreement on exits.
+
+## After completion
+
+First run the [existing live audit](../../../tcr_pipeline_full/tcr_pipeline/stopping_pressure.py) to verify the journal, targets, eligibility and original comparison. Separately enumerate all 46,656 ordered block resamples using their 462 multiplicity vectors. Re-select the strongest comparator using pooled successes divided by pooled whole-device seconds on each draw. Report the exact fifth percentile, fraction of nonpositive draws, selection frequency with ties shared equally, and leave-one-block-out range. Compare with all 29 alternatives, the 25 fixed grid actions alone, and the two constant-pressure versions of the selected rule. These are sensitivity analyses. Do not replace the registered seeded bootstrap or its pass criteria.
+
+For each comparison, split the point difference versus the strongest rival symmetrically into a count effect and a duration effect using the average of both orders of substitution. Repeat the exact analysis with both policies assigned the same duration within each block, using the adaptive duration. Only the sign of the count-only statistic is interpretable. Also compute how many seconds added to the adaptive cell and removed from each rival cell in every block would first erase the point advantage, holding outcomes fixed. A nonpositive point margin gives zero tolerance. This is a sensitivity calculation, not a measurement of timer error.
+
+Record the number of blocks where a selected policy actually took a different stop decision in response to pressure. A measured rate improvement with few changed decisions needs a separate mechanism check even if the registered criterion passes. Timing differences, sampling randomness, and queue spillovers can distinguish policies with similar target token counts. The small number of blocks limits generalization.
