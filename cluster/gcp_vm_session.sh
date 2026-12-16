@@ -21,6 +21,9 @@
 #   latte-kv-bytes     optional: pin the KV cache by bytes
 #   latte-expect-kv    optional: refuse a server with another KV cache size
 #   latte-expect-gpu   optional: refuse another GPU model (for example "L4")
+#   latte-arms         optional, matched only: one "<max-num-seqs> <seed>" pair per line. Each line starts a fresh server
+#                      with that request limit and runs latte-args (which must not set --seeds) for that seed into
+#                      <name>-s<limit>-seed<seed>-matched, in the order given. Without it: one server, limit 128
 #   latte-model        optional: Hugging Face model id (default Qwen/Qwen3-1.7B)
 #   latte-revision     optional: model revision (default the pinned Qwen3-1.7B revision)
 #   latte-model-files  optional: hash list under cluster/ for the model files (default model-files.sha256)
@@ -38,6 +41,14 @@ MODEL=$(md latte-model); MODEL=${MODEL:-Qwen/Qwen3-1.7B}
 REVISION=$(md latte-revision); REVISION=${REVISION:-70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}
 MODEL_FILES=$(md latte-model-files); MODEL_FILES=${MODEL_FILES:-model-files.sha256}
 MODEL_CACHE="models--${MODEL//\//--}"
+stop_server() {  # the server runs in its own process group, so its workers stop with it
+    if [ -n "${server_pid:-}" ]; then
+        kill -TERM -- "-${server_pid}" 2>/dev/null
+        for _ in $(seq 60); do kill -0 -- "-${server_pid}" 2>/dev/null || break; sleep 1; done
+        kill -KILL -- "-${server_pid}" 2>/dev/null
+        server_pid=''
+    fi
+}
 sync_results() {
     if [ -n "${BUCKET:-}" ] && [ -n "${NAME:-}" ]; then
         gcloud storage rsync --recursive "${ROOT}/runs" "gs://${BUCKET}/runs/${NAME}/runs" || true
@@ -48,11 +59,7 @@ sync_results() {
 finish() {
     echo "SESSION_END $(date -Is) $*"
     [ -n "${syncer:-}" ] && { pkill -P "${syncer}" 2>/dev/null; kill "${syncer}" 2>/dev/null; }
-    if [ -n "${server_pid:-}" ]; then
-        kill -TERM "${server_pid}" 2>/dev/null
-        for _ in $(seq 20); do kill -0 "${server_pid}" 2>/dev/null || break; sleep 1; done
-        kill -KILL "${server_pid}" 2>/dev/null
-    fi
+    stop_server
     sync_results
     shutdown -h now
     exit 0
@@ -126,11 +133,16 @@ session="${ROOT}/sessions/boot-$(date +%Y%m%dT%H%M%S)"
 server_log="${session}-server.log"
 kv_flag=()
 if [ -n "${KV_BYTES}" ]; then kv_flag=(--kv-cache-memory-bytes "${KV_BYTES}"); fi
-server=(vllm serve "${MODEL}" --revision "${REVISION}" --tokenizer-revision "${REVISION}" --dtype bfloat16
-        --max-model-len 5120 --gpu-memory-utilization 0.85 "${kv_flag[@]}" --enable-prefix-caching --max-num-seqs 128
-        --host 127.0.0.1 --port 8001 --served-model-name m --seed 20261104)
-VLLM_USE_FLASHINFER_SAMPLER=0 "${server[@]}" > "${server_log}" 2>&1 &
-server_pid=$!
+start_server() {  # start_server <max-num-seqs>
+    server=(vllm serve "${MODEL}" --revision "${REVISION}" --tokenizer-revision "${REVISION}" --dtype bfloat16
+            --max-model-len 5120 --gpu-memory-utilization 0.85 "${kv_flag[@]}" --enable-prefix-caching --max-num-seqs "$1"
+            --host 127.0.0.1 --port 8001 --served-model-name m --seed 20261104)
+    VLLM_USE_FLASHINFER_SAMPLER=0 setsid "${server[@]}" > "${server_log}" 2>&1 &
+    server_pid=$!
+}
+ARMS=$(md latte-arms || true)
+if [ -n "${ARMS}" ] && [ "${TASK}" != matched ]; then fail 'latte-arms needs latte-task matched'; fi
+if [ -z "${ARMS}" ]; then start_server 128; fi
 
 expect=()
 if [ -n "${EXPECT_KV}" ]; then expect+=(--expect-kv-tokens "${EXPECT_KV}"); fi
@@ -155,7 +167,24 @@ if [[ "${TASK}" == *calibrate* ]]; then
     fi
     sync_results
 fi
-if [[ "${TASK}" == *matched* ]]; then
+if [ -n "${ARMS}" ]; then
+    while read -r limit seed; do
+        [ -n "${limit}" ] || continue
+        arm="s${limit}-seed${seed}"
+        out="${ROOT}/runs/${NAME}-${arm}-matched"
+        if python -c "import json,sys; sys.exit(json.load(open('${out}/manifest.json'))['status'] != 'complete')" 2>/dev/null; then
+            echo "ARM_KEPT ${arm}"; continue
+        fi
+        if [ "$(date +%s)" -ge "${END_EPOCH}" ]; then echo "ARM_SKIPPED_DEADLINE ${arm}"; continue; fi
+        stop_server
+        server_log="${session}-${arm}-server.log"
+        start_server "${limit}"
+        driver matched "${out}" "${arm}" "${ROOT}/matched.args" --seeds "${seed}" < /dev/null
+        echo "ARM_EXIT $(date -Is) ${arm} code=$?"
+        sync_results
+    done <<< "${ARMS}"
+    echo "ARMS_DONE ${NAME}"
+elif [[ "${TASK}" == *matched* ]]; then
     extra=()
     if [[ "${TASK}" == calibrate+matched ]]; then extra=(--calibration "${cal}/calibration.json"); fi
     driver matched "${ROOT}/runs/${NAME}-matched" matched "${ROOT}/matched.args" "${extra[@]}"

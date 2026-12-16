@@ -7,8 +7,8 @@ One place for every controller result in this repo. No new runs: all numbers are
 - Across the reported constant- and changing-load studies, every primary paired 95% interval against the best fixed action includes zero or favours the fixed action. Several controller point estimates are higher.
 - **`kv-ladder` (v1) is the only entry never significantly below the best fixed action** in all 8 GPU × rate pairs, with thresholds frozen on the 4080 and never retuned.
 - **`(1,0)` is the cheapest per GPU-second everywhere.** Whenever efficiency is the primary metric, `(1,0)` wins.
-- On the contended A100 constant-rate run, `kv-switch` (v3) brought background delivery close to the level of `(1,0)` while keeping timely target accuracy within the uncertainty of the best fixed action.
-- The gain from choosing a fixed action separately in each phase was at most 0.4 percentage points on the A6000 switching workload and 2.0 points on the A100 light-first workload. [A100 reconstruction](../2026-12-02-a100-switching-load/README.md)
+- **`kv-switch` (v3) improves background safety under constant load, but not universally.** On the contended A100 constant-rate run, it brought background delivery close to the level of `(1,0)` while keeping timely target accuracy within the uncertainty of the best fixed action. However, in the A100 changing-load run, it harmed background traffic more than `(1,0)` in 5 of 5 blocks.
+- **Why:** under changing load one fixed action (`(4,0)` or `(1,0)`) already handles both phases. Headroom is small but not always zero: per-phase hindsight beats the best fixed action by at most 0.004 (0.4 percentage points) on the A6000 switching-load run and by 0.020 [+0.005, +0.036] (2.0 percentage points) on the A100 light-first workload, where `kv-switch` captured almost none of it. [A100 reconstruction](../2026-12-02-a100-switching-load/README.md)
 
 ## Controllers
 
@@ -71,7 +71,9 @@ Controller minus the best fixed action at that rate, correct within loose.
 | Preemptions, original → two-action | 48 → 0 | 1,822 → 896 |
 | Two-action minus its load-blind mixture, per GPU-s | +0.131 [−0.218, +0.492] | +0.686 [+0.415, +0.983] |
 
-On the A100, v3 gained 16 timely correct answers against `(1,0)` during light load and lost 14 during contention. Its reconstructed trailing KV mean first reached the depth cutoff 8–22 seconds after the rate rose. [Phase counts and telemetry](../2026-12-02-a100-switching-load/README.md)
+kv-switch (v3) under changing load (A100, 205 s square phases, seeds 20261801-05, 750 jobs per entry): kv-switch 0.713, (1,0) 0.711, a difference of +0.003 [−0.032, +0.035], so it fails the test. Per-phase hindsight reaches 0.731, +0.020 [+0.005, +0.036] over (1,0). Numbers are from issue 44.
+
+During light load, v3 gained 16 timely correct answers against (1,0) and lost 14 during contention. Although the controller can react with up to about 60 s of lag (controller doc), its reconstructed trailing KV mean first reached the depth cutoff 8–22 seconds after the rate rose. Phase counts and telemetry
 
 ## 3. Cost: correct within loose per GPU-second
 

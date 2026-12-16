@@ -193,3 +193,18 @@ def test_a_repository_bundle_replaces_github(tmp_path):
     assert f'fetch -q {root}/repo.bundle' in stub_log
     assert 'github.com' not in stub_log and 'fetch -q origin' not in stub_log
     assert [option(c, '--task') for c in calls] == ['matched']
+
+
+def test_arms_start_one_server_per_request_limit(tmp_path):
+    root, env = setup_vm(tmp_path, task='matched')
+    (tmp_path / 'md' / 'latte-args').write_text('--actions\n1:0\n')
+    (tmp_path / 'md' / 'latte-arms').write_text('128 7\n64 7\n')
+    calls, stub_log = boot(tmp_path, env)
+    assert [Path(c[c.index('--out') + 1]).name for c in calls] == ['l4-s128-seed7-matched', 'l4-s64-seed7-matched']
+    assert [c[c.index('--server-command') + 1].split('--max-num-seqs ')[1].split()[0] for c in calls] == ['128', '64']
+    assert all(c[-2:] == ['--seeds', '7'] for c in calls)
+    assert 'shutdown -h now' in stub_log
+    log = (root / 'startup.log').read_text()
+    assert 'ARMS_DONE l4' in log
+    again, _ = boot(tmp_path, env)  # a restart keeps finished arms
+    assert again == []

@@ -1,0 +1,601 @@
+stage,job,panel,condition,question,phase,phase_rate,correct,correct_87s,correct_30s,status,latency_s,assigned_budget,tokens,reason,signal_running,signal_waiting,signal_age,at_s
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/1247.json,p1,light,True,True,True,completed,3.925183270437021,0,589,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/282.json,p1,light,False,False,False,completed,11.969859918113798,0,1695,frozen assignment,,,,25.0
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/761.json,p1,light,True,True,True,completed,2.1936330387058334,0,308,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-1,fixed-direct,test/geometry/347.json,p1,light,True,True,True,completed,2.5079924746726974,0,355,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/199.json,p1,light,False,False,False,completed,2.90204874612391,0,411,frozen assignment,,,,35.0
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/894.json,p1,light,False,False,False,no_answer,14.373279090660319,0,2048,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/955.json,p1,light,False,False,False,completed,6.417205656723425,0,918,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-1,fixed-direct,test/number_theory/488.json,p1,light,True,True,True,completed,7.402379250153899,0,1025,frozen assignment,,,,45.0
+1,job-14400737,panel-1,fixed-direct,test/algebra/769.json,p1,light,True,True,True,completed,1.4516743888768104,0,192,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/101.json,p1,light,True,True,True,completed,6.505532933709517,0,962,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-1,fixed-direct,test/number_theory/838.json,p1,light,True,True,True,completed,6.057677480392158,0,894,frozen assignment,,,,55.0
+1,job-14400737,panel-1,fixed-direct,test/geometry/172.json,p1,light,False,False,False,completed,15.216532639848687,0,2007,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-1,fixed-direct,test/precalculus/477.json,p1,light,True,True,True,completed,5.389489717626326,0,715,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-1,fixed-direct,test/geometry/254.json,p1,light,True,True,True,completed,2.12714715115726,0,284,frozen assignment,,,,65.0
+1,job-14400737,panel-1,fixed-direct,test/algebra/1936.json,p1,light,True,True,True,completed,1.771273617787898,0,248,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/199.json,p2,high,False,False,False,completed,8.841723142502218,0,815,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/805.json,p2,high,False,False,False,completed,10.251890104264021,0,869,frozen assignment,,,,75.0
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/951.json,p2,high,True,True,True,completed,2.757779578833521,0,220,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/913.json,p2,high,True,True,True,completed,3.9898622216036017,0,325,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/1994.json,p2,high,True,True,True,completed,10.383340375032276,0,838,frozen assignment,,,,85.0
+1,job-14400737,panel-1,fixed-direct,test/precalculus/263.json,p2,high,True,True,True,completed,13.960758980053171,0,1117,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-1,fixed-direct,test/number_theory/820.json,p2,high,False,False,False,completed,12.3326630902787,0,976,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/431.json,p2,high,True,True,True,completed,2.988931898958981,0,209,frozen assignment,,,,95.0
+1,job-14400737,panel-1,fixed-direct,test/algebra/1547.json,p2,high,True,True,True,completed,4.933593955977514,0,358,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-1,fixed-direct,test/algebra/2080.json,p2,high,True,True,True,completed,4.924053912361458,0,340,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/737.json,p2,high,False,False,False,completed,3.7550328262150288,0,316,frozen assignment,,,,105.0
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/572.json,p2,high,True,True,True,completed,1.1214008728663174,0,94,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-1,fixed-direct,test/number_theory/109.json,p2,high,True,True,True,completed,5.841118102738008,0,476,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/1126.json,p2,high,True,True,True,completed,8.789575214963406,0,748,frozen assignment,,,,115.0
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/1834.json,p2,high,True,True,True,completed,3.926160860030606,0,336,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-1,fixed-direct,test/number_theory/914.json,p3,light,False,False,False,completed,3.761513838389263,0,421,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-1,fixed-direct,test/geometry/221.json,p3,light,True,True,True,completed,8.669146184343845,0,1164,frozen assignment,,,,125.0
+1,job-14400737,panel-1,fixed-direct,test/precalculus/1202.json,p3,light,False,False,False,completed,8.464265593948483,0,1156,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/190.json,p3,light,True,True,True,completed,1.9587296245929906,0,257,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/1992.json,p3,light,False,False,False,completed,11.706394598353654,0,1667,frozen assignment,,,,135.0
+1,job-14400737,panel-1,fixed-direct,test/algebra/892.json,p3,light,False,False,False,completed,8.102218836701184,0,1136,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-1,fixed-direct,test/geometry/967.json,p3,light,False,False,False,completed,7.629526305322827,0,1072,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-1,fixed-direct,test/number_theory/521.json,p3,light,True,True,True,completed,3.4301952780224383,0,481,frozen assignment,,,,145.0
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/582.json,p3,light,False,False,False,no_answer,14.252696905905992,0,2048,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/1714.json,p3,light,True,True,True,completed,2.478145423655718,0,356,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/number_theory/679.json,p3,light,False,False,False,completed,5.321998302359134,0,754,frozen assignment,,,,155.0
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/1353.json,p3,light,True,True,True,completed,5.027100208836288,0,699,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/precalculus/285.json,p3,light,False,False,False,completed,7.79197089963904,0,1097,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/number_theory/516.json,p3,light,True,True,True,completed,3.982140466105193,0,557,frozen assignment,,,,165.0
+1,job-14400737,panel-1,fixed-direct,test/geometry/1097.json,p3,light,True,True,True,completed,3.016517804625124,0,414,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/number_theory/410.json,p4,high,True,True,True,completed,6.067573963509261,0,625,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/1009.json,p4,high,True,True,True,completed,5.342063561081886,0,486,frozen assignment,,,,175.0
+1,job-14400737,panel-1,fixed-direct,test/geometry/456.json,p4,high,True,True,True,completed,1.862862626711518,0,163,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/279.json,p4,high,False,False,False,completed,15.200679005434125,0,1222,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/1761.json,p4,high,True,True,True,completed,2.8940696250647306,0,160,frozen assignment,,,,185.0
+1,job-14400737,panel-1,fixed-direct,test/counting_and_probability/377.json,p4,high,False,False,False,completed,7.1545959917517905,0,575,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/geometry/538.json,p4,high,True,True,True,completed,8.787856043626874,0,672,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/number_theory/13.json,p4,high,True,True,True,completed,8.981614405289292,0,687,frozen assignment,,,,195.0
+1,job-14400737,panel-1,fixed-direct,test/intermediate_algebra/128.json,p4,high,False,False,False,completed,10.367654057840497,0,747,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/precalculus/881.json,p4,high,True,True,True,completed,11.800293910627573,0,942,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/algebra/2058.json,p4,high,True,True,True,completed,9.125154591165483,0,657,frozen assignment,,,,205.0
+1,job-14400737,panel-1,fixed-direct,test/algebra/346.json,p4,high,True,True,True,completed,3.3562721839795415,0,177,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-1,fixed-direct,test/algebra/1796.json,p4,high,True,True,True,completed,6.962023221732437,0,432,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-1,fixed-direct,test/prealgebra/914.json,p4,high,False,False,False,completed,11.351414180360734,0,966,frozen assignment,,,,215.0
+1,job-14400737,panel-1,fixed-direct,test/algebra/1282.json,p4,high,True,True,True,completed,6.2679205617556875,0,473,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/1247.json,p1,light,True,True,True,completed,14.879183936243255,2048,2055,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/282.json,p1,light,False,False,False,completed,15.477537216618657,2048,2055,frozen assignment,,,,25.0
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/761.json,p1,light,True,True,True,completed,8.43726140229652,2048,1104,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/347.json,p1,light,True,True,True,completed,12.851618529142193,2048,1673,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/199.json,p1,light,True,True,True,completed,16.114641724620014,2048,2082,frozen assignment,,,,35.0
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/894.json,p1,light,True,True,True,completed,16.161928805677846,2048,2096,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/955.json,p1,light,True,True,True,completed,15.90367990204443,2048,2053,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/488.json,p1,light,False,False,False,completed,15.880435981787741,2048,2053,frozen assignment,,,,45.0
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/769.json,p1,light,True,True,True,completed,7.7925075866902915,2048,978,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/101.json,p1,light,True,True,True,completed,16.20603540198256,2048,2053,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/838.json,p1,light,True,True,True,completed,16.492138923611492,2048,2052,frozen assignment,,,,55.0
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/172.json,p1,light,True,True,True,completed,18.175440620320536,2048,2052,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-1,fixed-reasoning,test/precalculus/477.json,p1,light,True,True,True,completed,21.373627128389977,2048,2056,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/254.json,p1,light,True,True,True,completed,6.950374593026936,2048,810,frozen assignment,,,,65.0
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/1936.json,p1,light,True,True,True,completed,15.164191071564943,2048,1275,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/199.json,p2,high,True,True,False,completed,31.72004404834783,2048,2053,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/805.json,p2,high,False,False,False,completed,31.94140088185668,2048,2053,frozen assignment,,,,75.0
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/951.json,p2,high,True,True,True,completed,25.20398464628184,2048,1495,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/913.json,p2,high,True,True,True,completed,15.32561563498652,2048,874,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/1994.json,p2,high,True,True,False,completed,34.5942900897935,2048,2054,frozen assignment,,,,85.0
+1,job-14400737,panel-1,fixed-reasoning,test/precalculus/263.json,p2,high,False,False,False,completed,36.913714183649674,2048,2059,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/820.json,p2,high,True,True,False,completed,35.43933341031273,2048,2052,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/431.json,p2,high,False,False,False,completed,18.10120659181848,2048,849,frozen assignment,,,,95.0
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/1547.json,p2,high,True,True,True,completed,29.217699235460415,2048,1685,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/2080.json,p2,high,True,True,True,completed,27.651029811085508,2048,1689,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/737.json,p2,high,True,True,True,completed,27.155224876012653,2048,1610,frozen assignment,,,,105.0
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/572.json,p2,high,True,True,True,completed,18.926947375449046,2048,939,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/109.json,p2,high,True,True,True,completed,29.37361721306418,2048,2052,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/1126.json,p2,high,True,True,True,completed,24.624575153924525,2048,1684,frozen assignment,,,,115.0
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/1834.json,p2,high,True,True,True,completed,18.24732312156509,2048,993,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/914.json,p3,light,True,True,True,completed,17.975006300335124,2048,1265,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/221.json,p3,light,True,True,True,completed,21.550665833987296,2048,2053,frozen assignment,,,,125.0
+1,job-14400737,panel-1,fixed-reasoning,test/precalculus/1202.json,p3,light,True,True,True,completed,19.141183741545944,2048,2053,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/190.json,p3,light,True,True,True,completed,6.694862453111739,2048,733,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/1992.json,p3,light,False,False,False,completed,16.79058764874935,2048,2058,frozen assignment,,,,135.0
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/892.json,p3,light,True,True,True,completed,16.5006143745656,2048,2052,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/967.json,p3,light,True,True,True,completed,7.253715566204221,2048,901,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/521.json,p3,light,True,True,True,completed,15.997190979775041,2048,2053,frozen assignment,,,,145.0
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/582.json,p3,light,False,False,False,completed,15.870520979321242,2048,2053,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/1714.json,p3,light,True,True,True,completed,6.68103168423599,2048,864,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/679.json,p3,light,False,False,False,completed,16.10031894268468,2048,2057,frozen assignment,,,,155.0
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/1353.json,p3,light,True,True,True,completed,15.33253197853142,2048,1871,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/precalculus/285.json,p3,light,True,True,True,completed,21.079900041998684,2048,2052,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/516.json,p3,light,False,False,False,completed,24.99542643968016,2048,2054,frozen assignment,,,,165.0
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/1097.json,p3,light,True,True,True,completed,28.045946599605173,2048,2053,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/410.json,p4,high,True,True,True,completed,24.712166806993395,2048,1644,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/1009.json,p4,high,True,True,False,completed,34.515539784915745,2048,2053,frozen assignment,,,,175.0
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/456.json,p4,high,True,True,True,completed,18.14898004072407,2048,1116,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/279.json,p4,high,True,True,False,completed,38.12156718720993,2048,2053,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/1761.json,p4,high,False,False,False,completed,40.01677093002945,2048,2053,frozen assignment,,,,185.0
+1,job-14400737,panel-1,fixed-reasoning,test/counting_and_probability/377.json,p4,high,True,True,False,completed,42.03927948946753,2048,2060,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/geometry/538.json,p4,high,False,False,False,completed,36.08108317417404,2048,1715,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/number_theory/13.json,p4,high,True,True,False,completed,35.7818954186514,2048,2053,frozen assignment,,,,195.0
+1,job-14400737,panel-1,fixed-reasoning,test/intermediate_algebra/128.json,p4,high,True,True,False,completed,33.292404723508895,2048,2052,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/precalculus/881.json,p4,high,True,True,False,completed,30.89784690629071,2048,1846,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/2058.json,p4,high,True,True,False,completed,32.08409413089976,2048,2053,frozen assignment,,,,205.0
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/346.json,p4,high,True,True,True,completed,22.902611328444124,2048,1063,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/1796.json,p4,high,True,True,True,completed,23.290627932020783,2048,1119,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-1,fixed-reasoning,test/prealgebra/914.json,p4,high,False,False,False,completed,28.631285826675594,2048,2054,frozen assignment,,,,215.0
+1,job-14400737,panel-1,fixed-reasoning,test/algebra/1282.json,p4,high,True,True,True,completed,27.175447416647017,2048,2053,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/1247.json,p1,light,True,True,True,completed,14.835833897193272,2048,2055,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-1,known-load,test/counting_and_probability/282.json,p1,light,False,False,False,completed,15.376717524137348,2048,2055,frozen assignment,,,,25.0
+1,job-14400737,panel-1,known-load,test/counting_and_probability/761.json,p1,light,True,True,True,completed,6.586726863558091,2048,881,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-1,known-load,test/geometry/347.json,p1,light,True,True,True,completed,12.751550715261452,2048,1673,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/199.json,p1,light,True,True,True,completed,15.985795309301466,2048,2082,frozen assignment,,,,35.0
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/894.json,p1,light,True,True,True,completed,16.151567506759122,2048,2096,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/955.json,p1,light,True,True,True,completed,15.901422614542142,2048,2053,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-1,known-load,test/number_theory/488.json,p1,light,False,False,False,completed,15.880553252063692,2048,2053,frozen assignment,,,,45.0
+1,job-14400737,panel-1,known-load,test/algebra/769.json,p1,light,True,True,True,completed,7.79183000667642,2048,978,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/101.json,p1,light,True,True,True,completed,16.21040265851964,2048,2053,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-1,known-load,test/number_theory/838.json,p1,light,True,True,True,completed,16.50221271486953,2048,2052,frozen assignment,,,,55.0
+1,job-14400737,panel-1,known-load,test/geometry/172.json,p1,light,True,True,True,completed,18.18745798959086,2048,2052,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-1,known-load,test/precalculus/477.json,p1,light,True,True,True,completed,17.793873545558505,2048,1841,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-1,known-load,test/geometry/254.json,p1,light,True,True,True,completed,6.950462433043867,2048,810,frozen assignment,,,,65.0
+1,job-14400737,panel-1,known-load,test/algebra/1936.json,p1,light,True,True,True,completed,14.83349270063141,2048,1275,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-1,known-load,test/counting_and_probability/199.json,p2,high,False,False,False,completed,10.064266389546304,0,815,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-1,known-load,test/prealgebra/805.json,p2,high,False,False,False,completed,18.36314406618476,0,1415,frozen assignment,,,,75.0
+1,job-14400737,panel-1,known-load,test/prealgebra/951.json,p2,high,True,True,True,completed,2.9366221466722493,0,220,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-1,known-load,test/counting_and_probability/913.json,p2,high,True,True,True,completed,4.683663722438126,0,325,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/1994.json,p2,high,True,True,True,completed,11.138538294006139,0,838,frozen assignment,,,,85.0
+1,job-14400737,panel-1,known-load,test/precalculus/263.json,p2,high,True,True,True,completed,16.000315390682474,0,1200,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-1,known-load,test/number_theory/820.json,p2,high,False,False,False,completed,13.184290109512702,0,976,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/431.json,p2,high,True,True,True,completed,3.645156330894679,0,209,frozen assignment,,,,95.0
+1,job-14400737,panel-1,known-load,test/algebra/1547.json,p2,high,True,True,True,completed,6.899676344978317,0,358,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-1,known-load,test/algebra/2080.json,p2,high,True,True,True,completed,5.507792771638677,0,340,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-1,known-load,test/counting_and_probability/737.json,p2,high,False,False,False,completed,5.097536373883486,0,316,frozen assignment,,,,105.0
+1,job-14400737,panel-1,known-load,test/prealgebra/572.json,p2,high,True,True,True,completed,1.4131100388864724,0,94,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-1,known-load,test/number_theory/109.json,p2,high,True,True,True,completed,6.224093984191612,0,476,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/1126.json,p2,high,True,True,True,completed,9.032548997085541,0,748,frozen assignment,,,,115.0
+1,job-14400737,panel-1,known-load,test/prealgebra/1834.json,p2,high,True,True,True,completed,4.9813716846207825,0,336,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-1,known-load,test/number_theory/914.json,p3,light,True,True,True,completed,12.339083927528307,2048,1514,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-1,known-load,test/geometry/221.json,p3,light,True,True,True,completed,15.745652615092695,2048,2053,frozen assignment,,,,125.0
+1,job-14400737,panel-1,known-load,test/precalculus/1202.json,p3,light,True,True,True,completed,15.852488859711855,2048,2053,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-1,known-load,test/counting_and_probability/190.json,p3,light,True,True,True,completed,5.61248070638004,2048,733,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/1992.json,p3,light,False,False,False,completed,15.614574203267694,2048,2058,frozen assignment,,,,135.0
+1,job-14400737,panel-1,known-load,test/algebra/892.json,p3,light,True,True,True,completed,15.662115343535959,2048,2052,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-1,known-load,test/geometry/967.json,p3,light,True,True,True,completed,6.820764934488864,2048,901,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-1,known-load,test/number_theory/521.json,p3,light,True,True,True,completed,14.332305918913335,2048,1896,frozen assignment,,,,145.0
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/582.json,p3,light,False,False,False,completed,15.636041100757808,2048,2053,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/1714.json,p3,light,True,True,True,completed,6.6284820012127454,2048,871,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-1,known-load,test/number_theory/679.json,p3,light,False,False,False,completed,15.920963970944285,2048,2053,frozen assignment,,,,155.0
+1,job-14400737,panel-1,known-load,test/prealgebra/1353.json,p3,light,True,True,True,completed,12.826539947806538,2048,1631,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-1,known-load,test/precalculus/285.json,p3,light,True,True,True,completed,19.768397821423918,2048,2052,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-1,known-load,test/number_theory/516.json,p3,light,False,False,False,completed,23.492042902857065,2048,2058,frozen assignment,,,,165.0
+1,job-14400737,panel-1,known-load,test/geometry/1097.json,p3,light,True,True,True,completed,26.843082463523984,2048,2053,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-1,known-load,test/number_theory/410.json,p4,high,True,True,True,completed,7.146101536539703,0,625,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-1,known-load,test/counting_and_probability/1009.json,p4,high,True,True,True,completed,4.23923849221319,0,326,frozen assignment,,,,175.0
+1,job-14400737,panel-1,known-load,test/geometry/456.json,p4,high,True,True,True,completed,2.2318195217909818,0,163,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/279.json,p4,high,False,False,False,completed,17.18589897158867,0,1222,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-1,known-load,test/prealgebra/1761.json,p4,high,True,True,True,completed,4.322888363152742,0,160,frozen assignment,,,,185.0
+1,job-14400737,panel-1,known-load,test/counting_and_probability/377.json,p4,high,False,False,False,completed,9.37591664462039,0,575,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-1,known-load,test/geometry/538.json,p4,high,True,True,True,completed,10.751325048351049,0,672,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-1,known-load,test/number_theory/13.json,p4,high,True,True,True,completed,11.229908354114741,0,687,frozen assignment,,,,195.0
+1,job-14400737,panel-1,known-load,test/intermediate_algebra/128.json,p4,high,False,False,False,completed,11.999877810633421,0,747,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-1,known-load,test/precalculus/881.json,p4,high,True,True,True,completed,14.026585986216872,0,942,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-1,known-load,test/algebra/2058.json,p4,high,True,True,True,completed,10.789130169898272,0,657,frozen assignment,,,,205.0
+1,job-14400737,panel-1,known-load,test/algebra/346.json,p4,high,True,True,True,completed,5.268078313829989,0,177,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-1,known-load,test/algebra/1796.json,p4,high,True,True,True,completed,7.461552639336645,0,363,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-1,known-load,test/prealgebra/914.json,p4,high,False,False,False,no_answer,20.231222080998123,0,2048,frozen assignment,,,,215.0
+1,job-14400737,panel-1,known-load,test/algebra/1282.json,p4,high,True,True,True,completed,7.93017460188517,0,473,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/1247.json,p1,light,True,True,True,completed,3.9336213141990193,0,589,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/282.json,p1,light,False,False,False,completed,14.946642487775534,2048,2055,frozen assignment,,,,25.0
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/761.json,p1,light,True,True,True,completed,8.013314220743872,2048,1104,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-1,matched-random,test/geometry/347.json,p1,light,True,True,True,completed,15.168175669231765,2048,2054,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/199.json,p1,light,False,False,False,completed,3.1045666518621147,0,411,frozen assignment,,,,35.0
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/894.json,p1,light,False,False,False,no_answer,15.204285348455116,0,2048,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/955.json,p1,light,True,True,True,completed,15.183858615191028,2048,2053,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-1,matched-random,test/number_theory/488.json,p1,light,True,True,True,completed,7.7294307397678494,0,1025,frozen assignment,,,,45.0
+1,job-14400737,panel-1,matched-random,test/algebra/769.json,p1,light,True,True,True,completed,1.5004999546023754,0,192,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/101.json,p1,light,True,True,True,completed,15.414357875318572,2048,2053,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-1,matched-random,test/number_theory/838.json,p1,light,True,True,True,completed,15.635430838912725,2048,2052,frozen assignment,,,,55.0
+1,job-14400737,panel-1,matched-random,test/geometry/172.json,p1,light,False,False,False,completed,6.974053476626672,0,912,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-1,matched-random,test/precalculus/477.json,p1,light,True,True,True,completed,16.079355735176556,2048,1795,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-1,matched-random,test/geometry/254.json,p1,light,True,True,True,completed,6.515432751737535,2048,810,frozen assignment,,,,65.0
+1,job-14400737,panel-1,matched-random,test/algebra/1936.json,p1,light,True,True,True,completed,1.8828723394932751,0,248,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/199.json,p2,high,True,True,True,completed,6.703810014141112,0,609,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-1,matched-random,test/prealgebra/805.json,p2,high,False,False,False,completed,10.626040603034198,0,869,frozen assignment,,,,75.0
+1,job-14400737,panel-1,matched-random,test/prealgebra/951.json,p2,high,True,True,True,completed,2.6991091837795977,0,220,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/913.json,p2,high,True,True,True,completed,11.776100299165904,2048,874,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/1994.json,p2,high,True,True,True,completed,10.550956476014107,0,838,frozen assignment,,,,85.0
+1,job-14400737,panel-1,matched-random,test/precalculus/263.json,p2,high,False,False,False,completed,15.752654134451106,0,1243,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-1,matched-random,test/number_theory/820.json,p2,high,False,False,False,completed,28.796564952315137,2048,2053,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/431.json,p2,high,False,False,False,completed,11.985299025662243,2048,849,frozen assignment,,,,95.0
+1,job-14400737,panel-1,matched-random,test/algebra/1547.json,p2,high,True,True,True,completed,5.9222649705285875,0,358,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-1,matched-random,test/algebra/2080.json,p2,high,True,True,True,completed,20.338740397089467,2048,1398,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/737.json,p2,high,True,True,True,completed,21.386261376086622,2048,1610,frozen assignment,,,,105.0
+1,job-14400737,panel-1,matched-random,test/prealgebra/572.json,p2,high,True,True,True,completed,1.2197500706339923,0,94,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-1,matched-random,test/number_theory/109.json,p2,high,True,True,True,completed,7.465407884058848,0,475,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/1126.json,p2,high,True,True,True,completed,18.82930638967082,2048,1684,frozen assignment,,,,115.0
+1,job-14400737,panel-1,matched-random,test/prealgebra/1834.json,p2,high,True,True,True,completed,11.515934918696686,2048,913,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-1,matched-random,test/number_theory/914.json,p3,light,True,True,True,completed,13.993175270346299,2048,1514,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-1,matched-random,test/geometry/221.json,p3,light,True,True,True,completed,16.672653767745942,2048,2053,frozen assignment,,,,125.0
+1,job-14400737,panel-1,matched-random,test/precalculus/1202.json,p3,light,False,False,False,completed,9.163094325612008,0,1156,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/190.json,p3,light,True,True,True,completed,2.1540180010100016,0,257,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/1992.json,p3,light,False,False,False,completed,15.160707513801754,2048,2058,frozen assignment,,,,135.0
+1,job-14400737,panel-1,matched-random,test/algebra/892.json,p3,light,False,False,False,completed,8.353863505336165,0,1136,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-1,matched-random,test/geometry/967.json,p3,light,False,False,False,completed,7.7942715402071485,0,1072,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-1,matched-random,test/number_theory/521.json,p3,light,True,True,True,completed,9.170599022880197,2048,1264,frozen assignment,,,,145.0
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/582.json,p3,light,False,False,False,completed,15.007974689515919,2048,2053,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/1714.json,p3,light,True,True,True,completed,6.327847714380681,2048,871,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-1,matched-random,test/number_theory/679.json,p3,light,False,False,False,completed,15.577561526093632,2048,2053,frozen assignment,,,,155.0
+1,job-14400737,panel-1,matched-random,test/prealgebra/1353.json,p3,light,True,True,True,completed,10.405730572684348,2048,1368,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-1,matched-random,test/precalculus/285.json,p3,light,True,True,True,completed,19.374155293994903,2048,2052,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-1,matched-random,test/number_theory/516.json,p3,light,False,False,False,completed,23.171902294736356,2048,2056,frozen assignment,,,,165.0
+1,job-14400737,panel-1,matched-random,test/geometry/1097.json,p3,light,True,True,True,completed,3.4598889114955966,0,414,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-1,matched-random,test/number_theory/410.json,p4,high,True,True,True,completed,22.79495729211098,2048,1644,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/1009.json,p4,high,True,True,True,completed,6.48966701887548,0,488,frozen assignment,,,,175.0
+1,job-14400737,panel-1,matched-random,test/geometry/456.json,p4,high,True,True,True,completed,2.232385425517947,0,163,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/279.json,p4,high,False,False,False,completed,17.496482456413418,0,1268,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-1,matched-random,test/prealgebra/1761.json,p4,high,True,True,True,completed,4.025450123008341,0,160,frozen assignment,,,,185.0
+1,job-14400737,panel-1,matched-random,test/counting_and_probability/377.json,p4,high,True,True,True,completed,10.007283710564167,0,647,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-1,matched-random,test/geometry/538.json,p4,high,True,True,False,completed,33.813462246985495,2048,2056,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-1,matched-random,test/number_theory/13.json,p4,high,True,True,True,completed,11.056571355089545,0,687,frozen assignment,,,,195.0
+1,job-14400737,panel-1,matched-random,test/intermediate_algebra/128.json,p4,high,True,True,True,completed,29.671827208405972,2048,2052,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-1,matched-random,test/precalculus/881.json,p4,high,True,True,True,completed,26.60899073521918,2048,1846,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-1,matched-random,test/algebra/2058.json,p4,high,True,True,True,completed,11.176475880667567,0,657,frozen assignment,,,,205.0
+1,job-14400737,panel-1,matched-random,test/algebra/346.json,p4,high,True,True,True,completed,6.132373295413942,0,177,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-1,matched-random,test/algebra/1796.json,p4,high,True,True,True,completed,8.543655770209938,0,363,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-1,matched-random,test/prealgebra/914.json,p4,high,False,False,False,completed,22.823478848673403,2048,2055,frozen assignment,,,,215.0
+1,job-14400737,panel-1,matched-random,test/algebra/1282.json,p4,high,True,True,True,completed,9.993857938485831,0,473,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/1247.json,p1,light,True,True,True,completed,14.837149126299966,2048,2055,low current load,1.0,0.0,0.5014559775590897,21.666666666666668
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/282.json,p1,light,False,False,False,completed,15.387876643799245,2048,2055,low current load,4.0,0.0,0.8112838780507445,25.0
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/761.json,p1,light,True,True,True,completed,6.513424585728593,2048,870,low current load,6.0,0.0,0.11158276302739978,28.333333333333336
+1,job-14400737,panel-1,realtime-quota,test/geometry/347.json,p1,light,True,True,True,completed,12.759272838321827,2048,1673,low current load,7.0,0.0,0.42106688395142555,31.666666666666664
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/199.json,p1,light,True,True,True,completed,16.03744552982971,2048,2088,low current load,9.0,0.0,0.7303894571959972,35.0
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/894.json,p1,light,True,True,True,completed,15.826344400799528,2048,2052,low current load,4.0,0.0,0.031068780459463596,38.33333333333333
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/955.json,p1,light,True,True,True,completed,15.893997152180717,2048,2053,low current load,7.0,0.0,0.3397028031758964,41.66666666666667
+1,job-14400737,panel-1,realtime-quota,test/number_theory/488.json,p1,light,False,False,False,completed,15.863923758734018,2048,2053,low current load,6.0,0.0,0.6475099269300699,45.0
+1,job-14400737,panel-1,realtime-quota,test/algebra/769.json,p1,light,True,True,True,completed,7.77574905349563,2048,978,low current load,8.0,0.0,0.9567866981960833,48.33333333333333
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/101.json,p1,light,True,True,True,completed,16.174368404162422,2048,2053,low current load,6.0,0.0,0.25658371299505234,51.66666666666667
+1,job-14400737,panel-1,realtime-quota,test/number_theory/838.json,p1,light,True,True,True,completed,16.274750675074756,2048,2052,low current load,6.0,0.0,0.5630869171582162,55.0
+1,job-14400737,panel-1,realtime-quota,test/geometry/172.json,p1,light,True,True,True,completed,17.687090981441237,2048,2052,low current load,6.0,0.0,0.8706955322995782,58.333333333333336
+1,job-14400737,panel-1,realtime-quota,test/precalculus/477.json,p1,light,True,True,True,completed,5.811414413464568,0,715,high current load,11.0,0.0,0.16881138691678643,61.666666666666664
+1,job-14400737,panel-1,realtime-quota,test/geometry/254.json,p1,light,True,True,True,completed,2.32438910799101,0,284,high current load,13.0,0.0,0.47757961973547935,65.0
+1,job-14400737,panel-1,realtime-quota,test/algebra/1936.json,p1,light,True,True,True,completed,13.920940489663423,2048,1275,low current load,8.0,0.0,0.7872670809738338,68.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/199.json,p2,high,False,False,False,completed,9.52697381734228,0,815,high current load,24.0,0.0,0.08099428238347173,71.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/805.json,p2,high,False,False,False,completed,10.869828341994435,0,869,high current load,42.0,0.0,0.3907326143234968,75.0
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/951.json,p2,high,True,True,True,completed,2.8431820274951463,0,220,high current load,57.0,0.0,0.6858016890473664,78.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/913.json,p2,high,True,True,True,completed,4.275448645309865,0,325,high current load,64.0,7.0,0.9942961032502353,81.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/1994.json,p2,high,True,True,True,completed,10.640044774860144,0,838,high current load,63.0,0.0,0.29022454004734755,85.0
+1,job-14400737,panel-1,realtime-quota,test/precalculus/263.json,p2,high,False,False,False,completed,15.779426553441837,0,1243,high current load,64.0,0.0,0.5936199580319226,88.33333333333333
+1,job-14400737,panel-1,realtime-quota,test/number_theory/820.json,p2,high,False,False,False,completed,15.930774155383304,0,1235,high current load,59.0,0.0,0.8984079142101109,91.66666666666667
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/431.json,p2,high,True,True,True,completed,3.0665688887238503,0,209,high current load,64.0,2.0,0.18692632019519806,95.0
+1,job-14400737,panel-1,realtime-quota,test/algebra/1547.json,p2,high,True,True,True,completed,6.108045047769949,0,358,high current load,64.0,7.0,0.4905086769722402,98.33333333333333
+1,job-14400737,panel-1,realtime-quota,test/algebra/2080.json,p2,high,True,True,True,completed,5.244760765073195,0,340,high current load,64.0,8.0,0.7991581498645246,101.66666666666667
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/737.json,p2,high,False,False,False,completed,4.2431315667927265,0,316,high current load,64.0,3.0,0.091871852055192,105.0
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/572.json,p2,high,True,True,True,completed,1.1269818746174423,0,94,high current load,57.0,0.0,0.39447051007300615,108.33333333333333
+1,job-14400737,panel-1,realtime-quota,test/number_theory/109.json,p2,high,True,True,True,completed,5.910140946352229,0,475,high current load,62.0,0.0,0.6999987363815308,111.66666666666667
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/1126.json,p2,high,False,False,False,completed,9.440180794801563,0,803,high current load,63.0,3.0,1.0070610102266073,115.0
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/1834.json,p2,high,True,True,True,completed,4.300541940766081,0,336,high current load,64.0,0.0,0.292351468000561,118.33333333333333
+1,job-14400737,panel-1,realtime-quota,test/number_theory/914.json,p3,light,False,False,False,completed,3.8329974080746325,0,421,high current load,53.0,0.0,0.5971641140058637,121.66666666666667
+1,job-14400737,panel-1,realtime-quota,test/geometry/221.json,p3,light,True,True,True,completed,8.675762493163347,0,1164,high current load,21.0,0.0,0.9062678571790457,125.0
+1,job-14400737,panel-1,realtime-quota,test/precalculus/1202.json,p3,light,True,True,True,completed,15.128624456624209,2048,2053,low current load,9.0,0.0,0.2023942437954247,128.33333333333331
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/190.json,p3,light,True,True,True,completed,1.9511019623217294,0,257,high current load,11.0,0.0,0.5062920022755861,131.66666666666669
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/1992.json,p3,light,False,False,False,completed,15.188408503774554,2048,2058,low current load,6.0,0.0,0.8097936408594251,135.0
+1,job-14400737,panel-1,realtime-quota,test/algebra/892.json,p3,light,True,True,True,completed,15.763377187463163,2048,2096,low current load,5.0,0.0,0.10255471104755998,138.33333333333331
+1,job-14400737,panel-1,realtime-quota,test/geometry/967.json,p3,light,True,True,True,completed,6.793846570265771,2048,901,low current load,7.0,0.0,0.4101174850948155,141.66666666666669
+1,job-14400737,panel-1,realtime-quota,test/number_theory/521.json,p3,light,True,True,True,completed,10.773765176068991,2048,1421,low current load,5.0,0.0,0.7140929121524096,145.0
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/582.json,p3,light,False,False,False,completed,15.478575443538517,2048,2053,low current load,7.0,0.0,0.009123361203819513,148.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/1714.json,p3,light,True,True,True,completed,6.5494111784113045,2048,864,low current load,4.0,0.0,0.317949993070215,151.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/number_theory/679.json,p3,light,False,False,False,completed,15.775948870927095,2048,2057,low current load,8.0,0.0,0.6230474300682545,155.0
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/1353.json,p3,light,True,True,True,completed,13.57526670737812,2048,1726,low current load,6.0,0.0,0.9318367526866496,158.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/precalculus/285.json,p3,light,True,True,True,completed,19.723559195486217,2048,2052,low current load,7.0,0.0,0.2249479335732758,161.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/number_theory/516.json,p3,light,False,False,False,completed,23.726133937947452,2048,2096,low current load,7.0,0.0,0.5308419689536095,165.0
+1,job-14400737,panel-1,realtime-quota,test/geometry/1097.json,p3,light,True,True,True,completed,4.507449459439755,0,507,high current load,10.0,0.0,0.8383649322204292,168.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/number_theory/410.json,p4,high,True,True,True,completed,7.176237517346948,0,625,high current load,21.0,0.0,0.13308535236865282,171.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/1009.json,p4,high,True,True,True,completed,4.179666549898684,0,326,high current load,47.0,0.0,0.43944666627794504,175.0
+1,job-14400737,panel-1,realtime-quota,test/geometry/456.json,p4,high,True,True,True,completed,2.192790100506187,0,163,high current load,57.0,0.0,0.7479304103180766,178.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/279.json,p4,high,False,False,False,completed,16.384695553065598,0,1222,high current load,64.0,5.0,0.044739335775375366,181.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/1761.json,p4,high,True,True,True,completed,3.957530385814607,0,160,high current load,64.0,11.0,0.34953246312215924,185.0
+1,job-14400737,panel-1,realtime-quota,test/counting_and_probability/377.json,p4,high,False,False,False,completed,8.648078796608985,0,575,high current load,62.0,19.0,0.6556492079980671,188.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/geometry/538.json,p4,high,True,True,True,completed,10.178182550085097,0,672,high current load,64.0,10.0,0.952900052536279,191.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/number_theory/13.json,p4,high,True,True,True,completed,10.487549259793013,0,687,high current load,63.0,16.0,0.25145878829061985,195.0
+1,job-14400737,panel-1,realtime-quota,test/intermediate_algebra/128.json,p4,high,False,False,False,completed,11.406349242820085,0,747,high current load,64.0,12.0,0.5524848778732121,198.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/precalculus/881.json,p4,high,True,True,True,completed,24.35922343827164,2048,1807,quota completion,64.0,19.0,0.8536550784483552,201.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/algebra/2058.json,p4,high,True,True,True,completed,26.136232184711844,2048,2053,quota completion,64.0,14.0,0.15272124344483018,205.0
+1,job-14400737,panel-1,realtime-quota,test/algebra/346.json,p4,high,True,True,True,completed,16.18551997250566,2048,1063,quota completion,64.0,18.0,0.4562995512969792,208.33333333333334
+1,job-14400737,panel-1,realtime-quota,test/algebra/1796.json,p4,high,True,True,True,completed,17.900584299427777,2048,1272,quota completion,64.0,21.0,0.7623089663684368,211.66666666666666
+1,job-14400737,panel-1,realtime-quota,test/prealgebra/914.json,p4,high,False,False,False,completed,21.94692016998306,2048,2054,quota completion,64.0,16.0,0.060333142057061195,215.0
+1,job-14400737,panel-1,realtime-quota,test/algebra/1282.json,p4,high,True,True,True,completed,20.46133848760897,2048,2053,quota completion,64.0,23.0,0.3684078948572278,218.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/102.json,p1,high,False,False,False,completed,20.836915369456012,0,1736,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/874.json,p1,high,False,False,False,completed,26.045907461084425,0,2013,frozen assignment,,,,25.0
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/631.json,p1,high,True,True,True,completed,7.613374925839402,0,599,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/2152.json,p1,high,False,False,False,completed,15.849046753564231,0,1133,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/1733.json,p1,high,False,False,False,completed,16.30870267795399,0,1136,frozen assignment,,,,35.0
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/1981.json,p1,high,False,False,False,completed,6.948029807923987,0,446,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-2,fixed-direct,test/algebra/1214.json,p1,high,True,True,True,completed,3.680357851398483,0,147,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-2,fixed-direct,test/counting_and_probability/339.json,p1,high,True,True,True,completed,4.480541028082371,0,257,frozen assignment,,,,45.0
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/117.json,p1,high,False,False,False,completed,23.147748511905476,0,1755,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/1405.json,p1,high,True,True,True,completed,22.41445602740471,0,1713,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-2,fixed-direct,test/geometry/178.json,p1,high,True,True,True,completed,6.279189378023148,0,429,frozen assignment,,,,55.0
+1,job-14400737,panel-2,fixed-direct,test/algebra/2046.json,p1,high,False,False,False,completed,4.911791061672069,0,318,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-2,fixed-direct,test/geometry/843.json,p1,high,True,True,True,completed,6.9481992263657375,0,426,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/960.json,p1,high,False,False,False,no_answer,21.01745454315096,0,2048,frozen assignment,,,,65.0
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/1410.json,p1,high,True,True,True,completed,7.1969649090121095,0,409,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/precalculus/1252.json,p2,light,True,True,True,completed,14.148770732649922,0,1521,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/algebra/893.json,p2,light,True,True,True,completed,6.638283455278724,0,805,frozen assignment,,,,75.0
+1,job-14400737,panel-2,fixed-direct,test/algebra/1837.json,p2,light,True,True,True,completed,5.320409005663038,0,720,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/precalculus/398.json,p2,light,False,False,False,no_answer,14.842484852609545,0,2048,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/counting_and_probability/238.json,p2,light,False,False,False,completed,2.846939225215465,0,395,frozen assignment,,,,85.0
+1,job-14400737,panel-2,fixed-direct,test/precalculus/96.json,p2,light,True,True,True,completed,4.512659996903196,0,639,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-2,fixed-direct,test/precalculus/902.json,p2,light,False,False,False,completed,11.066468505499259,0,1581,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-2,fixed-direct,test/algebra/251.json,p2,light,True,True,True,completed,2.179219278972596,0,300,frozen assignment,,,,95.0
+1,job-14400737,panel-2,fixed-direct,test/number_theory/627.json,p2,light,True,True,True,completed,2.2128481368223873,0,326,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-2,fixed-direct,test/number_theory/631.json,p2,light,True,True,True,completed,4.738605335665241,0,694,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-2,fixed-direct,test/precalculus/356.json,p2,light,True,True,True,completed,3.4465289269573987,0,502,frozen assignment,,,,105.0
+1,job-14400737,panel-2,fixed-direct,test/geometry/434.json,p2,light,True,True,True,completed,4.814246681674078,0,712,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-2,fixed-direct,test/algebra/1960.json,p2,light,True,True,True,completed,1.2959319053528162,0,189,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-2,fixed-direct,test/precalculus/697.json,p2,light,False,False,False,completed,3.297732050064951,0,497,frozen assignment,,,,115.0
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/1411.json,p2,light,False,False,False,no_answer,21.044455640638873,0,2048,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-2,fixed-direct,test/algebra/24.json,p3,high,True,True,True,completed,1.6766279752676638,0,200,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/2057.json,p3,high,True,True,True,completed,2.9466690490953624,0,252,frozen assignment,,,,125.0
+1,job-14400737,panel-2,fixed-direct,test/algebra/2700.json,p3,high,False,False,False,completed,9.242087907778739,0,786,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-2,fixed-direct,test/number_theory/515.json,p3,high,True,True,True,completed,8.187971653261513,0,678,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-2,fixed-direct,test/algebra/1303.json,p3,high,True,True,True,completed,1.476520522031933,0,126,frozen assignment,,,,135.0
+1,job-14400737,panel-2,fixed-direct,test/geometry/106.json,p3,high,True,True,True,completed,4.437221982671588,0,342,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-2,fixed-direct,test/algebra/661.json,p3,high,True,True,True,completed,5.530393604499579,0,350,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/1217.json,p3,high,True,True,True,completed,10.2457931721583,0,787,frozen assignment,,,,145.0
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/930.json,p3,high,True,True,True,completed,4.219363022750855,0,269,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/counting_and_probability/188.json,p3,high,False,False,False,completed,21.30079875824353,0,1666,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/algebra/2157.json,p3,high,True,True,True,completed,3.935822162311524,0,220,frozen assignment,,,,155.0
+1,job-14400737,panel-2,fixed-direct,test/number_theory/1065.json,p3,high,False,False,False,completed,15.482095112713665,0,1174,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/counting_and_probability/119.json,p3,high,True,True,True,completed,10.241867993337422,0,662,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/2037.json,p3,high,True,True,True,completed,4.716342004016042,0,352,frozen assignment,,,,165.0
+1,job-14400737,panel-2,fixed-direct,test/number_theory/1287.json,p3,high,True,True,True,completed,7.317841887629271,0,635,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/number_theory/483.json,p4,light,True,True,True,completed,7.686250070420414,0,886,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/precalculus/44.json,p4,light,True,True,True,completed,8.629967370070517,0,1154,frozen assignment,,,,175.0
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/207.json,p4,light,True,True,True,completed,3.3036262175689046,0,448,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/algebra/187.json,p4,light,True,True,True,completed,1.9987905834180708,0,267,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/algebra/634.json,p4,light,True,True,True,completed,5.3962910659611225,0,786,frozen assignment,,,,185.0
+1,job-14400737,panel-2,fixed-direct,test/algebra/2551.json,p4,light,True,True,True,completed,2.2773474628726547,0,323,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/149.json,p4,light,True,True,True,completed,1.284022499651968,0,190,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/algebra/567.json,p4,light,True,True,True,completed,3.4810863859020174,0,530,frozen assignment,,,,195.0
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/1139.json,p4,light,False,False,False,completed,8.063529751884431,0,1210,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/intermediate_algebra/1232.json,p4,light,True,True,True,completed,5.023828350317984,0,748,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/prealgebra/1640.json,p4,light,True,True,True,completed,3.02509284298867,0,460,frozen assignment,,,,205.0
+1,job-14400737,panel-2,fixed-direct,test/precalculus/920.json,p4,light,False,False,False,no_answer,14.023364227885992,0,2048,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-2,fixed-direct,test/algebra/518.json,p4,light,True,True,True,completed,2.8092509152678247,0,400,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-2,fixed-direct,test/algebra/2570.json,p4,light,True,True,True,completed,4.035059568937868,0,594,frozen assignment,,,,215.0
+1,job-14400737,panel-2,fixed-direct,test/precalculus/927.json,p4,light,False,False,False,completed,9.142011387894541,0,1358,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/102.json,p1,high,False,False,False,completed,27.05647001446535,2048,2052,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/874.json,p1,high,False,False,False,completed,28.900726245250553,2048,2055,frozen assignment,,,,25.0
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/631.json,p1,high,True,True,False,completed,31.808206716707595,2048,2052,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/2152.json,p1,high,False,False,False,completed,34.047991065153234,2048,2052,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/1733.json,p1,high,False,False,False,completed,36.164373961277306,2048,2096,frozen assignment,,,,35.0
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/1981.json,p1,high,True,True,False,completed,37.1016593479241,2048,2069,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/1214.json,p1,high,True,True,True,completed,14.613276605339095,2048,703,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-2,fixed-reasoning,test/counting_and_probability/339.json,p1,high,True,True,True,completed,29.704979137983173,2048,1470,frozen assignment,,,,45.0
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/117.json,p1,high,False,False,False,completed,31.083737890856966,2048,2054,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/1405.json,p1,high,True,True,False,completed,30.74718199235697,2048,2057,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-2,fixed-reasoning,test/geometry/178.json,p1,high,True,True,False,completed,30.733913003001362,2048,2052,frozen assignment,,,,55.0
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/2046.json,p1,high,True,True,True,completed,25.219767050507166,2048,1581,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-2,fixed-reasoning,test/geometry/843.json,p1,high,True,True,True,completed,20.650684280165784,2048,1080,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/960.json,p1,high,False,False,False,completed,28.749339770991355,2048,2055,frozen assignment,,,,65.0
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/1410.json,p1,high,True,True,True,completed,23.293662482562155,2048,1545,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/1252.json,p2,light,True,True,True,completed,26.40492857651165,2048,2052,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/893.json,p2,light,True,True,True,completed,17.853954643011093,2048,1424,frozen assignment,,,,75.0
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/1837.json,p2,light,True,True,True,completed,17.800687197751046,2048,1782,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/398.json,p2,light,False,False,False,completed,18.611590295409172,2048,2068,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/counting_and_probability/238.json,p2,light,True,True,True,completed,17.96085241995752,2048,2096,frozen assignment,,,,85.0
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/96.json,p2,light,True,True,True,completed,14.11982871467869,2048,1645,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/902.json,p2,light,False,False,False,completed,16.96825375159581,2048,2053,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/251.json,p2,light,True,True,True,completed,10.970697841141373,2048,1340,frozen assignment,,,,95.0
+1,job-14400737,panel-2,fixed-reasoning,test/number_theory/627.json,p2,light,True,True,True,completed,11.29716773067291,2048,1425,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-2,fixed-reasoning,test/number_theory/631.json,p2,light,True,True,True,completed,15.682983026218906,2048,2053,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/356.json,p2,light,True,True,True,completed,7.992140750866383,2048,1045,frozen assignment,,,,105.0
+1,job-14400737,panel-2,fixed-reasoning,test/geometry/434.json,p2,light,False,False,False,completed,16.348395102812603,2048,2054,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/1960.json,p2,light,True,True,True,completed,7.280767498382673,2048,974,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/697.json,p2,light,True,True,True,completed,21.068445350043476,2048,2057,frozen assignment,,,,115.0
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/1411.json,p2,light,False,False,False,completed,25.32996402556698,2048,2054,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/24.json,p3,high,True,True,True,completed,9.17413342542325,2048,759,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/2057.json,p3,high,True,True,True,completed,12.670226866845042,2048,987,frozen assignment,,,,125.0
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/2700.json,p3,high,False,False,False,completed,32.8407042246933,2048,2096,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-2,fixed-reasoning,test/number_theory/515.json,p3,high,True,True,True,completed,25.936624258601398,2048,1634,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/1303.json,p3,high,True,True,True,completed,9.221675803884864,2048,566,frozen assignment,,,,135.0
+1,job-14400737,panel-2,fixed-reasoning,test/geometry/106.json,p3,high,True,True,True,completed,28.34454618456465,2048,1686,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/661.json,p3,high,True,True,False,completed,33.94388434228796,2048,2053,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/1217.json,p3,high,True,True,False,completed,32.10330573795363,2048,2071,frozen assignment,,,,145.0
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/930.json,p3,high,True,True,False,completed,30.622905340666563,2048,2054,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/counting_and_probability/188.json,p3,high,True,True,False,completed,30.86194226828715,2048,2096,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/2157.json,p3,high,True,True,True,completed,20.709407567977905,2048,937,frozen assignment,,,,155.0
+1,job-14400737,panel-2,fixed-reasoning,test/number_theory/1065.json,p3,high,True,True,True,completed,24.620724175746233,2048,1471,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/counting_and_probability/119.json,p3,high,True,True,True,completed,26.799074082480132,2048,1808,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/2037.json,p3,high,True,True,True,completed,25.954529563896358,2048,1894,frozen assignment,,,,165.0
+1,job-14400737,panel-2,fixed-reasoning,test/number_theory/1287.json,p3,high,True,True,True,completed,22.19819956381494,2048,1584,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/number_theory/483.json,p4,light,True,True,True,completed,24.126462580480933,2048,2052,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/44.json,p4,light,True,True,True,completed,21.66718168882653,2048,2056,frozen assignment,,,,175.0
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/207.json,p4,light,True,True,True,completed,13.014284439540148,2048,1329,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/187.json,p4,light,True,True,True,completed,17.935467187160015,2048,2052,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/634.json,p4,light,True,True,True,completed,16.8060695072636,2048,1999,frozen assignment,,,,185.0
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/2551.json,p4,light,True,True,True,completed,10.80165274363631,2048,1258,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/149.json,p4,light,True,True,True,completed,7.3035310644966955,2048,880,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/567.json,p4,light,True,True,True,completed,15.519256793893874,2048,2052,frozen assignment,,,,195.0
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/1139.json,p4,light,False,False,False,completed,15.445948050512612,2048,2054,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/intermediate_algebra/1232.json,p4,light,True,True,True,completed,14.51568963828808,2048,1929,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/prealgebra/1640.json,p4,light,True,True,True,completed,11.948468526825309,2048,1560,frozen assignment,,,,205.0
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/920.json,p4,light,True,True,True,completed,15.804967765851558,2048,2074,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/518.json,p4,light,True,True,True,completed,9.164707674489676,2048,1194,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-2,fixed-reasoning,test/algebra/2570.json,p4,light,True,True,True,completed,14.145169164985418,2048,1949,frozen assignment,,,,215.0
+1,job-14400737,panel-2,fixed-reasoning,test/precalculus/927.json,p4,light,True,True,True,completed,14.54309588453421,2048,2054,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/102.json,p1,high,False,False,False,completed,24.077079879430432,0,1968,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-2,known-load,test/prealgebra/874.json,p1,high,False,False,False,no_answer,26.585244737099856,0,2048,frozen assignment,,,,25.0
+1,job-14400737,panel-2,known-load,test/prealgebra/631.json,p1,high,True,True,True,completed,6.812142786725111,0,537,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/2152.json,p1,high,True,True,True,completed,16.25806132828196,0,1158,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-2,known-load,test/prealgebra/1733.json,p1,high,True,True,True,completed,14.077475873753428,0,979,frozen assignment,,,,35.0
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/1981.json,p1,high,False,False,False,completed,7.021636147672936,0,446,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-2,known-load,test/algebra/1214.json,p1,high,True,True,True,completed,3.963421526209757,0,147,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-2,known-load,test/counting_and_probability/339.json,p1,high,True,True,True,completed,4.56362011982128,0,257,frozen assignment,,,,45.0
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/117.json,p1,high,False,False,False,completed,22.043232858801886,0,1663,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/1405.json,p1,high,True,True,True,completed,22.421363060207412,0,1703,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-2,known-load,test/geometry/178.json,p1,high,True,True,True,completed,6.284516510087997,0,429,frozen assignment,,,,55.0
+1,job-14400737,panel-2,known-load,test/algebra/2046.json,p1,high,False,False,False,completed,4.9236045285748915,0,318,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-2,known-load,test/geometry/843.json,p1,high,True,True,True,completed,7.113731832088284,0,426,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/960.json,p1,high,False,False,False,no_answer,21.408870166167617,0,2048,frozen assignment,,,,65.0
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/1410.json,p1,high,True,True,True,completed,7.203974641549081,0,409,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-2,known-load,test/precalculus/1252.json,p2,light,True,True,True,completed,18.79462634337446,2048,2052,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-2,known-load,test/algebra/893.json,p2,light,True,True,True,completed,11.72182300593704,2048,1424,frozen assignment,,,,75.0
+1,job-14400737,panel-2,known-load,test/algebra/1837.json,p2,light,True,True,True,completed,13.917894282533467,2048,1782,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-2,known-load,test/precalculus/398.json,p2,light,False,False,False,completed,16.57435056505105,2048,2073,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-2,known-load,test/counting_and_probability/238.json,p2,light,False,False,False,completed,16.40890529472381,2048,2055,frozen assignment,,,,85.0
+1,job-14400737,panel-2,known-load,test/precalculus/96.json,p2,light,True,True,True,completed,13.113076069547489,2048,1645,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-2,known-load,test/precalculus/902.json,p2,light,False,False,False,completed,16.051039715142295,2048,2053,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-2,known-load,test/algebra/251.json,p2,light,True,True,True,completed,9.769165792968124,2048,1248,frozen assignment,,,,95.0
+1,job-14400737,panel-2,known-load,test/number_theory/627.json,p2,light,True,True,True,completed,10.962672681702927,2048,1425,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-2,known-load,test/number_theory/631.json,p2,light,False,False,False,completed,15.396351064400122,2048,2055,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-2,known-load,test/precalculus/356.json,p2,light,True,True,True,completed,7.869640784803778,2048,1045,frozen assignment,,,,105.0
+1,job-14400737,panel-2,known-load,test/geometry/434.json,p2,light,False,False,False,completed,16.15956719142075,2048,2054,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-2,known-load,test/algebra/1960.json,p2,light,True,True,True,completed,7.26889705828701,2048,974,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-2,known-load,test/precalculus/697.json,p2,light,True,True,True,completed,20.79559778282419,2048,2057,frozen assignment,,,,115.0
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/1411.json,p2,light,False,False,False,completed,24.707696139502033,2048,2054,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-2,known-load,test/algebra/24.json,p3,high,True,True,True,completed,1.9921365313542339,0,200,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-2,known-load,test/prealgebra/2057.json,p3,high,True,True,True,completed,3.125818107742816,0,252,frozen assignment,,,,125.0
+1,job-14400737,panel-2,known-load,test/algebra/2700.json,p3,high,False,False,False,completed,9.854812651562213,0,786,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-2,known-load,test/number_theory/515.json,p3,high,True,True,True,completed,8.615056494095654,0,678,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-2,known-load,test/algebra/1303.json,p3,high,True,True,True,completed,1.6357632419094443,0,126,frozen assignment,,,,135.0
+1,job-14400737,panel-2,known-load,test/geometry/106.json,p3,high,True,True,True,completed,4.707548129527538,0,342,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-2,known-load,test/algebra/661.json,p3,high,True,True,True,completed,5.81345641737181,0,350,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/1217.json,p3,high,True,True,True,completed,10.51288097212091,0,787,frozen assignment,,,,145.0
+1,job-14400737,panel-2,known-load,test/prealgebra/930.json,p3,high,True,True,True,completed,4.476674964806676,0,269,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-2,known-load,test/counting_and_probability/188.json,p3,high,False,False,False,completed,17.987591116068273,0,1377,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-2,known-load,test/algebra/2157.json,p3,high,True,True,True,completed,4.169151999056339,0,220,frozen assignment,,,,155.0
+1,job-14400737,panel-2,known-load,test/number_theory/1065.json,p3,high,False,False,False,completed,20.668919445636362,0,1776,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-2,known-load,test/counting_and_probability/119.json,p3,high,True,True,True,completed,10.411130033278226,0,662,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-2,known-load,test/prealgebra/2037.json,p3,high,True,True,True,completed,4.969157501123846,0,352,frozen assignment,,,,165.0
+1,job-14400737,panel-2,known-load,test/number_theory/1287.json,p3,high,True,True,True,completed,6.619193708679319,0,533,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-2,known-load,test/number_theory/483.json,p4,light,True,True,True,completed,17.0313325294604,2048,2052,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-2,known-load,test/precalculus/44.json,p4,light,True,True,True,completed,16.289179176092148,2048,2056,frozen assignment,,,,175.0
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/207.json,p4,light,True,True,True,completed,10.631144444613398,2048,1351,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-2,known-load,test/algebra/187.json,p4,light,True,True,True,completed,13.659919279472291,2048,1728,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-2,known-load,test/algebra/634.json,p4,light,True,True,True,completed,13.854056127835065,2048,1769,frozen assignment,,,,185.0
+1,job-14400737,panel-2,known-load,test/algebra/2551.json,p4,light,True,True,True,completed,9.860291813655436,2048,1258,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/149.json,p4,light,True,True,True,completed,6.062780760073423,2048,793,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-2,known-load,test/algebra/567.json,p4,light,True,True,True,completed,14.076103265862912,2048,1951,frozen assignment,,,,195.0
+1,job-14400737,panel-2,known-load,test/prealgebra/1139.json,p4,light,False,False,False,completed,15.311436198807002,2048,2096,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-2,known-load,test/intermediate_algebra/1232.json,p4,light,True,True,True,completed,15.432853948169708,2048,2060,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-2,known-load,test/prealgebra/1640.json,p4,light,True,True,True,completed,11.868480782955885,2048,1560,frozen assignment,,,,205.0
+1,job-14400737,panel-2,known-load,test/precalculus/920.json,p4,light,True,True,True,completed,15.779495420555264,2048,2074,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-2,known-load,test/algebra/518.json,p4,light,True,True,True,completed,9.197561844096839,2048,1194,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-2,known-load,test/algebra/2570.json,p4,light,True,True,True,completed,14.196901713032275,2048,1949,frozen assignment,,,,215.0
+1,job-14400737,panel-2,known-load,test/precalculus/927.json,p4,light,True,True,True,completed,14.541450762810797,2048,2054,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/102.json,p1,high,False,False,False,completed,26.937277277310688,2048,2052,frozen assignment,,,,21.666666666666668
+1,job-14400737,panel-2,matched-random,test/prealgebra/874.json,p1,high,False,False,False,completed,28.69107409985736,2048,2055,frozen assignment,,,,25.0
+1,job-14400737,panel-2,matched-random,test/prealgebra/631.json,p1,high,True,True,False,completed,31.62828181746105,2048,2052,frozen assignment,,,,28.333333333333336
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/2152.json,p1,high,True,True,False,completed,32.809096411180995,2048,2052,frozen assignment,,,,31.666666666666664
+1,job-14400737,panel-2,matched-random,test/prealgebra/1733.json,p1,high,False,False,False,completed,35.77029012190178,2048,2096,frozen assignment,,,,35.0
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/1981.json,p1,high,False,False,False,completed,7.287726559831455,0,446,frozen assignment,,,,38.33333333333333
+1,job-14400737,panel-2,matched-random,test/algebra/1214.json,p1,high,True,True,True,completed,4.081865124249205,0,147,frozen assignment,,,,41.66666666666667
+1,job-14400737,panel-2,matched-random,test/counting_and_probability/339.json,p1,high,True,True,False,completed,32.89125138102099,2048,1996,frozen assignment,,,,45.0
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/117.json,p1,high,True,True,False,completed,30.228521637773767,2048,2053,frozen assignment,,,,48.33333333333333
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/1405.json,p1,high,False,False,False,completed,29.97950066144888,2048,2056,frozen assignment,,,,51.66666666666667
+1,job-14400737,panel-2,matched-random,test/geometry/178.json,p1,high,True,True,True,completed,29.365221234969795,2048,2012,frozen assignment,,,,55.0
+1,job-14400737,panel-2,matched-random,test/algebra/2046.json,p1,high,False,False,False,completed,7.387122581402458,0,318,frozen assignment,,,,58.333333333333336
+1,job-14400737,panel-2,matched-random,test/geometry/843.json,p1,high,True,True,True,completed,10.458091359430306,0,426,frozen assignment,,,,61.666666666666664
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/960.json,p1,high,False,False,False,completed,27.380249932873994,2048,2053,frozen assignment,,,,65.0
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/1410.json,p1,high,True,True,True,completed,26.602423078535736,2048,2059,frozen assignment,,,,68.33333333333334
+1,job-14400737,panel-2,matched-random,test/precalculus/1252.json,p2,light,True,True,True,completed,25.14071909043318,2048,2052,frozen assignment,,,,71.66666666666666
+1,job-14400737,panel-2,matched-random,test/algebra/893.json,p2,light,True,True,True,completed,16.562067538965493,2048,1424,frozen assignment,,,,75.0
+1,job-14400737,panel-2,matched-random,test/algebra/1837.json,p2,light,True,True,True,completed,19.173314251626522,2048,2052,frozen assignment,,,,78.33333333333334
+1,job-14400737,panel-2,matched-random,test/precalculus/398.json,p2,light,False,False,False,no_answer,17.682546985180437,0,2048,frozen assignment,,,,81.66666666666666
+1,job-14400737,panel-2,matched-random,test/counting_and_probability/238.json,p2,light,False,False,False,completed,16.984941182192415,2048,2055,frozen assignment,,,,85.0
+1,job-14400737,panel-2,matched-random,test/precalculus/96.json,p2,light,True,True,True,completed,5.661472262504205,0,639,frozen assignment,,,,88.33333333333333
+1,job-14400737,panel-2,matched-random,test/precalculus/902.json,p2,light,False,False,False,completed,5.528659356137112,0,617,frozen assignment,,,,91.66666666666667
+1,job-14400737,panel-2,matched-random,test/algebra/251.json,p2,light,True,True,True,completed,2.661623790860176,0,300,frozen assignment,,,,95.0
+1,job-14400737,panel-2,matched-random,test/number_theory/627.json,p2,light,True,True,True,completed,2.3064080245482472,0,326,frozen assignment,,,,98.33333333333333
+1,job-14400737,panel-2,matched-random,test/number_theory/631.json,p2,light,True,True,True,completed,4.5384742113140675,0,660,frozen assignment,,,,101.66666666666667
+1,job-14400737,panel-2,matched-random,test/precalculus/356.json,p2,light,True,True,True,completed,6.9339357749558985,2048,1001,frozen assignment,,,,105.0
+1,job-14400737,panel-2,matched-random,test/geometry/434.json,p2,light,False,False,False,completed,15.191327537565186,2048,2054,frozen assignment,,,,108.33333333333333
+1,job-14400737,panel-2,matched-random,test/algebra/1960.json,p2,light,True,True,True,completed,6.940333139461771,2048,974,frozen assignment,,,,111.66666666666667
+1,job-14400737,panel-2,matched-random,test/precalculus/697.json,p2,light,False,False,False,completed,3.584481740836054,0,497,frozen assignment,,,,115.0
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/1411.json,p2,light,False,False,False,completed,23.415135138823345,2048,2054,frozen assignment,,,,118.33333333333333
+1,job-14400737,panel-2,matched-random,test/algebra/24.json,p3,high,True,True,True,completed,8.671412388173238,2048,759,frozen assignment,,,,121.66666666666667
+1,job-14400737,panel-2,matched-random,test/prealgebra/2057.json,p3,high,True,True,True,completed,3.024575653951615,0,252,frozen assignment,,,,125.0
+1,job-14400737,panel-2,matched-random,test/algebra/2700.json,p3,high,False,False,False,completed,8.134426209765195,0,686,frozen assignment,,,,128.33333333333331
+1,job-14400737,panel-2,matched-random,test/number_theory/515.json,p3,high,True,True,True,completed,24.628204562080384,2048,1695,frozen assignment,,,,131.66666666666669
+1,job-14400737,panel-2,matched-random,test/algebra/1303.json,p3,high,True,True,True,completed,8.233991468790919,2048,566,frozen assignment,,,,135.0
+1,job-14400737,panel-2,matched-random,test/geometry/106.json,p3,high,True,True,True,completed,4.648455918456136,0,342,frozen assignment,,,,138.33333333333331
+1,job-14400737,panel-2,matched-random,test/algebra/661.json,p3,high,True,True,False,completed,30.98684937444824,2048,2053,frozen assignment,,,,141.66666666666669
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/1217.json,p3,high,True,True,True,completed,11.30619896715507,0,787,frozen assignment,,,,145.0
+1,job-14400737,panel-2,matched-random,test/prealgebra/930.json,p3,high,True,True,True,completed,28.665801817706466,2048,2054,frozen assignment,,,,148.33333333333334
+1,job-14400737,panel-2,matched-random,test/counting_and_probability/188.json,p3,high,True,True,True,completed,28.25605943131572,2048,2096,frozen assignment,,,,151.66666666666666
+1,job-14400737,panel-2,matched-random,test/algebra/2157.json,p3,high,True,True,True,completed,5.199150659143925,0,220,frozen assignment,,,,155.0
+1,job-14400737,panel-2,matched-random,test/number_theory/1065.json,p3,high,False,False,False,completed,25.187378430428595,0,1904,frozen assignment,,,,158.33333333333334
+1,job-14400737,panel-2,matched-random,test/counting_and_probability/119.json,p3,high,True,True,True,completed,12.80507548044747,0,662,frozen assignment,,,,161.66666666666666
+1,job-14400737,panel-2,matched-random,test/prealgebra/2037.json,p3,high,True,True,True,completed,6.547249771188945,0,352,frozen assignment,,,,165.0
+1,job-14400737,panel-2,matched-random,test/number_theory/1287.json,p3,high,True,True,True,completed,9.44932729859525,0,533,frozen assignment,,,,168.33333333333334
+1,job-14400737,panel-2,matched-random,test/number_theory/483.json,p4,light,True,True,True,completed,10.792168689270824,0,886,frozen assignment,,,,171.66666666666666
+1,job-14400737,panel-2,matched-random,test/precalculus/44.json,p4,light,True,True,True,completed,10.51309520099312,0,1154,frozen assignment,,,,175.0
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/207.json,p4,light,True,True,True,completed,10.548068606449903,2048,1351,frozen assignment,,,,178.33333333333334
+1,job-14400737,panel-2,matched-random,test/algebra/187.json,p4,light,True,True,True,completed,2.1450740954217906,0,267,frozen assignment,,,,181.66666666666666
+1,job-14400737,panel-2,matched-random,test/algebra/634.json,p4,light,True,True,True,completed,12.484460494946688,2048,1769,frozen assignment,,,,185.0
+1,job-14400737,panel-2,matched-random,test/algebra/2551.json,p4,light,True,True,True,completed,2.3559786194624905,0,323,frozen assignment,,,,188.33333333333334
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/149.json,p4,light,True,True,True,completed,1.323802781136095,0,190,frozen assignment,,,,191.66666666666666
+1,job-14400737,panel-2,matched-random,test/algebra/567.json,p4,light,True,True,True,completed,11.092982965987176,2048,1598,frozen assignment,,,,195.0
+1,job-14400737,panel-2,matched-random,test/prealgebra/1139.json,p4,light,False,False,False,completed,14.671289221538842,2048,2096,frozen assignment,,,,198.33333333333334
+1,job-14400737,panel-2,matched-random,test/intermediate_algebra/1232.json,p4,light,True,True,True,completed,5.266381795362889,0,748,frozen assignment,,,,201.66666666666666
+1,job-14400737,panel-2,matched-random,test/prealgebra/1640.json,p4,light,True,True,True,completed,3.2242451957426965,0,460,frozen assignment,,,,205.0
+1,job-14400737,panel-2,matched-random,test/precalculus/920.json,p4,light,False,False,False,no_answer,14.37733413760239,0,2048,frozen assignment,,,,208.33333333333334
+1,job-14400737,panel-2,matched-random,test/algebra/518.json,p4,light,True,True,True,completed,2.9533903201421197,0,400,frozen assignment,,,,211.66666666666666
+1,job-14400737,panel-2,matched-random,test/algebra/2570.json,p4,light,True,True,True,completed,4.040280390065163,0,594,frozen assignment,,,,215.0
+1,job-14400737,panel-2,matched-random,test/precalculus/927.json,p4,light,True,True,True,completed,13.829388082648308,2048,2054,frozen assignment,,,,218.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/102.json,p1,high,False,False,False,completed,22.839383093950648,0,1878,high current load,18.0,0.0,0.4906673110090196,21.666666666666668
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/874.json,p1,high,False,False,False,no_answer,26.61946895904839,0,2048,high current load,47.0,0.0,0.7987884962931275,25.0
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/631.json,p1,high,True,True,True,completed,6.807095691716917,0,537,high current load,59.0,0.0,0.09986116830259562,28.333333333333336
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/2152.json,p1,high,False,False,False,completed,15.935433719151966,0,1133,high current load,64.0,13.0,0.40443166717886925,31.666666666666664
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/1733.json,p1,high,False,False,False,completed,16.24774015462026,0,1136,high current load,64.0,10.0,0.7091452470049262,35.0
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/1981.json,p1,high,False,False,False,completed,7.030856467473015,0,446,high current load,64.0,11.0,1.009358299896121,38.33333333333333
+1,job-14400737,panel-2,realtime-quota,test/algebra/1214.json,p1,high,True,True,True,completed,3.9607920593892487,0,147,high current load,63.0,11.0,0.3056034380570054,41.66666666666667
+1,job-14400737,panel-2,realtime-quota,test/counting_and_probability/339.json,p1,high,True,True,True,completed,4.563829419668764,0,257,high current load,64.0,15.0,0.6056864717975259,45.0
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/117.json,p1,high,False,False,False,completed,22.063202506552145,0,1663,high current load,63.0,2.0,0.9120377395302057,48.33333333333333
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/1405.json,p1,high,True,True,True,completed,22.55782873819892,0,1713,high current load,64.0,6.0,0.2066901191137731,51.66666666666667
+1,job-14400737,panel-2,realtime-quota,test/geometry/178.json,p1,high,True,True,True,completed,6.424505692906678,0,429,high current load,64.0,6.0,0.5054493341594934,55.0
+1,job-14400737,panel-2,realtime-quota,test/algebra/2046.json,p1,high,False,False,False,completed,4.945768693617232,0,318,high current load,64.0,15.0,0.8050135090015829,58.333333333333336
+1,job-14400737,panel-2,realtime-quota,test/geometry/843.json,p1,high,True,True,True,completed,7.221611722217254,0,426,high current load,64.0,11.0,0.10320666478946805,61.666666666666664
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/960.json,p1,high,False,False,False,no_answer,21.165472698863596,0,2048,high current load,64.0,19.0,0.41310629807412624,65.0
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/1410.json,p1,high,True,True,True,completed,7.25239048867175,0,409,high current load,64.0,20.0,0.7195630352944136,68.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/precalculus/1252.json,p2,light,True,True,True,completed,14.296070469388127,0,1521,high current load,64.0,17.0,0.023874713107943535,71.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/algebra/893.json,p2,light,True,True,True,completed,6.686251662671566,0,805,high current load,56.0,0.0,0.33536674408242106,75.0
+1,job-14400737,panel-2,realtime-quota,test/algebra/1837.json,p2,light,True,True,True,completed,5.3210702265302245,0,720,high current load,22.0,0.0,0.6475752852857113,78.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/precalculus/398.json,p2,light,False,False,False,completed,15.547761484359711,2048,2068,low current load,6.0,0.0,0.9604682056233287,81.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/counting_and_probability/238.json,p2,light,False,False,False,completed,15.47808479797095,2048,2055,low current load,8.0,0.0,0.2652456443756819,85.0
+1,job-14400737,panel-2,realtime-quota,test/precalculus/96.json,p2,light,True,True,True,completed,12.591498444477722,2048,1645,low current load,6.0,0.0,0.5776795232668519,88.33333333333333
+1,job-14400737,panel-2,realtime-quota,test/precalculus/902.json,p2,light,False,False,False,completed,15.691241350335375,2048,2053,low current load,6.0,0.0,0.8894296842627227,91.66666666666667
+1,job-14400737,panel-2,realtime-quota,test/algebra/251.json,p2,light,True,True,True,completed,2.47647203784436,0,300,high current load,10.0,0.0,0.19454978220164776,95.0
+1,job-14400737,panel-2,realtime-quota,test/number_theory/627.json,p2,light,True,True,True,completed,13.366792133698866,2048,1780,low current load,6.0,0.0,0.5063525228761137,98.33333333333333
+1,job-14400737,panel-2,realtime-quota,test/number_theory/631.json,p2,light,False,False,False,completed,15.38126239397873,2048,2055,low current load,4.0,0.0,0.8188363243825734,101.66666666666667
+1,job-14400737,panel-2,realtime-quota,test/precalculus/356.json,p2,light,True,True,True,completed,7.966128380037844,2048,1045,low current load,6.0,0.0,0.12346339132636786,105.0
+1,job-14400737,panel-2,realtime-quota,test/geometry/434.json,p2,light,False,False,False,completed,16.36034668857853,2048,2054,low current load,7.0,0.0,0.4360126918181777,108.33333333333333
+1,job-14400737,panel-2,realtime-quota,test/algebra/1960.json,p2,light,True,True,True,completed,7.276115313017115,2048,974,low current load,5.0,0.0,0.7482685330323875,111.66666666666667
+1,job-14400737,panel-2,realtime-quota,test/precalculus/697.json,p2,light,True,True,True,completed,20.828632307704538,2048,2057,low current load,7.0,0.0,0.05187455238774419,115.0
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/1411.json,p2,light,False,False,False,completed,24.70651829351361,2048,2054,low current load,6.0,0.0,0.36351801408454776,118.33333333333333
+1,job-14400737,panel-2,realtime-quota,test/algebra/24.json,p3,high,True,True,True,completed,1.9833030140337797,0,200,high current load,12.0,0.0,0.6748686041682959,121.66666666666667
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/2057.json,p3,high,True,True,True,completed,3.1238497928716242,0,252,high current load,43.0,0.0,0.9865463860332966,125.0
+1,job-14400737,panel-2,realtime-quota,test/algebra/2700.json,p3,high,False,False,False,completed,8.626487198440998,0,686,high current load,58.0,0.0,0.29028229508548975,128.33333333333331
+1,job-14400737,panel-2,realtime-quota,test/number_theory/515.json,p3,high,True,True,True,completed,8.616566165195138,0,678,high current load,50.0,0.0,0.6026711659505963,131.66666666666669
+1,job-14400737,panel-2,realtime-quota,test/algebra/1303.json,p3,high,True,True,True,completed,1.63503995584324,0,126,high current load,50.0,0.0,0.9154930161312222,135.0
+1,job-14400737,panel-2,realtime-quota,test/geometry/106.json,p3,high,True,True,True,completed,4.719589308525144,0,342,high current load,53.0,0.0,0.21816515503451228,138.33333333333331
+1,job-14400737,panel-2,realtime-quota,test/algebra/661.json,p3,high,True,True,True,completed,5.826291125112505,0,350,high current load,64.0,11.0,0.5277312193065882,141.66666666666669
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/1217.json,p3,high,True,True,True,completed,10.56096736062318,0,787,high current load,64.0,8.0,0.8366592233069241,145.0
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/930.json,p3,high,True,True,True,completed,4.505863743523747,0,269,high current load,64.0,8.0,0.13830073503777385,148.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/counting_and_probability/188.json,p3,high,False,False,False,completed,25.465601648048818,0,2017,high current load,64.0,10.0,0.4467557300813496,151.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/algebra/2157.json,p3,high,True,True,True,completed,4.212089064065367,0,220,high current load,64.0,18.0,0.7557551953941584,155.0
+1,job-14400737,panel-2,realtime-quota,test/number_theory/1065.json,p3,high,False,False,False,completed,24.19054489551732,2048,2052,quota completion,64.0,17.0,0.05971463304013014,158.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/counting_and_probability/119.json,p3,high,True,True,True,completed,22.430835711148887,2048,1887,quota completion,64.0,14.0,0.3718561944551766,161.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/2037.json,p3,high,True,True,True,completed,20.331675885710865,2048,1894,quota completion,64.0,10.0,0.6841485239565372,165.0
+1,job-14400737,panel-2,realtime-quota,test/number_theory/1287.json,p3,high,True,True,True,completed,14.43519134229669,2048,1339,quota completion,64.0,2.0,0.9955774364061654,168.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/number_theory/483.json,p4,light,True,True,True,completed,18.889582071298122,2048,2052,quota completion,60.0,0.0,0.30130390310660005,171.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/precalculus/44.json,p4,light,True,True,True,completed,17.83545501669869,2048,2056,quota completion,37.0,0.0,0.6130129843950272,175.0
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/207.json,p4,light,True,True,True,completed,11.597762314292282,2048,1351,quota completion,15.0,0.0,0.9249988351948559,178.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/algebra/187.json,p4,light,True,True,True,completed,14.585650945392757,2048,1751,quota completion,16.0,0.0,0.22726556658744812,181.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/algebra/634.json,p4,light,True,True,True,completed,14.138220371678472,2048,1769,quota completion,12.0,0.0,0.538856016471982,185.0
+1,job-14400737,panel-2,realtime-quota,test/algebra/2551.json,p4,light,True,True,True,completed,10.089432759365678,2048,1258,quota completion,10.0,0.0,0.8504618178121746,188.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/149.json,p4,light,True,True,True,completed,6.247104696308583,2048,793,quota completion,6.0,0.0,0.15455023711547256,191.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/algebra/567.json,p4,light,True,True,True,completed,14.92456947779283,2048,2052,quota completion,9.0,0.0,0.4663259778171778,195.0
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/1139.json,p4,light,False,False,False,completed,15.417488641726464,2048,2096,quota completion,4.0,0.0,0.7780197793617845,198.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/intermediate_algebra/1232.json,p4,light,True,True,True,completed,15.488830247273057,2048,2060,quota completion,5.0,0.0,0.08164001815021038,201.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/prealgebra/1640.json,p4,light,True,True,True,completed,11.93505860073492,2048,1560,quota completion,3.0,0.0,0.3898751833476126,205.0
+1,job-14400737,panel-2,realtime-quota,test/precalculus/920.json,p4,light,True,True,True,completed,15.895034643510968,2048,2074,quota completion,4.0,0.0,0.7008342151530087,208.33333333333334
+1,job-14400737,panel-2,realtime-quota,test/algebra/518.json,p4,light,True,True,True,completed,9.682997342043876,2048,1252,quota completion,7.0,0.0,1.008371191099286,211.66666666666666
+1,job-14400737,panel-2,realtime-quota,test/algebra/2570.json,p4,light,True,True,True,completed,14.272112510632724,2048,1949,quota completion,7.0,0.0,0.3086918951012194,215.0
+1,job-14400737,panel-2,realtime-quota,test/precalculus/927.json,p4,light,True,True,True,completed,14.607687571706862,2048,2054,quota completion,5.0,0.0,0.6196295563131571,218.33333333333334

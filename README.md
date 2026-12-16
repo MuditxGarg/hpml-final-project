@@ -150,6 +150,7 @@ Read these in order; each report includes raw evidence, configuration and limita
 45. Across 12 comparisons with individual answer times, a fixed action won on average between the two original deadlines. One narrow 4080 light-load win occurred with exactly the same deep action on every offer. [Deadline curves and action audit](docs/results/2026-12-16-deadline-sensitivity/README.md)
 46. On the first L40S replica pair, two replicas passed 12/12 intervals versus 11/12 for one. Timely correct MATH answers rose from 178 to 183 while the rate per active GPU-hour fell 48.2%. The reversed-order repetition is required. [Provisional results and paired answers](docs/results/2026-12-16-replica-interim/README.md)
 47. Canceling four parallel direct samples once the winner was certain preserved every selected answer and saved 3.91% of output. Serial voting saved 28.65% but required 2.34 times as many decode rounds. [Vote cancellation and A6000 timing bounds](docs/results/2026-12-16-vote-cancellation/README.md)
+48. Under changing load on the A100, server request limits of 64, 128 and 256 gave hindsight per-phase headroom over (1,0) of +0.044, +0.056 and +0.033 correct within the loose target; the 64 minus 128 difference was -0.011 [-0.042, +0.018]. `kv-switch` did not beat (1,0) at any limit. [Request-limit study](docs/results/2026-12-16-request-limit-a100/INTERPRETATION.md)
 
 Each W&B run holds metrics and settings only; questions, model outputs and per-job records stay in the committed `summary.json` and `scored.jsonl` files of each folder.
 
