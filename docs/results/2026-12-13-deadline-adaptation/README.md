@@ -2,6 +2,15 @@
 
 **Team results synthesis — December 14, 2026 (experiments through December 13).** Start here for the report narrative; [RESULTS.md](RESULTS.md) contains the latest detailed results and quota audit. The [frozen protocol](PROTOCOL.md) records the design before the confirmatory series. These are complementary studies, not a single pooled benchmark.
 
+## Report and presentation inserts
+
+Peiyan’s contribution to **Re-measure, Quality Check, and Explain**:
+
+- [Report-ready English paragraphs and results table](REPORT_INSERT.md)
+- [Three slide inserts with speaker notes and limitation footers](PPT_COPY.md)
+
+These inserts cover the executed deadline-adaptation experiments and quota audit only; they do not summarize teammates’ experimental conclusions.
+
 ## Main report argument
 
 **Load-aware allocation has a conditional, deadline-dependent opportunity; converting that opportunity into a reliable online controller remains unresolved.** We have evidence of useful scheduling under known load, evidence that some proposed actions have poor quality/cost tradeoffs, and evidence that the workload must itself be qualified before interpreting a controller comparison. We do not establish that all controllers fail, nor that our controller beats every fixed strategy.
