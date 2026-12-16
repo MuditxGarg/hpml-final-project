@@ -1,0 +1,323 @@
+{
+  "pr_head": "74888c6",
+  "runs": [
+    {
+      "path": "docs/results/2026-11-15-baseline-4080/matched/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-15-load-ladder-4080/ladder/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-16-controller-150q-4080/fixed/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-16-controller-150q-4080/policies/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-16-controller-4080/controller/summary.json",
+      "original": [
+        {
+          "rate": "light",
+          "policy": "kv-ladder",
+          "action": [
+            1,
+            2048
+          ],
+          "share": 1.0,
+          "questions": 50,
+          "policy_value": 0.8466666666666667,
+          "fixed_value": 0.84,
+          "difference": 0.00666666666666671,
+          "ci95": [
+            -0.040000000000000036,
+            0.053333333333333344
+          ],
+          "excludes_zero": false
+        }
+      ],
+      "strict": [
+        {
+          "comparison": "identical_recorded_actions",
+          "pairing_evidence": "summary_only_not_verified_per_request",
+          "minority_jobs": 0,
+          "rate": "light",
+          "policy": "kv-ladder",
+          "action": [
+            1,
+            2048
+          ],
+          "share": 1.0,
+          "questions": 50,
+          "policy_value": 0.8466666666666667,
+          "fixed_value": 0.84,
+          "difference": 0.00666666666666671,
+          "ci95": [
+            -0.040000000000000036,
+            0.053333333333333344
+          ],
+          "excludes_zero": false
+        }
+      ]
+    },
+    {
+      "path": "docs/results/2026-11-16-controller-4080/mixture/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-16-representative-cohort-4080/cohort/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-16-representative-cohort-assembled-4080/cohort/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-22-controller-150q-three-seeds-4080/fixed/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-22-controller-150q-three-seeds-4080/policies/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-28-time-varying-4080/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-29-a6000-replication/summary.json",
+      "original": [
+        {
+          "rate": "light",
+          "policy": "kv-depth-only",
+          "action": [
+            1,
+            2048
+          ],
+          "share": 0.9946666666666667,
+          "questions": 150,
+          "policy_value": 0.768,
+          "fixed_value": 0.7693333333333333,
+          "difference": -0.0013333333333332975,
+          "ci95": [
+            -0.02400000000000002,
+            0.022666666666666613
+          ],
+          "excludes_zero": false
+        },
+        {
+          "rate": "light",
+          "policy": "kv-ladder",
+          "action": [
+            1,
+            2048
+          ],
+          "share": 0.9933333333333333,
+          "questions": 150,
+          "policy_value": 0.7773333333333333,
+          "fixed_value": 0.7693333333333333,
+          "difference": 0.008000000000000007,
+          "ci95": [
+            -0.013333333333333308,
+            0.03066666666666673
+          ],
+          "excludes_zero": false
+        },
+        {
+          "rate": "light",
+          "policy": "kv-width-only",
+          "action": [
+            4,
+            0
+          ],
+          "share": 1.0,
+          "questions": 150,
+          "policy_value": 0.7466666666666667,
+          "fixed_value": 0.744,
+          "difference": 0.002666666666666706,
+          "ci95": [
+            -0.021333333333333315,
+            0.026666666666666727
+          ],
+          "excludes_zero": false
+        },
+        {
+          "rate": "light",
+          "policy": "queue-ladder",
+          "action": [
+            4,
+            0
+          ],
+          "share": 1.0,
+          "questions": 150,
+          "policy_value": 0.76,
+          "fixed_value": 0.744,
+          "difference": 0.016000000000000014,
+          "ci95": [
+            -0.010666666666666602,
+            0.04133333333333333
+          ],
+          "excludes_zero": false
+        }
+      ],
+      "strict": [
+        {
+          "comparison": "identical_recorded_actions",
+          "pairing_evidence": "summary_only_not_verified_per_request",
+          "minority_jobs": 0,
+          "rate": "light",
+          "policy": "kv-width-only",
+          "action": [
+            4,
+            0
+          ],
+          "share": 1.0,
+          "questions": 150,
+          "policy_value": 0.7466666666666667,
+          "fixed_value": 0.744,
+          "difference": 0.002666666666666706,
+          "ci95": [
+            -0.021333333333333315,
+            0.026666666666666727
+          ],
+          "excludes_zero": false
+        },
+        {
+          "comparison": "identical_recorded_actions",
+          "pairing_evidence": "summary_only_not_verified_per_request",
+          "minority_jobs": 0,
+          "rate": "light",
+          "policy": "queue-ladder",
+          "action": [
+            4,
+            0
+          ],
+          "share": 1.0,
+          "questions": 150,
+          "policy_value": 0.76,
+          "fixed_value": 0.744,
+          "difference": 0.016000000000000014,
+          "ci95": [
+            -0.010666666666666602,
+            0.04133333333333333
+          ],
+          "excludes_zero": false
+        }
+      ]
+    },
+    {
+      "path": "docs/results/2026-11-29-contended-power-state-4080/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-29-long-phase-4080/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-11-29-same-seed-contended-4080/summary.json",
+      "original": [],
+      "strict": []
+    },
+    {
+      "path": "docs/results/2026-12-02-controller-v3-a100/summary.json",
+      "original": [
+        {
+          "rate": "light",
+          "policy": "kv-switch",
+          "action": [
+            1,
+            2048
+          ],
+          "share": 0.9955555555555555,
+          "questions": 150,
+          "policy_value": 0.7955555555555556,
+          "fixed_value": 0.7533333333333333,
+          "difference": 0.04222222222222227,
+          "ci95": [
+            0.015555555555555545,
+            0.07333333333333325
+          ],
+          "excludes_zero": true
+        },
+        {
+          "rate": "contended",
+          "policy": "kv-switch",
+          "action": [
+            1,
+            0
+          ],
+          "share": 1.0,
+          "questions": 150,
+          "policy_value": 0.7,
+          "fixed_value": 0.7177777777777777,
+          "difference": -0.01777777777777778,
+          "ci95": [
+            -0.04888888888888898,
+            0.013333333333333308
+          ],
+          "excludes_zero": false
+        }
+      ],
+      "strict": [
+        {
+          "comparison": "identical_recorded_actions",
+          "pairing_evidence": "summary_only_not_verified_per_request",
+          "minority_jobs": 0,
+          "rate": "contended",
+          "policy": "kv-switch",
+          "action": [
+            1,
+            0
+          ],
+          "share": 1.0,
+          "questions": 150,
+          "policy_value": 0.7,
+          "fixed_value": 0.7177777777777777,
+          "difference": -0.01777777777777778,
+          "ci95": [
+            -0.04888888888888898,
+            0.013333333333333308
+          ],
+          "excludes_zero": false
+        }
+      ]
+    }
+  ],
+  "original_failures": [
+    {
+      "path": "docs/results/2026-11-15-baseline-4080/matched/summary.json",
+      "error": "KeyError('policy')"
+    },
+    {
+      "path": "docs/results/2026-11-15-load-ladder-4080/ladder/summary.json",
+      "error": "KeyError('policy')"
+    },
+    {
+      "path": "docs/results/2026-11-16-controller-150q-4080/fixed/summary.json",
+      "error": "KeyError('policy')"
+    },
+    {
+      "path": "docs/results/2026-11-16-representative-cohort-4080/cohort/summary.json",
+      "error": "KeyError('policy')"
+    },
+    {
+      "path": "docs/results/2026-11-16-representative-cohort-assembled-4080/cohort/summary.json",
+      "error": "KeyError('policy')"
+    }
+  ]
+}
