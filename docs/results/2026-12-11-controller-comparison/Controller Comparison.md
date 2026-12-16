@@ -7,8 +7,8 @@ One place for every controller result in this repo. No new runs: all numbers are
 - **No controller beat the best fixed action**, at constant or changing load, on any GPU. Every primary interval includes zero or favours the fixed action.
 - **`kv-ladder` (v1) is the only entry never significantly below the best fixed action** in all 8 GPU × rate pairs, with thresholds frozen on the 4080 and never retuned.
 - **`(1,0)` is the cheapest per GPU-second everywhere.** Whenever efficiency is the primary metric, `(1,0)` wins.
-- **`kv-switch` (v3) gains safety, not accuracy.** It keeps the best fixed action's accuracy and cuts harm to background traffic to about the level of `(1,0)`.
-- **Why:** under changing load one fixed action (`(4,0)` or `(1,0)`) already handles both phases. Per-phase hindsight beats it by at most 0.004, so a switcher has almost nothing to gain.
+- **`kv-switch` (v3) gains safety, not accuracy.** In the A100 constant-load study it keeps the best fixed action's accuracy and cuts harm to background traffic to about the level of `(1,0)`. This does not hold everywhere: in the A100 changing-load run it harms background traffic more than `(1,0)` in 5 of 5 blocks.
+- **Why:** under changing load one fixed action (`(4,0)` or `(1,0)`) already handles both phases. Headroom is small but not always zero: per-phase hindsight beats the best fixed action by at most 0.004 on the A6000 switching-load run and by 0.020 [+0.005, +0.036] on the A100, where `kv-switch` captured almost none of it.
 
 ## Controllers
 
@@ -69,7 +69,7 @@ Controller minus the best fixed action at that rate, correct within loose.
 | Preemptions, original → two-action | 48 → 0 | 1,822 → 896 |
 | Two-action minus its load-blind mixture, per GPU-s | +0.131 [−0.218, +0.492] | +0.686 [+0.415, +0.983] |
 
-`kv-switch` (v3) has **not** been run under changing load. It reacts with up to about 60 s of lag ([controller doc](../../load-adaptive-controller.md)).
+**`kv-switch` (v3) under changing load** (A100, 205 s square phases, seeds 20261801-05, 750 jobs per entry): `kv-switch` 0.713, `(1,0)` 0.711, a difference of +0.003 [−0.032, +0.035], so it fails the test. Per-phase hindsight reaches 0.731, +0.020 [+0.005, +0.036] over `(1,0)`. Numbers are from [issue 44](https://github.com/MuditxGarg/hpml-final-project/issues/44). It reacts with up to about 60 s of lag ([controller doc](../../load-adaptive-controller.md)).
 
 ## 3. Cost: correct within loose per GPU-second
 
