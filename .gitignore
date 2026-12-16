@@ -226,3 +226,7 @@ __marimo__/
 .streamlit/secrets.toml
 latte_e2/hf_cache/
 latte_e2/vllm.log
+
+# Local inputs and outputs of scripts/
+/data/
+/results/
