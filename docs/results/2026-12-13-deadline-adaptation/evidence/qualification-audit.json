@@ -1,0 +1,223 @@
+{
+  "trials": [
+    {
+      "job": "job-14400737",
+      "label": "screen-0",
+      "rate": 4.0,
+      "qualified": false,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.0,
+      "longest_waiting_s": 0.0,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 6.048796420960084,
+        "recovery": 3.7598075694375552
+      },
+      "waiting_max": 0.0
+    },
+    {
+      "job": "job-14400737",
+      "label": "screen-1",
+      "rate": 6.0,
+      "qualified": false,
+      "high_samples": 49,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.0,
+      "longest_waiting_s": 0.0,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 7.322260036976871,
+        "recovery": 3.5219238165137767
+      },
+      "waiting_max": 0.0
+    },
+    {
+      "job": "job-14400737",
+      "label": "screen-2",
+      "rate": 8.0,
+      "qualified": false,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.0,
+      "longest_waiting_s": 0.0,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 5.739405976581999,
+        "recovery": 3.6127404285327884
+      },
+      "waiting_max": 0.0
+    },
+    {
+      "job": "job-14400737",
+      "label": "screen-3",
+      "rate": 10.0,
+      "qualified": true,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.7,
+      "longest_waiting_s": 29.21392121957615,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 7.7198837751307465,
+        "recovery": 5.207990181857895
+      },
+      "waiting_max": 19.0
+    },
+    {
+      "job": "job-14400737",
+      "label": "confirm-0",
+      "rate": 10.0,
+      "qualified": true,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.42,
+      "longest_waiting_s": 10.07315481826663,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 7.14139785178174,
+        "recovery": 3.7475302798447956
+      },
+      "waiting_max": 9.0
+    },
+    {
+      "job": "job-14400737",
+      "label": "confirm-1",
+      "rate": 10.0,
+      "qualified": true,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.38,
+      "longest_waiting_s": 8.062252602074295,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 6.96380312863613,
+        "recovery": 4.183983897155258
+      },
+      "waiting_max": 9.0
+    },
+    {
+      "job": "job-14402273",
+      "label": "screen-0",
+      "rate": 4.0,
+      "qualified": false,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.0,
+      "longest_waiting_s": 0.0,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 4.1147869601910685,
+        "recovery": 3.551282492594453
+      },
+      "waiting_max": 0.0
+    },
+    {
+      "job": "job-14402273",
+      "label": "screen-1",
+      "rate": 6.0,
+      "qualified": false,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.0,
+      "longest_waiting_s": 0.0,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 5.180825552025503,
+        "recovery": 3.5918675791418764
+      },
+      "waiting_max": 0.0
+    },
+    {
+      "job": "job-14402273",
+      "label": "screen-2",
+      "rate": 8.0,
+      "qualified": false,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.0,
+      "longest_waiting_s": 0.0,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 7.036309193481749,
+        "recovery": 4.084577931468175
+      },
+      "waiting_max": 0.0
+    },
+    {
+      "job": "job-14402273",
+      "label": "screen-3",
+      "rate": 10.0,
+      "qualified": true,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.56,
+      "longest_waiting_s": 22.176522355061024,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 8.59808375228711,
+        "recovery": 4.275160609570548
+      },
+      "waiting_max": 28.0
+    },
+    {
+      "job": "job-14402273",
+      "label": "confirm-0",
+      "rate": 10.0,
+      "qualified": false,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.14,
+      "longest_waiting_s": 4.02873795107007,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 6.987680662805815,
+        "recovery": 3.796932086538959
+      },
+      "waiting_max": 13.0
+    },
+    {
+      "job": "job-14402273",
+      "label": "confirm-1",
+      "rate": 10.0,
+      "qualified": true,
+      "high_samples": 50,
+      "low_samples": 50,
+      "coverage": true,
+      "high_waiting_fraction": 0.7,
+      "longest_waiting_s": 17.126883164048195,
+      "recovered": true,
+      "all_completed": true,
+      "phase_p95_s": {
+        "pressure": 7.629524654601262,
+        "recovery": 4.199836374301299
+      },
+      "waiting_max": 12.0
+    }
+  ],
+  "allocated_seconds": 4736,
+  "stage2_policy_cells": 0,
+  "stage3_submitted": false
+}

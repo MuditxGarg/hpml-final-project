@@ -1,0 +1,13 @@
+{
+  "job_id": 14399628,
+  "state": "COMPLETED",
+  "node": "ins094",
+  "gpu": "RTX A6000",
+  "gpu_count": 1,
+  "elapsed_s": 4460,
+  "limit_s": 7200,
+  "start": "2026-12-13T19:28:58-05:00",
+  "end": "2026-12-13T20:43:18-05:00",
+  "exit_code": "0:0",
+  "gpu_released": true
+}
