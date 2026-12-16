@@ -7,7 +7,7 @@ One place for every controller result in this repo. No new runs: all numbers are
 - **No controller beat the best fixed action**, at constant or changing load, on any GPU. Every primary interval includes zero or favours the fixed action.
 - **`kv-ladder` (v1) is the only entry never significantly below the best fixed action** in all 8 GPU × rate pairs, with thresholds frozen on the 4080 and never retuned.
 - **`(1,0)` is the cheapest per GPU-second everywhere.** Whenever efficiency is the primary metric, `(1,0)` wins.
-- **`kv-switch` (v3) gains safety, not accuracy.** It keeps the best fixed action's accuracy and cuts harm to background traffic to about the level of `(1,0)`.
+- **`kv-switch` (v3) gains safety, not accuracy.** In the A100 constant-load study it keeps the best fixed action's accuracy and cuts harm to background traffic to about the level of `(1,0)`. This does not hold everywhere: in the A100 changing-load run it harms background traffic more than `(1,0)` in 5 of 5 blocks.
 - **Why:** under changing load one fixed action (`(4,0)` or `(1,0)`) already handles both phases. Headroom is small but not always zero: per-phase hindsight beats the best fixed action by at most 0.004 on the A6000 switching-load run and by 0.020 [+0.005, +0.036] on the A100, where `kv-switch` captured almost none of it.
 
 ## Controllers
