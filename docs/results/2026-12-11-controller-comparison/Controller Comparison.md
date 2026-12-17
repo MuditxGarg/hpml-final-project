@@ -4,11 +4,11 @@ One place for every controller result in this repo. No new runs: all numbers are
 
 ## Bottom line
 
-- **No controller beat the best fixed action**, at constant or changing load, on any GPU. Every primary interval includes zero or favours the fixed action.
+- Across the reported constant- and changing-load studies, every primary paired 95% interval against the best fixed action includes zero or favours the fixed action. Several controller point estimates are higher.
 - **`kv-ladder` (v1) is the only entry never significantly below the best fixed action** in all 8 GPU × rate pairs, with thresholds frozen on the 4080 and never retuned.
 - **`(1,0)` is the cheapest per GPU-second everywhere.** Whenever efficiency is the primary metric, `(1,0)` wins.
-- **`kv-switch` (v3) gains safety, not accuracy.** In the A100 constant-load study it keeps the best fixed action's accuracy and cuts harm to background traffic to about the level of `(1,0)`. This does not hold everywhere: in the A100 changing-load run it harms background traffic more than `(1,0)` in 5 of 5 blocks.
-- **Why:** under changing load one fixed action (`(4,0)` or `(1,0)`) already handles both phases. Headroom is small but not always zero: per-phase hindsight beats the best fixed action by at most 0.004 on the A6000 switching-load run and by 0.020 [+0.005, +0.036] on the A100, where `kv-switch` captured almost none of it.
+- **`kv-switch` (v3) improves background safety under constant load, but not universally.** On the contended A100 constant-rate run, it brought background delivery close to the level of `(1,0)` while keeping timely target accuracy within the uncertainty of the best fixed action. However, in the A100 changing-load run, it harmed background traffic more than `(1,0)` in 5 of 5 blocks.
+- **Why:** under changing load one fixed action (`(4,0)` or `(1,0)`) already handles both phases. Headroom is small but not always zero: per-phase hindsight beats the best fixed action by at most 0.004 (0.4 percentage points) on the A6000 switching-load run and by 0.020 [+0.005, +0.036] (2.0 percentage points) on the A100 light-first workload, where `kv-switch` captured almost none of it. [A100 reconstruction](../2026-12-02-a100-switching-load/README.md)
 
 ## Controllers
 
@@ -44,7 +44,7 @@ Controller minus the best fixed action at that rate, correct within loose.
 | v2/v3 | A100 | `qkv-ladder` | −0.002 [−0.047, +0.040] vs `(4,0)` | −0.011 [−0.040, +0.018] vs `(1,0)` | Tie; vs random flagging +0.027 [−0.016, +0.067] |
 
 - Against the load-blind mixture under contention, `kv-ladder` is ahead on every GPU: +0.133 (4080), +0.167 (A6000), +0.497 (A100), +0.390 (L4). Reading load does help; it just does not beat the best single action.
-- At constant load a switcher can at best equal the best fixed action. The real test is changing load (section 2).
+- Under each constant offered rate, the frozen switch's interval against the best fixed action included zero. The following runs change the rate within a cell.
 
 ## 2. Changing load
 
@@ -55,6 +55,8 @@ Controller minus the best fixed action at that rate, correct within loose.
 | [Long phase](../2026-11-29-long-phase-4080/INTERPRETATION.md) | 4080 | 609 s light → 609 s contended | `kv-ladder` | `(4,0)` | −0.009 [−0.051, +0.033] | Tie (fail) |
 | [Switching load](../2026-11-30-varying-load-a6000/INTERPRETATION.md) | A6000 | `cl` (300 s) | `kv-ladder` | `(4,0)` | −0.009 [−0.051, +0.033] | Tie |
 | Switching load | A6000 | `lc` (300 s) | `kv-ladder` | `(4,0)` | −0.011 [−0.056, +0.033] | Tie |
+| [Five-seed A100 replay](../2026-12-02-a100-switching-load/README.md) | A100 | light → contended (205 s per phase) | `kv-switch` | `(1,0)` | +0.003 [−0.032, +0.035] | Interval includes zero |
+| Same replay | A100 | light → contended | `kv-ladder` | `(1,0)` | +0.005 [−0.027, +0.036] | Interval includes zero |
 | [Pilot, 50 q, 1 seed](../2026-12-02-dynamic-load-pilot-a6000/README.md) | A6000 | light–contended–light | `kv-ladder` | `(1,0)`, per GPU-s | −0.732 [−1.352, −0.281] | Loses on efficiency (+0.14 correct within loose) |
 | [Width ablation, 75 q, 1 seed](../2026-12-02-controller-width-ablation-a6000/INTERPRETATION.md) | A6000 | changing | Two-action | `(1,0)`, per GPU-s | −1.332 [−2.012, −0.804] | Loses |
 | [Absolute ladder, 3 seeds](../2026-12-02-controller-absolute-ladder-a6000/INTERPRETATION.md) | A6000 | changing (2.5 / 4.5 req/s) | Two-action | `(1,0)`, per GPU-s | −1.223 [−1.896, −0.723]; 1.993 vs 3.216 | Loses |
@@ -69,7 +71,9 @@ Controller minus the best fixed action at that rate, correct within loose.
 | Preemptions, original → two-action | 48 → 0 | 1,822 → 896 |
 | Two-action minus its load-blind mixture, per GPU-s | +0.131 [−0.218, +0.492] | +0.686 [+0.415, +0.983] |
 
-**`kv-switch` (v3) under changing load** (A100, 205 s square phases, seeds 20261801-05, 750 jobs per entry): `kv-switch` 0.713, `(1,0)` 0.711, a difference of +0.003 [−0.032, +0.035], so it fails the test. Per-phase hindsight reaches 0.731, +0.020 [+0.005, +0.036] over `(1,0)`. Numbers are from [issue 44](https://github.com/MuditxGarg/hpml-final-project/issues/44). It reacts with up to about 60 s of lag ([controller doc](../../load-adaptive-controller.md)).
+kv-switch (v3) under changing load (A100, 205 s square phases, seeds 20261801-05, 750 jobs per entry): kv-switch 0.713, (1,0) 0.711, a difference of +0.003 [−0.032, +0.035], so it fails the test. Per-phase hindsight reaches 0.731, +0.020 [+0.005, +0.036] over (1,0). Numbers are from issue 44.
+
+During light load, v3 gained 16 timely correct answers against (1,0) and lost 14 during contention. Although the controller can react with up to about 60 s of lag (controller doc), its reconstructed trailing KV mean first reached the depth cutoff 8–22 seconds after the rate rose. Phase counts and telemetry
 
 ## 3. Cost: correct within loose per GPU-second
 
@@ -78,6 +82,7 @@ Controller minus the best fixed action at that rate, correct within loose.
 | Cross-GPU | 4080 | light / contended | 1.265 / 2.350 | 0.625 / 0.779 | |
 | Cross-GPU | A6000 | light / contended | 1.913 / 3.419 | 0.979 / 1.119 | |
 | Cross-GPU | A100 | light / contended | 3.747 / 6.810 | 1.771 / 3.598 | |
+| Five-seed A100 replay | A100 | light → contended | 5.280 | 2.427 | `kv-switch` 3.182 |
 | Cross-GPU | L4 | light / contended | 0.974 / 1.617 | 0.446 / 0.673 | |
 | v2/v3 | A100 | contended | 7.095 | 3.435 | `kv-switch` 6.867; `qkv-ladder` 3.720 |
 | Issue #11 | 4080 | step / square | 1.575 / 1.717 | 0.712 / 0.723 | `(4,0)` 0.494 / 0.512 |

@@ -1,0 +1,392 @@
+{
+  "a100-tv-20261202-matched/seed-20261801-square/cell-0-N4-B0": {
+    "files": [
+      "artifact/4749452809/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-bb536a61af6cf01e-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261801-square/cell-1-P-kv-ladder": {
+    "files": [
+      "artifact/4749447849/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-e5e1bc4de8d18fd7-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261801-square/cell-2-P-kv-switch": {
+    "files": [
+      "artifact/4749449141/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-491e13de77fa73d3-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261801-square/cell-3-N0-B0": {
+    "files": [
+      "artifact/4749448729/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-7f3fe60e4a278ab2-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261801-square/cell-4-N1-B2048": {
+    "files": [
+      "artifact/4749448739/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-efc2e61094175c1d-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261801-square/cell-5-N1-B0": {
+    "files": [
+      "artifact/4749450679/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-4d26e2f15ddef1dd-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261801-square/cell-s1-control-N0-B0": {
+    "files": [
+      "artifact/4749450835/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-b5bc4d1e4fd6b211-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261802-square/cell-0-N4-B0": {
+    "files": [
+      "artifact/4749449513/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-f7dc7080b021f693-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261802-square/cell-1-N0-B0": {
+    "files": [
+      "artifact/4749496316/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-6ba3a1dbac5fb9e9-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261802-square/cell-2-N1-B2048": {
+    "files": [
+      "artifact/4749451323/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-c11449021ae9f39e-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261802-square/cell-3-P-kv-ladder": {
+    "files": [
+      "artifact/4749451489/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-fd8de92fa9c259f9-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261802-square/cell-4-N1-B0": {
+    "files": [
+      "artifact/4749449877/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-93087d2c22ee1e9d-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261802-square/cell-5-P-kv-switch": {
+    "files": [
+      "artifact/4749453261/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-a5a29ead22b770db-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261803-square/cell-0-P-kv-ladder": {
+    "files": [
+      "artifact/4749453835/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-60fb2215b9d183aa-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261803-square/cell-1-P-kv-switch": {
+    "files": [
+      "artifact/4749449725/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-27a221ad4ca24616-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261803-square/cell-2-N1-B2048": {
+    "files": [
+      "artifact/4749451946/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-8e728e1bad293d83-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261803-square/cell-3-N4-B0": {
+    "files": [
+      "artifact/4749449773/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-e1b4b5e2451e5bad-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261803-square/cell-4-N0-B0": {
+    "files": [
+      "artifact/4749448743/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-5c4376ff3d0d1cc9-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261803-square/cell-5-N1-B0": {
+    "files": [
+      "artifact/4749450331/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-036bd7d00054ba5f-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261804-square/cell-0-N0-B0": {
+    "files": [
+      "artifact/4749450636/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-c94d0a1129d7b3e1-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261804-square/cell-1-P-kv-switch": {
+    "files": [
+      "artifact/4749449142/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-7e5a2a459e44cbca-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261804-square/cell-2-N1-B0": {
+    "files": [
+      "artifact/4749455715/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-a0d637cc0f3c778d-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261804-square/cell-3-N1-B2048": {
+    "files": [
+      "artifact/4749450338/wandb_manifest.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-73f3ae7ed8aba56e-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261804-square/cell-4-N4-B0": {
+    "files": [
+      "artifact/4749450248/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-d121f4a7ea588db4-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261804-square/cell-5-P-kv-ladder": {
+    "files": [
+      "artifact/4749449197/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-4f377b39e920cf0f-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261805-square/cell-0-P-kv-ladder": {
+    "files": [
+      "artifact/4749449210/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-230ba32b78a790b5-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261805-square/cell-1-N0-B0": {
+    "files": [
+      "artifact/4749449990/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-e8979702c1e1db5c-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261805-square/cell-2-N4-B0": {
+    "files": [
+      "artifact/4749451564/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-1e4e539cb3684541-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261805-square/cell-3-N1-B0": {
+    "files": [
+      "artifact/4749453266/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-a34278d41b782158-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261805-square/cell-4-N1-B2048": {
+    "files": [
+      "artifact/4749454816/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-3642b698f1d8ae00-history"
+    ]
+  },
+  "a100-tv-20261202-matched/seed-20261805-square/cell-5-P-kv-switch": {
+    "files": [
+      "artifact/4749454320/wandb_manifest.json",
+      "config.yaml",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-e643364afb8a2927-history"
+    ]
+  },
+  "a100-tv-20261202-matched/summary": {
+    "files": [
+      "artifact/4734639176/wandb_manifest.json",
+      "artifact/4734639180/wandb_manifest.json",
+      "artifact/4734639188/wandb_manifest.json",
+      "artifact/4749452835/wandb_manifest.json",
+      "config.yaml",
+      "media/table/actions_0_ba28578d02ed9595fe55.table.json",
+      "media/table/paired_differences_1_b064f219b21efde49f64.table.json",
+      "media/table/phase_actions_2_92dfbbbe76c6d7196968.table.json",
+      "requirements.txt",
+      "wandb-summary.json"
+    ],
+    "inputArtifacts": [],
+    "outputArtifacts": [
+      "run-df3da7ef5ee012a0-actions",
+      "run-df3da7ef5ee012a0-history",
+      "run-df3da7ef5ee012a0-paired_differences",
+      "run-df3da7ef5ee012a0-phase_actions"
+    ]
+  }
+}

@@ -82,7 +82,7 @@ def prepare(args):
     print(out / 'plan.json')
 
 
-SCHEDULES = ('step', 'square')
+SCHEDULES = ('step', 'square', 'square-contended-first')
 
 
 def schedule_phases(kind, rates, warmup, duration, phase_s):
@@ -90,10 +90,12 @@ def schedule_phases(kind, rates, warmup, duration, phase_s):
 
       step    light, contended, light: the measurement window in three equal phases
       square  light and contended alternating in phases of phase_s seconds, starting light; the last phase may be shorter
-    The warm-up runs at the light rate and is its own phase."""
+      square-contended-first  the same square wave starting at the contended rate
+    The warm-up uses the opening rate and is its own phase."""
+    labels = ('contended', 'light') if kind == 'square-contended-first' else ('light', 'contended')
     if kind == 'step':
         cuts = [warmup + duration * k / 3 for k in range(4)]
-    elif kind == 'square':
+    elif kind in ('square', 'square-contended-first'):
         if phase_s <= 0:
             raise ValueError('square phases need a positive length')
         cuts = [warmup]
@@ -102,9 +104,10 @@ def schedule_phases(kind, rates, warmup, duration, phase_s):
         cuts.append(warmup + duration)
     else:
         raise ValueError(f'unknown schedule {kind!r}; known: {", ".join(SCHEDULES)}')
-    phases = [dict(phase='warmup', rate_label='light', rate_rps=rates['light'], start_s=0., end_s=float(warmup))] if warmup > 0 else []
+    first = labels[0]
+    phases = [dict(phase='warmup', rate_label=first, rate_rps=rates[first], start_s=0., end_s=float(warmup))] if warmup > 0 else []
     for index, (start, end) in enumerate(zip(cuts, cuts[1:])):
-        label = ('light', 'contended')[index % 2]
+        label = labels[index % 2]
         phases.append(dict(phase=f'{index + 1}-{label}', rate_label=label, rate_rps=rates[label], start_s=start, end_s=end))
     return phases
 

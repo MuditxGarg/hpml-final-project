@@ -64,5 +64,5 @@ The preemption values are means per cell.
 ## What this does and does not show
 
 - Under a constant rate a load-adaptive policy can at best equal the best fixed action at that rate, and `kv-switch` does, at both rates, without being told the rate.
-- Whether it beats every fixed action when the rate changes is the time-varying test (#44), reported separately.
+- In the five-seed light-to-contended test, the switch delivered 535/750 timely correct answers and the best fixed action delivered 533/750. The paired 95% interval for the difference ranges from −3.20 to +3.47 percentage points. [Time-varying A100 result](../2026-12-02-a100-switching-load/README.md)
 - **Single model and dataset.** The A6000 and 4080 seeds of the same protocol are reported separately; machines are never pooled.

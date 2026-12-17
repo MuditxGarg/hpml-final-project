@@ -27,7 +27,7 @@ def cell_orders():
     return rotations + [r[::-1] for r in rotations]
 
 
-def cohort(source, prior, panel_count=len(SEEDS), selection_seed=COHORT_SEED):
+def cohort(source, prior, panel_count=len(SEEDS), selection_seed=COHORT_SEED, panel_size=COUNT):
     from matched_real_answers import select_questions
     normalize = lambda v: ''.join(v.casefold().split())
     seen = {normalize(r['problem']) for r in prior}
@@ -42,14 +42,14 @@ def cohort(source, prior, panel_count=len(SEEDS), selection_seed=COHORT_SEED):
             continue
         seen.add(normalized)
         pool.append(dict(id=q, problem=v['problem'], level=int(v['level']), subject=v['subject'], answer=v['answer']))
-    chosen = select_questions(pool, panel_count*COUNT, selection_seed, proportional=True)
+    chosen = select_questions(pool, panel_count*panel_size, selection_seed, proportional=True)
     ordered = []
     for level in range(1,6):
         group = sorted(v['id'] for v in chosen if v['level']==level)
         random.Random(f'{selection_seed}:level:{level}').shuffle(group)
         ordered.extend(group)
     panels = [ordered[i::panel_count] for i in range(panel_count)]
-    assert all(len(p)==COUNT for p in panels)
+    assert all(len(p)==panel_size for p in panels)
     return chosen, panels, len(pool)
 
 

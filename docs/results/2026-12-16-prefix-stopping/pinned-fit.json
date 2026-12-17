@@ -1,0 +1,29 @@
+{
+  "original": "4e94cf269896b4c304dfd512a595fca3c63022aeb1a43a59dfc0dabab8a0a369",
+  "refit": "71d744fec53bed6a8b667854320cd0ad8022edcb638023f60c3d94b9491db50b",
+  "refit_report": "8b814126e5d544036cddf2e46df100aeb4b600efe50796a0278063c6e6af4a8c",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "changed_scores": 943,
+  "largest_score_change": 2.220446049250313e-16,
+  "changed_actions": {
+    "prefix_net_savings": 0,
+    "prefix_net_quality": 0,
+    "prefix_error_savings": 0,
+    "prefix_error_quality": 0,
+    "prompt_net_savings": 0,
+    "prompt_net_quality": 0,
+    "prompt_error_savings": 0,
+    "prompt_error_quality": 0,
+    "first": 0,
+    "agreement": 0,
+    "full": 0,
+    "direct": 0
+  },
+  "changed_results": {},
+  "identical_results": true
+}

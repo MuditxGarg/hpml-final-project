@@ -50,6 +50,7 @@
 </style>
 </head>
 <body>
+<div id="connection" role="status" style="padding:8px 20px;font-weight:600">Connecting to the live demo…</div>
 <header>
   <h1>LATTE live: what extra thinking costs on a busy GPU server</h1>
   <div class="sub">A real vLLM server answers MATH questions while background traffic loads it. Race one question through four
@@ -146,7 +147,20 @@ function render() {
     `<tr><td>${j.id}</td><td>${NAMES[j.strategy] || j.strategy}</td><td>${j.level}</td><td>${j.action}</td><td>${why(j)}</td>`
     + `<td>${j.latency_s != null ? j.latency_s.toFixed(1) + ' s' : '…'}</td><td>${badge(j)}</td><td>${j.pred ?? '–'} / ${j.gold ?? '–'}</td></tr>`).join('');
 }
-async function poll() { try { S = await (await fetch('/state')).json(); render(); } catch (e) {} }
+async function poll() {
+  const status = document.getElementById('connection');
+  try {
+    const response = await fetch('/state', {signal:AbortSignal.timeout(4000)});
+    if (!response.ok) throw Error(response.status);
+    S = await response.json();
+    render();
+    status.textContent = 'Live demo server connected';
+    document.getElementById('race').disabled = false;
+  } catch (e) {
+    status.textContent = 'Live data unavailable. Values may be stale. Open demo/index.html for the offline replay.';
+    document.getElementById('race').disabled = true;
+  }
+}
 document.getElementById('race').onclick = () => post('/race', {}).then(poll);
 window.addEventListener('resize', () => S && chart());
 poll(); setInterval(poll, 1000);

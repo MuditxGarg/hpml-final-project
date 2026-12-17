@@ -20,7 +20,8 @@ The logic is in `matched_real_answers.py`. It reuses the trace generator, cell o
 
 - **`step`:** light, then contended, then light, each a third of the measurement window.
 - **`square`:** light and contended alternate in phases of `--phase-s` seconds (default 300), starting light. The last phase may be shorter.
-- The warm-up runs at the light rate and is its own phase, `warmup`.
+- `square-contended-first` opens with the contended rate and then alternates at the same phase length.
+- The warm-up uses the opening rate and is its own phase, `warmup`.
 
 For the 150-question cohort on the 4080, the window is 1,218 s. That gives `step` three phases of 406 s each, and `square` gives light 300, contended 300, light 300, contended 300 and light 18 s.
 

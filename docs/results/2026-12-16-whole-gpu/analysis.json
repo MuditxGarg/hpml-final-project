@@ -1,0 +1,489 @@
+{
+  "code": "ce202a671ad659440f32c58abeb669bdc289ec72d5a8029443d7ec07b34c3773",
+  "design": "3fb1d07ab38dfa04390068e3c5f618e4aef7f0d05854ae647817d7dc235f5b3e",
+  "paths": {
+    "4080-pilot": [
+      "2026-11-16-controller-4080/controller/summary.json"
+    ],
+    "4080-constant": [
+      "2026-11-22-controller-150q-three-seeds-4080/policies/summary.json",
+      "2026-11-22-controller-150q-three-seeds-4080/fixed/summary.json"
+    ],
+    "4080-changing": [
+      "2026-11-28-time-varying-4080/summary.json"
+    ],
+    "4080-long": [
+      "2026-11-29-long-phase-4080/summary.json"
+    ],
+    "A6000-constant": [
+      "2026-11-29-a6000-replication/summary.json"
+    ],
+    "4080-cross": [
+      "2026-11-30-cross-gpu/evidence/summary-4080.json"
+    ],
+    "A100-cross": [
+      "2026-11-30-cross-gpu/evidence/summary-a100.json"
+    ],
+    "L4-cross": [
+      "2026-11-30-cross-gpu/evidence/summary-l4.json"
+    ],
+    "A6000-changing": [
+      "2026-11-30-varying-load-a6000/run/summary.json"
+    ],
+    "A100-changing": [
+      "2026-12-02-a100-switching-load/evidence.zip"
+    ],
+    "A100-v3": [
+      "2026-12-02-controller-v3-a100/summary.json"
+    ],
+    "A6000-pilot": [
+      "2026-12-02-dynamic-load-pilot-a6000/summary.json"
+    ],
+    "A6000-width": [
+      "2026-12-02-controller-width-ablation-a6000/summary.json"
+    ],
+    "A6000-absolute": [
+      "2026-12-02-controller-absolute-ladder-a6000/summary.json"
+    ],
+    "4080-kv28000": [
+      "2026-12-02-kv-saturation-4080/evidence/summary-kv28000.json"
+    ],
+    "4080-kv40000": [
+      "2026-12-02-kv-saturation-4080/evidence/summary-kv40000.json"
+    ],
+    "4080-kv55664": [
+      "2026-12-02-kv-saturation-4080/evidence/summary-kv55664.json"
+    ]
+  },
+  "sources": {
+    "2026-11-16-controller-4080/controller/summary.json": "feb92ae27ab7b2b78c70f6536e0365940af876480745126322294943397e164d",
+    "2026-11-22-controller-150q-three-seeds-4080/policies/summary.json": "904146c87afa9c1cc3bbb8d29ff1689476f1fc9ed2b1aa0132e70eeaf513846e",
+    "2026-11-22-controller-150q-three-seeds-4080/fixed/summary.json": "968d5ea3ba1ed080d9d6a0ecb69ddb0c17f44abbb897d67a879cffef56a249b7",
+    "2026-11-28-time-varying-4080/summary.json": "3acd4cba976337f40f9bf5ae842c216c66098bc0e68fe943f12daadbf001a407",
+    "2026-11-29-long-phase-4080/summary.json": "413d6361db4b107e9768867093d2c415f8958136313bb1ddaf661dabad5d4ed8",
+    "2026-11-29-a6000-replication/summary.json": "2434f36dddbb7b008d308b702ccce2b6aea61920dd3d9986ab40f61165ccd3dd",
+    "2026-11-30-cross-gpu/evidence/summary-4080.json": "25dd4b2c52f68dca93de0b1b95ff4f919c0650884377d9fb4573daac92b2c74e",
+    "2026-11-30-cross-gpu/evidence/summary-a100.json": "35477191cd6fcf0a4cf82bd50b2d2ca56bead3aab61013806dfb7617f1f90908",
+    "2026-11-30-cross-gpu/evidence/summary-l4.json": "b036e9f0ef030aabe0f18c0c97e761b341e6ed0239c767543bb2b4685a61a993",
+    "2026-11-30-varying-load-a6000/run/summary.json": "061eccd5a510c2dbf6eb4a370b438b7febf67061dad087bf2a22a25333265ed2",
+    "2026-12-02-a100-switching-load/evidence.zip": "2bd712b94bfc6bc895d4beb570129c461319a5a42aff944bef9c87a105658376",
+    "2026-12-02-controller-v3-a100/summary.json": "f909bd7c7160c5706116cac6a3c62f2b25841d811c5d417f66297480ff77a361",
+    "2026-12-02-dynamic-load-pilot-a6000/summary.json": "26ad1e606df5b504a371e635e4bdffe3386257e6d5378c5edb3ff65eeef71357",
+    "2026-12-02-controller-width-ablation-a6000/summary.json": "ab6f7ba643128817ab862b8aea2ad33a20090c29ce3f32ecfc3b7957d29b7f81",
+    "2026-12-02-controller-absolute-ladder-a6000/summary.json": "fd9102bedd167762607f5158543fa67688529a1ff8e4a0aeb6eb0551dd6c9cff",
+    "2026-12-02-kv-saturation-4080/evidence/summary-kv28000.json": "1afa97e022fdfd852c9c7c6d7f3f9fbf5df4925c97382cbb5d54a25742de123e",
+    "2026-12-02-kv-saturation-4080/evidence/summary-kv40000.json": "8d1f0ef5e098caa09ec8cbcfcdc6647aa327046fe6271fe52a8379fbce374300",
+    "2026-12-02-kv-saturation-4080/evidence/summary-kv55664.json": "8724c4e962d4fdd2c1a189015ebdb9a7e2b97a67e3714a1f1d415b15948ae4e9"
+  },
+  "episode_mixtures": {
+    "4080-pilot": {
+      "seeds": [
+        20261120,
+        20261121,
+        20261122
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": false,
+          "includes_busy": false,
+          "intervals": []
+        }
+      },
+      "other_seeds": {
+        "choices": {
+          "20261120": [
+            "4:0",
+            "1:0"
+          ],
+          "20261121": [
+            "4:0",
+            "1:0"
+          ],
+          "20261122": [
+            "1:2048",
+            "1:0"
+          ]
+        },
+        "jobs": 300,
+        "eventual": 250,
+        "loose": 250,
+        "tight": 213,
+        "wall": 2897.345719703997,
+        "attributed": 253.987087691783,
+        "bg_jobs": 4550,
+        "bg_loose": 4550,
+        "bg_tight": 2594,
+        "cells": 6,
+        "whole": 0.08628587134073212,
+        "attributed_rate": 0.984302006342065,
+        "tight_rate": 0.07351556238230376,
+        "eventual_accuracy": 0.8333333333333334,
+        "timely_accuracy": 0.8333333333333334,
+        "attributed_share": 0.08766198868312174,
+        "bg_loose_share": 1.0,
+        "bg_tight_share": 0.5701098901098901,
+        "seed_rates": {
+          "20261120": 0.08558674058582237,
+          "20261121": 0.0852591875976927,
+          "20261122": 0.08801029049502691
+        }
+      }
+    },
+    "4080-constant": {
+      "seeds": [
+        20261116,
+        20261117,
+        20261118
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": false,
+          "includes_busy": true,
+          "intervals": [
+            [
+              0.018511679444994777,
+              1.0
+            ]
+          ]
+        }
+      },
+      "other_seeds": {
+        "choices": {
+          "20261116": [
+            "1:2048",
+            "1:0"
+          ],
+          "20261117": [
+            "1:2048",
+            "1:0"
+          ],
+          "20261118": [
+            "1:2048",
+            "1:0"
+          ]
+        },
+        "jobs": 900,
+        "eventual": 654,
+        "loose": 653,
+        "tight": 365,
+        "wall": 7791.674621940954,
+        "attributed": 679.5504347405638,
+        "bg_jobs": 13727,
+        "bg_loose": 13727,
+        "bg_tight": 7306,
+        "cells": 6,
+        "whole": 0.08380740106384649,
+        "attributed_rate": 0.9609294124714965,
+        "tight_rate": 0.04684487195758647,
+        "eventual_accuracy": 0.7266666666666667,
+        "timely_accuracy": 0.7255555555555555,
+        "attributed_share": 0.08721494001135324,
+        "bg_loose_share": 1.0,
+        "bg_tight_share": 0.5322357397829096,
+        "seed_rates": {
+          "20261116": 0.08416341252813414,
+          "20261117": 0.0838646071133263,
+          "20261118": 0.08339586223918137
+        }
+      }
+    },
+    "A6000-constant": {
+      "seeds": [
+        20261301,
+        20261302,
+        20261303,
+        20261304,
+        20261305
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": true,
+          "includes_busy": false,
+          "intervals": [
+            [
+              0.0,
+              0.7279670580004345
+            ]
+          ]
+        },
+        "kv-depth-only": {
+          "includes_light": false,
+          "includes_busy": false,
+          "intervals": [
+            [
+              0.00542781381688762,
+              0.4612640622605261
+            ]
+          ]
+        },
+        "kv-width-only": {
+          "includes_light": false,
+          "includes_busy": true,
+          "intervals": [
+            [
+              0.06042142212145106,
+              1.0
+            ]
+          ]
+        },
+        "queue-ladder": {
+          "includes_light": false,
+          "includes_busy": true,
+          "intervals": [
+            [
+              0.02252622911642827,
+              1.0
+            ]
+          ]
+        }
+      },
+      "other_seeds": {
+        "choices": {
+          "20261301": [
+            "1:2048",
+            "1:0"
+          ],
+          "20261302": [
+            "1:2048",
+            "1:0"
+          ],
+          "20261303": [
+            "1:2048",
+            "1:0"
+          ],
+          "20261304": [
+            "1:2048",
+            "1:0"
+          ],
+          "20261305": [
+            "1:2048",
+            "4:0"
+          ]
+        },
+        "jobs": 1500,
+        "eventual": 1106,
+        "loose": 1090,
+        "tight": 625,
+        "wall": 8931.73967036209,
+        "attributed": 830.117211013067,
+        "bg_jobs": 22707,
+        "bg_loose": 21867,
+        "bg_tight": 15625,
+        "cells": 10,
+        "whole": 0.12203669612280713,
+        "attributed_rate": 1.3130675831546421,
+        "tight_rate": 0.06997516979518757,
+        "eventual_accuracy": 0.7373333333333333,
+        "timely_accuracy": 0.7266666666666667,
+        "attributed_share": 0.09294014846487507,
+        "bg_loose_share": 0.9630070022460034,
+        "bg_tight_share": 0.6881137975073766,
+        "seed_rates": {
+          "20261301": 0.12430929585847494,
+          "20261302": 0.11781784188547707,
+          "20261303": 0.11954969601652833,
+          "20261304": 0.12826853313352318,
+          "20261305": 0.1202399348356893
+        }
+      }
+    },
+    "4080-cross": {
+      "seeds": [
+        20261301
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": false,
+          "includes_busy": false,
+          "intervals": []
+        }
+      }
+    },
+    "A100-cross": {
+      "seeds": [
+        20261301,
+        20261302
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": true,
+          "includes_busy": true,
+          "intervals": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "other_seeds": {
+        "choices": {
+          "20261301": [
+            "4:0",
+            "1:0"
+          ],
+          "20261302": [
+            "4:0",
+            "1:0"
+          ]
+        },
+        "jobs": 600,
+        "eventual": 433,
+        "loose": 431,
+        "tight": 388,
+        "wall": 1905.6964376409996,
+        "attributed": 213.7365643473084,
+        "bg_jobs": 9201,
+        "bg_loose": 9201,
+        "bg_tight": 5579,
+        "cells": 4,
+        "whole": 0.22616403719236683,
+        "attributed_rate": 2.0165010199174547,
+        "tight_rate": 0.20360010772769913,
+        "eventual_accuracy": 0.7216666666666667,
+        "timely_accuracy": 0.7183333333333334,
+        "attributed_share": 0.1121566688826296,
+        "bg_loose_share": 1.0,
+        "bg_tight_share": 0.6063471361808499,
+        "seed_rates": {
+          "20261301": 0.21923000060670772,
+          "20261302": 0.23310518659034343
+        }
+      }
+    },
+    "L4-cross": {
+      "seeds": [
+        20261301
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": false,
+          "includes_busy": false,
+          "intervals": [
+            [
+              0.04244124994102239,
+              0.2714089065709521
+            ]
+          ]
+        }
+      }
+    },
+    "A100-v3": {
+      "seeds": [
+        20261701,
+        20261702,
+        20261703
+      ],
+      "winning_ranges": {
+        "kv-ladder": {
+          "includes_light": false,
+          "includes_busy": false,
+          "intervals": [
+            [
+              0.06441598328236091,
+              0.6723011935026344
+            ]
+          ]
+        },
+        "kv-switch": {
+          "includes_light": true,
+          "includes_busy": false,
+          "intervals": [
+            [
+              0.0,
+              0.857289719284081
+            ]
+          ]
+        },
+        "qkv-ladder": {
+          "includes_light": false,
+          "includes_busy": false,
+          "intervals": [
+            [
+              0.005347899567650921,
+              0.844167959139641
+            ]
+          ]
+        }
+      },
+      "other_seeds": {
+        "choices": {
+          "20261701": [
+            "4:0",
+            "1:0"
+          ],
+          "20261702": [
+            "4:0",
+            "1:0"
+          ],
+          "20261703": [
+            "4:0",
+            "1:0"
+          ]
+        },
+        "jobs": 900,
+        "eventual": 672,
+        "loose": 671,
+        "tight": 596,
+        "wall": 2865.4700840190003,
+        "attributed": 326.2170928297327,
+        "bg_jobs": 13649,
+        "bg_loose": 13649,
+        "bg_tight": 8891,
+        "cells": 6,
+        "whole": 0.23416751190048396,
+        "attributed_rate": 2.056912451090431,
+        "tight_rate": 0.20799379596525847,
+        "eventual_accuracy": 0.7466666666666667,
+        "timely_accuracy": 0.7455555555555555,
+        "attributed_share": 0.11384418027920672,
+        "bg_loose_share": 1.0,
+        "bg_tight_share": 0.6514030331892446,
+        "seed_rates": {
+          "20261701": 0.23620476101141902,
+          "20261702": 0.2299320115384782,
+          "20261703": 0.23637717872433797
+        }
+      },
+      "earlier_A100": {
+        "choices": {
+          "20261701": [
+            "4:0",
+            "1:0"
+          ],
+          "20261702": [
+            "4:0",
+            "1:0"
+          ],
+          "20261703": [
+            "4:0",
+            "1:0"
+          ]
+        },
+        "jobs": 900,
+        "eventual": 672,
+        "loose": 671,
+        "tight": 596,
+        "wall": 2865.4700840190003,
+        "attributed": 326.2170928297327,
+        "bg_jobs": 13649,
+        "bg_loose": 13649,
+        "bg_tight": 8891,
+        "cells": 6,
+        "whole": 0.23416751190048396,
+        "attributed_rate": 2.056912451090431,
+        "tight_rate": 0.20799379596525847,
+        "eventual_accuracy": 0.7466666666666667,
+        "timely_accuracy": 0.7455555555555555,
+        "attributed_share": 0.11384418027920672,
+        "bg_loose_share": 1.0,
+        "bg_tight_share": 0.6514030331892446,
+        "seed_rates": {
+          "20261701": 0.23620476101141902,
+          "20261702": 0.2299320115384782,
+          "20261703": 0.23637717872433797
+        }
+      }
+    }
+  }
+}

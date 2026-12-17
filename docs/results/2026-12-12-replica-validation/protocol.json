@@ -1,0 +1,180 @@
+{
+  "registered_utc": "2026-12-09T19:12:08.618126+00:00",
+  "parent_protocol_sha256": "38b65573c04c73b64ef07830315929fe0ac40d226d01cd2fb1968f229465c6f6",
+  "design_sha256": "94cc17d73353b7afed00e58e7204a4953fbd13291293cb53d72e80147906af4b",
+  "inputs_sha256": "85b6d513ea0547a3199d0b8100db615a2f35e4759d2d14f63dd0dc38d92b1497",
+  "code_sha256": "f41663c41dfbc2ca666c37e5f329040300c0b439260aae846dfe64f67cac9e94",
+  "deadline_s": 24.74587801564485,
+  "reference_peak_rps": 5.0,
+  "start_limit": 24,
+  "windows": {
+    "old-3": {
+      "seed": 20262003,
+      "mixed_sha256": "989b0d2d8f481d9d9a9f7b77ab7e158b103c9ffd73fceeff9119179ed5f9928f",
+      "background_sha256": "b988ae26162030b571f68d2df02d84bca338776f81eb2e6d492a47b85e002d35",
+      "measured_offers": 2182,
+      "math": 296,
+      "background": 1886,
+      "source": {
+        "name": "BurstGPT",
+        "stratum": 3,
+        "candidates": 14,
+        "selection_seed": 20262112,
+        "first_row": 845940,
+        "last_row": 850035,
+        "first_timestamp": 3064866,
+        "exclusive_end_timestamp": 3068397,
+        "source_span_s": 3531
+      },
+      "parent_input_sha256": "17f27616d853c2e0c704dec29be917181fba63a3469a5fa74ed69194e125a475"
+    },
+    "old-4": {
+      "seed": 20262004,
+      "mixed_sha256": "394ae8899857f25ed3061957d857c923555978c865ae64ba31da5e683bbd02f4",
+      "background_sha256": "d29e5e81a7ae6c34944fc965674c8a286fec0f6ec0ea9ed19b0647ee2fe7d7ff",
+      "measured_offers": 2182,
+      "math": 296,
+      "background": 1886,
+      "source": {
+        "name": "BurstGPT",
+        "stratum": 4,
+        "candidates": 7,
+        "selection_seed": 20262113,
+        "first_row": 1217710,
+        "last_row": 1221805,
+        "first_timestamp": 4804688,
+        "exclusive_end_timestamp": 4819760,
+        "source_span_s": 15072
+      },
+      "parent_input_sha256": "34fa7954397bcaf2990c2c97e5df9dec1d526cce496068c7064e682800aa7c0e"
+    },
+    "new-1": {
+      "seed": 20262001,
+      "mixed_sha256": "3db1201aad26a310aa26dc0780d9c6909efdb62857c49abec38e8f85b1a17426",
+      "background_sha256": null,
+      "measured_offers": 2179,
+      "math": 296,
+      "background": 1883,
+      "source": {
+        "name": "BurstGPT",
+        "stratum": 1,
+        "candidates": 3,
+        "selection_seed": 20262210,
+        "first_row": 323072,
+        "last_row": 327167,
+        "first_timestamp": 1262934,
+        "exclusive_end_timestamp": 1263638,
+        "source_span_s": 704
+      },
+      "parent_input_sha256": "384045f72ff6a4b5a954fa94ebf0c0ea36d480c5a187c059951919eb466abac6"
+    },
+    "new-2": {
+      "seed": 20262002,
+      "mixed_sha256": "642cdeac3839d1770c0f046b51e2e5d3003d1564f3ae8e60785bc9aa35d6bafa",
+      "background_sha256": null,
+      "measured_offers": 2178,
+      "math": 296,
+      "background": 1882,
+      "source": {
+        "name": "BurstGPT",
+        "stratum": 2,
+        "candidates": 17,
+        "selection_seed": 20262211,
+        "first_row": 502842,
+        "last_row": 506937,
+        "first_timestamp": 1773110,
+        "exclusive_end_timestamp": 1777214,
+        "source_span_s": 4104
+      },
+      "parent_input_sha256": "ed80334701def551ea4ab4f5061efb5249b7ed910dc39d2139bad3137dd6aae8"
+    },
+    "new-3": {
+      "seed": 20262003,
+      "mixed_sha256": "fb986f7adea8215e6e81beb5622668df25d7aa9bbfcf4492bf6b990b44ed2622",
+      "background_sha256": null,
+      "measured_offers": 2182,
+      "math": 296,
+      "background": 1886,
+      "source": {
+        "name": "BurstGPT",
+        "stratum": 3,
+        "candidates": 13,
+        "selection_seed": 20262212,
+        "first_row": 1018996,
+        "last_row": 1023091,
+        "first_timestamp": 3791511,
+        "exclusive_end_timestamp": 3795366,
+        "source_span_s": 3855
+      },
+      "parent_input_sha256": "031705f338eec9c833854ba5783c837f315d53a139395bf7953e9b3610e32256"
+    },
+    "new-4": {
+      "seed": 20262004,
+      "mixed_sha256": "f948eaa7049da29db26add4503bc68b353cc9c6c5ccdff48596515c9a4656c46",
+      "background_sha256": null,
+      "measured_offers": 2182,
+      "math": 296,
+      "background": 1886,
+      "source": {
+        "name": "BurstGPT",
+        "stratum": 4,
+        "candidates": 6,
+        "selection_seed": 20262213,
+        "first_row": 1110190,
+        "last_row": 1114285,
+        "first_timestamp": 4148115,
+        "exclusive_end_timestamp": 4151126,
+        "source_span_s": 3011
+      },
+      "parent_input_sha256": "162700f2804e44ca9001638a42d0cfb2007107845219db4cb365d141ce06ff0d"
+    }
+  },
+  "groups": {
+    "holdout-new-1": {
+      "stage": "capacity",
+      "window": "new-1",
+      "repetition": 1,
+      "gpus": 2,
+      "arms": [
+        "mixed2048",
+        "replicas2"
+      ]
+    },
+    "holdout-new-2": {
+      "stage": "capacity",
+      "window": "new-2",
+      "repetition": 1,
+      "gpus": 2,
+      "arms": [
+        "replicas2",
+        "mixed2048"
+      ]
+    },
+    "holdout-new-3": {
+      "stage": "capacity",
+      "window": "new-3",
+      "repetition": 1,
+      "gpus": 2,
+      "arms": [
+        "mixed2048",
+        "replicas2"
+      ]
+    },
+    "holdout-new-4": {
+      "stage": "capacity",
+      "window": "new-4",
+      "repetition": 1,
+      "gpus": 2,
+      "arms": [
+        "replicas2",
+        "mixed2048"
+      ]
+    }
+  },
+  "hold_s": 4.0,
+  "hold_fraction": 0.3333333333333333,
+  "max_signal_age_s": 5,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20262309,
+  "quality_margin": -0.05
+}
