@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LATTE · Load comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vh 5vw;max-width:1400px;color:#17213a;background:#fafbfe;font:clamp(16px,1.45vw,21px)/1.4 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d6deed;padding-bottom:16px}
+strong,a{color:#254fd2}small,footer{color:#51617a;font-size:.8em}h1{font-size:clamp(26px,3.1vw,46px);letter-spacing:-.035em;line-height:1.13;margin:3vh 0 10px}
+button,select,a{font:inherit;font-size:.85em;border:1px solid #bcc9e0;background:white;padding:9px 15px;border-radius:6px;color:#243454;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a{background:#254fd2;color:white;border-color:#254fd2}
+nav{margin:2.5vh 0}nav small{margin-left:auto}
+table{width:100%;border-collapse:collapse;background:white}th,td{text-align:right;padding:1.4vh 16px;border-bottom:1px solid #dce3ef}th{font-size:.8em;color:#52627c}td:first-child,th:first-child{text-align:left;width:25%}td:nth-child(2){width:40%}
+.bar{display:flex;align-items:center;gap:14px}.track{flex:1;background:#eef2fa;height:15px}.fill{background:#94a8ca;height:100%;transition:width .45s}.best .fill{background:#315ff4}.adaptive .fill{background:#008577}.adaptive{color:#006c61;font-weight:650}.best{color:#254fd2;font-weight:650}
+section{margin:2.6vh 0 2vh;border-left:4px solid #315ff4;padding:0 18px}section p{margin:5px 0}footer{margin-top:2vh} @media(max-width:750px){body{padding:15px}td,th{padding:10px 5px}.track{display:none}nav small{margin:0}.bar{justify-content:end}td:nth-child(2){width:auto}}
+</style>
+<header><strong>LATTE &nbsp; / &nbsp; Recorded experiment</strong><div class="actions"><select id="gpu" aria-label="GPU"></select><a id="trace">Replay this load →</a></div></header>
+<h1>Does adapting to load beat the best fixed policy?</h1>
+<small id="scope"></small>
+<nav><button id="light">Light load</button><button id="contended">Busy load</button><small id="rate"></small></nav>
+<table>
+<thead><tr><th>Policy</th><th>Correct by deadline / 150</th><th>Late</th><th>Peak queue</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<section aria-live="polite"><strong id="headline"></strong><p id="aggregate"></p><small>Every reported interval here includes zero. These runs do not establish a reliable win for KV-ladder.</small></section>
+<footer>Blue marks the best fixed result in this trace. Teal marks KV-ladder. Peak queue counts waiting requests.<br>Each policy ran separately with matched traffic. Counts measure timely answers, not efficiency per GPU-second.</footer>
+<script src="data/replay-data.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+const {runs,cross_gpu} = window.LATTE_REPLAY;
+const hardware = ['RTX 4080 Laptop','RTX A6000','A100','L4'];
+const policies = ['1:0','4:0','1:2048','kv-ladder'];
+const names = ['Direct','Vote of four','Deep reasoning','KV-ladder'];
+const fixed = {'(1,0)':names[0],'(4,0)':names[1],'(1,2048)':names[2]};
+const gpu = byId('gpu');
+hardware.forEach(name => gpu.add(new Option(name,name)));
+const params = new URLSearchParams(location.hash.slice(1));
+gpu.value = hardware.includes(params.get('gpu')) ? params.get('gpu') : 'A100';
+let mode = params.get('rate') === 'contended' ? 'contended' : 'light';
+const signed = x => (x > 0 ? '+' : '') + (x*100).toFixed(2);
+function show(rate) {
+  mode = rate;
+  const run = runs.find(r => r.name.startsWith(gpu.value) && r.rates.light?.block === 'seed-20261301-light');
+  const summary = cross_gpu.find(r => r.gpu.startsWith(gpu.value) && r.rate === mode);
+  const block = run.rates[mode];
+  const data = policies.map(key => {
+    const {jobs,series} = block.entries[key];
+    return {good:jobs.filter(j => j.correct_on_time).length, late:jobs.filter(j => !j.on_time).length,
+      queue:Math.max(...series.map(p => p[3]))};
+  });
+  for(const level of ['light','contended']) byId(level).setAttribute('aria-pressed',level === mode);
+  byId('scope').textContent = run.name+' · 150 MATH questions per policy · seed 20261301 · '+run.loose_target_s.toFixed(2)+' s deadline';
+  byId('rate').textContent = summary.rate_rps.toFixed(2)+' background requests/s';
+  const best = Math.max(...data.slice(0,3).map(d=>d.good));
+  byId('rows').innerHTML = data.map(({good,late,queue},i) => `<tr class="${i===3?'adaptive':good===best?'best':''}">
+    <td>${names[i]}</td><td><div class="bar"><div class="track"><div class="fill" style="width:${100*good/150}%"></div></div>${good}</div></td><td>${late}</td><td>${queue}</td></tr>`).join('');
+  const delta = data[3].good-best;
+  byId('headline').textContent = 'This trace · KV-ladder '+(delta===0?'tied the best fixed policy.':'delivered '+Math.abs(delta)+(delta>0?' more':' fewer')+' timely correct '+(Math.abs(delta)===1?'answer':'answers')+' than the best fixed policy.');
+  const comparisons = Object.entries(summary.controller_minus_best).map(([key,d]) =>
+    'vs. '+fixed[key]+' '+signed(d.value)+' pp (95% CI '+d.ci95.map(signed).join(' to ')+' pp)');
+  byId('aggregate').textContent = 'All logged seeds · '+summary.jobs+' answers per policy · KV-ladder '+comparisons.join(' / ');
+  const hash = new URLSearchParams({gpu:gpu.value,rate:mode});
+  byId('trace').href='replay.html#'+hash+'&play=1';
+  location.replace('#'+hash);
+}
+gpu.onchange=()=>show(mode);
+for(const level of ['light','contended']) byId(level).onclick=()=>show(level);
+show(mode);
+</script>
+</html>

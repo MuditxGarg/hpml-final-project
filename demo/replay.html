@@ -50,7 +50,7 @@
 </head>
 <body>
 <header>
-  <h1>LATTE replay: how depth, width and a load-aware controller behave on a shared GPU server</h1>
+  <a id="overview" style="color:var(--kv)" href="index.html">← Compare loads</a><h1>LATTE replay: how depth, width and a load-aware controller behave on a shared GPU server</h1>
   <div class="sub">Each panel replays one logged run: the same background traffic and the same 150 MATH questions, answered with one
     strategy. A dot appears when an answer finishes, at the height of its latency (vertical axis); answers slower than the top of the axis sit on it. Green: correct and within the deadline. Red: missed the deadline.
     Grey: on time but wrong. The blue area is the server's KV-cache usage.</div>
@@ -100,7 +100,11 @@ function seg(id, items, current, onPick) {
   });
 }
 function view() { return D.runs[gpu].rates[rate]; }
-function duration() { return Math.max(...Object.values(view().entries).map(e => e.wall_s)); }
+// Rounded wall times can precede the final recorded completion.
+function duration() {
+  return Math.max(...Object.values(view().entries).map(e =>
+    Math.max(e.wall_s, ...e.jobs.map(j => j.t + j.latency))));
+}
 
 function buildLanes() {
   const lanes = document.getElementById('lanes'); lanes.innerHTML = '';
@@ -201,6 +205,10 @@ function refresh() {
 }
 function reset() {
   if (!D.runs[gpu].rates[rate]) rate = Object.keys(D.runs[gpu].rates)[0];
+  playing = false;
+  document.getElementById('play').textContent = 'Play';
+  const name = D.runs[gpu].name.split(',')[0];
+  document.getElementById('overview').href = 'index.html#' + new URLSearchParams({gpu:name.startsWith('A100')?'A100':name.startsWith('RTX 4080')?'RTX 4080 Laptop':name,rate});
   t = 0; buildLanes(); refresh(); draw();
 }
 function tick(now) {
@@ -223,6 +231,8 @@ gpu = Math.max(0, D.runs.findIndex(r => r.name.startsWith(hash.get('gpu') || 'A1
 if (hash.get('rate')) rate = hash.get('rate');
 crossTable(); reset();
 if (hash.get('t')) { t = Math.min(duration(), +hash.get('t')); draw(); }
+playing = hash.get('play') === '1';
+if (playing) document.getElementById('play').textContent = 'Pause';
 requestAnimationFrame(tick);
 </script>
 </body>
