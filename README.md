@@ -269,9 +269,12 @@ There are no training curves because nothing is trained.
 
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
-| Claude | Code generation, summarizing teammates' code, setting up environments, help with slide formatting | Most sections and files | Reading the outputs thoroughly and tracing back outputs to results or experiments to investigate any bugs, important metrics, etc. |
+| Claude | Debugging and optimising harness scripts, environment setup, running small diagnostic checks, and formatting slide and report text for conciseness. | Source scripts, environment configs | Reviewed all generated code line by line, traced outputs against logged experiment metrics, and verified slide and report formatting edits kept our original technical content unchanged. |
+| Claude Code | Automating launch, overnight monitoring, and preemption restarts for scheduled GPU jobs across WSL, Columbia Insomnia, and GCP. | Job runner scripts and cluster orchestration | Verified run configs and logs against our pre-specified experimental design; every follow-up experiment was chosen from our own analysis of prior results. |
+| Gemini | Copyediting, tightening prose, and adjusting LaTeX layout, TikZ/PGFPlots figures, and table formatting on our drafted report. | Final report (`.tex`) | Checked every edit against our draft and raw result tables to ensure no numbers, interpretations, or conclusions were altered. |
+| Gemini, ChatGPT / Codex, Claude / Claude Code | Used as a technical sounding board after team brainstorming: we shared our own hypotheses and results to solicit critiques, surface edge cases, and compare feedback across tools. | Experimental planning and ablation design | Evaluated all suggestions critically as a group against our repository code and data; only ideas we independently validated were adopted, and all final implementations and analyses were our own. |
 
-By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
+By submitting, the team confirms that we designed all experiments, performed all profiling analyses, and produced all interpretations and conclusions, and that we disclosed all AI assistance above.
 
 ---
 
