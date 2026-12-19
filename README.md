@@ -1,22 +1,22 @@
-# HPML Final Project: LATTE, Load-Aware Test-Time Compute Routing for LLM Serving
+# HPML Final Project: LATTE, Load-Aware Test-Time Compute Routing for Shared LLM Serving
 
 > **Course:** COMS 6998 High Performance Machine Learning, Columbia University
 > **Semester:** Fall 2026
 > **Instructor:** Dr. Kaoutar El Maghraoui
 
+A reasoning model can spend extra compute on a question by thinking longer or by sampling several answers and voting. On a shared server, that extra work slows everyone else down. LATTE measures when it is worth it, and whether a controller that watches server load can choose better than one fixed setting.
+
+- **The bottleneck is KV-cache memory.** When the cache fills, vLLM preempts requests and latency collapses, while GPU utilization reads 97 to 99% throughout.
+- **Our controllers match the best fixed setting but do not beat it.** On the A100 under changing load, `kv-switch` got 535 of 750 timely correct answers and direct answering got 533.
+- **More cache helped far more than routing.** Doubling the L40S KV cache raised overload goodput by 75.3%.
+
 ---
-
-**No tested controller has established a repeatable throughput advantage over the best fixed action under changing load.** In nine repeated comparisons using whole GPU time, two adaptive point estimates were positive. Both changed sign across serving seeds. Combining separately reset light and busy runs gave a larger gain, but a simple per-load choice captured nearly all of it on the A100. [Whole-device measurements](docs/results/2026-12-16-whole-gpu/README.md) · [Deadline and action checks](docs/results/2026-12-16-deadline-sensitivity/README.md)
-
-In the five-seed A100 light-to-contended replay, `kv-switch` delivered 535/750 timely correct answers and the best fixed action delivered 533/750. The paired difference was +0.27 percentage points (95% CI −3.20 to +3.47). [Recovered A100 measurements](docs/results/2026-12-02-a100-switching-load/README.md)
-
-On 6,400 archived thinking paths, allowing a single intermediate answer to trigger a stop saved at most 5.44% of thinking tokens among the learned rules that met the quality margin. A prompt-based direct-or-full rule and a direct-first restart rule each saved about 30% of total generation. Both missed the margin. On 100 separate confirmation questions, the registered draft-based policy saved 30.73% of thinking tokens. Paying for the draft increased total generation by 14.35%. Its live comparison is pending. [Early exits](docs/results/2026-12-16-prefix-stopping/README.md) · [Prompt allocation](docs/results/2026-12-16-allocation/README.md) · [Restarts](docs/results/2026-12-16-direct-first/README.md)
 
 ## Team Information
 
 - **Team ID:** 24
 - **Team Name (optional):** LATTE
-- **Members:** *(UNIs from the Team 24 revised project proposal; role summaries reflect committed work on `main`)*
+- **Members:**
   - Mudit Garg (mg5050, GitHub: [@MuditxGarg](https://github.com/MuditxGarg)): sustained calibration, profiling pass, matched real-answer harness, `kv-ladder`/`kv-switch`/`qkv-ladder` controllers, KV-saturation study, cross-GPU replication, W&B logging, demo, and submission layout
   - Peiyan Sun (ps3558, GitHub: [@Spi1er](https://github.com/Spi1er)): matched serving interference & real-answer validation, PR reviews, controller work-quality analysis, deadline-adaptation studies, and demo walkthrough
   - Wei Ye Tan (wt2358, GitHub: [@Twy343](https://github.com/Twy343)): A6000 controller/cap ablations, L40S cache/budget/burst capacity and admission-pacing experiments, replica validation, and offline stopping/routing analyses
@@ -44,76 +44,91 @@ The report and presentation in `deliverables/` are the same files uploaded to Co
 
 ## 1. Problem Statement
 
-This project studies **inference** serving for reasoning LLMs (Qwen3-1.7B on MATH-500 served with vLLM), where spending more test-time compute—either more parallel samples (width `N`) or longer thinking (depth `B`)—improves accuracy but also increases latency and slows down co-running background traffic. We measure whether choosing `(N, B)` adaptively from live server load beats fixed actions on timely correct answers and correct answers per GPU-second at a p95 latency target. The primary bottleneck we address is **KV-cache memory capacity** and the resulting preemption/queueing collapse under contention.
+We optimize **inference**: Qwen3-1.7B answering math questions on a vLLM server that also carries background traffic. Each question gets an action `(N, B)`, where `N` is the number of sampled answers (width) and `B` is the thinking-token budget (depth). More of either can raise accuracy, but it also holds KV-cache memory for longer and delays other requests. We ask whether choosing `(N, B)` from live server load gives more correct answers before the deadline than any fixed action. The bottleneck is **memory capacity**, specifically the KV cache.
 
 ---
 
 ## 2. Model and Setup
 
-- **Model:** Qwen3-1.7B, revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, BF16. A separate transfer study uses Qwen3-8B.
+- **Model:** Qwen3-1.7B in BF16, revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`. One transfer study uses Qwen3-8B.
 - **Framework:** vLLM 0.32.0, PyTorch 2.13.0, Transformers 5.19.0, Python 3.12
-- **Dataset:** [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500), 500 competition mathematics problems (`test` split). License: MIT (per the Hugging Face dataset card).
-- **Changes from the upstream implementation:** No modifications to the upstream vLLM engine or Qwen3 model weights. Custom calibration, profiling, matched real-answer harness, and per-job KV-usage policies live in `tcr_pipeline_full/tcr_pipeline/` and `cluster/`. Note: prefix caching varied by study (`--enable-prefix-caching` in the calibrated KV controller, cross-GPU, and RTX A6000 switching-load scripts; `--no-enable-prefix-caching` in the real-answer validation and deadline-adaptation scripts).
-- **Hardware:** RTX 4080 Laptop (12 GB, CUDA 13.0 build of PyTorch 2.13.0), RTX A6000 (48 GB), A100 SXM4 40 GB, L4, and L40S (cloud runs use CUDA 12.9 builds of PyTorch 2.13.0 and vLLM 0.32.0). Results from different machines are never pooled.
+- **Dataset:** [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500), the 500-problem `test` split (MIT License). The L40S capacity studies use other problems from the MATH test split, with MATH-500 excluded.
+- **Changes from the upstream implementation:** none to vLLM or the model weights. The calibration, profiling, load generation and controllers are ours, in `tcr_pipeline_full/tcr_pipeline/` and `cluster/`.
+- **Hardware:** RTX 4080 Laptop (12 GB), RTX A6000 (48 GB), L40S (48 GB), A100 SXM4 (40 GB) and L4. The laptop uses the CUDA 13.0 build of PyTorch and the other machines use CUDA 12.9. We never pool results across GPUs.
+- **Server defaults:** 55,664-token KV cache, at most 128 running sequences, 5,120-token context, prefix caching on. The real-answer validation and deadline studies turn prefix caching off. The deadline study also uses FP16, 64 sequences and an 8,192-token context.
 
 ---
 
 ## 3. Baseline, Bottleneck and Optimizations
 
-- **Baseline:** Fixed actions `(1,0)` (direct answer), `(4,0)` (4 parallel direct samples), and `(1,2048)` (single 2,048-token thinking sample) evaluated with matched synthetic background traffic. On the RTX 4080 three-seed 150-question cohort (loose target 41.84 s, 450 jobs per entry), `(1,0)` achieved 0.700 light / 0.684 contended correct within loose (2.2970 contended per attributed GPU-s); `(4,0)` achieved 0.742 / 0.520; `(1,2048)` achieved 0.767 / 0.191 ([RTX 4080 report](docs/results/2026-11-22-controller-150q-three-seeds-4080/README.md)).
-- **Bottleneck:** **Memory capacity (KV cache)** triggering preemptions and queueing—not sequence-slot saturation or compute utilization. In the RTX 4080 profiling pass (`55,664`-token KV cache, `--max-num-seqs 128`), the first preemption and waiting request appeared within ~2 s of KV-cache usage reaching 0.99 at only 72–90 running sequences, causing 9–25 s request stalls while mean GPU utilization stayed 97–99% in every cell (including the light control). Collapsed `(4,2048)` at the contended rate delivered 2,606 tokens/s—virtually identical to the control (2,604 tokens/s) and below `(4,0)` (2,776 tokens/s) ([profiling pass](docs/results/2026-11-15-profiling-4080/README.md)). A single-variable RTX 4080 Arm A sweep confirmed causality: shrinking the KV cache from 55,664 to 40,000 tokens flipped `(1,0) − (4,0)` from `−0.047 [−0.113, +0.020]` to `+0.560 [+0.480, +0.640]` ([KV memory study](docs/results/2026-12-02-kv-saturation-4080/INTERPRETATION.md)).
+**Baseline.** We compare against three fixed actions under the same background traffic: direct answering `(1,0)`, four-sample voting `(4,0)` and long thinking `(1,2048)`. The table shows the share of questions answered correctly within 41.84 s on the RTX 4080 (three seeds, 450 jobs per entry).
+
+| Load | `(1,0)` | `(4,0)` | `(1,2048)` |
+| --- | --- | --- | --- |
+| Light, 1.231 req/s | 0.700 | 0.742 | **0.767** |
+| Contended, 2.463 req/s | **0.684** | 0.520 | 0.191 |
+
+Source: [RTX 4080 controller study](docs/results/2026-11-22-controller-150q-three-seeds-4080/README.md). The width result depends on the machine state: in a [rerun of the same seeds at about 150 W](docs/results/2026-11-29-same-seed-contended-4080/), `(4,0)` scored 0.693, level with `(1,0)`. Depth collapsed in both.
+
+**Bottleneck.** We sampled vLLM metrics and `nvidia-smi` once per second ([profiling pass](docs/results/2026-11-15-profiling-4080/README.md)).
+
+- The first preemption and the first waiting request came within about 2 s of KV usage reaching 0.99, with only 72 to 90 of 128 sequence slots in use.
+- The heaviest action, `(4,2048)`, raised background p95 latency from 26.9 to 84.9 s. Throughput stayed the same (2,606 vs. 2,604 tokens/s).
+- Mean GPU utilization was 97 to 99% in every cell, healthy or not, so it says nothing about load.
+
+To test the cause, we changed only the cache size on one GPU. Going from 55,664 to 40,000 tokens cut timely correct answers for `(4,0)` from 107 to 17 of 150, while `(1,0)` stayed at about 100 ([KV memory study](docs/results/2026-12-02-kv-saturation-4080/INTERPRETATION.md), one seed).
+
+**Optimizations**
 
 | Hypothesis | Optimization | Predicted effect | Measured effect |
 | --- | --- | --- | --- |
-| Stepping down compute as KV-cache occupancy rises avoids preemption collapse under contention | `kv-ladder`: `(1,2048)` if KV < 0.5, `(4,0)` if < 0.8, else `(1,0)` | *Not pre-specified numerically* | RTX 4080 (3 seeds): 0.756 light / 0.693 contended correct within loose (ties best fixed at both rates; +0.384 vs load-blind mixture under contention). Under contention, causes 352–2,552 preemptions vs 0–310 for `(1,0)` ([report](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md)). |
-| Dropping width `(4,0)` and switching on a calibration-derived 60 s mean KV limit (0.4838 on A100) cuts preemptions and background harm | `kv-switch` (v3): `(1,2048)` while 60 s mean KV < threshold, else `(1,0)` | Track best fixed action with less harm and lower cost than `kv-ladder` | A100 constant load (3 seeds): 0.796 light / 0.700 contended; contended bg within tight 0.459 vs 0.169 for `kv-ladder`; 6.8668 vs 3.4353 correct/GPU-s; 340 vs 2,115 preemptions/cell ([report](docs/results/2026-12-02-controller-v3-a100/INTERPRETATION.md)). A100 switching load (5 seeds): 535/750 vs 533/750 for `(1,0)` (+0.27 pp, 95% CI −3.20 to +3.47) ([report](docs/results/2026-12-02-a100-switching-load/README.md)). |
-| Removing width `(4,0)` from the A6000 controller reduces KV-induced preemptions | Two-action controller (depth vs direct) | Fewer preemptions than three-action controller | A6000 1-seed ablation: preemptions 48 → 0, +0.540 [+0.249, +0.841] correct/GPU-s vs original; 3-seed absolute ladder: 1,822 → 896 preemptions, +0.712 [+0.488, +0.945], still below `(1,0)` (1.993 vs 3.216) ([comparison](docs/results/2026-12-11-controller-comparison/Controller%20Comparison.md)). |
-| Conditioning the ladder on a per-question probe gain estimate beats random flagging | `qkv-ladder` (v2) vs `qkv-ladder-random` | Outperform `qkv-ladder` and random flagging | Failed: on A100 (3 seeds), light `qkv-ladder` − `qkv-ladder-random` = +0.027 [−0.016, +0.067]; contended − `kv-ladder` per GPU-s = +0.285 [−0.104, +0.767] ([report](docs/results/2026-12-02-controller-v3-a100/INTERPRETATION.md)). |
-| Increasing KV-cache size raises capacity under sustained queueing | L40S KV-cache sweep | Higher timely throughput under load | At 7.98 req/s peak (2,048-token cap), doubling cache raised timely deliveries 2.06 → 3.61/s; at 7.50 req/s, +49.0% timely throughput ([cache sweep](docs/results/2026-12-03-cache-budget-load/README.md), [follow-up](docs/results/2026-12-03-capacity-followup/README.md)). |
-
-Evidence: [profiling pass](docs/results/2026-11-15-profiling-4080/README.md), [sustained calibration](docs/results/2026-11-15-sustained-calibration-4080/), [KV memory study](docs/results/2026-12-02-kv-saturation-4080/INTERPRETATION.md), [request limit study](docs/results/2026-12-16-request-limit-a100/INTERPRETATION.md).
+| Using less compute as the cache fills avoids the collapse | `kv-ladder`: `(1,2048)` below 0.5 KV usage, `(4,0)` below 0.8, else `(1,0)` | Beat the best fixed action under changing load | Tied it at all eight GPU and load pairs ([four GPUs](docs/results/2026-11-30-cross-gpu/README.md)) and under changing load ([A6000](docs/results/2026-11-30-varying-load-a6000/INTERPRETATION.md)) |
+| Width causes most preemptions | Remove `(4,0)` from the controller (A6000, three seeds) | Fewer preemptions, more correct answers per GPU-second | Preemptions fell from 1,822 to 896 and correct answers per GPU-second rose from 1.281 to 1.993. Direct answering was still better at 3.216 ([comparison](docs/results/2026-12-11-controller-comparison/Controller%20Comparison.md)) |
+| A smoothed signal and only two actions reduce harm to other requests | `kv-switch`: `(1,2048)` while the 60 s mean KV usage is under a per-GPU threshold, else `(1,0)` | Match the best fixed action with less harm than `kv-ladder` | On the contended A100, background requests within the tight deadline rose from 0.169 to 0.459 and preemptions per cell fell from 2,115 to 340 ([A100 study](docs/results/2026-12-02-controller-v3-a100/INTERPRETATION.md)) |
+| Knowing which questions are hard improves routing | `qkv-ladder`: adds a hidden-state difficulty probe | Beat random flagging | No clear gain: +0.027 [−0.016, +0.067] on the light A100 ([same study](docs/results/2026-12-02-controller-v3-a100/INTERPRETATION.md)) |
+| KV capacity is the limit | Double the L40S cache to 111,328 tokens | No preemptions, higher goodput | Goodput +75.3% at 7.98 req/s and +49.0% at 7.50 req/s, with no preemptions ([cache sweep](docs/results/2026-12-03-cache-budget-load/README.md), [follow-up](docs/results/2026-12-03-capacity-followup/README.md)) |
+| Shorter outputs hold less cache | Cut the output cap from 2,048 to 1,536 tokens (L40S, sustained queue) | Fewer tokens, higher throughput | Goodput +7.1% [+4.5, +10.3], accuracy +1.9 points [−0.8, +4.6] ([output caps](docs/results/2026-12-03-queued-midpoint/followup/README.md)) |
 
 ---
 
 ## 4. Results Summary
 
-*Machines are never pooled. Below are the headline matched comparisons from the RTX 4080 and A100 runs; training time per epoch is N/A (inference study), and model checkpoint size on disk is not recorded in these summary tables.*
+Square brackets hold 95% confidence intervals. "Timely correct" means graded correct and returned before the deadline.
 
-### RTX 4080 Laptop (12 GB) — 3 seeds, 150 questions (450 jobs/entry, loose target 41.84 s)
+**Larger KV cache: L40S, 7.98 background req/s, 2,048-token cap, 24.75 s deadline**
 
-| Metric (contended, 2.463 req/s) | Fixed `(1,0)` baseline | `kv-ladder` | Change (`kv-ladder` − `(1,0)`) | Source |
-| --- | --- | --- | --- | --- |
-| Correct within loose (41.84 s) | 0.684 [0.624, 0.749] | 0.693 [0.629, 0.758] | +0.009 [−0.027, +0.042] | [`docs/results/2026-11-22-controller-150q-three-seeds-4080/README.md`](docs/results/2026-11-22-controller-150q-three-seeds-4080/README.md) |
-| Correct within loose / attributed GPU-s | 2.2970 [1.8504, 2.7908] | 0.9082 [0.7392, 1.1260] | −1.389 [−1.696, −1.115] | [`INTERPRETATION.md`](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md) |
-| Preemptions (seeds 16 / 17 / 18) | 310 / 38 / 0 | 2,552 / 846 / 352 | higher in 3/3 seeds | [`INTERPRETATION.md`](docs/results/2026-11-22-controller-150q-three-seeds-4080/INTERPRETATION.md) |
-| Peak KV cache usage (fixed allocation) | 1.00 | 1.00 | fixed 55,664 tokens | [`README.md`](docs/results/2026-11-22-controller-150q-three-seeds-4080/README.md) |
-| Latency (p50) | *Not reported in summary table* | *Not reported in summary table* | — | — |
-| Training time per epoch | N/A (inference) | N/A (inference) | — | — |
+| Metric | Baseline (55,664 tokens) | Optimized (111,328 tokens) | Change |
+| --- | --- | --- | --- |
+| Goodput (timely deliveries/s) | 2.06 | 3.61 | **+75.3%** (53.6 to 121.1% over four panels) |
+| Timely correct MATH answers | 111/192 | 129/192 | +9.4 points [+3.6, +15.1] |
+| Eventually correct MATH answers | 129/192 | 131/192 | +1.0 points [−3.1, +5.2] |
+| MATH answer latency (p50) | 18.6 s | 9.8 s | −8.8 s |
+| Worst background p95 | 44.23 s | 28.76 s | −15.5 s |
+| Background intervals meeting the deadline | 0/16 | 3/16 | +3 |
+| Preemptions | 8,163 | 0 | −100% |
+| Peak GPU memory | 11.97 GiB | 18.05 GiB | +6.08 GiB |
+| GPU energy per timely delivery | 145.4 J | 83.2 J | −43% |
 
-At the **light** rate (1.231 req/s), `kv-ladder` scored 0.756 vs 0.700 for `(1,0)` (+0.056 [+0.009, +0.104]) and 0.767 for `(1,2048)` (−0.011 [−0.042, +0.020]).
+Source: [cache sweep](docs/results/2026-12-03-cache-budget-load/README.md). The p50 is computed from [`targets.csv`](docs/results/2026-12-03-cache-budget-load/targets.csv).
 
-### A100 SXM4 40 GB — `kv-switch` vs `kv-ladder` and `(1,0)` (constant load, 3 seeds, 450 jobs/entry)
+**Adaptive routing: A100, changing load, five seeds, 19.1 s deadline**
 
-| Metric (contended, 7.318 req/s) | Fixed `(1,0)` | `kv-ladder` | `kv-switch` | Source |
-| --- | --- | --- | --- | --- |
-| Correct within loose | 0.718 [0.658, 0.778] | 0.693 [0.629, 0.760] | 0.700 [0.636, 0.760] | [`docs/results/2026-12-02-controller-v3-a100/README.md`](docs/results/2026-12-02-controller-v3-a100/README.md) |
-| Correct within loose / attributed GPU-s | 7.0955 [5.7529, 8.5311] | 3.4353 [2.7756, 4.3646] | 6.8668 [5.6802, 8.3156] | [`README.md`](docs/results/2026-12-02-controller-v3-a100/README.md) |
-| Background within tight target | 0.473 | 0.169 | 0.459 | [`README.md`](docs/results/2026-12-02-controller-v3-a100/README.md) |
-| Mean preemptions per cell | 317 | 2,115 | 340 | [`README.md`](docs/results/2026-12-02-controller-v3-a100/README.md) |
+| Metric | Baseline `(1,0)` | Optimized `kv-switch` | Change |
+| --- | --- | --- | --- |
+| Timely correct answers | 533/750 | 535/750 | +0.27 points [−3.20, +3.47] |
+| Timely correct at the tight 9.6 s deadline | 490/750 | 266/750 | −29.9 points |
+| Timely correct per attributed GPU-second | 5.28 | 3.18 | −40% |
+| Timely correct per whole GPU-second | 0.2229 | 0.2231 | +0.09% |
 
-### A100 SXM4 40 GB — 5-seed light-to-contended replay (750 jobs/entry, 19.1456 s target)
+Sources: [A100 replay](docs/results/2026-12-02-a100-switching-load/README.md) and [whole-GPU analysis](docs/results/2026-12-16-whole-gpu/README.md). "Attributed" counts only the GPU time charged to the MATH requests.
 
-| Action | Timely correct / 750 | `kv-switch` − action (pp, 95% CI) | Timely correct / attributed GPU-s | Source |
-| --- | --- | --- | --- | --- |
-| Fixed `(1,0)` | 533 | +0.27 (−3.20, +3.47) | 5.28 | [`docs/results/2026-12-02-a100-switching-load/README.md`](docs/results/2026-12-02-a100-switching-load/README.md) |
-| `kv-switch` | 535 | — | 3.18 | [`README.md`](docs/results/2026-12-02-a100-switching-load/README.md) |
-| `kv-ladder` | 537 | — | 2.43 | [`README.md`](docs/results/2026-12-02-a100-switching-load/README.md) |
+Training time does not apply because this is an inference study. The model is the same before and after, so its size on disk does not change.
 
-**Measurement method:** 3 serving seeds per constant-load study (5 seeds for the A100 switching-load replay; 3 seeds for the RTX A6000 switching-load study), 150 MATH-500 questions per block, matched background trace and target schedule across all entries in a block, 60 s warm-up prior to the measured window (profiling pass and A100 replay), idle checks before/after each cell, GPU power checks (10% rule), and 2,000-resample paired percentile bootstrap over questions (keeping seeds of a question together) for 95% confidence intervals.
+**Measurement method:** every entry in a block sees the same questions, arrival times, background traffic and decoding seeds. Controller studies use 150 questions per seed and a 60 s warm-up. They check that the server is idle between cells and flag GPU power differences above 10%. The L40S cache sweep uses four panels of 48 questions and a 45 s warm-up. Accuracy intervals come from a paired bootstrap over questions.
 
-**Headline result (one sentence):** No tested load-adaptive controller established a repeatable throughput or timely-correctness advantage over the best fixed action under changing load, though dropping width (`kv-switch`) matched `kv-ladder`'s accuracy at constant load on the A100 while doubling timely correct answers per GPU-second (6.87 vs 3.44) and cutting mean preemptions from 2,115 to 340 per cell.
+**Headline result:** doubling the KV cache raised L40S overload goodput by 75.3% with no measured accuracy loss, while no load-aware controller reliably beat the best fixed action.
 
-Result folders: [constant load on four GPUs](docs/results/2026-11-30-cross-gpu/README.md), [RTX A6000 switching load](docs/results/2026-11-30-varying-load-a6000/INTERPRETATION.md), [`kv-switch` on the A100](docs/results/2026-12-02-controller-v3-a100/README.md), [deadline study](docs/results/2026-12-13-deadline-adaptation/README.md), [all folders](docs/results/), [dated notes](docs/experiment-log.md).
+Every study has its own folder in [`docs/results/`](docs/results/), and the [experiment log](docs/experiment-log.md) lists them by date.
 
 ---
 
@@ -123,17 +138,21 @@ Result folders: [constant load on four GPUs](docs/results/2026-11-30-cross-gpu/R
 .
 ├── README.md
 ├── LICENSE
-├── requirements.txt          # GPU serving and benchmarking
-├── requirements-cpu.txt      # quickstart and tests
-├── configs/                  # shared settings and frozen policies
-├── scripts/                  # quickstart, data download, server, baseline and optimized runs
-├── src/                      # pointer to the source tree
-├── tcr_pipeline_full/tcr_pipeline/   # pipeline and tests
-├── cluster/                  # Slurm and cloud launchers
-├── demo/                     # replay and live demo
-├── docs/                     # protocols and dated result folders
-└── deliverables/             # report and presentation
+├── requirements.txt                  # GPU serving and benchmarking
+├── requirements-cpu.txt              # quickstart and tests
+├── configs/                          # server settings and frozen controller thresholds
+├── scripts/                          # data download, server, baseline and optimized runs, quickstart
+├── src/                              # pointer to the source folders below
+├── tcr_pipeline_full/tcr_pipeline/   # calibration, profiling, harness, controllers, tests
+├── cluster/                          # Slurm and cloud runs, capacity and deadline studies
+├── demo/                             # offline replay and live demo
+├── notebooks/                        # switching-load notebook
+├── Pilot_Test/                       # first pilot, superseded
+├── docs/                             # protocols, experiment log and results
+└── deliverables/                     # report and presentation
 ```
+
+The [pipeline README](tcr_pipeline_full/tcr_pipeline/README.md) describes each numbered script.
 
 ---
 
@@ -189,58 +208,59 @@ With the server running and a calibration in `results/calibration/`, see [docs/p
 
 ### 6.6 Quickstart: Headline Result
 
-CPU only, about a minute. It recomputes the three-seed RTX 4080 controller comparison (150 questions) from the committed per-job records and checks every paired difference and interval against the committed table:
+This needs only a CPU and takes about a minute. It covers the routing half of the headline: it recomputes the three-seed RTX 4080 controller comparison from the committed per-job records and checks all 100 paired differences and intervals against the committed table.
 
 ```bash
 pip install -r requirements-cpu.txt
 bash scripts/quickstart.sh
 ```
 
-Tests, also CPU only:
+The L40S cache result needs the GPU. Its per-cell data are in [`docs/results/2026-12-03-cache-budget-load/`](docs/results/2026-12-03-cache-budget-load/).
+
+To run the tests (CPU, a few minutes):
 
 ```bash
 python -m pytest -q
 ```
 
-**Checkpoints:** not needed; the model is downloaded from Hugging Face.
+**Checkpoints:** not needed. vLLM downloads the model from Hugging Face.
 
 ---
 
 ## 7. Experiment Tracking
 
-- **Dashboard:** https://forge.coreweave.com/wandb/hpml-final-project-team24/latte
-- **Platform:** Weights & Biases
-- **Run tags:** Verified across **920 live W&B runs** (919 `finished`, 1 `crashed`) via the public W&B API (`api.wandb.ai/graphql`):
-  - Role tags: `baseline` (504), `optimized` (191), `control` (153)
-  - Hardware tags: `rtx4080-laptop` (474), `a6000` (103), `rtx-a6000-insomnia` (92), `a100` (87), `a100-gcp` (50), `l4` (49), `gcp-a100-40gb` (26), `gcp-l4` (20), `l40s` (10), `rtx-a6000` (7)
-  - Study tags: `controller-v3` (218), `cross-gpu` (152), `issue-15` (92), `time-varying` (88), `request-limit` (50), `kv-saturation` (49), `qwen3-8b` (46), `issue-11` (37), `issue-8` (24), `power-state` (24), `report-backfill` (19), `issue-11-follow-up` (19), `offline` (2)
-- **Report or saved view:** No separate saved W&B Report view; all 920 runs and comparisons are publicly accessible and filterable by the `baseline`, `optimized`, `control`, hardware, and study tags on the project dashboard above.
+- **Dashboard:** https://forge.coreweave.com/wandb/hpml-final-project-team24/latte (public)
+- **Platform:** Weights & Biases, hosted on CoreWeave Forge
+- **Run tags:** the project has 920 runs. Role tags are `baseline` (504), `optimized` (191) and `control` (153, background traffic only). Runs are also tagged by GPU, such as `rtx4080-laptop`, `a100` or `l40s`, and by study, such as `kv-saturation`, `cross-gpu` or `request-limit`.
+- **Comparing baseline and optimized:** filter by a study tag, then group by the role tags.
 
-This is an inference study, so there are no training curves.
+There are no training curves because nothing is trained.
 
 ---
 
 ## 8. Correctness, Trade-offs and Observations
 
-**Correctness or quality check:** Every matched real-answer cell grades generated MATH-500 responses against the gold answers using exact boxed-answer verification (`math-verify` / project verifier); missing answers, timeouts, and failures remain in every denominator (nothing is dropped). The CPU quickstart (`bash scripts/quickstart.sh`) recomputes the three-seed RTX 4080 controller comparison from committed per-job records and checks every paired difference and interval against the committed table. All 301 CPU unit tests pass for the December 16 studies ([`docs/results/2026-12-16-vote-cancellation/cpu-tests.xml`](docs/results/2026-12-16-vote-cancellation/cpu-tests.xml)).
+**Correctness check:** `math-verify` grades every answer against the MATH gold answer. Late, missing and failed answers count as wrong and stay in the denominator. An optimization passed on quality if the lower end of its 95% interval for timely accuracy was no worse than −5 points. Doubling the cache passed (+9.4 [+3.6, +15.1]), and so did the 1,536-token cap (+1.9 [−0.8, +4.6]). All 307 CPU tests pass.
 
 **Observations:**
 
-- **KV-cache exhaustion drives collapse, not compute or sequence slots:** On the RTX 4080 profiling pass, GPU utilization stayed 97–99% across both healthy and collapsed cells while preemptions began within ~2 s of KV-cache usage hitting 0.99 (at 72–90 running sequences, well under `--max-num-seqs 128`). Shrinking the cache from 55,664 to 40,000 tokens flipped `(1,0) − (4,0)` from `−0.047` to `+0.560`.
-- **Removing width cuts interference (`kv-switch` vs `kv-ladder`):** On the A100 constant-load run, dropping `(4,0)` kept contended background requests within the tight target at 0.459 (vs 0.169 for `kv-ladder`), cut mean preemptions per cell from 2,115 to 340, and doubled timely correct answers per GPU-second (6.87 vs 3.44).
-- **Load awareness beats load-blind mixtures, but does not beat the best fixed action:** Under contention, `kv-ladder` beat its load-blind mixture on every tested GPU (+0.133 on 4080, +0.167 on A6000, +0.497 on A100, +0.390 on L4), yet in nine repeated changing-load comparisons using whole GPU time, no tested controller achieved a repeatable gain over the best fixed action.
-- **Trade-offs:** Extra compute (depth or width) raised raw accuracy by ~6–8 points over `(1,0)` in the RTX 4080 150-question cohort, but cost GPU-seconds, increased preemptions, and harmed co-running background requests once the KV cache filled.
-- **What did not work:** (1) Question-aware `qkv-ladder` (v2) did not beat random flagging on A100 (+0.027 [−0.016, +0.067] at light load). (2) Under changing load on the RTX A6000 (`cl` and `lc`), `kv-ladder` tied `(4,0)` (−0.009 and −0.011; intervals include zero) because per-phase hindsight itself had almost no room (+0.000 and +0.004). (3) On A100 switching load, `kv-switch`'s 60 s trailing KV mean lagged 8–22 s after load rose and finished at +0.27 pp [−3.20, +3.47] vs `(1,0)`.
+- **Larger cache:** it removed all preemptions because the same traffic no longer filled memory. Most of the gain went to background requests (1,517 of 1,535 extra timely deliveries). Even so, only 3 of 16 intervals met the background deadline at 7.98 req/s; at 7.50 req/s all 16 did.
+- **Dropping width:** `kv-switch` gave 6.87 timely correct answers per GPU-second on the contended A100, against 3.44 for `kv-ladder`. It chose `(1,0)` for every contended job there, so the gain there came from answering directly, not from switching.
+- **Why routing did not win:** there was little to gain. Picking the best action for each load phase in hindsight would have added 2.0 points in the A100 replay, 3.3 to 5.6 points in the later [request-limit study](docs/results/2026-12-16-request-limit-a100/INTERPRETATION.md), and at most 0.4 on the A6000. The 60 s average also reacted 8 to 22 s after load rose.
+- **Trade-offs:** the larger cache costs 6.08 GiB of GPU memory. At light load, extra compute buys 6 to 8 accuracy points but uses at least twice the attributed GPU time of `(1,0)`.
+- **What did not work:** `kv-switch` lost to the best fixed action on the contended A6000 (−0.042 [−0.076, −0.011]). [Pacing admissions](docs/results/2026-12-04-admission-pacing/README.md) only moved the queue outside vLLM. [Early stopping](docs/results/2026-12-16-prefix-stopping/README.md) saved at most 5.44% of thinking tokens within our quality limit.
 
-![RTX 4080 profiling collapse timeline](docs/results/2026-11-15-baseline-4080/figures/profile-collapse-timeline.png)
+![KV-cache usage, waiting requests and preemptions over time for (4,2048) on the contended RTX 4080](docs/results/2026-11-15-baseline-4080/figures/profile-collapse-timeline.png)
 
-![A100 matched actions comparison for kv-switch, kv-ladder, and fixed actions](docs/results/2026-12-02-controller-v3-a100/figures/matched-actions.png)
+*Contended RTX 4080 running `(4,2048)`: once the cache fills, requests start to queue and preemptions climb.*
+
+![Goodput and worst background p95 against load for both L40S cache sizes](docs/results/2026-12-03-cache-budget-load/operating-points.png)
+
+*L40S goodput and worst background p95 as load rises. The larger cache (red) keeps gaining goodput after the smaller one (blue) collapses.*
 
 ---
 
 ## 9. AI Use Disclosure
-
-*Copied from `HPML Final Report.pdf`. Per the HPML AI Use Policy on CourseWorks, the same block goes in the appendix of the final report.*
 
 **Did your team use any AI tool in this project?**
 
@@ -249,9 +269,12 @@ This is an inference study, so there are no training curves.
 
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
-| Claude | Code generation, summarizing teammates' code, setting up environments, help with slide formatting | Most sections and files | Reading the outputs thoroughly and tracing back outputs to results or experiments to investigate any bugs, important metrics, etc. |
+| Claude | Debugging and optimising harness scripts, environment setup, running small diagnostic checks, and formatting slide and report text for conciseness. | Source scripts, environment configs | Reviewed all generated code line by line, traced outputs against logged experiment metrics, and verified slide and report formatting edits kept our original technical content unchanged. |
+| Claude Code | Automating launch, overnight monitoring, and preemption restarts for scheduled GPU jobs across WSL, Columbia Insomnia, and GCP. | Job runner scripts and cluster orchestration | Verified run configs and logs against our pre-specified experimental design; every follow-up experiment was chosen from our own analysis of prior results. |
+| Gemini | Copyediting, tightening prose, and adjusting LaTeX layout, TikZ/PGFPlots figures, and table formatting on our drafted report. | Final report (`.tex`) | Checked every edit against our draft and raw result tables to ensure no numbers, interpretations, or conclusions were altered. |
+| Gemini, ChatGPT / Codex, Claude / Claude Code | Used as a technical sounding board after team brainstorming: we shared our own hypotheses and results to solicit critiques, surface edge cases, and compare feedback across tools. | Experimental planning and ablation design | Evaluated all suggestions critically as a group against our repository code and data; only ideas we independently validated were adopted, and all final implementations and analyses were our own. |
 
-By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
+By submitting, the team confirms that we designed all experiments, performed all profiling analyses, and produced all interpretations and conclusions, and that we disclosed all AI assistance above.
 
 ---
 
@@ -271,4 +294,8 @@ Released under the [MIT License](LICENSE). See [`LICENSE`](LICENSE).
 
 **Contact:** open a GitHub Issue at https://github.com/MuditxGarg/hpml-final-project/issues.
 
-For the full chronological experiment log (reports 1–48), December 16 test summary, and next decisions, see [docs/experiment-log.md](docs/experiment-log.md). File-level pipeline details are in [tcr_pipeline_full/tcr_pipeline/README.md](tcr_pipeline_full/tcr_pipeline/README.md).
+---
+
+## 11. Course Project Bonus
+
+**Blog post:** [98% Busy and Falling Over: The Bottleneck Your GPU Graph Can't See](https://muditgarg.in/blog/gpu-busy-server-falling-over), by Mudit Garg, published December 18, 2026. It explains why GPU utilization hid the latency collapse in our profiling runs, and which vLLM metrics to watch instead.
